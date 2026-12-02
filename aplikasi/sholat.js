@@ -37,10 +37,14 @@
   /* Deteksi lokasi perangkat -> kabupaten/kota terdekat -> jadwal Kemenag (MyQuran).
      Nama wilayah dari OpenStreetMap Nominatim (tanpa kunci API); label tampilan
      memakai nama kecamatan/kota setempat + nama kabupaten/kota versi Kemenag. */
-  async function deteksiLokasi() {
+  /* paksa=false: hasil berketeepatan rendah (perkiraan jaringan, khas laptop/PC)
+     TIDAK disimpan — dikembalikan sebagai kandidat saja agar pemanggil memutuskan.
+     paksa=true: hasil selalu disimpan (pengguna menekan tombol lokasi sendiri). */
+  async function deteksiLokasi(paksa) {
     if (!('geolocation' in navigator)) throw new Error('Perangkat tidak mendukung penentuan lokasi');
     const pos = await new Promise((res, rej) =>
       navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 }));
+    const akurasi = (pos.coords && pos.coords.accuracy) || 999999;
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
     const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
     if (!r.ok) throw new Error('Layanan lokasi tidak menjawab');
@@ -56,7 +60,9 @@
     const pilih = cocokJenis[0] || cocokNama[0] || hasil[0];
     const tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
     const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
-    return setKota({ id: pilih.id, lokasi: pilih.lokasi, label });
+    const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label };
+    if (!paksa && akurasi > 5000) return { ...kandidat, akurasi, diterapkan: false };
+    return { ...setKota(kandidat), akurasi, diterapkan: true };
   }
   function labelKota(k) { return k.label || judulKota(k.lokasi); }
 
