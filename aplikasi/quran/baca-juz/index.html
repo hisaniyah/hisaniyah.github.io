@@ -11,7 +11,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <style>
-.arab { font-family:'Amiri', serif; font-size:26px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+.arab { font-family:'Amiri', serif; font-size:var(--ukuran-arab, 26px); line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+tajweed.ham_wasl { color:#9E9E9E; }
+tajweed.slnt { color:#B0B0B0; }
+tajweed.laam_shamsiyah { color:#9E9E9E; }
+tajweed.madda_normal { color:#FB8C00; }
+tajweed.madda_permissible { color:#F4511E; }
+tajweed.madda_necessary { color:#D84315; }
+tajweed.madda_obligatory { color:#C62828; }
+tajweed.qalaqah { color:#1565C0; }
+tajweed.ghunnah { color:#2E7D32; }
+tajweed.idgham_ghunnah { color:#43A047; }
+tajweed.idgham_wo_ghunnah { color:#00897B; }
+tajweed.idgham_mutajanisayn { color:#66BB6A; }
+tajweed.idgham_mutaqaribayn { color:#7CB342; }
+tajweed.idgham_shafawi { color:#26A69A; }
+tajweed.ikhafa { color:#8E24AA; }
+tajweed.ikhafa_shafawi { color:#AB47BC; }
+tajweed.iqlab { color:#00ACC1; }
 .basmalah { font-family:'Amiri', serif; font-size:27px; line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
 .ayat { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
 .ayat .no { display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#e6f2f2; color:#016767; font-size:12.5px; font-weight:800; margin-bottom:6px; }
@@ -78,7 +95,7 @@ body.player-aktif { padding-bottom:86px; }
     <a id="taut-berikut" href="#">Juz<br>Berikutnya ›</a>
   </div>
 
-  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH. Audio murottal diputar dari server equran.id.</p>
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH. Teks tajwid: Quran.com. Audio murottal diputar dari server equran.id.</p>
 </div>
 
 <div class="player" id="player" hidden>
@@ -135,6 +152,50 @@ body.player-aktif { padding-bottom:86px; }
   if (!juzNo || juzNo < 1 || juzNo > 30) {
     location.replace('/aplikasi/quran/?tab=juz');
     return;
+  }
+
+  /* Preferensi bersama pembaca per surah: warna tajwid, ukuran Arab, penanda */
+  var tajwidNyala = true;
+  var penandaNyala = true;
+  var perSurahTaj = {};
+  try {
+    tajwidNyala = localStorage.getItem('hisa_quran_tajwid') !== 'off';
+    penandaNyala = localStorage.getItem('hisa_quran_penanda') !== 'off';
+    var ua = parseInt(localStorage.getItem('hisa_quran_ukuran_arab'), 10);
+    if (ua) document.documentElement.style.setProperty('--ukuran-arab', ua + 'px');
+  } catch (e) {}
+
+  function arabUntuk(s, a) {
+    var t = perSurahTaj[s];
+    if (tajwidNyala && t && t.t[a.n - 1]) {
+      return String(t.t[a.n - 1]).replace(/<span class=end>[\s\S]*?<\/span>/g, '');
+    }
+    return esc(a.ar);
+  }
+
+  function pasangPenandaJuz() {
+    if (!penandaNyala || !('IntersectionObserver' in window)) return;
+    var lastK = '', lastW = 0;
+    var po = new IntersectionObserver(function (entries) {
+      var calon = null, topMin = Infinity;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var r = en.target.getBoundingClientRect();
+        if (r.top >= -60 && r.top < topMin) { topMin = r.top; calon = en.target; }
+      });
+      if (!calon) return;
+      var k = calon.getAttribute('data-k');
+      var kini = Date.now();
+      if (k && (k !== lastK || kini - lastW > 3000)) {
+        lastK = k; lastW = kini;
+        var b = k.split(':');
+        try {
+          localStorage.setItem('hisa_quran_terakhir', JSON.stringify({ s: parseInt(b[0], 10), a: parseInt(b[1], 10), ts: kini }));
+        } catch (e) {}
+      }
+    }, { threshold: 0.15 });
+    var blok = isi.querySelectorAll('.ayat[data-k]');
+    for (var i = 0; i < blok.length; i++) po.observe(blok[i]);
   }
 
   /* ===== Pemutar murottal (audio per ayat, streaming dari equran.id) ===== */
@@ -272,15 +333,24 @@ body.player-aktif { padding-bottom:86px; }
         var grupPerlu = {};
         for (var s = sMulai; s <= sAkhir; s++) grupPerlu[Math.floor((s - 1) / 19) + 1] = true;
         var nomorGrup = Object.keys(grupPerlu);
-        return Promise.all(nomorGrup.map(function (g) { return ambilJson('/aplikasi/quran/data/grup-' + g + '.json'); }))
-          .then(function (arrGrup) {
+        var muatGrup = nomorGrup.map(function (g) { return ambilJson('/aplikasi/quran/data/grup-' + g + '.json'); });
+        var muatTaj = nomorGrup.map(function (g) {
+          return ambilJson('/aplikasi/quran/data/taj-grup-' + g + '.json').catch(function () { return null; });
+        });
+        return Promise.all(muatGrup.concat(muatTaj))
+          .then(function (semua) {
             var perSurah = {};
-            arrGrup.forEach(function (arr) { arr.forEach(function (d) { perSurah[d.nomor] = d; }); });
-            return { jz: jz, meta: meta, perSurah: perSurah };
+            semua.slice(0, nomorGrup.length).forEach(function (arr) { arr.forEach(function (d) { perSurah[d.nomor] = d; }); });
+            var tajMap = {};
+            semua.slice(nomorGrup.length).forEach(function (arr) {
+              if (arr) arr.forEach(function (d) { tajMap[d.nomor] = d; });
+            });
+            return { jz: jz, meta: meta, perSurah: perSurah, perSurahTaj: tajMap };
           });
       })
       .then(function (ctx) {
         var jz = ctx.jz, meta = ctx.meta, perSurah = ctx.perSurah;
+        perSurahTaj = ctx.perSurahTaj || {};
         var m0 = meta[jz.mulai.s];
         document.title = 'Juz ' + jz.juz + ' — Aplikasi HISANIYAH';
         document.getElementById('judul-juz').textContent = 'Juz ' + jz.juz + ' · ' + jz.nama;
@@ -313,7 +383,7 @@ body.player-aktif { padding-bottom:86px; }
             html += '<div class="ayat" data-k="' + s + ':' + a.n + '"><div class="ayat-kepala"><span class="no">' + a.n + '</span>' +
               '<span class="label-surah">' + esc(m.namaLatin) + '</span>' +
               '<button type="button" class="btn-ayat" data-idx="' + idx + '" aria-label="Putar Surah ' + esc(m.namaLatin) + ' ayat ' + a.n + '">▶</button></div>' +
-              '<div class="arab" lang="ar">' + esc(a.ar) + '</div>' +
+              '<div class="arab" lang="ar">' + arabUntuk(s, a) + '</div>' +
               '<div class="latin">' + esc(a.lt) + '</div>' +
               '<div class="arti">' + esc(a.id) + '</div></div>';
           }
@@ -322,6 +392,7 @@ body.player-aktif { padding-bottom:86px; }
         if (daftarPutar.length !== jz.jumlahAyat) throw new Error('jumlah ayat tidak cocok');
         isi.innerHTML = html;
         siapkanAudio();
+        pasangPenandaJuz();
 
         var sebelum = document.getElementById('taut-sebelum');
         var berikut = document.getElementById('taut-berikut');
