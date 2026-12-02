@@ -124,7 +124,7 @@
           </div>
           <div class="ka-qr"><img class="qr" alt="Kode QR verifikasi" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent('https://hisaniyah.or.id/verifikasi/?kode=' + k.alumni.kode_verifikasi_qr)}"><span>Pindai untuk verifikasi</span></div>
         </div>
-      </div>${k.relasi.is_pengelola_utama ? `<div style="margin:-4px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-foto-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" style="padding:9px 15px">${k.alumni.foto_file_id ? '📷 Ganti Foto KTA' : '＋ Tambah Foto untuk KTA'}</button><span class="foto-kta-status" data-alumni="${esc(k.alumni.Alumni_ID)}" style="font-weight:600;color:var(--ink-soft);font-size:14px"></span><input type="file" accept="image/*" class="input-foto-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" hidden></div>` : ''}<div style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-teal btn-unduh-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" data-nama="${esc(namaKTA)}" data-nomor="${esc(k.alumni.no_anggota || '')}" data-angkatan="${esc(k.alumni.angkatan_label || '')}" data-korda="${esc(k.alumni.korda_label || '')}" data-foto="${k.alumni.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(k.alumni.foto_file_id) + '&sz=w400' : ''}" data-kode="${esc(k.alumni.kode_verifikasi_qr || '')}" style="padding:10px 18px">⬇ Unduh KTA</button><a class="btn btn-orange" href="https://hisaniyah.or.id/pemesanan/" target="_blank" rel="noopener" style="padding:10px 18px">🖨️ Cetak KTA</a></div>`; };
+      </div>${k.relasi.is_pengelola_utama ? `<div class="kta-aksi" style="margin:-4px 0 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-outline btn-foto-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" style="padding:9px 15px">${k.alumni.foto_file_id ? '📷 Ganti Foto KTA' : '＋ Tambah Foto untuk KTA'}</button><span class="foto-kta-status" data-alumni="${esc(k.alumni.Alumni_ID)}" style="font-weight:600;color:var(--ink-soft);font-size:14px"></span><input type="file" accept="image/*" class="input-foto-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" hidden></div>` : ''}<div class="kta-aksi" style="margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-teal btn-unduh-kta" data-alumni="${esc(k.alumni.Alumni_ID)}" data-nama="${esc(namaKTA)}" data-nomor="${esc(k.alumni.no_anggota || '')}" data-angkatan="${esc(k.alumni.angkatan_label || '')}" data-korda="${esc(k.alumni.korda_label || '')}" data-foto="${k.alumni.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(k.alumni.foto_file_id) + '&sz=w400' : ''}" data-kode="${esc(k.alumni.kode_verifikasi_qr || '')}" style="padding:10px 18px">⬇ Unduh KTA</button><a class="btn btn-orange" href="https://hisaniyah.or.id/pemesanan/" target="_blank" rel="noopener" style="padding:10px 18px">🖨️ Cetak KTA</a></div>`; };
   const tilePanel = u.Role === 'alumni'
     ? `<a class="portal-tile" href="/"><span class="ic">${svgGlobe}</span>Web Resmi<small>hisaniyah.or.id</small></a>`
     : '';
@@ -161,7 +161,7 @@
   const baruK = baruId ? kelola.find(k => k.alumni.Alumni_ID === baruId && k.alumni.Status_Verifikasi === 'terverifikasi') : null;
   const berhasilHTML = baruK ? `
   <section class="portal-view" id="view-berhasil">
-    <div class="portal-panel" style="text-align:center;padding:30px 24px 24px">
+    <div class="portal-panel panel-berhasil" style="text-align:center;padding:30px 24px 24px">
       <div style="width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--teal);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:34px;height:34px" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></div>
       <h2 style="font-size:23px;font-weight:800">Pendaftaran Berhasil!</h2>
       <p style="color:var(--ink-soft);font-size:15px;margin-top:8px;line-height:1.65">Selamat bergabung di HISANIYAH, <b style="color:var(--ink)">${esc(baruK.alumni.Nama)}</b>.<br>Data Anda sudah resmi tercatat sebagai anggota.</p>
@@ -206,7 +206,7 @@
   </section>
   <section class="portal-view" id="view-akun">
     <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">Akun Saya</h2>
-    <div class="portal-panel" style="max-width:660px">
+    <div class="portal-panel panel-profil" style="max-width:660px">
       <div class="profil-besar">
         <div class="ava">${u.Foto ? `<img src="${esc(u.Foto)}" alt="Foto profil">` : esc(inisial2)}</div>
         <div class="nama">${esc(u.Nama)}</div>
