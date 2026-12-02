@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziarah — Aplikasi HISANIYAH</title>
+<meta name="description" content="Panduan ziarah kubur di aplikasi HISANIYAH: amalan dan doa ziarah, adab ziarah, serta tokoh dan destinasi ziarah Walisongo.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<style>
+.tab-baris { display:flex; gap:8px; margin:0 0 14px; }
+.tab-baris button { flex:1; padding:9px 4px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.tab-baris button.aktif { background:#016767; color:#fff; }
+.tab-panel { display:none; }
+.tab-panel.aktif { display:block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Ziarah</div>
+      <div class="s">Amalan, adab &amp; destinasi ziarah</div>
+    </div>
+  </div>
+  <p class="ket-kecil" style="margin-bottom:14px">Panduan ziarah kubur: bacaan dan doa yang diamalkan saat berziarah, adab-adabnya, serta daftar tokoh dan destinasi ziarah populer.</p>
+  <div class="tab-baris" role="tablist" aria-label="Bagian Ziarah">
+    <button type="button" class="tab-btn aktif" data-tab="amalan">Amalan</button>
+    <button type="button" class="tab-btn" data-tab="adab">Adab Ziarah</button>
+    <button type="button" class="tab-btn" data-tab="tokoh">Tokoh &amp; Destinasi</button>
+  </div>
+  <div class="tab-panel aktif" id="panel-amalan">
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <section class="langkah">
+    <h3>1. Salam saat Ziarah Kubur</h3>
+    <p class="ket">Sayyidah A’isyah, istri Rasulullah, pernah bertanya tentang apa yang seharusnya dibaca kala ia pergi ke kuburan. Nabi lalu mengajarkan bacaan ini yang berisi setidaknya tiga hal: mengucapkan salam, mendoakan kebaikan bagi ahli kubur, dan menyadari bahwa peziarah pun suatu saat akan berbaring di dalam tanah. Jawaban Nabi atas pertanyaan Siti A’isyah yang terekam dalam Shahih Muslim itu sekaligus memberi isyarat bahwa…</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَى أَهْلِ الدِّيَارِ مِنَ الْمُؤْمِنِيْنَ وَالْمُسْلِمِـيْنَ وَيَرْحَمُ اللهُ الْمُسْتَقْدِمِيْنَ مِنْكُمْ وَمِنَّا وَالْمُسْتَأْخِرِيْنَ وَإِنَّا إِنْ شَاءَ اللهُ بِكُمْ لَاحِقُوْنَ</div>
+      <div class="latin">Assalâmu ‘alâ ahlid diyâr minal mu’minîna wal muslimîn yarḫamukumuLlâhul-mustaqdimîn minkum wa minnâ wal musta’khirîn, wa innâ insyâ-Allâhu bikum lâḫiqûn</div>
+      <div class="arti">Assalamu’alaikum, hai para mukmin dan muslim yang bersemayam dalam kubur. Semoga Allah melimpahkan rahmat kepada mereka yang telah mendahului dan yang akan menyusul kalian dan [yang telah mendahului dan akan menyusul] kami. Sesungguhnya kami insyaallah akan menyusul kalian.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>2. Doa untuk Orang Mati (Laki-laki)</h3>
+    <p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّ (فُلَانَ بْنَ فُلَانٍ) فِيْ ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ، وَمِنْ عَذَابِ النَّارِ، فَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهُ وَارْحَمْهُ، إِنَّكَ أَنْتَ الْغَفُوْرُ الرَّحِيْمُ</div>
+      <div class="latin">Allâhumma inna fulân bin fulân (diganti nama orang yang dimaksud) fî dzimmatika wa ḫabli jiwârika fa qihi min fitnatil qabri, wa min ‘adzâbin nâri, fa anta ahlul wafâ’i wal ḫaqqi, faghfir lahu war ḫamhu, innaka antal ghafûrur raḫîm(u)</div>
+      <div class="arti">Ya Allah, sungguh fulan bin fulan (bisa diganti dengan nama orang yang dimaksud) dalam jaminan-Mu dan tali perlindungan-Mu. Peliharalah dia dan fitnah (cobaan) kubur dan siksa neraka. Engkau Maha Menepati Janji dan Mahabenar. Ampunilah dan belaskasihanilah dia. Sungguh Engkau Dzat Yang Maha Pengampun lagi Maha Penyayang.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>3. Doa untuk Orang Mati (Perempuan)</h3>
+    <p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّ (فُلَانَةَ بِنْتَ فُلَانٍ) فِيْ ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهَا مِنْ فِتْنَةِ الْقَبْرِ، وَمِنْ عَذَابِ النَّارِ، فَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهَا وَارْحَمْهَا، إِنَّكَ أَنْتَ الْغَفُوْرُ الرَّحِيْمُ</div>
+      <div class="latin">Allâhumma inna fulânah binti fulân (diganti nama orang yang dimaksud) fî dzimmatika wa ḫabli jiwârika fa qihâ min fitnatil qabri, wa min ‘adzâbin nâri, fa anta ahlul wafâ’i wal ḫaqqi, faghfir lahâ war ḫamhâ, innaka antal ghafûrur raḫîm(u)</div>
+      <div class="arti">Ya Allah, sungguh fulanah binti fulan (bisa diganti dengan nama orang yang dimaksud) dalam jaminan-Mu dan tali perlindungan-Mu. Jagalah dia dari fitnah (cobaan) kubur dan siksa neraka. Engkau Maha Menepati Janji dan Mahabenar. Ampunilah dan belaskasihanilah dia. Sungguh Engkau Dzat Yang Maha Pengampun lagi Maha Penyayang.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>4. Qasidah di Makam Wali</h3>
+    <p class="ket">Qasidah “salam kepada para wali” dianjurkan dibaca saat ziarah ke makam para kekasih Allah sebagai bentuk takzim atau penghormatan. Orang-orang sering menyebut syair ini sebagai qasidah “Salamullahi Ya Sadah”, mengambil nama dari penggalan bait pertama qasidah ini. Qasidah ini diciptakan oleh Habib Abdullah bin ‘Alawi bin Muhammad al-Haddad,</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَـــلَامُ اللهِ يَا سَـــادَةْ ۞ مِنَ الرَّحْمٰنِ يَغْـشَاكُمْ</div>
+      <div class="latin">Salâmullâhi yâ sâdah minar-Raḫmâni yaghsyâkum</div>
+      <div class="arti">Wahai Tuanku, semoga salam Allah tetap tercurah padamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عِبَـــــادَ اللهِ جِـئْنَـاكُمْ ۞ قَـصَدْنَاكُمْ طَلَبْنَـاكُمْ</div>
+      <div class="latin">‘Ibâdallâhi ji’nâkum qashadnâkum thalabnâkum</div>
+      <div class="arti">Wahai hamba-hamba Allah, kami datang kepadamu. Kami bermaksud (bersentuhan dengan rohanimu) dan kami berharap (berkahmu).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تُـعِـيْنُوْنَــــا تُـغِـيْثُوْنَــــا ۞ بـِهِمَّتِكُمْ وَجَــدْوَاكُـمْ</div>
+      <div class="latin">Tu‘înûnâ tughîtsûnâ bihimmatikum wa jadwâkum</div>
+      <div class="arti">Untuk menolong kami, menyejukkan kami dengan siraman yang berasal darimu, sesuai dengan tekad dan pencapaianmu (selama ini).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَأَحْبُـوْنَـــا وَأَعْـطُوْنَــــا ۞ عَـطَايَاكُمْ هَـــدَايَاكُمْ</div>
+      <div class="latin">Fa aḫbûnâ wa a&#x27;thûnâ &#x27;athâyâkum hadâyâkum</div>
+      <div class="arti">Maka cintailahlah dan berikanlah kepada kami hal-hal yang Allah berikan dan hadiahkan padamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَــــلَا خَيَّـبْتُـمُوْا ظَنِّيْ ۞ فَحَــاشَاكُمْ وَحَاشَاكُمْ</div>
+      <div class="latin">Falâ khayyabtumû dzannî fa ḫâsyâkum wa ḫâsyâkum</div>
+      <div class="arti">Jangan biarkan pengharapan ini sia-sia, jauhlah engkau semua (dari sifat tega menyia-nyiakan kami).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَــعِدْنَـــا إِذْ أَتَيْنَاكُمْ ۞ وَفُزْنَــا حِيْنَ زُرْنَــــاكُمْ</div>
+      <div class="latin">Sa‘idnâ idz ataynâkum wa fuznâ ḫîna zurnâkum</div>
+      <div class="arti">Kami sangat beruntung datang di haribaanmu dan kami amat berbahagia dengan menziarahimu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَـقُوْمُوْا وَاشْفَعُوْا فِيْنَا ۞ إِلَى الرَّحْمٰنِ مَوْلَاكُمْ</div>
+      <div class="latin">Faqûmû wasyfa‘û fînâ ilâr-raḫmâni mawlâkum</div>
+      <div class="arti">Maka bangkitlah dan syafaatilah kami bermohon pada Allah yang Maha Pengasih, Tuanmu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَسَى نُحْظَى عَسَى نُعْطَى ۞ مَـزَايَا مِنْ مَزَايَاكُمْ</div>
+      <div class="latin">‘Asâ nuḫdhâ ‘asâ nu&#x27;thâ mazâyâ min mazâyâkum</div>
+      <div class="arti">Mudah-mudahan kami diberi (Allah) keberuntungan dan diberi limpahan karunia yang selama ini dianugerahkan kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَسَى نَظْرَةْ عَسَى رَحْمَـــةْ ۞ تَـغْشَـانَا وَتَـغْشَاكُمْ</div>
+      <div class="latin">‘Asâ nadhrah ‘asâ raḫmah taghsyânâ wa taghsyâkum</div>
+      <div class="arti">Mudah-mudahan kita dipandang dan dilimpahi rahmat yang akan menyelimuti kami dan engkau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَــــلَامُ اللهِ حَـيَّاكُـمْ ۞ وَعَيْنُ اللهِ تَـرْعَــاكُمْ</div>
+      <div class="latin">Salâmullâhi ḫayyâkum wa ‘ainullâhi tar‘âkum</div>
+      <div class="arti">Semoga engkau semakin dihidupkan dengan keselamatan (dari) Allah dan semoga pandangan Allah senantiasa menuntun engkau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَـــــلَّى اللهُ مَوْلَانَـــا ۞ وَسَـــــلَّمَ مَا أَتَـيْنَـــاكُمْ</div>
+      <div class="latin">Wa shallâllâhu mawlânâ wasallam mâ atainâkum</div>
+      <div class="arti">Mudah-mudahan rahmat Allah dan keselamatan semakin terlimpah</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَلَى الْمُخْـتَارِ شَـــافِعِنَــا ۞ وَمُـنْقـِذِنَـا وَإِيَّـــــاكُمْ</div>
+      <div class="latin">‘Alâl mukhtâri syâfi&#x27;înâ wa munqidzinâ wa iyyâkum</div>
+      <div class="arti">Kepada manusia pilihan yang mensyafaati dan menyelamatkan kita.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>5. Talqin Mayit di Kuburan</h3>
+    <p class="ket">Talqin merupakan aktivitas membimbing atau mengingatkan orang meninggal. Talqin sunnah dilakukan sesaat setelah jenazah dikubur. Susunan bacaan talqin mayit pada aplikasi ini dikutip dari kitab &quot;Majmu&#x27; Syarif&quot;, kitab &quot;Perukunan Melayu&quot;, dan kitab &quot;Maslakul Akhyar&quot; karya Sayyid Utsman bin Yahya. Kalimat di dalam tanda kurung digunakan ketika jenazah berjenis kelamin perempuan, sebagai pengganti kalimat di luar tanda…</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ، وَهُوَ حَيٌّ دَائِمٌ لَا يَمُوْتُ، بِيَدِهِ الْخَيْرُ يَفْعَلُ مَا يَشَاءُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ</div>
+      <div class="latin">Lâ ilâha illallâhu waḫdahû lâ syarîka lahû, lahul mulku wa lahul ḫamdu yuḫyî wa yumîtu, wa huwa dâ’imun lâ yamûtu, bi yadihil khayru, yaf‘alu mâ yasyâ’u, wa huwa ‘alâ kulli syay’in qadîr(un)</div>
+      <div class="arti">Tiada tuhan yang layak disembah kecuali Allah. Tiada sekutu bagi-Nya. Dialah yang memiliki kerajaan. Dialah yang berhak menerima segala pujian, yang Maha Menghidupkan dan Maha Mematikan. Dia yang Mahahidup selamanya, tidak pernah mati. Segala kebaikan ada di genggaman-Nya. Dia boleh melakukan apa saja yang Dia kehendaki.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كُلُّ نَفْسٍ ذَاۤىِٕقَةُ الْمَوْتِۗ وَاِنَّمَا تُوَفَّوْنَ اُجُوْرَكُمْ يَوْمَ الْقِيٰمَةِۗ فَمَنْ زُحْزِحَ عَنِ النَّارِ وَاُدْخِلَ الْجَنَّةَ فَقَدْ فَازَۗ وَمَا الْحَيٰوةُ الدُّنْيَآ اِلَّا مَتَاعُ الْغُرُوْرِ</div>
+      <div class="latin">Kullu nafsin dzâ&#x27;iqatul maût, wa innamâ tuwaffauna ujûrakum yaumal-qiyâmah, fa man zuḫziḫa ‘anin-nâri wa udkhilal-jannata fa qad fâz, wa mal-ḫayâtud-dun-yâ illâ matâ‘ul-ghurûr(i)</div>
+      <div class="arti">“Setiap yang bernyawa akan merasakan mati. Dan hanya pada hari Kiamat sajalah diberikan dengan sempurna balasanmu. Barangsiapa dijauhkan dari neraka dan dimasukkan ke dalam surga, sungguh, dia memperoleh kemenangan. Kehidupan dunia hanyalah kesenangan yang memperdaya” (QS Ali Imran: 185).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا عَبْدَ اللهِ ابْنَ أَمَةِ اللهِ ×٣</div>
+      <div class="latin">Yâ ‘abdallâh(i) ibna amatillâh(i) 3x</div>
+      <div class="arti">Wahai hamba lelaki Allah putra hamba perempuan Allah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا فُلَانُ بْنُ فُلَانٍ ... (يَا فُلَانَةُ بِنْتُ فُلَانٍ ...)</div>
+      <div class="latin">Yâ Fulân ibn Fulân (yâ Fulânah bintu Fulânah). (Catatan: bagian ini silakan diganti dengan nama jenazah dan ayahnya).</div>
+      <div class="arti">Wahai Fulan bin Fulan/Fulanah binti Fulan. (Catatan: bagian ini silakan diganti dengan nama jenazah dan ayahnya).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اذْكُرِ (اذْكُرِي) الْعَهْدَ الَّذِيْ خَرَجْتَ (خَرَجْتِ) عَلَيْهِ مِنْ دَارِ الدُّنْيَا، وَهُوَ شَهَادَةُ أَنْ لَّا إِلٰهَ إِلَّا اللهُ وَأَنَّ مُحَمَّدًا رَّسُوْلُ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَأَنَّ الْمَوْتَ حَقٌّ، وَأَنَّ الْقَبْرَ حَقٌّ، وَأَنَّ نَعِيْمَهُ حَقٌّ، وَأَنَّ عَذَابَهُ حَقٌّ، وَأَنَّ سُؤَالَ مُنْكَرٍ وَنَكِيْرٍ فِيْهِ حَقٌّ، وَأَنَّ الْبَعْثَ حَقٌّ، وَأَنَّ الْحِسَابَ حَقٌّ، وَأَنَّ الْمِــيْزَانَ حَقٌّ، وَأَنَّ الصِّرَاطَ حَقٌّ، وَأَنَّ شَفَاعَةَ سَيِّدِنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ حَقٌّ، وَأَنَّ الْجَنَّةَ حَقٌّ، وَأَنَّ النَّارَ حَقٌّ، وَأَنَّ لِقَاءَ اللهِ تَعَالَى لِأَهْلِ الْحَقِّ حَقٌّ، وَأَنَّ السَّاعَةَ اٰتِيَةٌ لَا رَيْبَ فِيْهَا، وَأَنَّ اللهَ يَبْعَثُ مَنْ فِي الْقُبُوْرِ</div>
+      <div class="latin">Udzkuri al-ahdal ladzî kharajta (untuk jenazah perempuan: kharajti) ‘alayhi min dârid dun-yâ, wa huwa syahâdatu an lâ ilâha illallâhu, wa anna Muḫammadan Rasûlullâhi shallallâhu a’alayhi wa sallama, wa annal mawta ḫaqqun, wa annal qabra ḫaqqun, wa anna na‘îmahû ḫaqqun¸ wa anna ‘adzâbahû ḫaqqun, wa anna su-âla Munkarin wa Nakîrin fîhi ḫaqqun, wa annal ba‘tsa ḫaqqun, wa annal ḫisâba ḫaqqun, wa annal mîzâna ḫaqqun, wa annash shirâtha ḫaqqun, wa anna syafâ’ata Sayyidinâ Muḫammadin shallallâhu ‘alayhi wa sallama ḫaqqun, wa annal jannata ḫaqqun, wa annan nâra ḫaqqun, wa anna liqâ’allâhi ta‘âla li ahlil haqqi ḫaqqun, wa annas sâ‘ata âtiyatun lâ rayba fîhâ, wa annallâha yab‘atsu man fil qubûri</div>
+      <div class="arti">Ingatlah ikrar yang telah engkau bawa mati, yaitu bersaksi bahwa tidak ada tuhan yang patut disembah kecuali Allah dan bahwa Nabi Muhammad adalah utusan Allah (semoga rahmat dan keselamatan terlimpah kepada beliau); bahwa kematian itu benar (nyata terjadi), alam kubur itu benar, nikmat kubur itu benar, adzab kubur pun benar, pertanyaan Munkar dan Nakir itu juga benar; bahwa kebangkitan adalah benar, hisab itu benar, penimbangan amal itu benar, jembatan Shiratul Mustaqim itu benar, syafaat Baginda Nabi Muhammad saw itu benar, surga itu benar, neraka itu benar, perjumpaan dengan Allah bagi pemegang teguh kebenaran adalah benar, hari kiamat pun pasti datang, dan Allah akan membangkitkan siapa saja yang ada di dalam kubur.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">الْاٰنَ قَدْ صِرْتَ (صِرْتِ) فِي أَطْبَاقِ الثَّرَى وَبَيْنَ عَسَاكِرِ الْمَوْتَى، فَإِذَا جَاءَكَ (جَاءَكِ) الْمَلَكَانِ الْمُوَكَّلَانِ بِكَ (بِكِ)، وَهُمَا مُنْكَرٌ وَنَكِيْرٌ فَلَا يُفْزِعَاكَ (يُفْزِعَاكِ) وَلَا يُرْهِبَاكَ (يُرْهِبَاكِ)، فَإِنَّهُمَا خَلْقٌ مِنْ خَلْقِ اللهِ تَعَالَى عَزَّ وَجَلَّ</div>
+      <div class="latin">Al-ân qad shirta (untuk jenazah perempuan: shirti) fî athbâqits tsarâ wa baina ‘asâkiril mauta, wa idzâ jâ-aka (perempuan: jâ-aki) al-malakâni al-muwakkalâni bika (perempuan: biki), wa humâ munkarun wa nakîrun falâ yufzi‘âka (perempuan: yufzi‘âki) wa lâ yurhibâka (perempuan: wa lâ yurhibâki), fa innahumâ khalqun min khalqillâhi ta‘âlâ ‘azza wajalla</div>
+      <div class="arti">Kini engkau sudah berada di bawah tanah dan di antara pasukan orang mati. Manakala dua malaikat datang kepadamu, mereka adalah Munkar dan Nakir, maka jangan takut dan jangan lari. Karena sesungguhnya dua malaikat itu juga makhluk Allah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَإِذَا سَأَلَاكَ (سَأَلَاكِ): مَنْ رَبُّكَ (رَبُّكِ) ومَنْ نَبِيُّكَ (نَبِيُّكِ) وَمَا دِيْنُكَ (دِيْنُكِ) وَمَا قِبْلَتُكَ (قِبْلَتُكِ) وَمَا إِمَامُكَ (إِمَامُكِ) وَمَنْ إِخْوَانُكَ (إِخْوَانُكِ)، فَقُلْ (فَقُوْلِيْ) لَهُمَا بِلِسَانٍ فَصِيْحٍ وَاعْتِقَادٍ صَحِيْحٍ: اللهُ رَبِّي ومُحَمَّدٌ نَبِيِّيْ وَالْإِسْلَامُ دِيْنِيْ وَالْكَعْبَةُ قِبْلَتِي وَالْقُرْاٰنُ إِمَامِيْ وَالْمُسْلِمُوْنَ وَالْمُؤْمِنُوْنَ إِخْوَانِيْ. وَقُلْ (وَقُوْلِيْ): رَضِيْتُ بِاللهِ رَبًّا وَبِالْإِسْلَامِ دِيْنًا وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُوْلًا</div>
+      <div class="latin">Wa idzâ sa-alaka (untuk jenazah perempuan: sa-alaki), “man rabbuka (perempuan: rabbuki)?, wa man nabiyyuka (perempuan: nabiyyuki)?, wa mâ dînuka (perempuan: dînuki)?, wa mâ qiblatuka (perempuan: qiblatuki)?, wa mâ imâmuka (perempuan: imâmuki) ?, wa man ikhwânuka (perempuan: ikhwânuki)?, faqul (perempuan: faqulî) lahumâ bi lisânin fashîḫin wa-‘tiqâdin shahîhin: Allâhu rabbî wa muḫammadun nabiyyî wal islâmu dînî wal ka‘batu qiblatî wal qur-ânu imâmî wal muslimûna wal mu’minûna ikhwânî. Wa qul (perempuan: qulî): radlîtu billâhi rabba(n), wa bil islâmi dîna(n), wa bi Muhammadin shallâhu `alaihi wa sallama nabiyyan wa rasûla(n)</div>
+      <div class="arti">Jika kedua malaikat tersebut bertanya kepadamu, “siapa Tuhanmu?”, “siapa Nabimu?”, “apa agamamu?”, “apa kiblatmu?”, “siapa imammu?”, dan &quot;siapa saudaramu?”, maka jawablah mereka berdua dengan lisan yang fasih dan keyakinan yang sahih, “Allah Tuhanku, Muhammad Nabiku, Ka’bah kiblatku, Al-Qur&#x27;an imamku, dan kaum muslimin dan mukminin adalah saudaraku. Katakan juga, “Aku ridha Allah sebagai Tuhanku, Islam sebagai agamaku, Muhammad saw sebagai nabi dan rasulku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَلَى ذٰلِكَ حُيِّيْتَ (حُيِّيْتِ) وَعَلَى ذٰلِكَ مِتَّ (مِتِّ) وَبِذٰلِكَ تُبْعَثُ (تُبْعَثِيْنَ) إِنْ شَاءَ اللهُ تَعَالَى مِنَ الْاٰمِنِيْنَ</div>
+      <div class="latin">Wa ‘alâ dzâlika ḫuyyîta (perempuan: ḫuyyîti), wa ‘alâ dzâlika mitta (perempuan: mitti), wa bidzâlika tub‘atsu (perempuan: tub‘tsîna) in syâ-allâhu ta‘âlâ minal âminîn(a)</div>
+      <div class="arti">Atas dasar itu semua engkau dihidupkan, atas alasan itu pula engkau diwafatkan, dan lataran itu semua Allah membangkitkanmu sebagai bagian dari orang-orang yang selamat. Insyaallah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ثَبَّتَكَ (ثَبَّتَكِ) اللهُ بِالْقَوْلِ الثَّابِتِ ×٣</div>
+      <div class="latin">Tsabbataka (perempuan: tsabbataki) Llâhu bil qaulits tsâbiti</div>
+      <div class="arti">Semoga Allah menguatkanmu dengan ucapan yang mantap.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يُثَبِّتُ اللّٰهُ الَّذِيْنَ اٰمَنُوْا بِالْقَوْلِ الثَّابِتِ فِى الْحَيٰوةِ الدُّنْيَا وَفِى الْاٰخِرَةِ. يٰٓاَيَّتُهَا النَّفْسُ الْمُطْمَىِٕنَّةُۙ. ارْجِعِيْٓ اِلٰى رَبِّكِ رَاضِيَةً مَّرْضِيَّةًۚ. فَادْخُلِيْ فِيْ عِبٰدِيْۙ. وَادْخُلِيْ جَنَّتِيْ</div>
+      <div class="latin">Yutsabbitullâhulladzîna âmanû bil-qaulits-tsâbiti fil-ḫayâtid-dun-yâ wa fil-âkhirah (QS Ibrahim: 27). Yâ ayyatuhan-nafsul-muthma&#x27;innah, irji‘î ilâ rabbiki râdliyatam mardliyyah, fadkhulî fî ‘ibâdî, wadkhulî jannatî (QS al-Fajr; 27-30).</div>
+      <div class="arti">“Allah meneguhkan (iman) orang-orang yang beriman dengan ucapan yang teguh (dalam kehidupan) di dunia dan di akhirat” (QS Ibrahim: 27). “Wahai jiwa yang tenang! Kembalilah kepada Tuhanmu dengan hati yang ridha dan diridhai-Nya. Maka masuklah ke dalam golongan hamba-hamba-Ku, dan masuklah ke dalam surga-Ku” (QS al-Fajr: 27-30).</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>6. Doa saat Takziah</h3>
+    <p class="ket">Teks doa ini merujuk pada hadits Rasulullah sebagaimana terungkap dalam kitab &quot;Al-Adzkâr&quot; karya Muhyiddin Abi Zakariya Yahya ibn Syaraf an-Nawawi.</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعْظَمَ اللهُ أَجْرَكَ وَأَحْسَنَ عَزَاءَكَ وَغَفَرَ لِمَيِّتِكَ</div>
+      <div class="latin">A‘dlamaLlâhu ajraka wa aḫsana ‘azâ’aka wa ghafara li mayyitika</div>
+      <div class="arti">Semoga Allah memperbesar pahalamu, dan menjadikan baik musibahmu, dan mengampuni jenazahmu.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>Rangkaian Tahlil &amp; Yasin</h3>
+    <p class="ket">Ziarah kubur umumnya dilanjutkan dengan membaca Surah Yasin dan rangkaian tahlil untuk dihadiahkan kepada ahli kubur. Ikuti panduan lengkapnya di halaman Tahlil &amp; Yasin.</p>
+    <a class="tombol" href="/aplikasi/tahlil/" style="text-align:center">Buka Tahlil &amp; Yasin</a>
+  </section>
+  </div>
+  <div class="tab-panel" id="panel-adab">
+  <section class="langkah">
+    <h3>Adab-adab Ziarah Kubur</h3>
+    <p class="ket">Disarikan dari penjelasan Syekh Nawawi al-Bantani dan Syekh Khatib asy-Syirbini (Tafsir as-Siraj al-Munir) sebagaimana dimuat NU Online.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>1. Menghadirkan hati dan meluruskan niat.</b> Datanglah ke kuburan dengan menghadirkan hati: tujuan ziarah adalah menggapai ridha Allah, memperbaiki keburukan hati, dan memberi manfaat kepada mayit — bukan sekadar berkeliling.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>2. Mengucapkan salam kepada ahli kubur.</b> Saat memasuki area pemakaman, ucapkan salam: “Assalamu&#x27;alaika dâra qaumin mu&#x27;minîn, wa innâ insyâallâhu bikum lâhiqûn” — semoga keselamatan tertuju pada engkau, wahai rumah perkumpulan orang-orang mukmin; sesungguhnya kami, jika Allah menghendaki, akan menyusul kalian.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>3. Menyapa mayit yang dikenal dari arah wajahnya.</b> Bila menziarahi makam orang yang dikenal, ucapkan salam dengan menyebut namanya dan datangilah dari arah wajahnya, karena menziarahi kuburnya sama seperti berbicara dengannya sewaktu hidup.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>4. Membacakan Al-Qur&#x27;an dan doa untuk mayit.</b> Bacakan ayat-ayat Al-Qur&#x27;an dan doa-doa di sisi kuburnya; bacaan dan doa peziarah yang pahalanya dihadiahkan akan memberi manfaat bagi orang yang telah meninggal.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>5. Tidak duduk di atas kuburan.</b> Hindari duduk — juga menginjak — di atas kuburan sebagai bentuk penghormatan kepada ahli kubur.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>6. Menjaga perilaku dan ucapan.</b> Jagalah perilaku yang baik selama berziarah dan jangan mengucapkan perkataan yang buruk.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>7. Merenungkan keadaan ahli kubur.</b> Renungkan keadaan orang-orang yang telah dikubur: mereka telah terpisah dari keluarga dan orang-orang yang mereka cintai.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>8. Merenungkan teman yang telah mendahului.</b> Renungkan pula keadaan sahabat yang telah meninggal: cita-cita mereka telah terputus dan harta mereka tidak lagi dapat menolong mereka.</p>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>9. Menyadari giliran kita.</b> Hadirkan kesadaran bahwa pada waktunya kita pun akan merasakan kematian dan menyusul mereka, agar ziarah melembutkan hati dan mengingatkan pada akhirat.</p>
+  </section>
+  </div>
+  <div class="tab-panel" id="panel-tokoh">
+  <p class="ket-kecil" style="margin-bottom:14px">Ziarah Walisongo adalah perjalanan berkunjung dan berdoa di makam sembilan wali penyebar Islam di Nusantara: lima makam berada di Jawa Timur, tiga di Jawa Tengah, dan satu di Jawa Barat. Berikut daftarnya beserta destinasi ziarah lain yang kerap dirangkai dalam perjalanan, berdasarkan artikel NU Online “Ziarah Walisongo”.</p>
+  <section class="langkah">
+    <h3>1. Sunan Maulana Malik Ibrahim</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Gresik, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di Kampung Gapura, di dalam kota Gresik, tidak jauh dari pusat kota. Rangkaian ziarah Walisongo kerap diawali atau diakhiri di makam wali tertua di tanah Jawa ini.</p>
+  </section>
+  <section class="langkah">
+    <h3>2. Sunan Ampel</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Surabaya, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di Kampung Ampel, Kota Surabaya. Banyak peziarah mendatangi makamnya terlebih dahulu karena Sunan Ampel diyakini sebagai wali yang paling alim (‘alimul awliya’).</p>
+  </section>
+  <section class="langkah">
+    <h3>3. Sunan Giri</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Gresik, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Sunan Giri bergelar Prabu Satmata. Makamnya berada di sebuah bukit di Dusun Kedhaton, Desa Giri Gajah, Kecamatan Kebomas, Gresik, berupa kompleks dataran bertingkat tiga dengan bagian belakang paling tinggi.</p>
+  </section>
+  <section class="langkah">
+    <h3>4. Sunan Drajat</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Lamongan, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di Desa Drajat, Lamongan. Dapat ditempuh lewat Jalan Daendels (Anyer–Panarukan) dari arah Surabaya maupun Tuban, atau sekitar 30 menit berkendara dari Kota Lamongan.</p>
+  </section>
+  <section class="langkah">
+    <h3>5. Sunan Bonang</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Tuban, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di kompleks pemakaman Desa Kutorejo, Tuban, di sebelah barat alun-alun kota dan Masjid Agung Tuban. Kompleks makamnya dikelilingi tembok dengan empat pintu gerbang.</p>
+  </section>
+  <section class="langkah">
+    <h3>6. Sunan Kalijaga</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Demak, Jawa Tengah</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di tengah kompleks pemakaman Desa Kadilangu yang dilingkungi dinding dengan pintu gerbang, berjarak sekitar 3 km dari Masjid Agung Demak.</p>
+  </section>
+  <section class="langkah">
+    <h3>7. Sunan Kudus</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Kudus, Jawa Tengah</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Ja&#x27;far Shadiq atau Sunan Kudus dimakamkan di kompleks Masjid Menara Kudus, Desa Kauman, Kudus. Makamnya berada di tengah bangunan induk berbentuk joglo, di antara puluhan makam lain di kawasan itu.</p>
+  </section>
+  <section class="langkah">
+    <h3>8. Sunan Muria</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Kudus, Jawa Tengah</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di Desa Colo, Kecamatan Dawe, di kawasan Gunung Muria, berjarak sekitar 30 km arah utara dari kompleks Masjid Menara Kudus.</p>
+  </section>
+  <section class="langkah">
+    <h3>9. Sunan Gunung Jati</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Cirebon, Jawa Barat</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Satu-satunya makam Walisongo di Jawa Barat dan termasuk yang paling ramai dikunjungi. Kawasannya terletak di Desa Astana, sekitar 6 km dari Kota Cirebon di jalur Cirebon–Indramayu.</p>
+  </section>
+  <section class="langkah">
+    <h3>10. KH Abdurrahman Wahid (Gus Dur) &amp; Para Pendiri NU</h3>
+    <p class="ket" style="color:#016767;font-weight:700">Tebuireng, Jombang, Jawa Timur</p>
+    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makam Gus Dur dan para pendiri Nahdlatul Ulama di Tebuireng, Jombang, menjadi salah satu makam terpenting yang dikunjungi dalam rangkaian perjalanan ziarah Walisongo.</p>
+  </section>
+  </div>
+  <p class="ket-kecil" style="text-align:center">Teks bacaan bersumber dari NU Online (quran.nu.or.id &amp; nu.or.id), ditanam di situs HISANIYAH.</p>
+
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+  var btns = document.querySelectorAll('.tab-btn');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.toggle('aktif', x === b); });
+      ['amalan', 'adab', 'tokoh'].forEach(function (t) {
+        var p = document.getElementById('panel-' + t);
+        if (p) p.classList.toggle('aktif', t === b.getAttribute('data-tab'));
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
