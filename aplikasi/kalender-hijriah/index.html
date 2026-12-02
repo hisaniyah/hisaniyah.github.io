@@ -21,6 +21,7 @@
       <div class="s">Patokan Kemenag via MyQuran API</div>
     </div>
   </div>
+
   <section class="kartu-sholat" style="text-align:center;padding:22px 18px 18px">
     <svg class="siluet" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 6c5 6 5 10 0 15-5-5-5-9 0-15zM20 58V38a14 14 0 0112-13.8V58M100 58V38a14 14 0 00-12-13.8V58M38 58V30a22 22 0 0144 0v28" fill="#fff"/></svg>
     <div style="font-size:10.5px;letter-spacing:2.2px;color:#ffd9ad;font-weight:800;position:relative">TANGGAL HIJRIAH HARI INI</div>
@@ -28,18 +29,23 @@
     <div id="hijri-bulan" style="font-size:13px;opacity:.92;margin-top:4px;position:relative"></div>
     <div style="margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.25);font-size:12.5px;position:relative" id="masehi-teks"></div>
   </section>
+
   <section class="kartu">
     <div style="font-size:13px;line-height:1.7;color:#33454a" id="info-jadwal">Memuat jadwal sholat hari ini…</div>
     <a class="tombol" href="/aplikasi/jadwal-sholat/" style="text-align:center">Lihat Jadwal Sholat Lengkap</a>
   </section>
+
   <p class="ket-kecil">Penanggalan Hijriah mengikuti perhitungan resmi Kementerian Agama Republik Indonesia. Awal bulan Hijriah dapat berbeda satu hari mengikuti hasil rukyat dan sidang isbat.</p>
 </div>
+
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
-  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
   <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
-  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
-  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+  <a class="aktif" href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender<span class="garis" style="display:block"></span></a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
+
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
@@ -47,24 +53,32 @@
 <script>
 (function () {
   const el = id => document.getElementById(id);
-  const BULAN_HIJRIAH = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Sya’ban', 'Ramadhan', 'Syawal', 'Dzulqa’dah', 'Dzulhijjah'];
+  const BULAN_HIJRIAH = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Sya\u2019ban', 'Ramadhan', 'Syawal', 'Dzulqa\u2019dah', 'Dzulhijjah'];
   const NAMA_HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   const hariIni = new Date();
   el('masehi-teks').textContent = NAMA_HARI[hariIni.getDay()] + ', ' + hariIni.getDate() + ' ' + NAMA_BULAN[hariIni.getMonth()] + ' ' + hariIni.getFullYear() + ' M';
+
   (async () => {
     try {
       const hj = await ShJadwal.hijriHari(hariIni);
       el('hijri-besar').textContent = hj.teks || 'Tidak tersedia';
       const n = hj.num || [];
-      if (n.length >= 7) { el('hijri-bulan').textContent = 'Bulan ' + (BULAN_HIJRIAH[n[5] - 1] || '') + ' · tahun ' + n[6] + ' Hijriah'; }
-    } catch (e) { el('hijri-besar').textContent = 'Belum dapat dimuat'; el('hijri-bulan').textContent = 'Periksa koneksi internet Anda, lalu buka kembali halaman ini.'; }
+      if (n.length >= 7) {
+        el('hijri-bulan').textContent = 'Bulan ' + (BULAN_HIJRIAH[n[5] - 1] || '') + ' · tahun ' + n[6] + ' Hijriah';
+      }
+    } catch (e) {
+      el('hijri-besar').textContent = 'Belum dapat dimuat';
+      el('hijri-bulan').textContent = 'Periksa koneksi internet Anda, lalu buka kembali halaman ini.';
+    }
     try {
       const kota = ShJadwal.getKota();
       const hasil = await ShJadwal.jadwalHari(kota.id, hariIni);
       const br = ShJadwal.berikutnya(hasil.jadwal, null, new Date());
       el('info-jadwal').innerHTML = 'Jadwal sholat hari ini untuk <b>' + ShJadwal.labelKota(kota) + '</b>: waktu berikutnya adalah <b>' + br.nama + ' pukul ' + br.waktu.replace(':', '.') + ' WIB</b>.';
-    } catch (e) { el('info-jadwal').textContent = 'Jadwal sholat hari ini belum dapat dimuat. Silakan buka halaman Jadwal Sholat untuk mencoba lagi.'; }
+    } catch (e) {
+      el('info-jadwal').textContent = 'Jadwal sholat hari ini belum dapat dimuat. Silakan buka halaman Jadwal Sholat untuk mencoba lagi.';
+    }
   })();
 })();
 </script>
