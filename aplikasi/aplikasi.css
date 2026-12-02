@@ -44,6 +44,9 @@ a { text-decoration: none; color: inherit; }
 .kartu-sholat .siluet { position: absolute; right: -6px; bottom: 40px; opacity: .14; pointer-events: none; }
 .ks-atas { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; opacity: .95; position: relative; }
 .ks-lokasi { font-weight: 700; }
+.ks-lokasi-baris { display: inline-flex; align-items: center; gap: 6px; }
+.ks-deteksi { border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.14); border-radius: 999px; width: 24px; height: 24px; font-size: 12px; line-height: 1; cursor: pointer; padding: 0; color: #fff; }
+.ks-deteksi:disabled { opacity: .6; cursor: default; }
 .ks-hijri { text-align: right; }
 .ks-count { margin-top: 10px; font-size: 36px; font-weight: 800; letter-spacing: 1px; line-height: 1; position: relative; font-variant-numeric: tabular-nums; }
 .ks-menuju { font-size: 12px; opacity: .92; margin-top: 5px; position: relative; }
