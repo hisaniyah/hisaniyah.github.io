@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arah Kiblat — Aplikasi HISANIYAH</title>
+<meta name="description" content="Kompas arah kiblat HISANIYAH: sudut kiblat dihitung dari lokasi Anda sendiri ke Ka'bah, lengkap dengan kompas hidup dan mode kamera.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+  .tombol-info { margin-left: auto; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer; flex: none; line-height: 1; }
+  .panel-kiblat { position: relative; overflow: hidden; background: linear-gradient(165deg, #027a7a 0%, var(--teal) 45%, var(--teal-gelap) 100%); border-radius: 20px; margin-top: 14px; padding: 20px 16px 22px; color: #fff; text-align: center; }
+  .panel-kiblat .siluet { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; opacity: .13; pointer-events: none; }
+  .panel-kiblat .isi { position: relative; }
+  .lokasi-pin { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 14.5px; }
+  .lokasi-koord { font-size: 11px; opacity: .85; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .label-derajat { font-size: 13px; opacity: .95; margin-top: 16px; }
+  .angka-derajat { font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: .5px; font-variant-numeric: tabular-nums; }
+  .pesan-kiblat { margin: 12px auto 0; max-width: 330px; font-size: 11.5px; line-height: 1.55; background: rgba(255,255,255,.16); border-radius: 10px; padding: 8px 11px; }
+  .pesan-kiblat:empty { display: none; }
+  .kompas-bungkus { position: relative; width: 272px; height: 272px; margin: 18px auto 4px; }
+  .kompas-bungkus .penunjuk-atas { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); z-index: 3; }
+  .kompas-bungkus svg.dial { width: 100%; height: 100%; display: block; filter: drop-shadow(0 10px 22px rgba(0,0,0,.28)); }
+  .status-hadap { font-size: 12.5px; font-weight: 700; min-height: 18px; margin-top: 8px; }
+  .status-hadap.sesuai { color: #ffe1a8; }
+  .tombol-putih { display: block; width: 100%; margin-top: 13px; padding: 14px 13px; border: none; border-radius: 13px; background: #fff; color: var(--teal-gelap); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; text-align: center; text-decoration: none; box-shadow: 0 4px 14px rgba(1,76,76,.18); }
+  .tombol-di-panel { display: inline-block; margin-top: 13px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.75); background: rgba(255,255,255,.14); color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .tombol-di-panel:disabled { opacity: .55; cursor: default; }
+  .dialog-latar { position: fixed; inset: 0; background: rgba(10,30,32,.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .dialog-latar.tampil { display: flex; }
+  .dialog { background: #fff; border-radius: 18px; max-width: 360px; width: 100%; padding: 20px 18px 16px; max-height: 86vh; overflow-y: auto; }
+  .dialog h2 { font-size: 16.5px; color: var(--teal-gelap); margin: 0 0 8px; }
+  .dialog p { font-size: 12.5px; line-height: 1.65; color: #33454a; margin: 0 0 9px; }
+  .dialog .ilustrasi { display: block; margin: 4px auto 8px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Arah Kiblat</div>
+      <div class="s">Kompas kiblat dari lokasi Anda</div>
+    </div>
+    <button class="tombol-info" id="tombol-info" aria-label="Informasi dan kalibrasi kompas">i</button>
+  </div>
+
+  <div class="panel-kiblat">
+    <svg class="siluet" viewBox="0 0 360 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#ffffff">
+        <rect x="0" y="78" width="360" height="12"/>
+        <rect x="30" y="52" width="34" height="28" rx="2"/>
+        <path d="M30 52a17 13 0 0 1 34 0z"/>
+        <rect x="44" y="30" width="5" height="16" rx="2"/>
+        <rect x="88" y="38" width="7" height="42" rx="3"/>
+        <path d="M84 38a7.5 7 0 0 1 15 0z"/>
+        <rect x="90.5" y="22" width="2.5" height="10"/>
+        <rect x="150" y="44" width="60" height="36"/>
+        <rect x="150" y="52" width="60" height="7" fill="#016767" opacity=".55"/>
+        <rect x="243" y="18" width="16" height="62"/>
+        <rect x="240" y="12" width="22" height="8" rx="2"/>
+        <circle cx="251" cy="34" r="6.5" fill="#016767" opacity=".55"/>
+        <rect x="286" y="42" width="7" height="38" rx="3"/>
+        <path d="M282 42a7.5 7 0 0 1 15 0z"/>
+        <rect x="288.5" y="26" width="2.5" height="10"/>
+        <rect x="312" y="56" width="30" height="24" rx="2"/>
+        <path d="M312 56a15 11 0 0 1 30 0z"/>
+      </g>
+    </svg>
+    <div class="isi">
+      <div class="lokasi-pin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#ff5a4d" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <span id="label-lokasi">Memuat lokasi…</span>
+      </div>
+      <div class="lokasi-koord" id="label-koordinat"></div>
+
+      <div class="label-derajat">Derajat Sudut Kiblat dari Utara</div>
+      <div class="angka-derajat" id="angka-derajat">—</div>
+
+      <div class="kompas-bungkus">
+        <svg class="penunjuk-atas" width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><path d="M11 14L1 2h20z" fill="#FE880D"/></svg>
+        <svg class="dial" viewBox="0 0 300 300" role="img" aria-label="Piringan kompas kiblat">
+          <circle cx="150" cy="150" r="146" fill="#ffffff"/>
+          <circle cx="150" cy="150" r="146" fill="none" stroke="#dfe9e9" stroke-width="2"/>
+          <g id="piringan">
+            <g id="garis-derajat"></g>
+            <text x="150" y="56" text-anchor="middle" font-size="21" font-weight="800" fill="#016767">U</text>
+            <text x="252" y="158" text-anchor="middle" font-size="21" font-weight="800" fill="#016767">T</text>
+            <text x="150" y="262" text-anchor="middle" font-size="21" font-weight="800" fill="#016767">S</text>
+            <text x="48" y="158" text-anchor="middle" font-size="21" font-weight="800" fill="#016767">B</text>
+            <g id="jarum">
+              <polygon points="143,157 150,196 157,157" fill="#b9caca"/>
+              <polygon points="143,143 150,36 157,143" fill="#e23b2e"/>
+            </g>
+            <g id="penanda-kabah">
+              <circle r="14.5" fill="#ffffff" stroke="#c8d6d6" stroke-width="1.5"/>
+              <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.5" fill="#1d1d1d"/>
+              <rect x="-8.5" y="-3.5" width="17" height="3.6" fill="#d4af37"/>
+            </g>
+            <circle cx="150" cy="150" r="11" fill="#eef4f4" stroke="#c8d6d6" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="status-hadap" id="status-hadap"></div>
+
+      <div class="pesan-kiblat" id="pesan"></div>
+      <button class="tombol-di-panel" id="tombol-lokasi" hidden>Deteksi Lokasi Saya</button>
+      <button class="tombol-di-panel" id="tombol-kompas">Aktifkan Kompas</button>
+    </div>
+  </div>
+
+  <a class="tombol-putih" href="https://qiblafinder.withgoogle.com/" target="_blank" rel="noopener">Arahkan Kiblat dengan Kamera</a>
+
+  <p class="ket-kecil">Sudut kiblat dihitung dari koordinat lokasi Anda sendiri menuju Ka'bah di Makkah (21.4225, 39.8262) dengan rumus arah awal lingkaran besar. Mode kamera memakai Google Qibla Finder. Jauhkan HP dari benda logam dan magnet agar kompas akurat, dan kalibrasi ulang bila arah terasa meleset.</p>
+</div>
+
+<div class="dialog-latar" id="dialog-kalibrasi" role="dialog" aria-modal="true" aria-labelledby="judul-dialog">
+  <div class="dialog">
+    <h2 id="judul-dialog">Kalibrasi Kompas Anda</h2>
+    <p>Lakukan gerakan <b>3 kali</b>, seperti gambar berikut:</p>
+    <svg class="ilustrasi" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+      <path d="M75 22C52 22 30 45 30 75c0 30 22 53 45 53 23 0 45-23 45-53 0-30-22-53-45-53z" fill="none" stroke="#7fc6c6" stroke-width="3" stroke-dasharray="6 6" transform="rotate(38 75 75)"/>
+      <path d="M112 108l4 14-13-6z" fill="#0284c7"/>
+      <g transform="rotate(38 75 75)">
+        <rect x="63" y="46" width="24" height="58" rx="6" fill="#f2b98a"/>
+        <rect x="63" y="88" width="24" height="16" rx="6" fill="#33454a"/>
+        <rect x="70" y="58" width="10" height="18" rx="2" fill="#12262a"/>
+      </g>
+    </svg>
+    <p>Gerakan membentuk <b>angka 8</b> membantu sensor magnetik HP membaca arah utara dengan benar. Setelah itu, putar badan Anda perlahan sampai jarum merah menunjuk penanda Ka'bah dan penanda berada tepat di atas (di bawah segitiga oranye).</p>
+    <p>Sudut kiblat pada halaman ini dihitung dari <b>lokasi Anda sendiri</b>. Bila lokasi belum terdeteksi, gunakan tombol Deteksi Lokasi Saya dan izinkan akses lokasi.</p>
+    <button class="tombol" id="tombol-oke-dialog">Oke</button>
+  </div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js"></script>
+<script>
+(function () {
+  const KAABA = { lat: 21.4225, lng: 39.8262 };
+  const el = id => document.getElementById(id);
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  let sudut = null;        // sudut kiblat (derajat dari utara, searah jarum jam)
+  let hadap = null;        // arah hadap perangkat (derajat dari utara)
+  let rotasiDial = 0;      // rotasi piringan saat ini (untuk animasi halus)
+  let kompasAktif = false;
+  let pernahSesuai = false;
+
+  /* ---------- Rumus sudut kiblat: bearing awal lingkaran besar ---------- */
+  function sudutKiblat(lat, lng) {
+    const rad = d => d * Math.PI / 180;
+    const phi1 = rad(lat), phi2 = rad(KAABA.lat), dLambda = rad(KAABA.lng - lng);
+    const y = Math.sin(dLambda) * Math.cos(phi2);
+    const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+    return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  }
+
+  function formatKoordinat(lat, lng) {
+    const f = v => Math.abs(v).toFixed(4).replace('.', ',');
+    return f(lat) + '° ' + (lat < 0 ? 'LS' : 'LU') + ' · ' + f(lng) + '° ' + (lng < 0 ? 'BB' : 'BT');
+  }
+
+  function pesan(teks) { el('pesan').textContent = teks || ''; }
+
+  /* ---------- Bangun garis derajat pada piringan ---------- */
+  (function bangunGaris() {
+    const g = el('garis-derajat');
+    for (let d = 0; d < 360; d += 15) {
+      const utama = d % 90 === 0;
+      const garis = document.createElementNS(SVGNS, 'line');
+      const rad = d * Math.PI / 180;
+      const r1 = utama ? 120 : 128, r2 = 140;
+      garis.setAttribute('x1', 150 + r1 * Math.sin(rad));
+      garis.setAttribute('y1', 150 - r1 * Math.cos(rad));
+      garis.setAttribute('x2', 150 + r2 * Math.sin(rad));
+      garis.setAttribute('y2', 150 - r2 * Math.cos(rad));
+      garis.setAttribute('stroke', utama ? '#5b7373' : '#b9caca');
+      garis.setAttribute('stroke-width', utama ? 3 : 2);
+      garis.setAttribute('stroke-linecap', 'round');
+      g.appendChild(garis);
+    }
+  })();
+
+  function gambarKompas() {
+    if (sudut == null) return;
+    el('jarum').setAttribute('transform', 'rotate(' + sudut + ' 150 150)');
+    el('penanda-kabah').setAttribute('transform',
+      'rotate(' + sudut + ' 150 150) translate(150 34)');
+    let target = hadap == null ? 0 : -hadap;
+    /* Pilih putaran terdekat agar piringan tidak berputar jauh saat melewati 0° */
+    while (target - rotasiDial > 180) target -= 360;
+    while (target - rotasiDial < -180) target += 360;
+    rotasiDial += (target - rotasiDial) * 0.35;
+    if (Math.abs(target - rotasiDial) < 0.05) rotasiDial = target;
+    el('piringan').setAttribute('transform', 'rotate(' + rotasiDial + ' 150 150)');
+
+    const st = el('status-hadap');
+    if (hadap == null) {
+      st.textContent = 'Aktifkan kompas, lalu putar HP Anda perlahan.';
+      st.classList.remove('sesuai');
+      return;
+    }
+    let relatif = ((sudut - hadap) % 360 + 360) % 360;
+    if (relatif > 180) relatif -= 360;
+    if (Math.abs(relatif) <= 2) {
+      st.textContent = '✓ Anda sudah menghadap kiblat';
+      st.classList.add('sesuai');
+      if (!pernahSesuai) {
+        pernahSesuai = true;
+        try { if (navigator.vibrate) navigator.vibrate(60); } catch (e) {}
+      }
+    } else {
+      pernahSesuai = false;
+      st.classList.remove('sesuai');
+      st.textContent = 'Arah hadap Anda ' + Math.round(hadap) + '° · putar ' +
+        Math.abs(Math.round(relatif)) + '° ke ' + (relatif > 0 ? 'kanan' : 'kiri');
+    }
+  }
+
+  /* ---------- Lokasi & sudut ---------- */
+  function segarkanDariKoordinat() {
+    const k = (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
+    const kota = (window.ShJadwal && ShJadwal.getKota) ? ShJadwal.getKota() : null;
+    el('label-lokasi').textContent = kota ? ShJadwal.labelKota(kota) : 'Lokasi belum diketahui';
+    if (k) {
+      sudut = sudutKiblat(k.lat, k.lng);
+      el('angka-derajat').textContent = sudut.toFixed(2) + '°';
+      let teks = formatKoordinat(k.lat, k.lng);
+      if (typeof k.akurasi === 'number' && k.akurasi > 5000) {
+        teks += ' · lokasi perkiraan jaringan (kurang akurat)';
+      }
+      el('label-koordinat').textContent = teks;
+      el('tombol-lokasi').hidden = false;
+      el('tombol-lokasi').textContent = 'Perbarui Lokasi';
+      pesan('');
+      gambarKompas();
+      return true;
+    }
+    el('angka-derajat').textContent = '—';
+    el('label-koordinat').textContent = '';
+    el('tombol-lokasi').hidden = false;
+    el('tombol-lokasi').textContent = 'Deteksi Lokasi Saya';
+    pesan('Koordinat lokasi Anda belum ada, jadi sudut kiblat belum bisa dihitung. Ketuk "Deteksi Lokasi Saya" dan izinkan akses lokasi — kiblat dihitung dari lokasi Anda sendiri.');
+    return false;
+  }
+
+  el('tombol-lokasi').addEventListener('click', async () => {
+    const b = el('tombol-lokasi');
+    b.disabled = true;
+    const awal = b.textContent;
+    b.textContent = 'Mendeteksi…';
+    pesan('');
+    try {
+      await ShJadwal.deteksiLokasi(true);
+    } catch (e) {
+      /* Koordinat tetap tersimpan oleh deteksiLokasi walau pencarian kota gagal;
+         periksa lagi sebelum menyatakan gagal. */
+      if (!segarkanDariKoordinat()) {
+        pesan('Deteksi lokasi gagal: ' + (e && e.message ? e.message : 'izin lokasi ditolak atau GPS tidak aktif') + '. Periksa izin lokasi untuk situs ini, lalu coba lagi.');
+      }
+    }
+    if (segarkanDariKoordinat()) pesan('Lokasi diperbarui. Sudut kiblat kini dihitung dari posisi Anda.');
+    b.disabled = false;
+    b.textContent = awal === 'Deteksi Lokasi Saya' && sudut != null ? 'Perbarui Lokasi' : awal;
+  });
+
+  /* ---------- Kompas (DeviceOrientation) ---------- */
+  function tanganiOrientasi(e) {
+    let h = null;
+    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+      h = e.webkitCompassHeading; /* iOS: sudah derajat dari utara */
+    } else if (e.alpha != null && (e.absolute || 'webkitCompassHeading' in e)) {
+      h = (360 - e.alpha) % 360; /* Android: alpha berlawanan arah jarum jam */
+    }
+    if (h == null || isNaN(h)) return;
+    hadap = h;
+    if (!kompasAktif) {
+      kompasAktif = true;
+      el('tombol-kompas').hidden = true;
+      pesan('');
+    }
+    gambarKompas();
+  }
+
+  el('tombol-kompas').addEventListener('click', async () => {
+    const b = el('tombol-kompas');
+    if (!('DeviceOrientationEvent' in window)) {
+      pesan('Perangkat atau peramban ini tidak menyediakan sensor kompas. Gunakan piringan statis di atas (utara di atas) atau tombol "Arahkan Kiblat dengan Kamera".');
+      return;
+    }
+    try {
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const izin = await DeviceOrientationEvent.requestPermission();
+        if (izin !== 'granted') {
+          pesan('Izin sensor gerak ditolak, jadi kompas tidak dapat diaktifkan. Izinkan akses "Gerak & Orientasi" untuk situs ini di pengaturan peramban, lalu ketuk Aktifkan Kompas lagi.');
+          return;
+        }
+      }
+    } catch (e) {
+      pesan('Permintaan izin sensor gagal. Coba lagi, atau gunakan tombol "Arahkan Kiblat dengan Kamera".');
+      return;
+    }
+    window.addEventListener('deviceorientationabsolute', tanganiOrientasi, true);
+    window.addEventListener('deviceorientation', tanganiOrientasi, true);
+    b.textContent = 'Menunggu sensor…';
+    b.disabled = true;
+    setTimeout(() => {
+      if (!kompasAktif) {
+        b.hidden = false;
+        b.disabled = false;
+        b.textContent = 'Aktifkan Kompas';
+        pesan('Sensor kompas tidak mengirim data di perangkat ini. Kompas web paling baik berjalan di Chrome HP Android dan Safari iPhone; di komputer meja umumnya tidak ada sensor kompas. Anda tetap bisa memakai piringan statis atau mode kamera.');
+      }
+    }, 3000);
+  });
+
+  /* ---------- Dialog kalibrasi & info ---------- */
+  const dialog = el('dialog-kalibrasi');
+  function tutupDialog() {
+    dialog.classList.remove('tampil');
+    try { localStorage.setItem('hisa_kiblat_kalibrasi', '1'); } catch (e) {}
+  }
+  el('tombol-oke-dialog').addEventListener('click', tutupDialog);
+  dialog.addEventListener('click', e => { if (e.target === dialog) tutupDialog(); });
+  el('tombol-info').addEventListener('click', () => dialog.classList.add('tampil'));
+  let sudahLihat = false;
+  try { sudahLihat = localStorage.getItem('hisa_kiblat_kalibrasi') === '1'; } catch (e) {}
+  if (!sudahLihat) dialog.classList.add('tampil');
+
+  /* ---------- Mulai ---------- */
+  segarkanDariKoordinat();
+  if (sudut != null) gambarKompas();
+})();
+</script>
+</body>
+</html>
