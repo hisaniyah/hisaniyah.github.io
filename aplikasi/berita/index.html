@@ -117,7 +117,7 @@ html.tema-gelap .cari-baris input { background: #12282b !important; color: #e6f0
   const BM_KEY = 'hisa_bookmark_berita';
   const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-  const tautan = b => '/berita/' + encodeURIComponent(b.slug) + '/';
+  const tautan = b => '/aplikasi/berita/baca/?slug=' + encodeURIComponent(b.slug);
 
   function fmtTgl(iso) {
     if (!iso) return '';
@@ -223,11 +223,24 @@ html.tema-gelap .cari-baris input { background: #12282b !important; color: #e6f0
         if (!items.length && !cats.length) { tampilGagal(); return; }
         state.items = items; state.cats = cats; state.katNama = id => HisaData.kategoriNama(id);
       }
+      terapkanParamKategori();
       bangunKategori();
       render();
     } catch (e) {
       tampilGagal();
     }
+  }
+
+  /* Tautan ?kategori=<nama> (mis. dari pintasan Pengumuman di Beranda aplikasi)
+     memilih tab kategori yang cocok sejak halaman dibuka. */
+  let paramSudah = false;
+  function terapkanParamKategori() {
+    if (paramSudah) return;
+    paramSudah = true;
+    const nama = (new URLSearchParams(location.search).get('kategori') || '').trim().toLowerCase();
+    if (!nama) return;
+    const cocok = state.cats.find(c => String(c.nama || '').trim().toLowerCase() === nama);
+    if (cocok) state.katAktif = cocok.Kategori_ID;
   }
 
   /* ---------- Peristiwa ---------- */
