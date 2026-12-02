@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wirid Harian — Wirid &amp; Doa HISANIYAH — Aplikasi HISANIYAH</title>
+<meta name="description" content="Kumpulan bacaan Wirid Harian di aplikasi HISANIYAH: teks Arab, latin, dan terjemahan.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/wirid/" aria-label="Kembali ke Wirid & Doa">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Wirid Harian</div>
+      <div class="s">Wirid sesudah shalat &amp; dzikir harian</div>
+    </div>
+  </div>
+
+  <p class="ket-kecil" style="margin-bottom:14px">Kumpulan wirid harian: wirid sesudah shalat fardhu, wirid sebelum Subuh, Wirdul Lathif pagi dan petang, wirid menjelang tidur, dan wirid setelah shalat Jumat.</p>
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <nav class="daftar-isi" aria-label="Daftar bacaan">
+    <a href="#bacaan-wirid-bakda-shalat-fardhu">1. Wirid Bakda Shalat Fardhu</a>
+    <a href="#bacaan-wirid-sebelum-shalat-subuh">2. Wirid Sebelum Shalat Subuh</a>
+    <a href="#bacaan-wirdul-lathif-pagi">3. Wirdul Lathif (Dzikir Pagi)</a>
+    <a href="#bacaan-wirdul-lathif-sore">4. Wirdul Lathif (Dzikir Petang)</a>
+    <a href="#bacaan-wirid-menjelang-tidur">5. Wirid Menjelang Tidur</a>
+    <a href="#bacaan-wirid-setelah-shalat-jumat">6. Wirid Setelah Shalat Jumat</a>
+  </nav>
+  <section class="langkah" id="bacaan-wirid-bakda-shalat-fardhu">
+    <h3>1. Wirid Bakda Shalat Fardhu</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَسْتَغْفِرُ اللهَ الْعَظِـيْمَ لِيْ وَلِوَالِدَيَّ وَلِأَصْحَابِ الْحُقُوْقِ عَلَيَّ وَلِجَمِيْعِ الْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ ×٣</div>
+      <div class="latin">Astaghfirullâh al-‘adhîm lî wa liwâlidayya wa li ash ḫâbil-huquq ‘alayya walijami‘il-mu’minîna wal-mu’minâti wal-muslimîna wal-muslimâti al-aḫyâ’i minhum wal-amwât(i) 3x</div>
+      <div class="arti">Aku memohon ampunan kepada Allah yang Mahaagung, untuk diriku sendiri, kedua orang tuaku, sahabat-sahabat yang aku masih memiliki hak atasku, semua kaum mukmin dan muslim, baik yang masih hidup ataupun yang telah wafat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَاإِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ ×٣</div>
+      <div class="latin">Lâ ilâha illallâhu waḫdahu lâ syarîka lah(u), lahul-mulku wa lahul-ḫamdu yuḫyî wayumîtu wa huwa ‘ala kulli syai’in qadîr(un) 3x</div>
+      <div class="arti">Tiada Tuhan yang haq disembah kecuali Allah semata, tiada sekutu baginya. Hanya milik-Nya segala kerajaan dan hanya milik-Nya segala puji, Dzat yang menghidupkan dan yang mematikan. Dialah Dzat yang kuasa atas segala sesuatu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ وَإِلَيْكَ يَعُوْدُ السَّلَامُ فَحَيِّنَا رَبَّنَا بِالسَّلَامِ وَأَدْخِلْنَا الْـجَنَّةَ دَارَ السَّلَامِ تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَاالْـجَلَالِ وَاْلإِكْرَامِ</div>
+      <div class="latin">Allâhumma antas-salâm(u) wa minkas-salam(u) wa ilaika ya‘udus-salâm(u) faḫayyinâ rabbanâ bis-salam(i) wa adkhilnâl-jannata dâras-salam(i) tabârakta rabbanâ wa ta‘alaita yâ dzal-jalâli wal-ikram(i)</div>
+      <div class="arti">Ya Allah Engkaulah Dzat yang memberi keselamatan (kesejahteraan), dari-Mu keselamatan (kesejahteraan) datang, dan kepadamu segala keselamatan (kesejahteraan) itu kembali. Maka hidupkanlah kami ya Allah dengan selamat (sejahtera), masukkan kami ke dalam surga rumah keselamatan (kesejahteraan), Engkaulah Dzat yang Mahasuci, wahai Tuhan kami, dan Engkaulah Dzat yang Mahaluhur, wahai Tuhan yang memiliki keagungan dan kemuliaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ. بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ، الرَّحْمٰنِ الرَّحِيْمِ ۙ، مٰلِكِ يَوْمِ الدِّيْنِ ۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ. اٰمِيْن</div>
+      <div class="latin">A‘ûdzu billahi minasy-syaithânir-rajîm(i). Bismillâhir-raḫmânir-raḫîm(i). Al-ḫamdulillâhi rabbil-‘âlamîn(a). Arraḫmânir-raḫîm. Mâliki yaumid-dîn(i). Iyyâka na‘budu wa iyyâka nasta‘în(u). Ihdinash-shirâtal-mustqîm(a). Shirâtal-ladzîna an‘amta ‘alaihim ghairil-maghdûbi ‘alaihim wa lâdl-dlâllîn(a). âmîn</div>
+      <div class="arti">Aku berlindung kepada Allah dari setan yang terlontar. Dengan menyebut nama Allah yang maha pengasih lagi maha penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang maha pengasih lagi maha penyayang. Yang menguasai hari pembalasan. Hanya kepada-Mu kami menyembah. Hanya kepada-Mu pula kami memohon pertolongan. Tunjukkanlah kami ke jalan yang lurus, yaitu jalan orang-orang yang telah Kauanugerahi nikmat kepada mereka, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat. Amin.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَإِلٰهُكُمْ إِلٰهٌ وَاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيْمُ</div>
+      <div class="latin">Wa ilâhukum ilahun wâḫidun lâ ilâha illa huwar-raḫmânur-raḫîm(u)</div>
+      <div class="arti">Tuhanmu adalah Tuhan Yang Mahatunggal. Tiada tuhan selain Dia yang Maha Pengasih lagi Maha Penyayang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌ ۗ لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِ ۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖ ۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْ ۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَ ۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ</div>
+      <div class="latin">Allâhu lâ ilâha illa huwal-ḫayyul-qayyûmu lâ ta’khudzuhu sinatun wa lânaum(un). Lahu mâ fis-samâwâti wa mâ fil-ardl(i) man dzal-ladzî yasyfa‘u ‘indahu illâ bi idznih(i). ya‘lamu mâ baina aidîhim wa mâ khalfahum wa lâ yuḫîthûna bi syai’in min `ilmihi illâ bimâ syâ’a. wasi‘a kursiyyuhus-samâwâti wal-ardla wa lâ ya’ûduhu ḫifdhuhumâ wa huwal-‘aliyyul-‘adhim</div>
+      <div class="arti">Allah, tidak ada tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit .dan bumi. Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar (QS al-Baqarah: 255)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">شَهِدَ اللهُ أَنَّهُ لَا إِلٰهَ إِلَّا هُوَ وَالْمَلَائِكَةُ وَأُولُو الْعِلْمِ قَائِمًا بِالْقِسْطِ، لَا إِلٰهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ، إِنَّ الدِّينَ عِنْدَ اللّٰهِ الْإِسْلَامُ، قُلِ اللّٰهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَاءُ وَتُعِزُّ مَنْ تَشَاءُ وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الْخَيْرُ، إِنَّكَ عَلىٰ كُلِّ شَيْءٍ قَدِيرٌ. تُوْلِجُ اللَّيْلَ فِي النَّهَارِ وَتُوْلِجُ النَّهَارَ فِي اللَّيْلِ، وَتُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَتُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ، وَتَرْزُقُ مَنْ تَشَاءُ بِغَيْرِ حِسَابٍ</div>
+      <div class="latin">Syahidallâhu annahu lâ ilâha illâ huwa wal-mala’ikatu wa ûlûl ilmi qâiman bil-qisth(i). lâ ilâha illâ huwal-‘azizul hakîm(u). innad-dîna ‘indallâhil-islam(u). Qulillâhumma mâlikal-mulki tu’tîl-mulka man tasyâ’u wa tanzi‘ul-mulka mimman tasyâ’u watu‘izzu man tasyâ’u wa tudzillu man tasyâ’u biyadikal-khair(u). innaka ‘alâ kulli syai’in qadîr(un). Tûlijul-laila fin-nahâri wa tûlijun-nahâra fil-laili, wa tukhrijul-hayya minal-mayyiti wa tukhrijul-mayyita minal-ḫayyi, wa tarzuqu man tasyâ’u bighairi hisâb(in).</div>
+      <div class="arti">Allah menyatakan bahwasanya tidak ada Tuhan melainkan Dia (yang berhak disembah), Yang menegakkan keadilan. Para Malaikat dan orang-orang yang berilmu (juga menyatakan yang demikian itu). Tak ada Tuhan melainkan Dia (yang berhak disembah), Yang Maha Perkasa lagi Maha Bijaksana. Sesungguhnya agama di sisi Allah ialah Islam. Wahai Tuhan pemilik kekuasaan, Engkau berikan kekuasaan kepada siapa pun yang Engkau kehendaki, dan Engkau cabut kekuasaan dari siapa pun yang Engkau kehendaki. Engkau muliakan siapa pun yang Engkau kehendaki dan Engkau hinakan siapa pun yang Engkau kehendaki. Di tangan Engkaulah segala kebajikan. Sungguh, Engkau Mahakuasa atas segala sesuatu. Engkau masukkan malam ke dalam siang dan Engkau masukkan siang ke dalam malam. Dan Engkau keluarkan yang hidup dari yang mati, dan Engkau keluarkan yang mati dari yang hidup. Dan Engkau berikan rezeki kepada siapa yang Engkau kehendaki tanpa perhitungan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ ×٣٣ اَلْحَمْدُ لِلّٰهِ ×٣٣ اَللهُ أَكْبَرُ ×٣٣</div>
+      <div class="latin">Subhânallâh(i) 33x Al-hamdulillâh(i) 33x Allâhu akbar(u) 33x</div>
+      <div class="arti">Mahasuci Allah (33x) Segala puji bagi Allah (33x) Allah Mahabesar (33x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللهُ أَكْبَرُ كَبِيْرًا وَالْحَمْدُ لِلّٰهِ كَثِيْرًا وَسُبْحَانَ اللهِ بُكْرَةً وَأَصِيْلًا، لَاإِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، لَاحَوْلَ وَلَاقُوَّةَ إِلَّابِاللهِ الْعَلِيِّ الْعَظِيْمِ</div>
+      <div class="latin">Allâhu akbaru kabîran wal-hamdulillâhi katsîran wa subhânallâhi bukratan wa ashîla(n). lâ ilâha illâhu wahdahu lâ syarîka lah(u). lahul-mulku walahul-ḫamdu yuhyî wa yumîtu wa huwa ‘ala kulli syai’in qadîr(un). Lâ haula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm(i)</div>
+      <div class="arti">Allah Mahabesar dengan segala kebesaran, segala puji bagi Allah dengan pujian yang banyak, Mahasuci Allah, baik waktu pagi maupun sore. Tiada Tuhan yang haq disembah kecuali Allah semata, tiada sekutu baginya. Hanya milikinya segala kerajaan dan hanya milikinya segala puji, Dzat yang menghidupkan dan yang mematikan. Dialah Dzat yang kuasa atas segala sesuatu. Tiada daya upaya dan kekuatan kecuali atas pertolongan Allah yang Mahatinggi dan Mahaagung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا هَادِيَ لِمَا أَضْلَلْتَ، وَلَا مُبَدِّلَ لِمَا حَكَمْتَ، وَلَا رَآدَّ لِمَا قَضَيْتَ، وَلَا يَنْفَعُ ذَاالْجَدِّ مِنْكَ الْجَدُّ، لَاإِلٰهَ إِلَّا أَنْتَ</div>
+      <div class="latin">Allâhumma lâ mâni‘a limâ a‘thaita, wa lâ mu‘tiya limâ mana‘ta, wa lâ hâdiya limâ adl-lalta, wa lâ mubaddila limâ ḫakamta, wa lâ râdda limâ qadaita, wa lâ yanfa‘u dzal-jaddi minkal-jad(u), lâ ilâha illâ anta.</div>
+      <div class="arti">Ya Allah tidak ada orang yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang memberikan apa saja yang Engkau cegah, tidak ada yang bisa memberi petunjuk kepada apa saja yang Engkau sesatkan, tidak ada yang bisa mengganti apa yang Engkau putuskan, dan tidak ada yang menolak apa yang telah Engkau tentukan, dan tidak memberi manfaat kekayaan dan kemuliaan kepada pemiliknya, dari-Mulah segala kekayaan dan kemuliaan. Tidak ada tuhan selain Engkau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ عَبْدِكَ وَرَسُوْلِكَ النَّبِيِّ الْأُمِّـيِّ وَعَلى اٰلِهِ وَصَحْبِهِ وَسَلِّمْ</div>
+      <div class="latin">Allâhumma shalli ‘ala sayyidinâ Muhammadin ‘abdika wa rasûlikan-nabiyyil-ummiyyi wa ‘ala âlihi wa shahbihi wa sallam.</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat dan keselamatan kepada junjungan kami Nabi Muhammad ﷺ, sebagai hamba dan utusan-Mu yang ummi, beserta keluarga dan sahabatnya</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَحَسْبُنَا اللهُ وَنِعْمَ الْوَكِيْلُ، لَاحَوْلَ وَلَاقُوَّةَ إِلَّابِاللهِ الْعَلِيِّ الْعَظِيْمِ</div>
+      <div class="latin">Wa hasbunâllâhu wa ni‘mal wakîl(u), lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil ‘adhîm(i)</div>
+      <div class="arti">Cukuplah Allah menjadi penolong kami dan Allah adalah sebaik-baik yang diserahi. Tiada daya dan tiada kekuatan melainkan dengan pertolongan Allah yang Mahatinggi dan Mahaagung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَسْتَغْفِرُ اللهَ الْعَظِـيْمَ</div>
+      <div class="latin">Astaghfirullâh al-‘adhîm(i)</div>
+      <div class="arti">Aku memohon ampun kepada Allah yang Mahaagung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ. الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ حَمْدًا يُّوَافِيْ نِعَمَهُ وَ يُكَافِئُ مَزِيْدَهُ يَا رَبَّنَا لَكَ الْحَمْدُ كَمَا يَنْبَغِيْ لِجَلَالِ وَجْهِكَ وَعَظِيْمِ سُلْطَانِكَ. اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَ اٰلِ سَيِّدِنَا مُحَمَّدٍ. اَللّٰهُمَّ صَلِّ وَسَلِّمْ عَلٰى سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِيْنَا بِهَا مِنْ جَمِيْعِ الْأَهْوَالِ وَالْاٰفَاتِ وَتَقْضِيْ لَنَا بِهَا جَمِيعَ الْحَاجَاتِ وَتُطَهِّرُنَا بِهَا مِنْ جَمِيْعِ السَيِّئَاتِ وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيْعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ</div>
+      <div class="latin">Bismillâhir-rahmânir-rahîm(i). Al-ḫamdulillâhi rabbil-’âlamîn(a), ḫamdan yuwâfî ni‘amahu wa yukâfi’u mazîdahu yâ rabbanâ lakal-ḫamdu kamâ yanbaghî lijalâli wajhika wa ‘adhimi sulthânik(a). Allâhumma shalli wa sallim ‘ala sayyidinâ Muḫammadin wa âli sayyidinâ Muḫammad(in). Allâhumma shalli wa sallim ‘alâ sayyidinâ Muḫammadin shalatan tunjînâ bihâ min jami‘il ahwâli wal âfâti wa taqdlî lanâ bihâ jamî‘al ḫâjât wa tuthahhirunâ min jamî‘is sayyiâti wa tarfa‘unâ biha ‘indaka a‘lad-darajâti wa tubaligunâ biha aqshal-ghayâti min jami‘il-khairâti fil-ḫayâti wa ba‘dal mamâti.</div>
+      <div class="arti">Dengan nama Allah yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam, dengan pujian yang sesuai dengan nikmatnya dan memungkinkan ditambah nikmatnya. Wahai Tuhan kami, hanya bagi-Mu segala puji, sebagaimana yang patut bagi keagungan-Mu dan kebesaran kekuasaan-Mu. Ya Allah, limpahkanlah rahmat kepada junjungan kami Baginda Muhammad, yang dengan shalawat itu Engkau selamatkan kami dari semua keadaan yang menakutkan dan dari semua cobaan, Engkau penuhi semua kebutuhan kami, Engkau bersihkan kami dari segala kejelekan, Engkau angkat kami ke derajat paling tinggi, dan Engkau sampaikan kami kepada tujuan yang paling sempurna dari semua kebaikan, ketika hidup dan setelah mati.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّا نَسْأَلُكَ اللُّطْفَ فِيْمَا جَرَتْ بِهِ الْمَقَادِيْرُ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ مِنْهُ سَيِّدُنَا مُحَـمَّدٌ عَبْدُكَ وَرَسُوْلُكَ. وَنَعُوْذُ بِكَ مِنْ شَرِّ مَا اسْتَعَاذَكَ مِنْهُ سَيِّدُنَا وَنَبِيُّنَا مُحَـمَّدٌ عَبْدُكَ وَرَسُوْلُكَ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ مُوْجِبَاتِ رَحْمَتِكَ وَعَزَائِمَ مَغْفِرَتِكَ وَالسَّلَامَةَ مِنْ كُلِّ إِثْمٍ وَالْغَنِيْمَةَ مِنْ كُلِّ بِرٍّ وَالْفَوْزَ بِالْجَنَّةِ وَالنَّجَاةَ مِنَ النَّارِ وَالْعَفْوَ عِنْدَ الْحِسَابِ. رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ. رَبَّنَا اغْفِرْ لَنَا وَلِوَالِدِيْنَا كَمَا رَبَّوْنَا صِغَارًا، وَلِجَمِيْعِ الْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ. رَبَّنَا اٰتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْاٰخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ. وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى اٰلِهِ وَصَحْبِهِ وَسَلَّمَ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</div>
+      <div class="latin">Allâḫumma innâ nas’alukal-luthfa fîmâ jarat bihil-maqâdîru. Allâhumma innâ nas’aluka min khairi mâ sa’alaka minhu sayyidunâ Muḫammadun ‘abduka wa rasûluka. Wa na‘udzubika min syarri mâs-ta‘âdzaka minhu sayyiduna wa nabiyyunâ Muḫammadun ‘abduka wa rasûluka. Allâhumma innâ nas’aluka mûjibâti raḫmatikâ wa ‘azâ’ima maghfiratika was-salâmata min kulli itsmin wal-ghanîmata min kulli birrin wal-fauza bil-jannati wan-najâta minan-nâri wal-’afwa ‘indal-ḫisâb(i). rabbanâ lâ tuzigh qulûbanâ ba‘da idz hadaitanâ wa hab lanâ min ladunka raḫmatan innaka antal-wahhâb(u). rabbanâgh-fir lanâ wa liwâlidînâ kamâ rabbaunâ shighâra(n). wa lijamî‘il-mu’minîna wal-mu’minâti wal-muslimîna wal-muslimâtil-ahyâ’i minhum wal-amwâti. Rabbanâ âtinâ fid-dunyâ ḫasanatan wa fil-âkhirati ḫasanatanwa qinâ ‘adzaban-nâri. Wa shallallâhu ‘ala sayyidinâ Muḫammadin wa ‘ala âlihi wa shaḫbihi wa sallama wal-ḫamdulillâhi rabbil-’âlamîn(a).</div>
+      <div class="arti">Ya Allah, kami memohon kepada-Mu kelembutan setiap kali berlaku takdir-Mu. Ya Allah, kami memohon sesuatu terbaik yang pernah dimohonkan kepada-Mu oleh Baginda Muhammad, hamba dan rasul-Mu, dan kami berlindung dari sesuatu terburuk yang pernah dimohon-jauhkan kepada-Mu oleh Baginda Nabi Muhammad, hamba dan rasul-Mu. Ya Allah sesungguhnya kami memohon hal-hal yang mendatangkan rahmat-Mu, jimat ampunanmu, selamat dari setiap dosa, keuntungan dari setiap kebaikan, kebahagiaan surga, keselamatan dari api neraka, serta pengampunan saat hari perhitungan. Ya Tuhan kami, janganlah Engkau jadikan hati kami condong (kepada kesesatan) sesudah Engkau beri petunjuk kepada kami. Karuniakanlah kepada kami rahmat dari sisi Engkau; karena sesungguhnya Engkau-lah Maha Pemberi (karunia). Ya Tuhan kami, ampunilah kami, dan orang tua kami sebagaimana mereka merawat kami saat masih kecil. Juga ampunilah seluruh kaum mukmin dan muslim, baik yang masih hidup maupun sudah wafat. Wahai Tuhan kami, berilah kami kebaikan hidup di dunia dan kebaikan hidup di akhirat, dan jagalah kami dari siksa api neraka. Semoga Allah melimpahkan rahmat dan keselamatan kepada Baginda Nabi Muhammad, keluarga, dan para sahabatnya. Segala puji bagi Allah, Tuhan seluruh keberadaan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wirid-sebelum-shalat-subuh">
+    <h3>2. Wirid Sebelum Shalat Subuh</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ رَحْمَةً مِنْ عِنْدِكَ تَهْدِيْ بِهَا قَلْبِيْ وَتَجْمَعُ بِهَا شَمْلِيْ وَتَلُمُّ بِهَا شَعَثِيْ وَتَرُدُّ بِهَا أُلْفَتِيْ وَتُصْلِحُ بِهَا دِينِيْ وَتَحْفَظُ بِهَا غَائِبِيْ وَتَرْفَعُ بِهَا شَاهِدِيْ وَتُزَكِّيْ بِهَا عَمَلِيْ وَتُبَيِّضُ بِهَا وَجْهِيْ وَتُلْهِمُنِيْ بِهَا رُشْدِيْ وَتَعْصِمُنِيْ بِهَا مِنْ كُلِّ سُوْءٍ، اَللّٰهُمَّ أَعْطِنِيْ إِيْمَانًا صَادِقًا وَيَقِيْنًا لَيْسَ بَعْدَهُ كُفْرٌ وَرَحْمَةً أَنَالُ بِهَا شَرَفَ كَرَامَتِكَ فِي الدُّنْيَا وَالْاٰخِرَةِ، اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْفَوْزَ عِنْدَ اللِّقَاءِ وَمَنَازِلَ الشُّهَدَاءِ وَعَيْشَ السُّعَدَاءِ وَالنَّصْرَ عَلَى الْأَعْدَاءِ وَمُرَافَقَةَ الأَنْبِيَاءِ</div>
+      <div class="latin">Allâhumma innî as’aluka rahmatan min ‘indika tahdî bihâ qalbî wa tajma‘u bihâ syamlî wa talummu bihâ sya‘atsi wa taruddu biha ulfatî wa tashliḫu bihâ dînî wa taḫfadhu bihâ ghâ’ibî wa tarfa‘u bihâ syâhidî wa tuzakkî bihâ ‘amalî wa tubayyidlu bihâ wajhî wa tulhimunî bihâ rusydî wa ta‘shimunî bihâ min kulli su’in. allâhumma a‘thinî îmânan shâdiqan wa yaqînan laisa ba‘dahu kufrun wa raḫmatan anâlu bihâ syarafa karâmatika fid-dunyâ wal-âkhirati. allâhumma innî as’alukal-fauza ‘indl-liqâ’i wa manâzilasy-syuhadâ’i wa ‘aistas-su‘adâ’i wan-nashra ‘alal-a‘dâ’i wa murâfaqatal-anbiyâ’i.Allâhumma`thinî îmânan shâdiqan wa yaqînan laisa ba`dahu kufrun wa raḫmatan anâlu bihâ syarafa karâmatika fid-dunya wal-âkhirati. Allâhumma inni as’alukal-fauza `indal-liqâ’i wa manâzilasy-syuhadâ’i wa `aîsyas-su`adâ’i wan-nashra `alal-a’dâ’i wa murâfaqatal-anbiyâ’i.</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu dari sisi-Mu rahmat yang dapat menunjukkan hatiku, mengumpulkan yang terserak dariku, memperbaiki apa yang kusut padaku, mengembalikan padaku kesenanganku, memperbaiki agamaku, menjaga batinku, mengangkat lahiriahku, menyucikan amalku, memutihkan wajahku, mengilhamkan petunjuk padaku, dan menjagaku dari segala kejelekan. Ya Allah, berikanlah padaku iman yang sungguh-sungguh, keyakinan yang tidak diikuti oleh kekafiran, dan rahmat yang dengannya aku memperoleh kemuliaan-Mu di dunia dan di akhirat. Ya Allah, aku memohon kepada-Mu sebuah keberuntungan ketika berjumpa (dengan-Mu), derajat para syuhada, kehidupan orang-orang yang bahagia, pertolongan atas musuh dan berdampingan dengan para nabi (di surga).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أُنْزِلُ حَاجَتِيْ وَإِنْ ضَعُفَ رَأْيِيْ وَقَلَّتْ حِيْلَتِيْ وَقَصُرَ أَهْلِيْ وَافْتَقَرْتُ إِلَى رَحْمَتِكَ فَأَسْأَلُكَ يَا قَاضِيَ الْأُمُوْرِ وَيَا شَافِيَ الصُّدُوْرِ كَمَا تُجِيْرَ بَيْنَ الْبُحُوْرِ أَنْ تُجِيْرَنِيْ مِنْ عَذَابِ السَّعِيْرِ وَمِنْ دَعْوَةِ الثُّبُوْرِ وَمِنْ فِتْنَةِ الْقبُوْرِ، اَللّٰهُمَّ مَا قَصُرَ عَنْهُ رَأْيِيْ وَضَعُفَ مِنْهُ أَمَلِي وَلَمْ تَبْلُغْهُ نِيَّتِيْ وأُمْنِيَّتِيْ مِنْ خَيْرٍ وَعَدْتَهُ أَحَدًا مِنْ عِبَادِكَ أَوْ خَيْرًا أَنْتَ مُعْطِيْهِ أَحَدًا مِنْ خَلْقِكَ فَإِنِّيْ أَرْغَبُ إِلَيْكَ فِيهِ وَأَسْأَلُكَ يَا رَبَّ الْعَالَمِينَ، اَللّٰهُمَّ اجْعَلْنَا هَادِيْنَ مُهْتَدِينَ غَيْرَ ضَالِّينَ وَلَا مُضِلِّينَ حَرْبًا لِأَعْدَائِكَ وَسِلْمًا لِأَوْلِيَائِكَ نُحِبُّ بِحُبِّكَ مَنْ أَطَاعَكَ مِنْ خَلْقِكَ</div>
+      <div class="latin">Allâhumma innî unzilu hâjatî wa in dla’ufa ra’yî wa qallat ḫîlatî wa qashura ahlî waftaqartu ila raḫmatika fas’aluka yâ qâdliyal-umurî wa yâ syâfiyas-shudûri kamâ tujîra bainal-buhûri an tujîranî min ‘adzâbis-sa‘îri wa min da’watits-tsubûri wa min fitnatil-qubûri, Allâhumma mâ qashura ‘anhu ra’yi wadla’ufa minhu amalî wa lam tablughhu niyyatî wa amniyyatî min khairi wa‘adtahu aḫadan min ‘ibâdika au khairan anta mu‘thîhi aḫadan min khalqika fainnî arghabu ilaika fîhi wa as’aluka yâ rabbal-‘âlamîn(a). Allâhummaj‘alnâ hâdîna muhtadîna ghaira dlâllîna wa lâ mudlillîna ḫarban li a‘dâ’ika wa silman liauliyâ’ika nuḫibbu biḫubbika man athâ‘aka min khalqika.</div>
+      <div class="arti">Ya Allah, sesungguhnya aku menyerahkan hajatku (kepada-Mu), meskipun lemah pendapatku, sedikit tipu dayaku, pendek kemampuanku, dan perlunya aku akan rahmat-Mu, maka Aku mohon wahai Sang pemutus segala perkara, penyembuh segala dada (hati), sebagaimana Engkau menjaga di antara lautan, agar Engkau juga menjagaku dari siksa neraka Sa’ir, juga dari seruan kebinasaan. Ya Allah, apa pun yang aku tak mampu memikirkannya, lemah mengangankannya, serta niat dan cita-citaku tak dapat mencapainya, berupa kebaikan yang telah Engkau janjikan kepada salah seorang dari hamba-Mu, atau kebaikan yang Engkau berikan kepada salah seorang dari makhluk-Mu, maka sesungguhnya aku sangat mendambakannya juga kepadamu, dan aku memohon kepada-Mu kebaikan tersebut, wahai Tuhan penguasa seluruh alam semesta. Ya Allah jadikanlah kami sebagai orang-orang yang menunjuki dan diberi petunjuk, bukan orang yang sesat dan bukan pula menyesatkan. Kami memerangi musuh-musuh-Mu dan kami berdamai dengan para kekasih-Mu, kami mencintai orang yang taat padam-Mu di antara makhlukmu dengan kecintaan kami pada-Mu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ هٰذَا الدُّعَاءُ وَعَلَيْكَ الْإِجَابَةُ، وَهٰذَا الْجُهْدُ وَعَلَيْكَ التُّكْلَانُ، وَإِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُوْنَ، وَلَا حَوْلَ وَلا قُوَّةَ إِلَّا بِالِلّٰهِ الْعَلِيِّ الْعَظِيْمِ، ذِيْ الْحَبْلِ الشَّدِيْدِ وَالْأَمْرِ الرَّشِيدِ، أَسْأَلُكَ الْأَمْنَ يَوْمَ الْوَعِيدِ وَالْجَنَّةَ يَوْمَ الْخُلُوْدِ مَعَ الْمُقَرَّبِينَ الشُّهُوْدِ وَالرُّكَّعِ السُّجُوْدِ الْمُوْفِينَ بِالْعُهُوْدِ، إِنَّكَ رَحِيْمٌ وَدُودٌ، وَأَنْتَ تَفْعَلُ مَا تُرِيْدُ سُبْحَانَ الَّذِيْ لَبِسَ الْعِزَّ وَقَالَ بِهِ سُبْحَانَ مَنْ تَعَطَّفَ بِالْمَجْدِ وَتَكَرَّمَ بِهِ سُبْحَانَ الَّذِي لَا يَنْبَغِي التَّسْبِيحُ إِلَّا لَهُ سُبْحَانَ ذِيْ الْفَضْلِ وَالنِّعَمِ سُبْحَانَ ذِيْ الْعِزَّةِ وَالْكَرَمِ سُبْحَانَ الَّذِي أَحْصَى كُلَّ شَيْءٍ بِعِلْمِهِ</div>
+      <div class="latin">Allâhumma hâdzad-du‘a’u wa ‘alaikal-ijâbatu wa hâdzal-juhdu wa ‘alaikat-tuklânu wa innâ lillâhi wa innâ ilaihi râji’ûna, wa lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-‘adhîmi dzil-ḫablisy-syadîdi wal-amrir-rasyîdi, as’alukal-amna yaumal-wa‘îdi wal-jannata yaumal-khulûdi ma‘al-muqarrabînasy-syuhûdi war-rukka‘is-sujûdil-mûfîna bil‘uhûdi innaka raḫîmun wadûd(un). wa anta taf‘alu mâ turîdu subhânalladzî labisal-‘izza wa qâla bihi subhâna man ta‘aththafa bil-majdi wa takarrama bihi subhânalladzî lâ yanbaghît-tasbîḫu illâ lahu subhâna dzil-fadlli wan-ni‘ami subhâna dzil-‘izzati wal-karami subḫânalladzî aḫsha kulla sya’in bi‘ilmihi</div>
+      <div class="arti">Ya Allah, ini adalah doa dan bagi-Mu penerimaan. Ini adalah usaha kami dan kepada-Mu lah berserah diri. Sesungguhnya kami adalah milik Allah dan sesungguhnya hanya kepada-Nya kami akan kembali. Tiada daya dan tiada upaya kecuali dengan pertolongan Allah yang Mahatinggi lagi Mahaagung yang memiliki tali (agama) yang kuat dan perkara yang penuh petunjuk. Aku memohon kepada-Mu keamanan pada hari datangnya ancaman dan surga pada hari kekekalan bersama dengan orang-orang yang di dekatkan lagi menyaksikan (Allah), yang ahli ruku’ dan sujud yang menepati janji. Sesungguhnya Engkau Maha Penyayang lagi Mencintai, dan Engkau Maha memperbuat apa yang Engkau kehendaki. Mahasuci Dzat yang mengenakan kemuliaan dan berfirman dengan kemuliaan itu. Mahasuci Dzat yang bersikap lembut dengan kemuliaan-Nya dan berbuat dermawan dengan keagungannya itu. Mahasuci Dzat yang mana tidak layak penyucian kecuali untuk-Nya. Mahasuci Dzat pemilik karunia dan kenikmatan. Mahasuci Dzat pemilik kemuliaan dan kedermawanan. Mahasuci Dzat yang menghitung segala sesuatu dengan ilmu-Nya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللّٰهُمَّ اجْعَلْ لِي نُورًا فِي قَلْبِي وَنُورًا فِي قَبْرِي وَنُورًا فِي سَمْعِي وَنُوْرًا مِنْ بَيْنِ يَدِيْ وَنُوْرًا مِنْ خَلْفِيْ وَنُوْرًا عَنْ يَمِيْنِيْ وَنُوْرًا عَنْ شِمَالِيْ وَنُوْرًا مِنْ فَوْقِيْ وَنُوْرًا مِنْ تَحْتِيْ اللّٰهُمَّ زِدْنِيْ نُوْرًا وَأَعْطِنِيْ نُوْرًا</div>
+      <div class="latin">Allâhummaj`al lî nûran fî qalbî wa nûran fî qabrî wa nûran fî sam`i wa nûran min baini yadî wa nûran min khalfî wa nûran `an yamînî wa nûran `an syimâlî wa nûran min fauqî wa nûran min tahtî. Allâhumma zidnî nûran wa a`thinî nûran</div>
+      <div class="arti">Ya Allah jadikan untukku cahaya di hatiku, cahaya di kuburku, cahaya di pendengaranku, cahaya di depanku, cahaya di belakangku, cahaya di arah kananku, cahaya di arah kiriku, cahaya di atasku, cahaya di bawahku. Ya Allah, tambahkanlah cahaya untukku dan berilah aku cahaya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ مَنْ تَعَزَّزَ بِالْعَظَمَةِ سُبْحَانَ مَنْ تَرَدَّى بِالْكِبْرِيَاءِ سُبْحَانَ مَنْ تَفَرَّدَ بِالْوَحْدَانِيَّةِ سُبْحَانَ مَنِ احْتَجَبَ بِالنُّوْرِ سُبْحَانَ مَنْ قَهَّرَ الْعِبَادَ بِالْمَوْتِ سُبْحَانَ مَنْ لَا يُفَوِّتُهُ فَوْتٌ سُبْحَانَ الْأَوَّلِ اَلْمُبْدِئُ سُبْحَانَ الْآخِرِ اَلْمُفْنِيْ سُبْحَانَ مَنْ يُسَمِّىْ قَبْلَ أَنْ يُسَمَّى سُبْحَانَ مَنْ عَلَّمَ آدَمَ الْأَسْمَاءَ سُبْحَانَ مَنْ كَانَ عَرْشُهُ عَلَى الْمَاءِ سُبْحَانَ مَنْ لَا يَعْلَمُ قَدْرَهُ غَيْرُهُ</div>
+      <div class="latin">Subhâna man ta`azzaza bil-`adhamati subhâna man taradda bil-kibriyâ’i subhâna man tafarrada bil-wahdâniyyati subhâna manih-tajaba bin-nûri subhâna man qahharal-`ibâda bil-mauti subhâna man lâ yufawwituhu fautun subhânal-awwalil-mubdi’u subhânal-âkhiril-mufnî subhâna man yusammî qabla an yusamma subhâna man `allama âdamal-asma’a subhâna man kâna `arsyuhu `alal-mâ’i subhâna man lâ ya`lamu qadrahu ghairahu.</div>
+      <div class="arti">Mahasuci Dzat yang menjadi mulia dengan keagungan. Mahasuci Dzat yang mampu membinasakan dengan penuh kebesaran. Mahasuci Dzat yang menyendiri dengan sifat wahdaniyah. Mahasuci Dzat yang merahasiakan diri dengan cahaya. Mahasuci Dzat yang menundukkan hamba-Nya dengan kematian. Mahasuci Dzat yang tidak dikenai keluputan. Mahasuci Dzat yang Mahaawal dan menjadi permulaan. Mahasuci Dzat yang Mahaakhir dan mensirnakan. Mahasuci Dzat yang menamai diri-Nya sebelum diberi nama. Mahasuci Dzat yang mengajarkan Nabi Adam berbagai macam nama-nama. Mahasuci Dzat yang ‘Ars-Nya berada di atas air. Mahasuci Dzat yang tidak mengetahu terhadap derajat-Nya selain diri-Nya.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wirdul-lathif-pagi">
+    <h3>3. Wirdul Lathif (Dzikir Pagi)</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ، اَللّٰهُ الصَّمَدُ ۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ ×٣</div>
+      <div class="latin">Bismillâhir-rahmânir-rahîm(i). Qul huwallâhu aḫad(un), Allâhush-shamad(u), lam yalid wa lam yûlad, wa lam yakun lahu kufuwan aḫad(un). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Dialah Allah Yang Maha Esa. Allah Dzat yang menjadi tumpuan segala permohonan. Ia tidak beranak dan tidak pula diperanakkan. Dan tidak ada siapa pun yang sebanding dengan-Nya. (QS Al-Ikhlas). (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ، مِنْ شَرِّ مَـــا خَلَقَ ۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ×٣</div>
+      <div class="latin">Bismillâhir-rahmânir-rahîm(i). Qul a‘ûdzu birabbil-falaq(i), min syarri mâ khalaq(a), wa min syarri ghâsiqin idzâ waqab(a), wa min syarrin-naffatsâti fil-‘uqad(i), wa min syarri ḫâsidin idzâ hasad(a). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad), “Aku berlindung kepada Tuhan yang menciptakan cahaya subuh. Dari kejahatan makhluk-makhluk yang Ia ciptakan. Dari kejahatan malam apabila telah gelap gelita. Dari (ahli-ahli sihir) yang menghembus pada simpul-simpul ikatan. Dan dari kejahatan orang yang dengki apabila ia melakukan kedengkiannya. (QS Al-Falaq) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ، مَلِكِ النَّـــاسِ ۙ، اِلٰهِ النَّاسِ ۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِ ۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ ×٣</div>
+      <div class="latin">Bismillâhir-rahmânir-rahîm(i). Qul a‘ûdzu birabbin-nâs(i), malikin-nâs(i), ilâhin-nâs(i), min syarril-waswâsil-khannâs(i), alladzî yuwaswisu fî shudûrin-nâs(i), minal jinnati wan-nâs(i). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Aku berlindung kepada Tuhan pemelihara manusia. Yang Menguasai manusia. Tuhannya manusia. Dari kejahatan pembisik penghasut yang timbul tenggelam. Yang melemparkan bisikan dan hasutannya ke dalam hati manusia. Dari kalangan jin dan manusia.” (QS An-Nas) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَبِّ أَعُوْذُ بِـكَ مِنْ هَمَـزَاتِ الشَّيَـاطِينِ، وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُـرُوْنِ ×٣</div>
+      <div class="latin">Rabbi a‘udzu bika min hamazâtisy-syayâthîn(i), wa a‘udzubika rabbi ‘an yaḫdlurûn(i). 3x</div>
+      <div class="arti">Ya Tuhanku, aku berlindung kepada-Mu dari bisikan-bisikan setan. Dan aku berlindung kepada-Mu, ya Tuhanku, dari kedatangan mereka kepadaku. (QS Al-Mu’minun: 97-98) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُـوْنَ</div>
+      <div class="latin">Afaḫasibtum annamâ khalaqnâkum ‘abatsan wa annakum ilainâ lâ turja‘ûn(a).</div>
+      <div class="arti">Maka apakah kalian mengira, sesungguhnya Kami menciptakan kalian dengan sia-sia dan kalian tidak akan dikembalikan kepada kami? (QS Al-Mu’minun: 115)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَتَعٰلَى اللّٰهُ الْمَلِكُ الْحَقُّ ۚ لَآ اِلٰهَ اِلَّا هُوَ ۚ رَبُّ الْعَرْشِ الْكَرِيْمِ</div>
+      <div class="latin">Fata‘âlallâhul-malikul-haqqu lâ ilâha illâ huwa rabbul-‘arsyil-karîm(i)</div>
+      <div class="arti">Maka Mahatinggi Allah, Raja yang Sebenarnya. Tidak ada tuhan (yang berhak disembah) selain Dia, Tuhan (yang memiliki) ‘Arsy yang mulia. (QS Al-Mu’minun: 116)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَمَنْ يَّدْعُ مَعَ اللّٰهِ اِلٰهًا اٰخَرَ لَا بُرْهَانَ لَهٗ بِهٖ ۙ فَاِنَّمَا حِسَابُهٗ عِنْدَ رَبِّهٖ ۗ اِنَّهٗ لَا يُفْلِحُ الْكٰفِرُوْنَ</div>
+      <div class="latin">Wa man yad‘u ma‘allâhi ilahan âkhara lâ burhâna lahu bihi fainnamâ ḫisâbuhu ‘inda rabbihi, innahu lâ yufliḫul-kâfirûn(a)</div>
+      <div class="arti">Dan barang siapa menyembah tuhan yang lain di samping Allah, padahal tidak ada suatu dalil pun baginya tentang itu, maka sesungguhnya perhitungannya di sisi Tuhannya. Sesungguhnya orang-orang yang kafir tidaklah beruntung. (QS Al-Mu’minun: 117)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَقُلْ رَّبِّ اغْفِرْ وَارْحَمْ وَاَنْتَ خَيْرُ الرّٰحِمِيْنَࣖ</div>
+      <div class="latin">Wa qul rabbighfir warḫam wa anta khairur-râḫimîn(a)</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), &quot;Ya Tuhanku, berilah ampunan dan rahmat. Engkaulah sebaik-baik pemberi rahmat. (QS Al-Mu’minun: 118)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَسُبْحَانَ اللهِ حِيْنَ تُمْسُوْنَ وَحِيْنَ تُصْبِحُوْنَ</div>
+      <div class="latin">Fasubḫânallâhi ḫîna tumsûna wa ḫîna tushbiḫûn(a)</div>
+      <div class="arti">Maka bertasbihlah kalian kepada Allah di saat kalian berada di waktu petang dan di saat kalian berada di waktu pagi. (QS Ar-Rum: 17)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَهُ الْحَمْدُ فِي السَّمَوَاتِ وَالأَرْضِ وَعَشِيًّا وَحِيْنَ تُظْهِرُوْنَ</div>
+      <div class="latin">Walahul-ḫamdu fis-samâwâti wal-ardli wa ‘asyiyyan wa hîna tudh-hirûn(a)</div>
+      <div class="arti">Dan hanya bagi-Nya segala puji di langit dan di bumi dan di waktu petang dan di saat kalian berada di waktu dhuhur. (QS Ar-Rum: 18)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَيُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ وَيُحْيِ الأَرْضَ بَعْدَ مَوْتِهَا وَكَذٰلِكَ تُخْرَجُوْنَ</div>
+      <div class="latin">Yukhrijul-ḫayya minal-mayyiti wa yukhrijul-mayyita minal-ḫayyi wa yuḫyil-ardla ba‘da mautihâ wa kadzâlika tukhrajûn(a).</div>
+      <div class="arti">Dia mengeluarkan yang hidup dari yang mati, mengeluarkan yang mati dari yang hidup, dan menghidupkan bumi sesudah matinya. Dan seperti itulah kalian dikeluarkan (dari kubur). (QS Ar-Rum: 19)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِاللهِ السَّمِيْعِ الْعَلِيْمِ مِنَ الشَّيْطَانِ الرَّجِيْمِ ×٣</div>
+      <div class="latin">A‘udzubillâhis-samî‘il-‘alîmi minasy-syaithanir-rajîm(i). 3x</div>
+      <div class="arti">Aku berlindung kepada Allah yang Maha Mendengar lagi Maha Mengetahui dari bisikan setan yang terkutuk. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَوْ اَنْزَلْنَا هٰذَا الْقُرْاٰنَ عَلٰى جَبَلٍ لَّرَاَيْتَهٗ خَاشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ اللّٰهِ ۗ وَتِلْكَ الْاَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُوْنَ</div>
+      <div class="latin">Lau anzalnâ hâdzal-qur’âna ‘ala jabalin lara’aitahu khâsyi‘an mutashaddi‘an min khasyatillâh(i), watilkal-amtsâlu nadlribuhâ linnâsi la‘allahum yatafakkarun(a).</div>
+      <div class="arti">Sekiranya Kami turunkan Al-Qur&#x27;an ini kepada sebuah gunung, pasti kamu akan melihatnya tunduk terpecah belah disebabkan takut kepada Allah. Dan perumpamaan-perumpamaan itu Kami buat untuk manusia agar mereka berpikir. (QS Al-Hashr: 21)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۚ هُوَ الرَّحْمٰنُ الرَّحِيْمُ</div>
+      <div class="latin">Huwallâhul-ladzî lâ ilâha illâ huwa ‘âlimul-ghaibi wasy-syahâdat(i) huwar-rahmânur-rahîm(u).</div>
+      <div class="arti">Dialah Allah tidak ada tuhan selain Dia. Yang Mengetahui yang gaib dan yang nyata, Dialah Yang Maha Pengasih, Maha Penyayang. (QS Al-Hashr: 22)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْمَلِكُ الْقُدُّوْسُ السَّلٰمُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيْزُ الْجَبَّارُ الْمُتَكَبِّرُ ۗ سُبْحٰنَ اللّٰهِ عَمَّا يُشْرِكُوْنَ</div>
+      <div class="latin">Huwallâhul-ladzî lâ ilâha illâ huwal-malikul-quddûsus-salâmul-mu’minul-muhaiminul-‘azîzul-jabbârul-mutakabbir(u), subhânallâhi ‘ammâ yusyrikûn(a).</div>
+      <div class="arti">Dialah Allah tidak ada tuhan selain Dia. Maharaja, Yang Mahasuci, Yang Mahasejahtera, Yang Menjaga Keamanan, Pemelihara Keselamatan, Yang Mahaperkasa, Yang Mahakuasa, Yang Memiliki Segala Keagungan, Mahasuci Allah dari apa yang mereka persekutukan. (QS Al-Hashr: 23)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْاَسْمَاۤءُ الْحُسْنٰى ۗ يُسَبِّحُ لَهٗ مَا فِى السَّمٰوٰتِ وَالْاَرْضِ ۚ وَهُوَ الْعَزِيْزُ الْحَكِيْمُ</div>
+      <div class="latin">Huwallâhul-khâliqul-bâriul-mushawwiru lahul-asmâul ḫusna, yusabbihu lahu mâ fis-samawâti wal-ardl(i), wa huwal-‘azizul-hakîm(u).</div>
+      <div class="arti">Dialah Allah Yang Menciptakan, Yang Mengadakan, Yang Membentuk Rupa, Dia memiliki nama-nama yang indah. Apa yang di langit dan di bumi bertasbih kepada-Nya. Dan Dialah Yang Mahaperkasa, Mahabijaksana. (QS Al-Hashr: 24)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَلَامٌ عَلَى نُوْحٍ فِي الْعَالَمِيْنَ</div>
+      <div class="latin">Salâmun ‘ala nûhin fil-‘alamîn(a).</div>
+      <div class="arti">Kesejahteraan dilimpahkan atas Nabi Nuh di seluruh alam. (QS Al-Saffat: 79)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّا كَذٰلِكَ نَجْزِي الْمُحْسِنِيْنَ</div>
+      <div class="latin">Innâ kadzâlika najzil-muhsinîn(a).</div>
+      <div class="arti">Sesungguhnya demikianlah Kami memberi balasan kepada orang-orang yang berbuat baik. (QS Al-Saffat: 80)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّهُ مِنْ عِبَادِنَا الْمُؤْمِنِيْنَ</div>
+      <div class="latin">Innahu min ‘ibâdinâl-mu’minîna.</div>
+      <div class="arti">Sesungguhnya dia termasuk di antara hamba-hamba Kami yang beriman. (QS Al-Saffat: 81)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ ×٣</div>
+      <div class="latin">A‘udzu bikalimâtillâhit-tâmmâti min syarri mâ khalaq. 3x</div>
+      <div class="arti">Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ ×٣</div>
+      <div class="latin">Bismillahil-ladzî lâ yadlurru ma‘as mihi syai’un fil-ardli wa lâ fis-samâ’i wa huwas-sami`ul-‘alîm(u). 3x</div>
+      <div class="arti">Dengan nama Allah yang dengan nama-Nya tak satu pun yang di bumi maupun di langit dapat memberi bencana dan Ia Maha Mendengar lagi Maha Mengetahui. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَصْبَحْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ، فَأَتْمِمْ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْاٰخِرَةِ ×٣</div>
+      <div class="latin">Allâhumma innî ashbaḫtu minka fî ni‘matin wa ‘âfiyatin wa sitrin, fa’atmim ni‘mataka ‘alayya wa ‘âfiyataka wa sitraka fid-dunyâ wal-âkhirat. 3x</div>
+      <div class="arti">Ya Allah, sesungguhnya aku berada pada pagi hari ini, dari (karunia)-Mu, (aku dalam keadaan) mendapat kenikmatan, kesehatan serta tertutup (aib)ku, maka sempurnakan kenikmatan, kesehatan dan tutup yang Engkau berikan kepadaku di dunia dan akhirat. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللهُ لَا إِلٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ وَأَنَّ سَيِّدَنَا مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ ×٤</div>
+      <div class="latin">Allâhumma innî ashbahtu usyhiduka wa usyhidu hamalata ‘arsyika wa malâ’ikatika wa jamî‘a khalqika annaka antallâhu lâ ilâha illâ anta waḫdaka lâ syarîka laka wa anna sayyidanâ Muhammadan ‘abduka wa rasûluka. 4x</div>
+      <div class="arti">Ya Allah, sesungguhnya aku di pagi hari ini aku menjadikan-Mu sebagai saksi, dan aku juga menjadikan saksi para pemikul ‘Arsy-Mu, para malaikat-Mu dan seluruh makhluk-Mu, bahwa Engkaulah Tuhan, tidak ada Tuhan selain Engkau dengan keesaan-Mu, tidak ada sekutu bagi-Mu, dan sesungguhnya Muhammad adalah hamba dan utusan-Mu. (4x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ ×٣</div>
+      <div class="latin">Al-ḫamdulillâhi rabbil-‘alâlamîna ḫamdan yuwâfî ni‘amahu wa yukâfi’u mazîdah(u).</div>
+      <div class="arti">Segala puji bagi Allah, Tuhan seru sekalian alam, pujian yang memadai nikmat-nikmat-Nya dan mencukupi penambahan-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اٰمَنْتُ بِاللهِ العَظِيْمِ، وَكَفَرْتُ بِالْجِبْتِ وَالطَّاغُوْتِ، وَاسْتَمْسَكْتُ بِالْعُرْوَةِ الْوُثْقَى لَا انْفِصَامَ لَهَا، وَاللهُ سَمِيْعٌ عَلِيمٌ ×٣</div>
+      <div class="latin">Âmantu billâhil-‘adhimi, wa kafartu biljibti wath-thâghûti, wastamsaktu bil-‘urwatil-wutsqa lâ anfishâma wallâhu samî‘un ‘alîm(un).</div>
+      <div class="arti">Aku beriman kepada Allah Yang Mahaagung dan ingkar terhadap kejahatan dan thaghut (segala yang disekutukan dengan Allah), dan aku berpegang dengan tali yang kokoh yang tidak ada putusnya, dan Allah Maha Mendengar lagi Maha Mengetahui. (3x) (QS Al-Baqarah: 256)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَضِيْتُ بِاللهِ رَبًّـــا، وَ بِالْإِسْلَامِ دِيْنًـا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُوْلاً ×٣</div>
+      <div class="latin">Radlîtu billâhi rabba(n), wa bil Islâmi dîna(n), wa bi Muhammadin shallâhu ‘alaihi wa sallama nabiyyan wa rasûla(n). 3x</div>
+      <div class="arti">Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad ﷺ sebagai nabi dan rasul. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَسْـبِيَ اللهُ لَا إِلٰهَ إِلَّا هُـوَ عَلَيْـــهِ تَـوَكَّلْتُ وَهُـوَ رَبُّ العَرْشِ العَظِيْـمِ ×٧</div>
+      <div class="latin">Ḫasbiyallâhu lâ ilâha illa Huwa ‘alaihi tawakkaltu wa Huwa rabbul-‘arsyil-‘adhîm. 7x</div>
+      <div class="arti">Cukuplah Allah bagiku, tidak ada Tuhan selain Dia, hanya kepada-Nya aku bertawakal, dan Dialah Penguasa Arasy yang agung (QS al-Taubah: 129). (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَاٰلِهِ وَصَحْبِهِ وَسَلِّمْ ×١٠</div>
+      <div class="latin">Allâhumma shalli ‘ala sayyidinâ Muḫammadin wa âlihi wa shaḫbihi wa sallim. 10x</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat dan salam kepada junjungan kami Baginda Muhammad serta keluarga dan sahabat-sahabatnya. (10x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فُجَاءَةِ الْخَيْرِ، وَأَعُوْذُ بِكَ مِنْ فُجَاءَةِ الشَّرِّ</div>
+      <div class="latin">Allâhumma innî as’aluka min fujâ-atil-khair(i), wa a‘ûdzubika min fujâ-atisy-syarri</div>
+      <div class="arti">Ya Allah aku bermohon kepada-Mu kebaikan yang tidak disangka, dan aku berlindung kepada-Mu dari bencana yang mengejutkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِيْ، وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوْذُ بِـكَ مِنْ شَرِّ مَـا صَنَعْـتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ</div>
+      <div class="latin">Allâhumma anta rabbî lâ ilâha illâ anta khalaqtanî, wa anâ ‘abduka, wa anâ ‘ala ‘ahdika wa wa‘dika mâstatha‘tu a‘ûdzubika min syarri mâ shana‘tu, abû’u laka bi ni‘matika alayya, wa abû’u bi dzanbî faghfirlî, fa innahu lâ yaghfirudz-dzunûba illa anta.</div>
+      <div class="arti">Ya Allah, Engkaulah Tuhanku, tidak ada Tuhan selain-Mu, Engkau telah menciptakan aku dan aku ini adalah hamba-Mu, dan aku di atas titah dan janji-Mu sekuat kemampuanku. Aku berlindung kepada-Mu dari keburukan apa pun yang aku lakukan, aku mengakui nikmat yang Engkau karuniakan kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tak ada yang dapat mengampuni dosa-dosa selain Engkau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللّٰهُمَّ أَنْتَ رَبِّيْ، لَا إِلٰهَ إلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْـتُ، وَأَنْتَ رَبُّ الْعَـرْشِ الْعَظِيْـمِ</div>
+      <div class="latin">Allâhumma anta rabbi lâ ilâha illa anta, ‘alaika tawakkaltu, wa anta rabbul-‘arsyil-‘adhîm</div>
+      <div class="arti">Ya Allah, Engkaulah Tuhanku. Tidak ada Tuhan selain Engkau, hanya kepada Engkau aku berserah diri, dan Engkaulah Tuhannya arasy yang agung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا شَاءَ اللهُ كَانَ، وَمَا لَمْ يَشَأْ لَـمْ يَكُنْ، وَلَا حَـوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ</div>
+      <div class="latin">Mâ syâ’allâhu kâna, wa mâ lam yasya’ lam yakun, wa lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm.</div>
+      <div class="arti">Apa yang dikehendaki Allah pasti terjadi, dan apa yang tidak dikehendaki tidak akan terjadi. Tidak ada upaya untuk melakukan ketaatan tanpa pertolongan Allah dan tidak ada kekuatan menghindari kemaksiatan kecuali dengan pertolongan Allah yang Mahatinggi lagi Mahaagung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعْلَـمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيْـرٌ وَأَنَّ اللهَ قَدْ أَحَـاطَ بِكُلِّ شَيْءٍ عِلْمًـا</div>
+      <div class="latin">A‘lamu annallâha ‘ala kulli syai’in qadîr(un), wa annallâha qad aḫâtha bikulli syai’in ‘ilma(n).</div>
+      <div class="arti">Aku mengetahui, sesungguhnya Allah Mahakuasa atas segala sesuatu dan sesungguhnya ilmu Allah meliputi setiap sesuatu. (QS Al Talaq: 12)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَعُوْذُ بِـكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ كُلِّ دَابَّـــةٍ أَنْتَ آخِـذٌ بِنَاصِيَتِهَا، إِنَّ رَبِيِّ عَلَى صِرَاطٍ مُسْتَقِيْمٍ</div>
+      <div class="latin">Allâhumma innî a‘udzubika min syarri nafsî, wa min syarri kulli dâbbatin anta âkhidzun binâshiyatihâ, inna rabbi ‘ala shirâtin mustaqîm(in).</div>
+      <div class="arti">Ya Allah, aku berlindung kepada-Mu dari kejahatan pribadiku dan dari kejahatan segala hewan melata yang ubun-ubunnya berada dalam genggaman-Mu, sesungguhnya Tuhanku selalu berada di atas jalan yang lurus.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا حَيُّ يَا قَيُّوْمُ، بِرَحْمَتِكَ أَسْتَغِيْثُ، وَمِنْ عَذَابِكَ أَسْتَجِيْرُ</div>
+      <div class="latin">Yâ ḫayyu yâ qayyûmu, biraḫmatika astaghîtsu, wa min ‘adzâbika astajîru</div>
+      <div class="arti">Wahai Dzat yang Mahahidup, wahai Dzat yang berdiri sendiri, dengan rahmat-Mu aku mohon pertolongan dan aku mohon perlindungan dari siksaan-Mu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ، وَلَا تَكِلْنِيْ إِلَى نَفْسِيْ وَلَا إِلَى أَحَدٍ مِنْ خَلْقِكَ طَرْفَةَ عَيْنٍ</div>
+      <div class="latin">Ashliḫ lî sya’nî kullahu, wa lâ takilnî ila nafsî wa lâ ila aḫadin min khalqika tharfata ‘ain(in).</div>
+      <div class="arti">Perbaikilah keaadanku semuanya, janganlah Engkau menyerahkan aku kepada pribadiku sendiri, dan jangan juga Engkau serahkan kepada salah seorang pun dari makhluk-Mu walaupun hanya sekejap mata.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div>
+      <div class="latin">Allâhumma innî a`ûdzubika minal-hammi wal-hazani, wa a`ûdzubika minal-`ajzi wal kasali. Wa a`ûdzubika minal-jubni wal-bukhli, wa a`ûdzubika min ghalabatid-daini wa qahrir-rijâl(i).</div>
+      <div class="arti">Ya Allah, sesungguhnya aku berlindung kepada-Mu dari penderitaan dan kesedihan. Aku berlindung kepada-Mu dari lemah dan malas. Aku berlindung kepada-Mu dari pengecut dan kikir. Dan aku berlindung kepada-Mu dari lilitan utang dan kesewenang-wenangan manusia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div>
+      <div class="latin">Allâhumma innî as’alukal-‘âfiyata fid-dunya wa lakhirat(i).</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu kesejahteraan di dunia dan akhirat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَـافِيَةَ، وَالْمُعَافَاةَ الدَّائِمَةَ، فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ</div>
+      <div class="latin">Allâhumma innî as’alukal-‘afwa wal-‘âfiyata, wal-mu‘âfâtad-dâ’imata fi dînî wa dunyâya wa ahlî wa mâlî</div>
+      <div class="arti">Ya Allah, sesungguhnya aku memohon kepada-Mu pengampunan dan kesejahteraan serta perlindungan yang abadi dalam agamaku, duniaku, keluargaku, dan hartaku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ اسْتُرْ عَوْرَاتِيْ وَاٰمِنْ رَوْعَاتِيْ</div>
+      <div class="latin">Allâhummastur ‘aurâtî wa âmin rau‘âtî</div>
+      <div class="arti">Ya Allah, tutuplah segala aibku dan amankan ketakutan-ketakutanku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِيْ وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ</div>
+      <div class="latin">Allâhummahfadhnî min baini yadayya wa min khalfî wa ‘an yamînî wa ‘an syimâlî wa min fauqî. Wa ‘audzu bi‘adhamatika an ughtâla min tahtî.</div>
+      <div class="arti">Ya Allah, peliharalah aku dari depan dan belakangku, dari kanan, kiri dan dari atasku. Dengan keagungan-Mu aku berlindung agar jangan ditipu dari bawahku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ أَنْتَ خَلَقْتَنِيْ، وَأَنْتَ تَهْدِيْنِيْ، وَأَنْتَ تُطْعِمُنِيْ وَأَنْتَ تَسْقِيْنِيْ، وَأَنْتَ تُمِيْتُنِيْ، وَأَنْتَ تُحْيِيْنِيْ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ</div>
+      <div class="latin">Allâhumma anta khalaqtanî wa anta tahdînî wa anta tuth‘imunî wa anta tasqînî wa anta tumitunî wa anta tuḫyînî wa anta ‘alâ kulli syai’in qadîr</div>
+      <div class="arti">Ya Allah, Engkaulah yang menciptakaku, memberikan petunjuk, makan dan minum kepadaku, dan Engkau yang mematikan serta membangkitkanku dan Engkau Mahakuasa atas segala sesuatu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ حَنِيْفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ</div>
+      <div class="latin">Ashbaḫnâ ‘ala fithratil-Islâmi wa ‘ala kalimatil-ikhlâshi wa ‘ala dîni nabiyyinâ Muḫammadin shallallâhu ‘alaihi wa sallama wa ‘ala millati abînâ Ibrâhîma ḫanîfan musliman wa mâ kâna minal-musyrikîn(a).</div>
+      <div class="arti">Kami berada pada pagi hari dengan fitrah beragama Islam, di atas kalimat ikhlas, berada pada agama nabi kami Muhammad ﷺ dan agama bapak kami Ibrahim alaihissalam yang lurus dan berserah diri (kepada Allah), dan sekali-kali bukanlah dia dari golongan orang-orang yang mempersekutukan Allah dengan yang lain.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَعَلَيْكَ نَتَوَكَّلُ، وَإِلَيْكَ النُّشُوْرُ. أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</div>
+      <div class="latin">Allâhumma bika ashbaḫnâ wa bika amsainâ wa bika naḫyâ wa bika namûtu wa ‘alaika natawakkalu wa ilaikan-nusyûr(u). ashbaḫnâ wa ashbaḫal-mulku lillâhi wal-ḫamdulillâhi rabbil-‘âlamîn(a)</div>
+      <div class="arti">Ya Allah, dengan pertolongan-Mu kami berada di waktu pagi, dengan pertolongan-Mu kami berada di waktu petang, dengan pertolongan-Mu kami hidup, dengan pertolongan-Mu kami mati, kepada-Mu kami berserah diri, dan hanya kepada-Mu tempat kebangkitan. Kami berada di waktu pagi dan kerajaan milik Allah. Segala puji bagi Allah Tuhan semesta alam.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هٰذَا الْيَوْمِ فَتْحَهُ وَنَصْرَهُ وَنُوْرَهُ وَبَرَكَتَهُ وَهُدَاهُ</div>
+      <div class="latin">Allâhumma innî as’aluka khaira hâdzâl-yaumi fat-ḫahu wa nashrahu wa nûrahu wa barakatahu wa hudâhu.</div>
+      <div class="arti">Ya Allah, kami memohon kepada-Mu kebaikan hari ini, pembukaannya, pertolongannya, cahayanya, barakahnya dan petunjuknya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هٰذَا الْيَوْمِ، وَخَيْرَ مَا فِيْهِ، وَخَيْرَ مَا قَبْلَهُ، وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ هٰذَا الْيَوْمِ، وَشَرِّ مَا فِيْهِ، وَشَرِّ مَا قَبْلَهُ، وَشَرِّ مَا بَعْدَهُ</div>
+      <div class="latin">Allâhumma innî as’aluka khaira hâdzâl-yaumi, wa khaira mâ fîhi, wa khaira mâ qablahu wa khaira mâ ba‘dahu, wa a‘udzûbika min syarri hâdzal-yaumi wa syarri mâ fîhi, wa syarri mâ qablahu wa syarri mâ ba‘dahu</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu kebaikan hari ini, kebaikan apa pun yang ada di dalamnya, serta kebaikan apa pun sebelum dan sesudahnya. Aku berlindung kepada-Mu dari keburukan hari ini, keburukan apa pun yang terdapat di dalamnya, keburukan apa pun sebelum dan sesudahnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ مَا أَصْبَحَ بِيْ مِنْ نِعْمَةٍ أَوْ بِأَحَـدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيْكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ عَلَى ذٰلِكَ</div>
+      <div class="latin">Allâhumma mâ ashbaḫa bî min ni‘matin au bi aḫadin min khalqika faminka waḫdaka lâ syarîka lak(a), falakal ḫamdu wa lakasy-syukru ‘ala dzâlik(a).</div>
+      <div class="arti">Ya Allah, nikmat apa pun yang aku terima di pagi ini atau yang diterima oleh salah seorang dari hamba-Mu, maka sumbernya hanyalah dari Engkau semata, tidak ada sekutu bagi-Mu, hanya bagi-Mu pujian dan hanya kepada-Mu syukur atas itu semua.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِـهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ ×٣</div>
+      <div class="latin">Subḫânallâhi wa biḫamdihi ‘adada khalqihi wa rida nafsihi wazinata ‘arsyihi wa midâda kalimatih(i). 3x</div>
+      <div class="arti">Mahasuci Allah, dengan memuji-Nya sebanyak bilangan makhluk-Nya, sebanyak bilangan ridla-Nya, sebanyak timbangan Arsy-Nya dan sebanyak tinta untuk menulis kalimat-kalimat-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ الْعَظِيْمِ وَبِحَمْدِهِ عَدَدَ خَلْقِـهِ وَرِضَى نَفْسِـهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ ×٣</div>
+      <div class="latin">Subhânallâhil-adhîmi wa biḫamdihi ‘adada khalqihi wa rida nafsihi wazinata ‘arsyihi wa midâda kalimatih(i). 3x</div>
+      <div class="arti">Mahasuci Allah yang Mahaagung, dengan memuji-Nya sebanyak bilangan makhluk-Nya, sebanyak bilangan ridla-Nya, sebanyak timbangan Arsy-Nya dan sebanyak tinta untuk menulis kalimat-kalimat-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَـانَ اللهِ عَدَدَ مَا خَلَقَ فِي السَّمَـاءِ، سُبْحَـانَ اللهِ عَدَدَ مَا خَلَـقَ فِي الأَرْضِ، سُبْحَـانَ اللهِ عَدَدَ مَا بَيْنَ ذٰلِكَ، سُبْحَـانَ اللهِ عَدَدَ مَا هُوَ خَـالِقٌ</div>
+      <div class="latin">Subḫânallâhi ‘adada mâ khalaqa fis-samâ’i, subḫânallâhi ‘adada mâ khalaqa fil-ardli, subḫânallâhi ‘adada mâ baina dzâlika, subḫânallâhi ‘adada mâ huwa khâliq(un).</div>
+      <div class="arti">Mahasuci Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Mahasuci Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Mahasuci Allah sebanyak bilangan apa saja yang ada di antara keduanya. Mahasuci Allah sebanyak apa saja yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا خَلَـقَ فِي الْأَرْضِ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا بَيْنَ ذٰلِكَ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Al-ḫamdulillâhi ‘adada mâ khalaqa fis-samâ’i, al-ḫamdulillâhi ‘adada mâ khalaqa fil-ardli, al-ḫamdulillâhi ‘adada mâ baina dzâlika, al-ḫamdulillâhi ‘adada mâ huwa khâliq(un).</div>
+      <div class="arti">Segala puji bagi Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Segala puji bagi Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Segala puji bagi Allah sebanyak bilangan apa saja yang ada di antara keduanya. Segala puji bagi Allah sebanyak bilangan yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا خَلَـقَ فِي الْأَرْضِ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا بَيْنَ ذٰلِكَ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Lâ ilâha illallâhu ‘adada mâ khalaqa fis-samâ’i, Lâ ilâha illallâhu ‘adada mâ khalaqa fil-ardli, Lâ ilâha illallâhu ‘adada mâ baina dzâlika, Lâ ilâha illallâhu ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang ada di antara keduanya. Tidak ada Tuhan selain Allah sebanyak hitungan apa saja di mana Allah sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللهُ أَكْبَرُ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، اللهُ أَكْبَرُ عَدَدَ مَـا خَلَـقَ فِي الْأَرْضِ، اللهُ أَكْبَرُ عَدَدَ مَـا بَيْنَ ذٰلِكَ، اللهُ أَكْبَرُ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Allâhu akbaru ‘adada mâ khalaqa fis-samâ’i, Allâhu akbaru ‘adada mâ khalaqa fil-ardli, Allâhu akbaru ‘adada mâ baina dzâlika, Allâhu akbaru ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Allah Mahabesar sebanyak bilangan apa saja yang Ia ciptakan di langit. Allah Mahabesar sebanyak bilangan apa saja yang Ia ciptakan di bumi. Allah Mahabesar sebanyak bilangan apa saja yang ada di antara keduanya. Allah Mahabesar sebanyak bilangan apa saja yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا خَلَقَ فِي السَّمَاءِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا خَلَقَ فِي الأَرْضِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا بَيْنَ ذَلِكَ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَا هُوَ خَالِقٌ</div>
+      <div class="latin">Lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ khalaqa fis-samâ’i, Lâ haula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ khalaqa fil-ardli, Lâ haula wa lâ quwwata illâ billâhil-’aliyyil-adhîm ‘adada mâ baina dzâlika, Lâ haula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Ia ciptakan di langit. Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Ia ciptakan di bumi. Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang ada di antara keduanya. Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ عَدَدَ كُلِّ ذَرَّةٍ أَلْفَ مَرَّةٍ ×٣</div>
+      <div class="latin">Lâ ilâha illallâhu waḫdahu lâ syarîka lah(u), lahul mulku wa lahul ḫamdu yuḫyî wa yumîtu wa huwa ‘alâ kulli syai’in qadîr(un) ‘adada kulli dzarratin alfa marratin. 3x</div>
+      <div class="arti">Tidak ada Tuhan selain Allah yang Maha Esa, tidak ada sekutu bagi-Nya, kerajaan hanya milik-Nya, dan hanya bagi-Nya segala puji, yang Maha Menghidupkan dan Maha Mematikan. Dia Mahakuasa atas segala sesuatu sebanyak bilangan biji dzarrah sebanyak seribu kali. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ مِفْتَاحِ بَابِ رَحْمَةِ اللهِ، عَدَدَ مَا فِي عِلْمِ اللهِ، صَلَاةً وَسَلَامًا دَائِمَيْنِ بِدَوَامِ مُلْكِ اللهِ وَعَلَى اٰلِهِ وَصَحْبِهِ عَدَدَ كُلِّ ذَرَّةٍ أَلْفَ مَرَّةٍ ×٣</div>
+      <div class="latin">Allâhumma shalli ‘alâ sayyidinâ muḫammadin miftâḫi bâbi raḫmatillâhi ‘adada mâ fî ‘ilmillâhi shalâtan wa salâman dâ-imaini bi dawâmi mulkillâhi wa ‘alâ âlihi wa shaḫbihi ‘adada kulli dzarratin alfa marrah. 3x</div>
+      <div class="arti">Ya Allah limpahkanlah rahmat kepada junjungan kami Nabi Muhammad, kunci pembuka kasih sayang Allah, sebanyak sesuatu dalam pengetahuan Allah, dengan limpahan rahmat dan keselamatan yang terus-menerus sepanjang kekalnya Kerajaan Allah dengan limpahan rahmat dan keselamatan yang terus-menerus sepanjang kekalnya Kerajaan Allah—dan (limpahkan juga) kepada beserta keluarga dan para sahabat beliau— sebanyak hitungan setiap atom seribu kali. (3x)</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wirdul-lathif-sore">
+    <h3>4. Wirdul Lathif (Dzikir Petang)</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ، اَللّٰهُ الصَّمَدُ ۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ ×٣</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul huwallâhu aḫad(un), Allâhush-shamad(u), lam yalid wa lam yûlad, wa lam yakun lahu kufuwan aḫad(un). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Dialah Allah Yang Maha Esa. Allah Dzat yang menjadi tumpuan segala permohonan. Ia tidak beranak dan tidak pula diperanakkan. Dan tidak ada siapa pun yang sebanding dengan-Nya. (QS Al-Ikhlas). (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ، مِنْ شَرِّ مَـــا خَلَقَ ۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ×٣</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbil-falaq(i), min syarri mâ khalaq(a), wa min syarri ghâsiqin idzâ waqab(a), wa min syarrin-naffatsâti fil-‘uqad(i), wa min syarri hâsidin idzâ hasad(a). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad), “Aku berlindung kepada Tuhan yang menciptakan cahaya subuh. Dari kejahatan makhluk-makhluk yang Ia ciptakan. Dari kejahatan malam apabila telah gelap gelita. Dari (ahli-ahli sihir) yang menghembus pada simpul-simpul ikatan. Dan dari kejahatan orang yang dengki apabila ia melakukan kedengkiannya. (QS Al-Falaq) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ، مَلِكِ النَّـــاسِ ۙ، اِلٰهِ النَّاسِ ۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِ ۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ ×٣</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbin-nâs(i), malikin-nâs(i), ilâhin-nâs(i), min syarril-waswâsil-khannâs(i), alladzî yuwaswisu fî shudûrin-nâs(i), minal jinnati wan-nâs(i). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Aku berlindung kepada Tuhan pemelihara manusia. Yang Menguasai manusia. Tuhannya manusia. Dari kejahatan pembisik penghasut yang timbul tenggelam. Yang melemparkan bisikan dan hasutannya ke dalam hati manusia. Dari kalangan jin dan manusia.” (QS An-Nas) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَبِّ أَعُوْذُ بِـكَ مِنْ هَمَـزَاتِ الشَّيَـاطِينِ، وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُـرُوْنِ ×٣</div>
+      <div class="latin">Rabbi a‘udzu bika min hamazâtisy-syayâthîn(i), wa a‘udzubika rabbi an yahdlurûn(i). 3x</div>
+      <div class="arti">Ya Tuhanku, aku berlindung kepada-Mu dari bisikan-bisikan setan. Dan aku berlindung kepada-Mu, ya Tuhanku, dari kedatangan mereka kepadaku. (QS Al-Mu’minun: 97-98) (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُـوْنَ</div>
+      <div class="latin">Afaḫasibtum annamâ khalaqnâkum ‘abatsan wa annakum ilainâ lâ turja‘ûn(a).</div>
+      <div class="arti">Maka apakah kalian mengira, sesungguhnya Kami menciptakan kalian dengan sia-sia dan kalian tidak akan dikembalikan kepada kami? (QS Al-Mu’minun: 115)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَتَعٰلَى اللّٰهُ الْمَلِكُ الْحَقُّ ۚ لَآ اِلٰهَ اِلَّا هُوَ ۚ رَبُّ الْعَرْشِ الْكَرِيْمِ</div>
+      <div class="latin">Fata‘âlallâhul-malikul-haqqu lâ ilâha illâ huwa rabbul-‘arsyil-karîm(i)</div>
+      <div class="arti">Maka Mahatinggi Allah, Raja yang sebenarnya. Tidak ada Tuhan selain Dia, Tuhan (yang memiliki) ‘Arsy yang mulia. (QS Al-Mu’minun: 116)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَمَنْ يَّدْعُ مَعَ اللّٰهِ اِلٰهًا اٰخَرَ لَا بُرْهَانَ لَهٗ بِهٖ ۙ فَاِنَّمَا حِسَابُهٗ عِنْدَ رَبِّهٖ ۗ اِنَّهٗ لَا يُفْلِحُ الْكٰفِرُوْنَ</div>
+      <div class="latin">Wa man yad‘u ma‘allâhi ilahan âkhara lâ burhâna lahu bihi fainnamâ ḫisâbuhu ‘inda rabbihi, innahu lâ yufliḫul-kâfirûn(a)</div>
+      <div class="arti">Dan barang siapa mengembah kepada tuhan yang lain di samping Allah, padahal tidak ada suatu dalil pun baginya tentang itu, maka sesungguhnya perhitungannya di sisi Tuhannya. Sesungguhnya orang-orang yang kafir tidaklah beruntung. (QS Al-Mu’minun: 117)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَقُلْ رَّبِّ اغْفِرْ وَارْحَمْ وَاَنْتَ خَيْرُ الرّٰحِمِيْنَࣖ</div>
+      <div class="latin">Wa qur rabbighfir warham wa anta khairur-râhimîn(a)</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), &quot;Ya Tuhanku, berilah ampunan dan rahmat. Engkaulah sebaik-baik pemberi rahmat. (QS Al-Mu’minun: 118)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَسُبْحَانَ اللهِ حِيْنَ تُمْسُوْنَ وَحِيْنَ تُصْبِحُوْنَ</div>
+      <div class="latin">Fasubḫânallâhi ḫîna tumsûna wa ḫîna tushbiḫûn(a)</div>
+      <div class="arti">Maka bertasbihlah kalian kepada Allah di saat kalian berada di waktu petang dan di saat kalian berada di waktu pagi. (QS Ar-Rum: 17)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَهُ الْحَمْدُ فِي السَّمَوَاتِ وَالأَرْضِ وَعَشِيًّا وَحِيْنَ تُظْهِرُوْنَ</div>
+      <div class="latin">Walahul-ḫamdu fis-samâwâti wal-ardli wa ‘asyiyyan wa ḫîna tudh-hirûn(a)</div>
+      <div class="arti">Dan hanya bagi-Nya segala puji di langit dan di bumi dan di waktu petang dan di saat kalian berada di waktu dhuhur. (QS Ar-Rum: 18)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يُخْرِجُ الْحَيَّ مِنَ الْمَيِّتِ وَيُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ وَيُحْيِ الأَرْضَ بَعْدَ مَوْتِهَا وَكَذٰلِكَ تُخْرَجُوْنَ</div>
+      <div class="latin">Yukhrijul-ḫayya minal-mayyiti wa yukhrijul-mayyita minal-ḫayyi wa yuḫyil-ardla ba‘da mautihâ wa kadzâlika tukhrajûn(a).</div>
+      <div class="arti">Dia mengeluarkan yang hidup dari yang mati, mengeluarkan yang mati dari yang hidup, dan menghidupkan bumi sesudah matinya. Dan seperti itulah kalian dikeluarkan (dari kubur). (QS Ar-Rum: 19)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِاللهِ السَّمِيْعِ الْعَلِيْمِ مِنَ الشَّيْطَانِ الرَّجِيْمِ ×٣</div>
+      <div class="latin">A‘udzubillâhis-samî‘il-‘alîmi minasy-syaithanir-rajîm(i). 3x</div>
+      <div class="arti">Aku berlindung kepada Allah yang Maha Mendengar lagi Maha Mengetahui dari bisikan setan yang terkutuk. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَوْ اَنْزَلْنَا هٰذَا الْقُرْاٰنَ عَلٰى جَبَلٍ لَّرَاَيْتَهٗ خَاشِعًا مُّتَصَدِّعًا مِّنْ خَشْيَةِ اللّٰهِ ۗ وَتِلْكَ الْاَمْثَالُ نَضْرِبُهَا لِلنَّاسِ لَعَلَّهُمْ يَتَفَكَّرُوْنَ</div>
+      <div class="latin">Lau anzalnâ hâdzal-qur’âna ‘ala jabalin lara’aitahu khâsyi‘an mutashaddi‘an min khasyatillâh(i), watilka nadlribuhâ linnâsi la‘allahum yatafakkarun(a).</div>
+      <div class="arti">Sekiranya Kami turunkan Al-Qur&#x27;an ini kepada sebuah gunung, pasti kamu akan melihatnya tunduk terpecah belah disebabkan takut kepada Allah. Dan perumpamaan-perumpamaan itu Kami buat untuk manusia agar mereka berpikir. (QS Al-Hashr: 21)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَ ۚ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۚ هُوَ الرَّحْمٰنُ الرَّحِيْمُ</div>
+      <div class="latin">Huwallâhul-ladzî lâ ilâha illâ huwa ‘âlimul-ghaibi wasy-syahâdat(i) huwar-raḫmânur-raḫîm(u).</div>
+      <div class="arti">Dialah Allah tidak ada tuhan selain Dia. Yang Mengetahui yang gaib dan yang nyata, Dialah Yang Maha Pengasih, Maha Penyayang. (QS Al-Hashr: 22)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الَّذِيْ لَآ اِلٰهَ اِلَّا هُوَ ۚ اَلْمَلِكُ الْقُدُّوْسُ السَّلٰمُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيْزُ الْجَبَّارُ الْمُتَكَبِّرُ ۗ سُبْحٰنَ اللّٰهِ عَمَّا يُشْرِكُوْنَ</div>
+      <div class="latin">Huwallâhul-ladzî lâ ilâha illâ huwal-malikul-quddûsus-salamul-mu’minul-muhaimnul-‘azîzul-jabbârul-mutakabbir(u), subḫânallâhi ‘ammâ yusyrikûn(a).</div>
+      <div class="arti">Dialah Allah tidak ada tuhan selain Dia. Maharaja, Yang Mahasuci, Yang Mahasejahtera, Yang Menjaga Keamanan, Pemelihara Keselamatan, Yang Mahaperkasa, Yang Mahakuasa, Yang Memiliki Segala Keagungan, Mahasuci Allah dari apa yang mereka persekutukan. (QS Al-Hashr: 23)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ اللّٰهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ لَهُ الْاَسْمَاۤءُ الْحُسْنٰى ۗ يُسَبِّحُ لَهٗ مَا فِى السَّمٰوٰتِ وَالْاَرْضِ ۚ وَهُوَ الْعَزِيْزُ الْحَكِيْمُ</div>
+      <div class="latin">Huwallâhul-khâliqul-bâriul-mushawwiru lahul-asmâul ḫusna, yusabbiḫu lahu mâ fis-samawâti wal-ardl(i), wa huwal-‘azizul-hakîm(u).</div>
+      <div class="arti">Dialah Allah Yang Menciptakan, Yang Mengadakan, Yang Membentuk Rupa, Dia memiliki nama-nama yang indah. Apa yang di langit dan di bumi bertasbih kepada-Nya. Dan Dialah Yang Mahaperkasa, Mahabijaksana. (QS Al-Hashr: 24)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَلَامٌ عَلَى نُوْحٍ فِي الْعَالَمِيْنَ</div>
+      <div class="latin">Salâmun ‘ala nûhin fil-‘alamîn(a).</div>
+      <div class="arti">Kesejahteraan dilimpahkan atas Nabi Nuh di seluruh alam. (QS Al-Saffat: 79)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّا كَذٰلِكَ نَجْزِي الْمُحْسِنِيْنَ</div>
+      <div class="latin">Innâ kadzâlika najzil-muḫsinîn(a).</div>
+      <div class="arti">Sesungguhnya demikianlah Kami memberi balasan kepada orang-orang yang berbuat baik. (QS Al-Saffat: 80)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّهُ مِنْ عِبَادِنَا الْمُؤْمِنِيْنَ</div>
+      <div class="latin">Innahu min ‘ibâdinâl-mu’minîna.</div>
+      <div class="arti">Sesungguhnya dia termasuk di antara hamba-hamba Kami yang beriman. (QS Al-Saffat: 81)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِكَلِمَاتِ اللهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ ×٣</div>
+      <div class="latin">A‘udzu bikalimâtillâhit-tâmmâti min syarri mâ khalaq. 3x</div>
+      <div class="arti">Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الَّذِيْ لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ ×٣</div>
+      <div class="latin">Bismillahil-ladzî lâ yadlurru ma‘as mihi syai’un fil-ardli wa lâ fis-samâ’i wa huwas-sami‘ul-‘alîm(u). 3x</div>
+      <div class="arti">Dengan nama Allah yang dengan nama-Nya tak satu pun yang di bumi maupun di langit dapat memberi bencana dan Ia Maha Mendengar lagi Maha Mengetahui. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَمْسَيْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ، فَأَتْمِمْ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْاٰخِرَةِ ×٣</div>
+      <div class="latin">Allâhumma innî amsaitu minka fî ni‘matin wa ‘âfiyatin wa sitrin, fa atimma ni‘mataka ‘alayya wa ‘âfiyataka wa sitrika fid-dunya wal-âkhirat(i). 3x</div>
+      <div class="arti">Ya Allah, sesungguhnya aku berada pada sore hari ini, dari (karunia)-Mu, (aku dalam keadaan) mendapat kenikmatan, kesehatan serta tertutup (aib)ku, maka sempurnakan kenikmatan, kesehatan dan tutup yang Engkau berikan kepadaku di dunia dan akhirat. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللّٰهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ وَأُشْهِدُ حَمَلَةَ عَرْشِكَ وَمَلَائِكَتَكَ وَجَمِيعَ خَلْقِكَ أَنَّكَ أَنْتَ اللهُ لَا إِلٰهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيْكَ لَكَ وَأَنَّ سَيِّدَنَا مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ ×٤</div>
+      <div class="latin">Allâhumma innî amsaitu usyhiduka wa usyhidu ḫamalata ‘arsyika wa malâikataka wa jamî‘a khalqika annaka antallâhu lâ ilâha illa anta waḫdaka lâ syarîka laka wa anna sayyidanâ Muḫammadan ‘abduka wa rasûluk(a). 4x</div>
+      <div class="arti">Ya Allah, sesungguhnya aku di sore hari ini aku menjadikan-Mu sebagai saksi, dan aku juga menjadikan saksi para pemikul ‘Arsy-Mu, para malaikat-Mu dan seluruh makhluk-Mu, bahwa Engkaulah Tuhan, tidak ada Tuhan selain Engkau dengan keesaan-Mu, tidak ada sekutu bagi-Mu, dan sesungguhnya Muhammad adalah hamba dan utusan-Mu. (4x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ حَمْدًا يُوَافِيْ نِعَمَهُ وَيُكَافِئُ مَزِيْدَهُ ×٣</div>
+      <div class="latin">Al-ḫamdulillâhi rabbil-‘alâlamîna ḫamdan yuwâfî ni‘amahu wa yukâfi’u mazîdah(u).</div>
+      <div class="arti">Segala puji bagi Allah, Tuhan seru sekalian alam, pujian yang memadai nikmat-nikmat-Nya dan mencukupi penambahan-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اٰمَنْتُ بِاللهِ العَظِيْمِ، وَكَفَرْتُ بِالْجِبْتِ وَالطَّاغُوْتِ، وَاسْتَمْسَكْتُ بِالْعُرْوَةِ الْوُثْقَى لَا انْفِصَامَ لَهَا، وَاللهُ سَمِيْعٌ عَلِيمٌ ×٣</div>
+      <div class="latin">Âmantu billâhil-‘adhimi, wa kafartu biljibti wath-thâghûti, wastamsaktu bil‘urwatil-wutsqa lâ anfishâma lahâ wallâhu samî‘un ‘alîm(un).</div>
+      <div class="arti">Aku beriman kepada Allah Yang Mahaagung dan ingkar terhadap kejahatan dan thaghut (segala yang disekutukan dengan Allah), dan aku berpegang dengan tali yang kokoh yang tidak ada putusnya, dan Allah Maha Mendengar lagi Maha Mengetahui. (3x) (QS Al-Baqarah: 256)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَضِيْتُ بِاللهِ رَبًّـــا، وَ بِالْإِسْلَامِ دِيْنًـا، وَبِمُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُوْلاً ×٣</div>
+      <div class="latin">Radlîtu billâhi rabba(n), wa bil Islâmi dîna(n), wa bi Muḫammadin shallâhu ‘alaihi wa sallama nabiyyan wa rasûla(n). 3x</div>
+      <div class="arti">Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad ﷺ sebagai nabi dan rasul. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَسْـبِيَ اللهُ لَا إِلٰهَ إِلَّا هُـوَ عَلَيْـــهِ تَـوَكَّلْتُ وَهُـوَ رَبُّ الْعَرْشِ الْعَظِيْـمِ ×٧</div>
+      <div class="latin">Ḫasbiyallâhu lâ ilâha illa Huwa ‘alaihi tawakkaltu wa Huwa rabbul-‘arsyil-‘adhîm. 7x</div>
+      <div class="arti">Cukuplah Allah bagiku, tidak ada Tuhan selain Dia, hanya kepada-Nya aku bertawakal, dan Dialah Penguasa Arasy yang agung (QS al-Taubah: 129). (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَاٰلِهِ وَصَحْبِهِ وَسَلِّمْ ×١٠</div>
+      <div class="latin">Allâhumma shalli ‘ala sayyidinâ Muḫammadin wa âlihi wa shaḫbihi wa sallim. 10x</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat dan salam kepada junjungan kami Baginda Muhammad serta keluarga dan sahabat-sahabatnya. (10x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ مِنْ فُجَاءَةِ الْخَيْرِ، وَأَعُوْذُ بِكَ مِنْ فُجَاءَةِ الشَّرِّ</div>
+      <div class="latin">Allâhumma innî as’aluka min fujâ-’atil-khair(i), wa a‘ûdzubika min fujâ-’atisy-syarri</div>
+      <div class="arti">Ya Allah aku bermohon kepada-Mu kebaikan yang tidak disangka, dan aku berlindung kepada-Mu dari bencana yang mengejutkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِيْ، وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ أَعُوْذُ بِـكَ مِنْ شَرِّ مَـا صَنَعْـتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوْبَ إِلَّا أَنْتَ</div>
+      <div class="latin">Allâhumma anta rabbî lâ ilâha illâ anta khalaqtanî, wa anâ ‘abduka, wa anâ ‘ala ‘ahdika wa wa‘dika mâstatha‘tu a‘ûdzubika min syarri mâ shana‘tu, abû’u laka bi ni‘matika alayya, wa abû’u bi dzanbî faghfirlî, fa innahu lâ yaghfirudz-dzunûba illa anta.</div>
+      <div class="arti">Ya Allah, Engkaulah Tuhanku, tidak ada Tuhan selain-Mu, Engkau telah menciptakan aku dan aku ini adalah hamba-Mu, dan aku di atas titah dan janji-Mu sekuat kemampuanku. Aku berlindung kepada-Mu dari keburukan apa pun yang aku lakukan, aku mengakui nikmat yang Engkau karuniakan kepadaku, dan aku mengakui dosaku. Maka ampunilah aku, karena tak ada yang dapat mengampuni dosa-dosa selain Engkau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللّٰهُمَّ أَنْتَ رَبِّيْ، لَا إِلٰهَ إلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْـتُ، وَأَنْتَ رَبُّ الْعَـرْشِ الْعَظِيْـمِ</div>
+      <div class="latin">Allâhumma anta rabbi lâ ilâha illa anta, ‘alaika tawakkaltu, wa anta rabbul-‘arsyil-‘adhîm</div>
+      <div class="arti">Ya Allah, Engkaulah Tuhanku. Tidak ada Tuhan selain Engkau, hanya kepada Engkau aku berserah diri, dan Engkaulah Tuhannya arasy yang agung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا شَاءَ اللهُ كَانَ، وَمَا لَمْ يَشَأْ لَـمْ يَكُنْ، وَلَا حَـوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ</div>
+      <div class="latin">Mâ syâ’allâhu kâna, wa mâ lam yasya’ lam yakun, wa lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-‘adhîm.</div>
+      <div class="arti">Apa yang dikehendaki Allah pasti terjadi, dan apa yang tidak dikehendaki tidak akan terjadi. Tidak ada upaya untuk melakukan ketaatan tanpa pertolongan Allah dan tidak ada kekuatan menghindari kemaksiatan kecuali dengan pertolongan Allah yang Mahatinggi lagi Mahaagung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعْلَـمُ أَنَّ اللهَ عَلَى كُلِّ شَيْءٍ قَدِيْـرٌ وَأَنَّ اللهَ قَدْ أَحَـاطَ بِكُلِّ شَيْءٍ عِلْمًـا</div>
+      <div class="latin">A‘lamu annallâha ‘ala kulli syai’in qadîr(un), wa annallâha qad ahâtha bikulli syai’in ‘ilma(n).</div>
+      <div class="arti">Aku mengetahui, sesungguhnya Allah Mahakuasa atas segala sesuatu dan sesungguhnya ilmu Allah meliputi setiap sesuatu. (QS Al Talaq: 12)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَعُوْذُ بِـكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ كُلِّ دَابَّـــةٍ أَنْتَ آخِـذٌ بِنَاصِيَتِهَا، إِنَّ رَبِيِّ عَلَى صِرَاطٍ مُسْتَقِيْمٍ</div>
+      <div class="latin">Allâhumma innî a‘udzubika min syarri nafsî, wa min syarri kulli dâbbatin anta âkhidzun binâshiyatihâ, inna rabbi ‘ala shirâtin mustaqîm(in).</div>
+      <div class="arti">Ya Allah, aku berlindung kepada-Mu dari kejahatan pribadiku dan dari kejahatan segala hewan melata yang ubun-ubunnya berada dalam genggaman-Mu, sesungguhnya Tuhanku selalu berada di atas jalan yang lurus.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا حَيُّ يَا قَيُّوْمُ، بِرَحْمَتِكَ أَسْتَغِيْثُ، وَمِنْ عَذَابِكَ أَسْتَجِيْرُ</div>
+      <div class="latin">Yâ ḫayyu yâ qayyûmu, biraḫmatika astaghîtsu, wa min ‘adzâbika astajîru</div>
+      <div class="arti">Wahai Dzat yang Mahahidup, wahai Dzat yang berdiri sendiri, dengan rahmat-Mu aku mohon pertolongan dan aku mohon perlindungan dari siksaan-Mu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ، وَلَا تَكِلْنِيْ إِلَى نَفْسِيْ وَلَا إِلَى أَحَدٍ مِنْ خَلْقِكَ طَرْفَةَ عَيْنٍ</div>
+      <div class="latin">Ashliḫ lî sya’nî kullahu, wa lâ takilnî ila nafsî wa lâ ila aḫadin min khalqika tharfata ‘ain(in).</div>
+      <div class="arti">Perbaikilah keaadanku semuanya, janganlah Engkau menyerahkan aku kepada pribadiku sendiri, dan jangan juga Engkau serahkan kepada salah seorang pun dari makhluk-Mu walaupun hanya sekejap mata.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوْذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوْذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوْذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ</div>
+      <div class="latin">Allâhumma innî a’ûdzubika minal-hammi wal-ḫazani, wa a‘ûdzubika minal-‘ajzi wal kasali. Wa a‘ûdzubika minal-jubni wal-bukhli, wa a‘ûdzubika min ghalabatid-daini wa qahrir-rijâl(i).</div>
+      <div class="arti">Ya Allah, sesungguhnya aku berlindung kepada-Mu dari penderitaan dan kesedihan. Aku berlindung kepada-Mu dari lemah dan malas. Aku berlindung kepada-Mu dari pengecut dan kikir. Dan aku berlindung kepada-Mu dari lilitan utang dan kesewenang-wenangan manusia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ</div>
+      <div class="latin">Allâhumma innî as’alukal-‘âfiyata fid-dunya wa lakhirat(i).</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu kesejahteraan di dunia dan akhirat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَـافِيَةَ، وَالْمُعَافَاةَ الدَّائِمَةَ، فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ</div>
+      <div class="latin">Allâhumma innî as’alukal-‘afwa wal-‘âfiyata, wal-mu‘âfâtad-dâ’imata fi dînî wa dunyâya wa ahlî wa mâlî</div>
+      <div class="arti">Ya Allah, sesungguhnya aku memohon kepada-Mu pengampunan dan kesejahteraan serta perlindungan yang abadi dalam agamaku, duniaku, keluargaku, dan hartaku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ اسْتُرْ عَوْرَاتِيْ وَاٰمِنْ رَوْعَاتِيْ</div>
+      <div class="latin">Allâhummastur ‘aurâtî wa âmin rau‘âtî</div>
+      <div class="arti">Ya Allah, tutuplah segala aibku dan amankan ketakutan-ketakutanku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِيْ وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ</div>
+      <div class="latin">Allâhummahfadhnî min baini yadayya wa min khalfî wa ‘an yamînî wa ‘an syimâlî wa min fauqî. Wa ‘audzu bi‘adhamatika an ughtâla min tahtî.</div>
+      <div class="arti">Ya Allah, peliharalah aku dari depan dan belakangku, dari kanan, kiri dan dari atasku. Dengan keagungan-Mu aku berlindung agar jangan ditipu dari bawahku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ أَنْتَ خَلَقْتَنِيْ، وَأَنْتَ تَهْدِيْنِيْ، وَأَنْتَ تُطْعِمُنِيْ وَأَنْتَ تَسْقِيْنِيْ، وَأَنْتَ تُمِيْتُنِيْ، وَأَنْتَ تُحْيِيْنِيْ، وَأَنْتَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ</div>
+      <div class="latin">Allâhumma anta khalaqtanî wa anta wa anta tahdînî wa anta tuth‘imunî wa anta tasqînî wa anta tumîtunî wa anta tuḫyînî wa anta ‘alâ kulli syai-in qadîr(un)</div>
+      <div class="arti">Ya Allah, Engkaulah yang menciptakaku, memberikan petunjuk, makan dan minum kepadaku, dan Engkau yang mematikan serta membangkitkanku dan Engkau Mahakuasa atas segala sesuatu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَاٰلِهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ حَنِيْفًا مُسْلِمًا، وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ</div>
+      <div class="latin">Amsainâ ‘ala fithratil-islâmi, wa ‘ala kalimatil-ikhlâshi wa ‘ala dîni nabiyyinâ Muḫammadin shallâhu ‘alaihi wa âlihi wa sallama wa ‘ala millati abînâ Ibrâhîma ḫanîfan muslima(n), wa mâ kâna minal-musyrikîn(a).</div>
+      <div class="arti">Kami berada pada sore hari dengan fitrah beragama Islam, di atas kalimat ikhlas, berada pada agama nabi kami Muhammad ﷺ dan agama bapak kami Ibrahim alaihissalam yang lurus dan berserah diri (kepada Allah), dan sekali-kali bukanlah dia dari golongan orang-orang yang mempersekutukan Allah dengan yang lain.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَعَلَيْكَ نَتَوَكَّلُ، وَإِلَيْكَ الْمَصِيْرُ. أَمْسَيْنَا وأَمْسَى الْمُلْكُ لِلّٰهِ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ</div>
+      <div class="latin">Allâhumma bika amsainâ wa bika ashbaḫnâ wa bika naḫyâ wa bika namûtu wa ‘alaika natawakkalu wa ilaikal-mashîru, amsainâ wa amsal-mulku lillâhi, walḫamdulillâhi rabbil-‘alamîn(a).</div>
+      <div class="arti">Ya Allah, dengan pertolongan-Mu kami berada di waktu sore, dengan pertolongan-Mu kami berada di waktu pagi, dengan pertolongan-Mu kami hidup, dengan pertolongan-Mu kami mati, kepada-Mu kami berserah diri, dan hanya kepada-Mu tempat kebangkitan. Kami berada di waktu sore dan kerajaan milik Allah. Segala puji bagi Allah Tuhan semesta alam.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هٰذِهِ اللَّيْلَةِ فَتْحَهَا وَنَصْرَهَا وَنُوْرَهَا وَبَرَكَتَهَا وَهُدَاهَا</div>
+      <div class="latin">Allâhumma innî as’aluka khaira hâdzihil-lailati fatḫahâ wa nashrahâ wa nûrahâ wa barakatahâ wa hudâhâ.</div>
+      <div class="arti">Ya Allah, kami memohon kepada-Mu kebaikan malam ini, pembukaannya, pertolongannya, cahayanya, barakahnya dan petunjuknya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هٰذِهِ اللَّيْلَةِ، وَخَيْرَ مَا فِيْهَا، وَخَيْرَ مَا قَبْلَهَا، وَخَيْرَ مَا بَعْدَهَا، وَأَعُوْذُ بِكَ مِنْ شَرِّ هٰذِهِ اللَّيْلَةِ، وَشَرِّ مَا فِيْهَا، وَشَرِّ مَا قَبْلَهَا، وَشَرِّ مَا بَعْدَهَا</div>
+      <div class="latin">Allâhumma innî as’aluka khaira hâdzihil lailah, wa khaira mâ fîhâ, wa khaira mâ qablahâ wa khaira mâ ba‘dahâ, wa a‘udzûbika min syarri hâdzihil lailati wa syarri mâ fîhâ, wa syarri mâ qablahâ wa syarri mâ ba‘dahâ</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu kebaikan malam hari ini, kebaikan apa pun yang ada di dalamnya, serta kebaikan apa pun sebelum dan sesudahnya. Aku berlindung kepada-Mu dari keburukan malam hari ini, keburukan apa pun yang terdapat di dalamnya, keburukan apa pun sebelum dan sesudahnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ مَا أَمْسَى بِيْ مِنْ نِعْمَةٍ أَوْ بِأَحَـدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيْكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ عَلَى ذٰلِكَ</div>
+      <div class="latin">Allâhumma mâ amsa bî min ni‘matin au bi aḫadin min khalqika faminka wahdaka lâ syarîka laka, falakal-ḫamdu wa lakasyu-syukru ‘ala dzâlika.</div>
+      <div class="arti">Ya Allah, nikmat apa pun yang aku terima di sore ini atau yang diterima oleh salah seorang dari hamba-Mu, maka sumbernya hanyalah dari Engkau semata, tidak ada sekutu bagi-Mu, hanya bagi-Mu pujian dan hanya kepada-Mu syukur atas itu semua.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ وَبِحَمْدِهِ عَدَدَ خَلْقِـهِ وَرِضَى نَفْسِهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ ×٣</div>
+      <div class="latin">Subhânallâhi wa bihamdihi ‘adada khalqihi wa rida nafsihi wazinata ‘arsyihi wa midâda kalimatih(i). 3x</div>
+      <div class="arti">Mahasuci Allah, dengan memuji-Nya sebanyak bilangan makhluk-Nya, sebanyak bilangan ridla-Nya, sebanyak timbangan Arsy-Nya dan sebanyak tinta untuk menulis kalimat-kalimat-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ الْعَظِيْمِ وَبِحَمْدِهِ عَدَدَ خَلْقِـهِ وَرِضَى نَفْسِـهِ وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ ×٣</div>
+      <div class="latin">Subhânallâhil-adhîmi wa biḫamdihi ‘adada khalqihi wa rida nafsihi wazinata ‘arsyihi wa midâda kalimâtih(i). 3x</div>
+      <div class="arti">Mahasuci Allah yang Mahaagung, dengan memuji-Nya sebanyak bilangan makhluk-Nya, sebanyak bilangan ridla-Nya, sebanyak timbangan Arsy-Nya dan sebanyak tinta untuk menulis kalimat-kalimat-Nya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَـانَ اللهِ عَدَدَ مَا خَلَقَ فِي السَّمَـاءِ، سُبْحَـانَ اللهِ عَدَدَ مَا خَلَـقَ فِي الأَرْضِ، سُبْحَـانَ اللهِ عَدَدَ مَا بَيْنَ ذٰلِكَ، سُبْحَـانَ اللهِ عَدَدَ مَا هُوَ خَـالِقٌ</div>
+      <div class="latin">Subḫânallâhi ‘adada mâ khalaqa fis-samâ’i, subḫânallâhi ‘adada mâ khalaqa fil-ardli, subḫânallâhi ‘adada mâ baina dzâlika, subḫânallâhi ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Mahasuci Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Mahasuci Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Mahasuci Allah sebanyak bilangan apa saja yang ada di antara keduanya. Mahasuci Allah sebanyak apa saja yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا خَلَـقَ فِي الأَرْضِ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا بَيْنَ ذٰلِكَ، اَلْحَمْدُ لِلّٰهِ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Alḫamdulillâhi ‘adada mâ khalaqa fis-samâ’i, alḫamdulillâhi ‘adada mâ khalaqa fil-ardli, alḫamdulillâhi ‘adada mâ baina dzâlika, alḫamdulillâhi ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Segala puji bagi Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Segala puji bagi Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Segala puji bagi Allah sebanyak bilangan apa saja yang ada di antara keduanya. Segala puji bagi Allah sebanyak bilangan yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا خَلَـقَ فِي الْأَرْضِ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا بَيْنَ ذَلِكَ، لَا إِلٰهَ إِلَّا اللهُ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Lâ ilâha illallâhu ‘adada mâ khalaqa fis-samâ’i, Lâ ilâha illallâhu ‘adada mâ khalaqa fil-ardli, Lâ ilâha illallâhu ‘adada mâ baina dzâlika, Lâ ilâha illallâhu ‘adada mâ huwa khâliq(un).</div>
+      <div class="arti">Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang Ia ciptakan di langit. Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang Ia ciptakan di bumi. Tidak ada Tuhan selain Allah sebanyak bilangan apa saja yang ada di antara keduanya. Tidak ada Tuhan selain Allah sebanyak hitungan apa saja di mana Allah sebagai penciptanya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللهُ أَكْبَرُ عَدَدَ مَـا خَلَـقَ فِي السَّمَـاءِ، اللهُ أَكْبَرُ عَدَدَ مَـا خَلَـقَ فِي الْأَرْضِ، اللهُ أَكْبَرُ عَدَدَ مَـا بَيْنَ ذٰلِكَ، اللهُ أَكْبَرُ عَدَدَ مَـا هُوَ خَـالِقٌ</div>
+      <div class="latin">Allâhu akbaru ‘adada mâ khalaqa fis-samâ’i, Allâhu akbaru ‘adada mâ khalaqa fil-ardli, Allâhu akbaru ‘adada mâ baina dzâlika, Allâhu akbaru ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Allah Mahabesar sebanyak bilangan apa saja yang Ia ciptakan di langit. Allah Mahabesar sebanyak bilangan apa saja yang Ia ciptakan di bumi. Allah Mahabesar sebanyak bilangan apa saja yang ada di antara keduanya. Allah Mahabesar sebanyak bilangan apa saja yang Allah sendiri sebagai penciptanya. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا خَلَقَ فِي السَّمَاءِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا خَلَقَ فِي الْأَرْضِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَـا بَيْنَ ذَلِكَ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْـمِ عَدَدَ مَا هُوَ خَالِقٌ</div>
+      <div class="latin">Lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ khalaqa fis-samâ’i, Lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ khalaqa fil-ardli, Lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ baina dzâlika, Lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-adhîm ‘adada mâ huwa khâliq(un)</div>
+      <div class="arti">Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Ia ciptakan di langit. Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Ia ciptakan di bumi.Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang ada di antara keduanya. Tidak ada upaya melaksanakan ketaatan dan tidak ada kekuatan untuk menghindar dari kemaksiatan kecuali dengan (pertolongan) Allah yang Mahatinggi dan Mahaagung sebanyak bilangan apa saja yang Allah sendiri sebagai penciptanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ عَدَدَ كُلِّ ذَرَّةٍ أَلْفَ مَرَّةٍ ×٣</div>
+      <div class="latin">Lâ ilâha illallâhu waḫdahu lâ syarîka lah(u), lahul mulku wa lahul ḫamdu yuḫyî wa yumîtu wa huwa ‘alâ kulli syai’in qadîr(un) ‘adada kulli dzarratin alfa marratin. 3x</div>
+      <div class="arti">Tidak ada Tuhan selain Allah yang Maha Esa, tidak ada sekutu bagi-Nya, kerajaan hanya milik-Nya, dan hanya bagi-Nya segala puji, yang Maha Menghidupkan dan Maha Mematikan. Dia Mahakuasa atas segala sesuatu sebanyak bilangan biji dzarrah sebanyak seribu kali. (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ مِفْتَاحِ بَابِ رَحْمَةِ اللهِ، عَدَدَ مَا فِيْ عِلْمِ اللهِ، صَلَاةً وَسَلَامًا دَائِمَيْنِ بِدَوَامِ مُلْكِ اللهِ وَعَلَى اٰلِهِ وَصَحْبِهِ عَدَدَ كُلِّ ذَرَّةٍ أَلْفَ مَرَّةٍ ×٣</div>
+      <div class="latin">Allâhumma shalli ‘alâ sayyidinâ muḫammadin miftâḫi bâbi raḫmatillâhi ‘adada mâ fî ‘ilmillâhi shalâtan wa salâman dâ-imaini bi dawâmi mulkillâh wa ‘alâ âlihi wa shaḫbihi ‘adada kulli dzarratin alfa marrah. 3x</div>
+      <div class="arti">Ya Allah limpahkanlah rahmat kepada junjungan kami Nabi Muhammad, kunci pembuka kasih sayang Allah, sebanyak sesuatu dalam pengetahuan Allah, dengan limpahan rahmat dan keselamatan yang terus-menerus sepanjang kekalnya Kerajaan Allahdengan limpahan rahmat dan keselamatan yang terus-menerus sepanjang kekalnya Kerajaan Allah—dan (limpahkan juga) kepada beserta keluarga dan para sahabat beliau— sebanyak hitungan setiap atom seribu kali. (3x)</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wirid-menjelang-tidur">
+    <h3>5. Wirid Menjelang Tidur</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ، اَللّٰهُ الصَّمَدُ ۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ ×٣</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul huwallâhu aḫad(un), Allâhush-shamad(u), lam yalid wa lam yûlad, wa lam yakun lahu kufuwan aḫad(un). 3x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Dialah Allah Yang Maha Esa. Allah Dzat yang menjadi tumpuan segala permohonan. Ia tidak beranak dan tidak pula diperanakkan. Dan tidak ada siapa pun yang sebanding dengan-Nya. (QS Al-Ikhlas). (3x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ، مِنْ شَرِّ مَـــا خَلَقَ ۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbil-falaq(i), min syarri mâ khalaq(a), wa min syarri ghâsiqin idzâ waqab(a), wa min syarrin-naffatsâti fil-‘uqad(i), wa min syarri hâsidin idzâ ḫasad(a).</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad), “Aku berlindung kepada Tuhan yang menciptakan cahaya subuh. Dari kejahatan makhluk-makhluk yang Ia ciptakan. Dari kejahatan malam apabila telah gelap gelita. Dari (ahli-ahli sihir) yang mengembus pada simpul-simpul ikatan. Dan dari kejahatan orang yang dengki apabila ia melakukan kedengkiannya. (QS Al-Falaq)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ، مَلِكِ النَّـــاسِ ۙ، اِلٰهِ النَّاسِ ۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِ ۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbin-nâs(i), malikin-nâs(i), ilâhin-nâs(i), min syarril-waswâsil-khannâs(i), alladzî yuwaswisu fî shudûrin-nâs(i), minal jinnati wan-nâs(i).</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Aku berlindung kepada Tuhan pemelihara manusia. Yang Menguasai manusia. Tuhannya manusia. Dari kejahatan pembisik penghasut yang timbul tenggelam. Yang melemparkan bisikan dan hasutannya ke dalam hati manusia. Dari kalangan jin dan manusia”.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى جَمِيْعِ الْأَنْبِيَاءِ وَالْمُرْسَلِيْنَ ×٣</div>
+      <div class="latin">Allâhumma shalli ‘ala sayyidinâ Muḫammadin wa ‘ala jamî‘il-anbiyâ’i wal-mursalîn(a). 3x</div>
+      <div class="arti">Ya Allah, limpahkan rahmat kepada junjungan kami Baginda Muhammad, semua nabi dan rasul. 3x</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ اغْفِرْلِيْ وَلِوَالِدَيَّ وَلِجَمِيْعِ الْمُسْلِمِيْنَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِيْنَ وَالْمُؤْمِنَاتِ</div>
+      <div class="latin">Allâhummagh-firlî wa liwâlidayya wa lijamî‘il-muslimîna wal-muslimâti wal-mu’minîna wal-mu’minâti.</div>
+      <div class="arti">Ya Allah, ampunilah aku dan kedua orang tuaku, semua kaum muslim laki-laki dan perempuan, dan semua kaum mukmin laki-laki dan perempuan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سُبْحَانَ اللهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللهُ وَاللهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ الْعَلِيِّ الْعَظِيْمِ ×٧</div>
+      <div class="latin">Subḫânallâhi wal-ḫamdulillahi wa lâ ilâha illallâhu wallâhu akbaru wa lâ ḫaula wa lâ quwwata illâ billâhil-‘aliyyil-‘adhîm(i). 7x</div>
+      <div class="arti">Mahasuci Allah, segala puji bagi Allah, tidak ada tuhan selain Allah, Allah Mahabesar, tidak ada daya menjalankan ketaatan dan tidak ada kemampuan menghindar dari kemaksiatan kecuali dengan pertolongan Allah yang Mahatinggi dan agung. 7x</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللّٰهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ ×٣</div>
+      <div class="latin">Allâhumma qinî ‘adzâbaka yauma tab‘atsu ‘ibâdaka. 3x</div>
+      <div class="arti">Ya Allah, lindungilah aku dari siksa-Mu di saat Engkau bangkitkan para hamba-Mu. 3x</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِاسْمِكَ رَبِّيْ وَضَعْتُ جَنْبِيْ وَبِكَ أَرْفَعُهُ إِنْ أَمْسَكْتَ نَفْسِيْ فَارْحَمْهَا وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِيْنَ</div>
+      <div class="latin">Bismika rabbi wadla‘tu janbî wa bika arfa‘uhu in amsaktu nafsî farhamhâ wa in arsaltahâ faḫfadhhâ bimâ taḫfadhu bihi ‘ibâdakas-shâliḫîn(a).</div>
+      <div class="arti">Dengan nama-Mu, wahai Tuhanku, aku letakkan lambungku. Dengan pertolongan-Mu aku dapat mengangkatnya. Jika Engkau menahan diriku, maka kasihilah ia. Apabila Engkau melepaskannya, maka jagalah ia sebagaimana Engkau jaga para hamba-Mu yang shalih</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ بِاسْمِكَ أَحْيَا وَأَمُوْتُ</div>
+      <div class="latin">Allâhumma bismika aḫya wa amûtu</div>
+      <div class="arti">Ya Allah, dengan nama-Mu aku hidup dan mati</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعُوْذُ بِكَ اللّٰهُمَّ مِنْ شَرِّ كُلِّ ذِيْ شَرٍّ وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ اٰخِذٌ بِنَاصِيَتِهَا إِنَّ رَبِّيْ عَلَى صِرَاطٍ مُسْتَقِيْمٍ</div>
+      <div class="latin">A‘udzubika allâhumma min syarri kulli dzi syarrin wa min syarri kulli dâbbatin anta âkhidun binâshiyatihâ inna rabbi ‘ala shiratin mustaqîm(in).</div>
+      <div class="arti">Ya Allah, sesungguhnya aku berlindung kepada-Mu dari keburukan segala sesuatu yang memiliki keburukan serta dari kejahatan setiap yang melata. Engkaulah yang menggenggam ubun-ubunnya. Sesungguhnya Tuhanku berada di jalan yang lurus.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ ×٢١</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). 21x</div>
+      <div class="arti">Dengan menyebut asma Allah Yang Maha Pemurah lagi Maha Penyayang. 21x</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wirid-setelah-shalat-jumat">
+    <h3>6. Wirid Setelah Shalat Jumat</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ، اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۙ، الرَّحْمٰنِ الرَّحِيْمِ ۙ، مٰلِكِ يَوْمِ الدِّيْنِ ۗ، اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۗ، اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۙ، صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ. اٰمين ×٧</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Alḫamdulillahi rabbil-‘âlamîn(a). Ar-Raḫmânir-Raḫîm(i). Mâliki yaumiddîn(i). Iyyâka na‘budu wa iyyâka nasta‘în(u). Ihdinash-shirâthal mustaqîm(a). Shirâthal-ladzîna an‘amta ‘alaihim ghoiril-maghdlûbi ‘alaihim waladl-dlâllîn(a). âmîn 7x</div>
+      <div class="arti">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang. Segala puji bagi Allah Pemelihara seluruh alam. Yang Maha Pengasih lagi Maha Penyayang. Pemilik hari pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan. Tunjukilah kami jalan yang lurus. (yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat. (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ هُوَ اللّٰهُ اَحَدٌ ۚ، اَللّٰهُ الصَّمَدُ ۚ، لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۙ، وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَـــــدٌ ×٧</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul huwallâhu aḫad(un), Allâhush-shamad(u), lam yalid wa lam yûlad, wa lam yakun lahu kufuwan aḫad(un). 7x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Dialah Allah Yang Maha Esa. Allah Dzat yang menjadi tumpuan segala permohonan. Ia tidak beranak dan tidak pula diperanakkan. Dan tidak ada siapa pun yang sebanding dengan-Nya. (QS Al-Ikhlas). (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِ ۙ، مِنْ شَرِّ مَـــا خَلَقَ ۙ، وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَ ۙ، وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِ ۙ، وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ×٧</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbil-falaq(i), min syarri mâ khalaq(a), wa min syarri ghâsiqin idzâ waqab(a), wa min syarrin-naffatsâti fil-‘uqad(i), wa min syarri ḫâsidin idzâ hasad(a). 7x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad), “Aku berlindung kepada Tuhan yang menciptakan cahaya subuh. Dari kejahatan makhluk-makhluk yang Ia ciptakan. Dari kejahatan malam apabila telah gelap gelita. Dari (ahli-ahli sihir) yang mengembus pada simpul-simpul ikatan. Dan dari kejahatan orang yang dengki apabila ia melakukan kedengkiannya. (QS Al-Falaq) (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ قُلْ اَعُوْذُ بِرَبِّ النَّاسِ ۙ، مَلِكِ النَّـــاسِ ۙ، اِلٰهِ النَّاسِ ۙ، مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِ ۖ، الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِ ۙ، مِنَ الْجِنَّةِ وَالنَّــاسِ ×٧</div>
+      <div class="latin">Bismillâhir-raḫmânir-raḫîm(i). Qul a‘ûdzu birabbin-nâs(i), malikin-nâs(i), ilâhin-nâs(i), min syarril-waswâsil-khannâs(i), alladzî yuwaswisu fî shudûrin-nâs(i), minal jinnati wan-nâs(i). 7x</div>
+      <div class="arti">Dengan menyebut nama Allah yang Maha Pengasih lagi Maha Penyayang. Katakanlah (wahai Muhammad): “Aku berlindung kepada Tuhan pemelihara manusia. Yang Menguasai manusia. Tuhannya manusia. Dari kejahatan pembisik penghasut yang timbul tenggelam. Yang melemparkan bisikan dan hasutannya ke dalam hati manusia. Dari kalangan jin dan manusia”. (7x)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ يَا غَنِيُّ يَا حَمِيْدُ يَا مُبْدِئُ يَا مُعِيْدُ يَا رَحِيْمُ يَا وَدُوْدُ أَغْنِنِيْ بِحَلَالِكَ عَنْ حَرَامِكَ وَبِطَاعَتِكَ عَنْ مَعْصِيَتِكَ وَبِفَضْلِكَ عَمَّنْ سِوَاكَ</div>
+      <div class="latin">Allâhumma yâ Ghaniyyu yâ Ḫamîdu yâ Mubdi’u yâ Mu‘îdu ya Rahîmu ya Wadûdu aghninî biḫalâlika ‘an ḫarâmika wa bithâ‘atika ‘an ma‘shiyatika wa bifadllika ‘amman siwâka.</div>
+      <div class="arti">Ya Allah, wahai Dzat yang Mahakaya, Maha Terpuji, Maha Memulai, Maha Mengembalikan, Maha Penyayang, dan Maha Pengasih. Cukupi aku dengan rezeki halal-Mu, bukan dengan yang haram. Cukupi aku dengan melakukan ketaatan kepada-Mu, bukan dengan mendurhakai-Mu. Cukupi aku dengan karunia-Mu, bukan dengan selain-Mu.</div>
+    </div>
+  </section>
+  <p class="ket-kecil" style="text-align:center">Teks bacaan bersumber dari NU Online (nu.or.id), ditanam di situs HISANIYAH.</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+
+
+<script>
+(function () {
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+})();
+</script>
+
+</body>
+</html>
