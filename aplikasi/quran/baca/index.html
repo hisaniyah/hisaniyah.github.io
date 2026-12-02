@@ -49,6 +49,8 @@ body.sembunyi-arti .arti { display:none; }
 .pl-qari { flex:0 1 118px; min-width:0; padding:8px 6px; border-radius:10px; border:1px solid #2a6b66; background:#0e4a45; color:#fff; font-family:inherit; font-size:12px; }
 .pl-stop { flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:1px solid #2a6b66; background:transparent; color:#fff; font-size:13px; cursor:pointer; line-height:1; }
 body.player-aktif { padding-bottom:86px; }
+.pl-prog { position:absolute; left:12px; right:12px; top:5px; height:3px; background:rgba(255,255,255,.18); border-radius:99px; overflow:hidden; }
+.pl-prog-isi { height:100%; width:0; background:#FE880D; }
 /* ===== Warna tajwid (kelas dari data Quran.com) ===== */
 tajweed.ham_wasl { color:#9E9E9E; }
 tajweed.slnt { color:#B0B0B0; }
@@ -207,6 +209,8 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
 </div>
 
 <div class="player" id="player" hidden>
+  <div class="pl-prog"><div class="pl-prog-isi" id="pl-prog-isi"></div></div>
+  <button type="button" class="pl-stop" id="pl-prev" aria-label="Ayat sebelumnya">⏮</button>
   <button type="button" class="pl-main" id="pl-toggle" aria-label="Putar atau jeda">⏸</button>
   <div class="pl-info">
     <div class="pl-judul" id="pl-judul">Murottal</div>
@@ -220,13 +224,14 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
     <option value="04">Ibrahim Al-Dossari</option>
     <option value="06">Yasser Al-Dosari</option>
   </select>
+  <button type="button" class="pl-stop" id="pl-next" aria-label="Ayat berikutnya">⏭</button>
   <button type="button" class="pl-stop" id="pl-stop" aria-label="Berhenti memutar">✕</button>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a class="aktif" href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an<span class="garis" style="display:block"></span></a>
-  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
   <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
@@ -234,6 +239,7 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/quran/player.js"></script>
 <script>
 (function () {
   var BASMALAH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
@@ -297,36 +303,27 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
   siapkanSaklar('saklar-latin', 'sembunyi-latin', 'hisa_quran_latin');
   siapkanSaklar('saklar-arti', 'sembunyi-arti', 'hisa_quran_terjemah');
 
-  /* ===== Pemutar murottal (audio per ayat, streaming dari equran.id) ===== */
-  var QARI = {
-    '01': ['Abdullah-Al-Juhany', 'Abdullah Al-Juhany'],
-    '02': ['Abdul-Muhsin-Al-Qasim', 'Abdul Muhsin Al-Qasim'],
-    '03': ['Abdurrahman-as-Sudais', 'Abdurrahman as-Sudais'],
-    '04': ['Ibrahim-Al-Dossari', 'Ibrahim Al-Dossari'],
-    '05': ['Misyari-Rasyid-Al-Afasi', 'Misyari Rasyid Al-Afasi'],
-    '06': ['Yasser-Al-Dosari', 'Yasser Al-Dosari']
-  };
-  var audio = new Audio();
-  audio.preload = 'auto';
-  var au = { mode: null, ayat: 0, total: 0, namaLatin: '', jeda: false };
+  /* ===== Pemutar murottal: memakai pemutar bersama HisaPlayer (player.js) =====
+     Satu-satunya sumber audio ada di player.js; halaman ini hanya mengirim
+     perintah dan menyorot ayat mengikuti kabar 'hisa-player'. */
   var elPlayer = document.getElementById('player');
   var elJudul = document.getElementById('pl-judul');
   var elStatus = document.getElementById('pl-status');
   var elToggle = document.getElementById('pl-toggle');
   var elQari = document.getElementById('pl-qari');
+  var elProgIsi = document.getElementById('pl-prog-isi');
+  var metaSurah = { total: 0, namaLatin: '' };
+  var ayatSorot = 0;
   try {
     var q = localStorage.getItem('hisa_qari');
-    if (q && QARI[q]) elQari.value = q;
+    if (q && elQari.querySelector('option[value="' + q + '"]')) elQari.value = q;
   } catch (e) {}
 
-  function pad3(n) { return ('00' + n).slice(-3); }
-  function urlAudio(n) {
-    var f = QARI[elQari.value] || QARI['05'];
-    return 'https://cdn.equran.id/audio-partial/' + f[0] + '/' + pad3(nomor) + pad3(n) + '.mp3';
-  }
   function sorot(n) {
     var lama = isi.querySelectorAll('.ayat.diputar, .btn-ayat.memutar, .ayat-mushaf.diputar');
     for (var i = 0; i < lama.length; i++) lama[i].classList.remove('diputar', 'memutar');
+    var btnLain = isi.querySelectorAll('.btn-ayat');
+    for (var j = 0; j < btnLain.length; j++) { if (!btnLain[j].classList.contains('memutar')) btnLain[j].textContent = '▶'; }
     if (!n) return;
     var blok = isi.querySelector('.ayat[data-n="' + n + '"]');
     if (blok) {
@@ -336,55 +333,49 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
     }
     var span = isi.querySelector('.ayat-mushaf[data-n="' + n + '"]');
     if (span) span.classList.add('diputar');
-    var btnLain = isi.querySelectorAll('.btn-ayat');
-    for (var j = 0; j < btnLain.length; j++) { if (!btnLain[j].classList.contains('memutar')) btnLain[j].textContent = '▶'; }
-  }
-  function tampilPlayer(status) {
-    elPlayer.hidden = false;
-    document.body.classList.add('player-aktif');
-    elJudul.textContent = 'Surah ' + au.namaLatin + ' — ' + (QARI[elQari.value] || QARI['05'])[1];
-    if (status) elStatus.textContent = status;
-    elToggle.textContent = au.jeda ? '▶' : '⏸';
   }
   function putarAyat(n, mode) {
-    au.mode = mode; au.ayat = n; au.jeda = false;
-    audio.src = urlAudio(n);
-    var janji = audio.play();
-    if (janji && janji.catch) janji.catch(function () {});
-    sorot(n);
-    tampilPlayer(mode === 'surah' ? 'Ayat ' + n + ' dari ' + au.total : 'Ayat ' + n);
+    var o = { surah: nomor, namaSurah: metaSurah.namaLatin, total: metaSurah.total, ayat: n };
+    if (mode === 'surah') HisaPlayer.putarSurah(o);
+    else HisaPlayer.putarAyatTunggal(o);
+  }
+  function gulirKePutar(n) {
     var blok = isi.querySelector('.ayat[data-n="' + n + '"]') || isi.querySelector('.ayat-mushaf[data-n="' + n + '"]');
-    if (blok && mode === 'surah') blok.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (blok) blok.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function berhenti() {
-    audio.pause();
-    au.mode = null; au.ayat = 0; au.jeda = false;
-    sorot(0);
-    elPlayer.hidden = true;
-    document.body.classList.remove('player-aktif');
+  function sinkronPlayer(snap) {
+    if (!snap || !snap.aktif) {
+      elPlayer.hidden = true;
+      document.body.classList.remove('player-aktif');
+      if (ayatSorot) { sorot(0); ayatSorot = 0; }
+      return;
+    }
+    elPlayer.hidden = false;
+    document.body.classList.add('player-aktif');
+    elJudul.textContent = snap.label + ' — ' + snap.qariNama;
+    elStatus.textContent = snap.galat || snap.statusTeks;
+    elToggle.textContent = snap.sedangMain ? '⏸' : '▶';
+    if (typeof snap.kemajuan === 'number' && elProgIsi) elProgIsi.style.width = snap.kemajuan + '%';
+    if (elQari.value !== snap.qari) elQari.value = snap.qari;
+    var cocok = snap.jenis === 'surah' && snap.surah === nomor;
+    if (cocok) {
+      if (snap.ayat !== ayatSorot) {
+        sorot(snap.ayat);
+        if (snap.mode === 'surah') gulirKePutar(snap.ayat);
+        ayatSorot = snap.ayat;
+      }
+      var b = isi.querySelector('.btn-ayat.memutar');
+      if (b) b.textContent = snap.sedangMain ? '⏸' : '▶';
+    } else if (ayatSorot) {
+      sorot(0); ayatSorot = 0;
+    }
   }
-  audio.addEventListener('ended', function () {
-    if (au.mode === 'surah' && au.ayat < au.total) putarAyat(au.ayat + 1, 'surah');
-    else berhenti();
-  });
-  audio.addEventListener('error', function () {
-    if (!au.mode) return;
-    if (au.mode === 'surah' && au.ayat < au.total) { putarAyat(au.ayat + 1, 'surah'); return; }
-    tampilPlayer('Audio gagal dimuat — periksa koneksi internet.');
-    au.jeda = true; elToggle.textContent = '▶';
-  });
-  elToggle.addEventListener('click', function () {
-    if (!au.mode) return;
-    if (audio.paused) { audio.play(); au.jeda = false; } else { audio.pause(); au.jeda = true; }
-    elToggle.textContent = au.jeda ? '▶' : '⏸';
-    var b = isi.querySelector('.btn-ayat.memutar');
-    if (b) b.textContent = au.jeda ? '▶' : '⏸';
-  });
-  document.getElementById('pl-stop').addEventListener('click', berhenti);
-  elQari.addEventListener('change', function () {
-    try { localStorage.setItem('hisa_qari', elQari.value); } catch (e) {}
-    if (au.mode && au.ayat) putarAyat(au.ayat, au.mode);
-  });
+  document.addEventListener('hisa-player', function (ev) { sinkronPlayer(ev.detail); });
+  elToggle.addEventListener('click', function () { HisaPlayer.toggle(); });
+  document.getElementById('pl-prev').addEventListener('click', function () { HisaPlayer.sebelumnya(); });
+  document.getElementById('pl-next').addEventListener('click', function () { HisaPlayer.berikutnya(); });
+  document.getElementById('pl-stop').addEventListener('click', function () { HisaPlayer.berhenti(); });
+  elQari.addEventListener('change', function () { HisaPlayer.aturQari(elQari.value); });
 
   /* ===== Keadaan data & tampilan ===== */
   var dataD = null;      /* surah dari grup-N.json (teks polos + latin + arti) */
@@ -456,8 +447,8 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
     }
     if (!t.classList || !t.classList.contains('btn-ayat')) return;
     var n = parseInt(t.getAttribute('data-putar'), 10);
-    if (au.mode === 'ayat' && au.ayat === n && !audio.paused) { audio.pause(); au.jeda = true; tampilPlayer('Ayat ' + n); t.textContent = '▶'; elToggle.textContent = '▶'; return; }
-    if (au.mode === 'ayat' && au.ayat === n && audio.paused && audio.src) { audio.play(); au.jeda = false; t.textContent = '⏸'; tampilPlayer('Ayat ' + n); return; }
+    var stp = HisaPlayer.status();
+    if (stp.aktif && stp.jenis === 'surah' && stp.surah === nomor && stp.ayat === n && stp.mode === 'ayat') { HisaPlayer.toggle(); return; }
     putarAyat(n, 'ayat');
   }
   document.addEventListener('click', function (ev) {
@@ -465,8 +456,9 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
   });
 
   function siapkanAudio(d) {
-    au.total = d.jumlahAyat;
-    au.namaLatin = d.namaLatin;
+    metaSurah.total = d.jumlahAyat;
+    metaSurah.namaLatin = d.namaLatin;
+    sinkronPlayer(HisaPlayer.status());
     var btnSurah = document.getElementById('putar-surah');
     if (btnSurah) btnSurah.addEventListener('click', function () { putarAyat(1, 'surah'); });
     if (!klikTerikat) {
