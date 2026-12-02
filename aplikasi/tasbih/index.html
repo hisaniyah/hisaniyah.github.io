@@ -4,17 +4,107 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tasbih Digital — Aplikasi HISANIYAH</title>
-<meta name="description" content="Penghitung tasbih digital HISANIYAH: Subhanallah, Alhamdulillah, Allahu Akbar dengan target 33 atau 100.">
+<meta name="description" content="Penghitung tasbih digital HISANIYAH: daftar wirid yang bisa ditambah, diubah, dan diurutkan, dengan suara dan getar.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Tasbih: layar hitung, daftar wirid seret-urut, dan formulir tambah/edit. */
+.tsb-kepala { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.tsb-judul { flex: 1; min-width: 0; text-align: center; }
+.tsb-nama { font-size: 19px; font-weight: 800; color: var(--teal); line-height: 1.35; word-break: break-word; }
+.tsb-nama.arab { font-size: 27px; line-height: 1.7; }
+.tsb-putaran { font-size: 12px; color: var(--abu); margin-top: 3px; }
+.tsb-ikon-btn {
+  width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1.5px solid #cfe0e0;
+  background: #fff; color: var(--teal); font-size: 17px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.tsb-lingkaran {
+  width: 240px; height: 240px; border-radius: 50%; border: 7px solid #0a7d7d; margin: 20px auto 0;
+  background: radial-gradient(circle at 35% 30%, #029494, var(--teal) 60%, var(--teal-gelap));
+  color: #fff; font: inherit; cursor: pointer; box-shadow: 0 14px 30px rgba(1,103,103,.35);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+}
+.tsb-lingkaran:active { transform: scale(.985); }
+.tsb-angka { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.tsb-target { font-size: 14px; opacity: .92; font-variant-numeric: tabular-nums; }
+.tsb-ketuk { font-size: 10.5px; opacity: .85; letter-spacing: 1px; margin-top: 4px; }
+.tsb-bilah { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 22px; }
+.tsb-bilah button {
+  padding: 11px 2px; border-radius: 13px; border: 1.5px solid #cfe0e0; background: #fff;
+  font: inherit; font-size: 11.5px; font-weight: 800; color: #33454a; cursor: pointer; line-height: 1.45;
+}
+.tsb-bilah button .keadaan { display: block; font-size: 12.5px; color: var(--teal); }
+.tsb-bilah button.mati .keadaan { color: #b0392e; }
+.tsb-selesai {
+  display: none; margin-top: 14px; background: #fff7ec; border: 1px solid #ffe3c2; border-radius: 14px;
+  padding: 12px 14px; font-size: 13px; line-height: 1.55; color: #7a4a00; text-align: center;
+}
+.tsb-selesai.tampil { display: block; }
+.tsb-selesai button {
+  margin-top: 9px; padding: 9px 18px; border-radius: 11px; border: none; background: var(--oranye);
+  color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+
+/* Daftar wirid */
+.tsb-baris {
+  display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--garis);
+  border-radius: 14px; padding: 12px 12px; margin-top: 9px; cursor: pointer;
+}
+.tsb-baris.terpilih { border-color: var(--teal); box-shadow: 0 0 0 1.5px var(--teal) inset; }
+.tsb-baris.seret { opacity: .55; border-style: dashed; }
+.tsb-pegang { color: #9db8b8; font-size: 17px; cursor: grab; touch-action: none; padding: 4px 2px; flex: none; }
+.tsb-baris-isi { flex: 1; min-width: 0; }
+.tsb-baris-teks { font-size: 14px; font-weight: 700; line-height: 1.4; word-break: break-word; }
+.tsb-baris-teks.arab { font-size: 19px; line-height: 1.7; }
+.tsb-baris-target { font-size: 11.5px; color: var(--abu); margin-top: 1px; }
+.tsb-edit {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #cfe0e0; background: #fff;
+  color: var(--teal); font-size: 15px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Modal formulir */
+.tsb-latar {
+  display: none; position: fixed; inset: 0; background: rgba(10,35,35,.55); z-index: 90;
+  align-items: flex-end; justify-content: center;
+}
+.tsb-latar.tampil { display: flex; }
+.tsb-modal {
+  background: #fff; width: 100%; max-width: 430px; border-radius: 20px 20px 0 0; padding: 18px 16px 22px;
+  max-height: 88vh; overflow-y: auto;
+}
+.tsb-modal h3 { font-size: 16px; font-weight: 800; color: var(--teal); }
+.tsb-radio { display: flex; gap: 8px; margin-top: 12px; }
+.tsb-radio label {
+  flex: 1; text-align: center; padding: 10px 4px; border-radius: 12px; border: 1.5px solid #cfe0e0;
+  font-size: 13px; font-weight: 700; cursor: pointer; color: #33454a;
+}
+.tsb-radio input { display: none; }
+.tsb-radio label.aktif { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tsb-modal .kolom-input input.arab { font-size: 19px; }
+.tsb-galat { display: none; margin-top: 10px; font-size: 12px; color: #b0392e; font-weight: 700; }
+.tsb-modal-bawah { display: flex; gap: 8px; margin-top: 16px; }
+.tsb-modal-bawah .tombol { margin-top: 0; }
+.tsb-hapus {
+  display: none; width: 100%; margin-top: 10px; padding: 12px; border-radius: 13px;
+  border: 1.5px solid #e5b4ae; background: #fff; color: #b0392e; font: inherit;
+  font-size: 13.5px; font-weight: 800; cursor: pointer;
+}
+.tsb-hapus.tampil { display: block; }
+html.tema-gelap .tsb-baris, html.tema-gelap .tsb-ikon-btn, html.tema-gelap .tsb-bilah button, html.tema-gelap .tsb-edit { background: #173034 !important; border-color: #2c545a !important; color: #e6f0ef !important; }
+html.tema-gelap .tsb-modal { background: #12282b !important; color: #e6f0ef !important; }
+html.tema-gelap .tsb-hapus { background: transparent !important; }
+</style>
 </head>
 <body>
 <div class="app">
   <div class="judul-halaman">
-    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
     <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Tasbih Digital</div>
@@ -22,28 +112,66 @@
     </div>
   </div>
 
-  <div class="pil-dzikir" role="tablist" aria-label="Pilihan dzikir">
-    <button data-dzikir="Subhanallah" class="aktif">Subhanallah</button>
-    <button data-dzikir="Alhamdulillah">Alhamdulillah</button>
-    <button data-dzikir="Allahu Akbar">Allahu Akbar</button>
-  </div>
+  <!-- Layar hitung -->
+  <section id="layar-hitung">
+    <div class="tsb-kepala">
+      <button type="button" class="tsb-ikon-btn" id="btn-daftar" aria-label="Daftar wirid" title="Daftar wirid">☰</button>
+      <div class="tsb-judul">
+        <div class="tsb-nama" id="nama-wirid">Tasbih</div>
+        <div class="tsb-putaran" id="info-putaran">Putaran selesai: 0</div>
+      </div>
+      <button type="button" class="tsb-ikon-btn" id="btn-edit" aria-label="Ubah wirid ini" title="Ubah wirid ini">✎</button>
+    </div>
 
-  <div class="pil-tanggal" aria-label="Pilihan target">
-    <button data-target="33" class="aktif">Target 33</button>
-    <button data-target="100">Target 100</button>
-  </div>
-
-  <div class="tasbih-tengah">
-    <button class="tombol-tasbih" id="tombol-tasbih" aria-label="Ketuk untuk menghitung dzikir">
-      <span class="hitung" id="hitung">0</span>
-      <span class="ketuk" style="display:block" id="nama-dzikir">SUBHANALLAH · KETUK</span>
+    <button type="button" class="tsb-lingkaran" id="lingkaran" aria-label="Ketuk untuk menghitung">
+      <span class="tsb-angka" id="angka">0</span>
+      <span class="tsb-target" id="target-teks">/ 33</span>
+      <span class="tsb-ketuk">KETUK</span>
     </button>
     <div class="tasbih-progres"><i id="progres"></i></div>
-    <p class="tasbih-info" id="info">Putaran ke-1 · 0 dari 33</p>
-    <button class="tombol rangka" id="tombol-reset" style="max-width:220px;margin-left:auto;margin-right:auto">Ulangi dari Awal</button>
-  </div>
 
-  <p class="ket-kecil" style="text-align:center">Bacaan selesai satu putaran akan bergetar (bila HP mendukung) dan penghitung mulai lagi dari awal.</p>
+    <div class="tsb-selesai" id="kotak-selesai" role="status"></div>
+
+    <div class="tsb-bilah">
+      <button type="button" id="btn-suara">Suara<span class="keadaan" id="keadaan-suara">On</span></button>
+      <button type="button" id="btn-getar">Getar<span class="keadaan" id="keadaan-getar">On</span></button>
+      <button type="button" id="btn-kurangi">Kurangi<span class="keadaan">−1</span></button>
+      <button type="button" id="btn-reset">Reset<span class="keadaan">Ke 0</span></button>
+    </div>
+  </section>
+
+  <!-- Daftar wirid -->
+  <section id="layar-daftar" hidden>
+    <p class="ket-kecil" style="margin-top:14px">Tahan dan geser atas-bawah untuk mengurutkan. Ketuk wirid untuk memakainya.</p>
+    <div id="daftar-wirid"></div>
+    <button type="button" class="tombol oranye" id="btn-tambah">+ Tambah Wirid</button>
+    <button type="button" class="tombol rangka" id="btn-kembali-hitung">Kembali ke Penghitung</button>
+  </section>
+</div>
+
+<!-- Formulir tambah/edit wirid -->
+<div class="tsb-latar" id="latar-modal" role="dialog" aria-modal="true" aria-labelledby="modal-judul">
+  <div class="tsb-modal">
+    <h3 id="modal-judul">Tambah Wirid</h3>
+    <div class="tsb-radio" role="radiogroup" aria-label="Jenis teks">
+      <label id="lbl-latin"><input type="radio" name="jenis" value="latin">Teks Latin</label>
+      <label id="lbl-arab"><input type="radio" name="jenis" value="arab">Teks Arab</label>
+    </div>
+    <div class="kolom-input">
+      <label for="f-teks">Teks Wirid</label>
+      <input type="text" id="f-teks" autocomplete="off" placeholder="cth. Subhanallah">
+    </div>
+    <div class="kolom-input">
+      <label for="f-target">Jumlah Hitungan Maksimum</label>
+      <input type="number" id="f-target" min="1" max="9999" inputmode="numeric" value="33">
+    </div>
+    <p class="tsb-galat" id="f-galat"></p>
+    <div class="tsb-modal-bawah">
+      <button type="button" class="tombol rangka" id="btn-batal">Batal</button>
+      <button type="button" class="tombol" id="btn-simpan">Simpan</button>
+    </div>
+    <button type="button" class="tsb-hapus" id="btn-hapus">Hapus Wirid Ini</button>
+  </div>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -51,7 +179,7 @@
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
   <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
-  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
 
 <script src="/assets/js/config.js"></script>
@@ -59,36 +187,276 @@
 <script src="/assets/js/native.js"></script>
 <script>
 (function () {
-  let dzikir = 'Subhanallah', target = 33, hitung = 0, putaran = 1;
-  const el = id => document.getElementById(id);
-  function getar(pola) { try { if (navigator.vibrate) navigator.vibrate(pola); } catch (e) {} }
-  function gambar() {
-    el('hitung').textContent = hitung;
-    el('nama-dzikir').textContent = dzikir.toUpperCase() + ' · KETUK';
-    el('progres').style.width = (hitung / target * 100) + '%';
-    el('info').textContent = 'Putaran ke-' + putaran + ' · ' + hitung + ' dari ' + target;
+  'use strict';
+  var K_WIRID = 'hisa_tasbih_wirid';
+  var K_HITUNG = 'hisa_tasbih_hitung';
+  var K_PILIH = 'hisa_tasbih_pilih';
+  var K_SUARA = 'hisa_tasbih_suara';
+  var K_GETAR = 'hisa_tasbih_getar';
+
+  var BAWAAN = [
+    { id: 'w-tasbih', teks: 'Tasbih', jenis: 'latin', target: 33 },
+    { id: 'w-subhanallah', teks: 'Subhanallah', jenis: 'latin', target: 33 },
+    { id: 'w-alhamdulillah', teks: 'Alhamdulillah', jenis: 'latin', target: 33 },
+    { id: 'w-allahuakbar', teks: 'Allahu Akbar', jenis: 'latin', target: 33 },
+    { id: 'w-tahlil', teks: 'La ilaha illallah', jenis: 'latin', target: 100 },
+    { id: 'w-shalawat', teks: "Allahumma shalli 'ala Muhammad", jenis: 'latin', target: 100 }
+  ];
+
+  function bacaJSON(kunci, cadangan) {
+    try { var v = JSON.parse(localStorage.getItem(kunci) || 'null'); return v == null ? cadangan : v; }
+    catch (e) { return cadangan; }
   }
-  el('tombol-tasbih').addEventListener('click', () => {
-    hitung++;
-    if (hitung >= target) {
+  function simpan(kunci, nilai) { try { localStorage.setItem(kunci, JSON.stringify(nilai)); } catch (e) {} }
+  function bacaBool(kunci) { try { return localStorage.getItem(kunci) !== '0'; } catch (e) { return true; } }
+
+  var wirid = bacaJSON(K_WIRID, null);
+  if (!Array.isArray(wirid) || !wirid.length) { wirid = BAWAAN.slice(); simpan(K_WIRID, wirid); }
+  var hitungan = bacaJSON(K_HITUNG, {});
+  if (!hitungan || typeof hitungan !== 'object') hitungan = {};
+  var putaran = {}; /* putaran selesai per wirid, hanya selama halaman hidup */
+  var pilihId = null;
+  try { pilihId = localStorage.getItem(K_PILIH); } catch (e) {}
+  if (!wirid.some(function (w) { return w.id === pilihId; })) pilihId = wirid[0].id;
+  var suaraAktif = bacaBool(K_SUARA);
+  var getarAktif = bacaBool(K_GETAR);
+
+  var el = function (id) { return document.getElementById(id); };
+  var esc = (typeof HisaData !== 'undefined' && HisaData.esc) ? HisaData.esc : function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  function terpilih() { return wirid.find(function (w) { return w.id === pilihId; }) || wirid[0]; }
+  function hitungIni() { return Math.max(0, parseInt(hitungan[pilihId], 10) || 0); }
+  function setHitung(n) { hitungan[pilihId] = n; simpan(K_HITUNG, hitungan); }
+
+  /* ---------- Suara (WebAudio, tanpa berkas luar) ---------- */
+  var audioCtx = null;
+  function bunyi(freq, dur, vol, tunda) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      var t0 = audioCtx.currentTime + (tunda || 0);
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t0); osc.stop(t0 + dur + 0.05);
+    } catch (e) {}
+  }
+  function bunyiKlik() { if (suaraAktif) bunyi(880, 0.07, 0.08, 0); }
+  function bunyiSelesai() { if (suaraAktif) { bunyi(660, 0.16, 0.12, 0); bunyi(990, 0.24, 0.12, 0.14); } }
+  function getar(pola) { if (!getarAktif) return; try { if (navigator.vibrate) navigator.vibrate(pola); } catch (e) {} }
+
+  /* ---------- Layar hitung ---------- */
+  function gambar() {
+    var w = terpilih(); if (!w) return;
+    var h = hitungIni();
+    var nama = el('nama-wirid');
+    nama.textContent = w.teks;
+    nama.classList.toggle('arab', w.jenis === 'arab');
+    nama.setAttribute('dir', w.jenis === 'arab' ? 'rtl' : 'ltr');
+    el('angka').textContent = h;
+    el('target-teks').textContent = '/ ' + w.target;
+    el('progres').style.width = Math.min(100, h / w.target * 100) + '%';
+    el('info-putaran').textContent = 'Putaran selesai: ' + (putaran[w.id] || 0) + ' · Target ' + w.target + '×';
+    el('keadaan-suara').textContent = suaraAktif ? 'On' : 'Off';
+    el('keadaan-getar').textContent = getarAktif ? 'On' : 'Off';
+    el('btn-suara').classList.toggle('mati', !suaraAktif);
+    el('btn-getar').classList.toggle('mati', !getarAktif);
+  }
+  function sembunyiSelesai() { el('kotak-selesai').classList.remove('tampil'); }
+
+  el('lingkaran').addEventListener('click', function () {
+    var w = terpilih(); if (!w) return;
+    sembunyiSelesai();
+    var h = hitungIni() + 1;
+    bunyiKlik();
+    getar(30);
+    if (h >= w.target) {
+      putaran[w.id] = (putaran[w.id] || 0) + 1;
+      setHitung(0);
       getar([90, 50, 90]);
-      hitung = 0; putaran++;
+      bunyiSelesai();
+      var kotak = el('kotak-selesai');
+      kotak.innerHTML = 'Alhamdulillah, target <b>' + esc(w.target) + '×</b> tercapai. Putaran selesai: <b>' +
+        putaran[w.id] + '</b>. Lanjut putaran berikutnya?' +
+        '<br><button type="button" id="btn-lanjut">Lanjut Putaran Berikutnya</button>';
+      kotak.classList.add('tampil');
+      document.getElementById('btn-lanjut').addEventListener('click', function () { sembunyiSelesai(); gambar(); });
     } else {
-      getar(12);
+      setHitung(h);
     }
     gambar();
   });
-  document.querySelectorAll('[data-dzikir]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-dzikir]').forEach(x => x.classList.remove('aktif'));
-    b.classList.add('aktif');
-    dzikir = b.dataset.dzikir; hitung = 0; putaran = 1; gambar();
-  }));
-  document.querySelectorAll('[data-target]').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('[data-target]').forEach(x => x.classList.remove('aktif'));
-    b.classList.add('aktif');
-    target = Number(b.dataset.target); hitung = 0; putaran = 1; gambar();
-  }));
-  el('tombol-reset').addEventListener('click', () => { hitung = 0; putaran = 1; gambar(); });
+  el('btn-kurangi').addEventListener('click', function () {
+    sembunyiSelesai();
+    setHitung(Math.max(0, hitungIni() - 1));
+    gambar();
+  });
+  el('btn-reset').addEventListener('click', function () {
+    sembunyiSelesai();
+    setHitung(0);
+    gambar();
+  });
+  el('btn-suara').addEventListener('click', function () {
+    suaraAktif = !suaraAktif;
+    try { localStorage.setItem(K_SUARA, suaraAktif ? '1' : '0'); } catch (e) {}
+    if (suaraAktif) bunyiKlik();
+    gambar();
+  });
+  el('btn-getar').addEventListener('click', function () {
+    getarAktif = !getarAktif;
+    try { localStorage.setItem(K_GETAR, getarAktif ? '1' : '0'); } catch (e) {}
+    if (getarAktif) { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} }
+    gambar();
+  });
+
+  /* ---------- Daftar wirid + seret-urut (pointer events) ---------- */
+  function gambarDaftar() {
+    var wadah = el('daftar-wirid');
+    wadah.innerHTML = wirid.map(function (w) {
+      return '<div class="tsb-baris' + (w.id === pilihId ? ' terpilih' : '') + '" data-id="' + esc(w.id) + '">' +
+        '<span class="tsb-pegang" data-pegang aria-hidden="true">⠿</span>' +
+        '<span class="tsb-baris-isi"><span class="tsb-baris-teks' + (w.jenis === 'arab' ? ' arab' : '') + '"' +
+          (w.jenis === 'arab' ? ' dir="rtl"' : '') + '>' + esc(w.teks) + '</span>' +
+          '<span class="tsb-baris-target" style="display:block">Target ' + esc(w.target) + '×</span></span>' +
+        '<button type="button" class="tsb-edit" data-edit="' + esc(w.id) + '" aria-label="Ubah wirid">✎</button>' +
+      '</div>';
+    }).join('');
+    wadah.querySelectorAll('[data-edit]').forEach(function (b) {
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); bukaModal(b.getAttribute('data-edit')); });
+    });
+    wadah.querySelectorAll('.tsb-baris').forEach(function (baris) {
+      baris.addEventListener('click', function () {
+        if (baris.dataset.baruSeret) { delete baris.dataset.baruSeret; return; }
+        pilihId = baris.getAttribute('data-id');
+        try { localStorage.setItem(K_PILIH, pilihId); } catch (e) {}
+        sembunyiSelesai();
+        tampilHitung();
+      });
+      var pegang = baris.querySelector('[data-pegang]');
+      pegang.addEventListener('pointerdown', function (ev) { mulaiSeret(ev, baris, pegang); });
+    });
+  }
+  function mulaiSeret(ev, baris, pegang) {
+    ev.preventDefault();
+    var awalY = ev.clientY;
+    var bergerak = false;
+    baris.classList.add('seret');
+    try { pegang.setPointerCapture(ev.pointerId); } catch (e) {}
+    function gerak(e2) {
+      var dy = e2.clientY - awalY;
+      if (Math.abs(dy) > 6) bergerak = true;
+      var tinggi = baris.offsetHeight + 9;
+      var daftar = Array.prototype.slice.call(el('daftar-wirid').children);
+      var idx = daftar.indexOf(baris);
+      if (dy > tinggi && idx < daftar.length - 1) {
+        el('daftar-wirid').insertBefore(daftar[idx + 1], baris);
+        awalY += tinggi;
+      } else if (dy < -tinggi && idx > 0) {
+        el('daftar-wirid').insertBefore(baris, daftar[idx - 1]);
+        awalY -= tinggi;
+      }
+    }
+    function lepas() {
+      pegang.removeEventListener('pointermove', gerak);
+      pegang.removeEventListener('pointerup', lepas);
+      pegang.removeEventListener('pointercancel', lepas);
+      baris.classList.remove('seret');
+      if (bergerak) {
+        baris.dataset.baruSeret = '1';
+        var urutan = Array.prototype.map.call(el('daftar-wirid').children, function (n) { return n.getAttribute('data-id'); });
+        wirid.sort(function (a, b) { return urutan.indexOf(a.id) - urutan.indexOf(b.id); });
+        simpan(K_WIRID, wirid);
+        setTimeout(function () { delete baris.dataset.baruSeret; }, 60);
+      }
+    }
+    pegang.addEventListener('pointermove', gerak);
+    pegang.addEventListener('pointerup', lepas);
+    pegang.addEventListener('pointercancel', lepas);
+  }
+  function tampilHitung() { el('layar-daftar').hidden = true; el('layar-hitung').hidden = false; gambar(); }
+  function tampilDaftar() { gambarDaftar(); el('layar-hitung').hidden = true; el('layar-daftar').hidden = false; }
+  el('btn-daftar').addEventListener('click', tampilDaftar);
+  el('btn-kembali-hitung').addEventListener('click', tampilHitung);
+
+  /* ---------- Formulir tambah/edit ---------- */
+  var editId = null;
+  function setJenis(j) {
+    document.querySelectorAll('input[name="jenis"]').forEach(function (r) { r.checked = (r.value === j); });
+    el('lbl-latin').classList.toggle('aktif', j === 'latin');
+    el('lbl-arab').classList.toggle('aktif', j === 'arab');
+    var f = el('f-teks');
+    f.classList.toggle('arab', j === 'arab');
+    f.setAttribute('dir', j === 'arab' ? 'rtl' : 'ltr');
+  }
+  document.querySelectorAll('input[name="jenis"]').forEach(function (r) {
+    r.addEventListener('change', function () { setJenis(r.value); });
+  });
+  function jenisPilih() {
+    var r = document.querySelector('input[name="jenis"]:checked');
+    return r ? r.value : 'latin';
+  }
+  function bukaModal(id) {
+    editId = id || null;
+    var w = id ? wirid.find(function (x) { return x.id === id; }) : null;
+    el('modal-judul').textContent = w ? 'Ubah Wirid' : 'Tambah Wirid';
+    el('f-teks').value = w ? w.teks : '';
+    el('f-target').value = w ? w.target : 33;
+    el('f-galat').style.display = 'none';
+    el('btn-hapus').classList.toggle('tampil', !!w);
+    setJenis(w ? w.jenis : 'latin');
+    el('latar-modal').classList.add('tampil');
+  }
+  function tutupModal() { el('latar-modal').classList.remove('tampil'); }
+  el('btn-edit').addEventListener('click', function () { bukaModal(pilihId); });
+  el('btn-tambah').addEventListener('click', function () { bukaModal(null); });
+  el('btn-batal').addEventListener('click', tutupModal);
+  el('latar-modal').addEventListener('click', function (ev) { if (ev.target === el('latar-modal')) tutupModal(); });
+  el('btn-simpan').addEventListener('click', function () {
+    var teks = el('f-teks').value.trim();
+    var target = parseInt(el('f-target').value, 10);
+    var galat = el('f-galat');
+    var pesan = '';
+    if (!teks) pesan = 'Teks wirid tidak boleh kosong.';
+    else if (!(target >= 1 && target <= 9999)) pesan = 'Jumlah hitungan harus antara 1 sampai 9999.';
+    if (pesan) { galat.textContent = pesan; galat.style.display = 'block'; return; }
+    if (editId) {
+      var w = wirid.find(function (x) { return x.id === editId; });
+      if (w) { w.teks = teks; w.jenis = jenisPilih(); w.target = target; }
+    } else {
+      var baru = { id: 'w' + Date.now().toString(36) + Math.floor(Math.random() * 999), teks: teks, jenis: jenisPilih(), target: target };
+      wirid.push(baru);
+      pilihId = baru.id;
+      try { localStorage.setItem(K_PILIH, pilihId); } catch (e) {}
+    }
+    simpan(K_WIRID, wirid);
+    tutupModal();
+    if (!el('layar-daftar').hidden) gambarDaftar();
+    gambar();
+  });
+  el('btn-hapus').addEventListener('click', function () {
+    if (!editId) return;
+    var w = wirid.find(function (x) { return x.id === editId; });
+    if (!window.confirm('Hapus wirid "' + (w ? w.teks : '') + '"?')) return;
+    wirid = wirid.filter(function (x) { return x.id !== editId; });
+    delete hitungan[editId]; simpan(K_HITUNG, hitungan);
+    if (!wirid.length) { wirid = BAWAAN.slice(); }
+    if (pilihId === editId) {
+      pilihId = wirid[0].id;
+      try { localStorage.setItem(K_PILIH, pilihId); } catch (e) {}
+    }
+    simpan(K_WIRID, wirid);
+    tutupModal();
+    if (!el('layar-daftar').hidden) gambarDaftar();
+    gambar();
+  });
+
   gambar();
 })();
 </script>
