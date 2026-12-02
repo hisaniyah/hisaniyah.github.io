@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan — Aplikasi HISANIYAH</title>
+<meta name="description" content="Pengaturan aplikasi HISANIYAH: tampilan, preferensi membaca, waktu shalat, kalender Hijriah, dan tentang aplikasi.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.bar-atas-teal { background: linear-gradient(135deg, #017a7a, var(--teal) 55%, var(--teal-gelap)); color: #fff; margin: -14px -14px 0; padding: 16px 16px 15px; display: flex; align-items: center; gap: 12px; border-radius: 0 0 20px 20px; box-shadow: 0 8px 20px rgba(1,103,103,.28); }
+.bar-atas-teal .kembali { color: #fff; font-size: 19px; font-weight: 900; line-height: 1; }
+.bar-atas-teal .t { font-size: 16.5px; font-weight: 800; }
+.bar-atas-teal .s { font-size: 10.5px; opacity: .85; margin-top: 2px; }
+.profil-kartu { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 14px; margin-top: 14px; display: flex; align-items: center; gap: 12px; }
+.profil-ava { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; overflow: hidden; }
+.profil-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.profil-isi { flex: 1; min-width: 0; }
+.profil-nama { font-size: 14.5px; font-weight: 800; color: #14332f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profil-email { font-size: 12px; color: var(--abu); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn-kecil { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--teal); color: var(--teal); font-size: 12px; font-weight: 800; background: #fff; cursor: pointer; font-family: inherit; }
+.btn-kecil.isi { background: var(--teal); color: #fff; }
+.grup-judul { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #016767; margin: 18px 0 8px; }
+.kartu-atur { background: #fff; border: 1px solid #e2ebeb; border-radius: 14px; padding: 2px 14px; margin-bottom: 6px; }
+.baris-atur { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eef3f3; }
+.baris-atur:last-child { border-bottom: none; }
+.baris-atur .teks { flex: 1 1 auto; min-width: 0; }
+.baris-atur .nama { font-size: 14px; font-weight: 700; color: #14332f; }
+.baris-atur .ket { font-size: 12px; color: #7a8a8a; margin-top: 2px; line-height: 1.55; }
+a.baris-atur { text-decoration: none; }
+.panah-buka { color: #016767; font-size: 17px; font-weight: 800; flex: none; transition: transform .18s; }
+.baris-buka.terbuka .panah-buka { transform: rotate(90deg); }
+.nilai-kanan { font-size: 12.5px; color: var(--abu); text-align: right; flex: none; max-width: 46%; }
+.panel-buka { display: none; padding: 2px 0 10px; }
+.panel-buka.tampil { display: block; }
+.saklar { position: relative; width: 48px; height: 27px; flex: 0 0 auto; display: inline-block; }
+.saklar input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+.saklar .rel { position: absolute; inset: 0; background: #cfd8d8; border-radius: 999px; transition: .2s; }
+.saklar .rel::after { content: ''; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.saklar input:checked + .rel { background: #016767; }
+.saklar input:checked + .rel::after { transform: translateX(21px); }
+.radio-baris { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #eef3f3; cursor: pointer; font-size: 14px; font-weight: 600; color: #14332f; }
+.radio-baris:last-child { border-bottom: none; }
+.radio-baris input { accent-color: #016767; width: 17px; height: 17px; }
+.radio-baris small { display: block; font-weight: 500; font-size: 12px; color: #7a8a8a; margin-top: 2px; }
+.catatan { font-size: 11.5px; color: var(--abu); line-height: 1.6; padding: 8px 0 4px; }
+.btn-keluar { display: block; width: 100%; margin-top: 18px; padding: 13px; border-radius: 13px; border: 1.5px solid #d64545; background: #fff; color: #d64545; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.umpan-balik { font-size: 12px; color: var(--teal); font-weight: 700; margin-top: 6px; min-height: 15px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar-atas-teal">
+    <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
+    <div>
+      <div class="t">Pengaturan</div>
+      <div class="s">Atur aplikasi HISANIYAH sesuai kebutuhan Anda</div>
+    </div>
+  </div>
+
+  <!-- Kepala profil -->
+  <div class="profil-kartu" id="profil-masuk" style="display:none">
+    <div class="profil-ava" id="profil-ava">?</div>
+    <div class="profil-isi">
+      <div class="profil-nama" id="profil-nama">Sahabat Alumni</div>
+      <div class="profil-email" id="profil-email"></div>
+      <a class="btn-kecil" href="/pendataan/akun/">Edit Profil</a>
+    </div>
+  </div>
+  <div class="profil-kartu" id="profil-tamu">
+    <div class="profil-ava"><img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH"></div>
+    <div class="profil-isi">
+      <div class="profil-nama">Assalamu'alaikum, Sahabat Alumni</div>
+      <div class="profil-email">Masuk untuk melihat KTA digital &amp; data alumni Anda.</div>
+      <a class="btn-kecil isi" href="/pendataan/">Masuk dengan Google</a>
+    </div>
+  </div>
+
+  <!-- UMUM -->
+  <div class="grup-judul">Umum</div>
+  <div class="kartu-atur">
+    <div class="baris-atur baris-buka" data-panel="panel-tampilan" role="button" tabindex="0">
+      <div class="teks">
+        <div class="nama">Tampilan</div>
+        <div class="ket">Mode terang, gelap, atau mengikuti tema perangkat</div>
+      </div>
+      <span class="nilai-kanan" id="tema-teks">Terang</span>
+      <span class="panah-buka">›</span>
+    </div>
+    <div class="panel-buka" id="panel-tampilan">
+      <label class="radio-baris"><input type="radio" name="tema" value="terang"><span>Mode Terang<small>Tampilan cerah seperti biasa</small></span></label>
+      <label class="radio-baris"><input type="radio" name="tema" value="gelap"><span>Mode Gelap<small>Nyaman di mata saat malam hari</small></span></label>
+      <label class="radio-baris"><input type="radio" name="tema" value="perangkat"><span>Sesuai Tema Perangkat<small>Mengikuti pengaturan gelap/terang di HP Anda</small></span></label>
+    </div>
+    <a class="baris-atur" href="/aplikasi/quran/pengaturan/">
+      <div class="teks">
+        <div class="nama">Preferensi Membaca</div>
+        <div class="ket">Ukuran teks Arab &amp; Latin, transliterasi, dan terjemah Al-Quran</div>
+      </div>
+      <span class="panah-buka">›</span>
+    </a>
+    <a class="baris-atur" href="/aplikasi/quran/?tab=riwayat">
+      <div class="teks">
+        <div class="nama">Daftar Bookmark</div>
+        <div class="ket">Ayat-ayat yang Anda tandai di Al-Quran</div>
+      </div>
+      <span class="panah-buka">›</span>
+    </a>
+  </div>
+
+  <!-- IBADAH -->
+  <div class="grup-judul">Ibadah</div>
+  <div class="kartu-atur">
+    <a class="baris-atur" href="/aplikasi/quran/pengaturan/">
+      <div class="teks">
+        <div class="nama">Al-Quran</div>
+        <div class="ket">Warna tajwid, qori' murottal, dan mode baca</div>
+      </div>
+      <span class="panah-buka">›</span>
+    </a>
+    <a class="baris-atur" href="/aplikasi/jadwal-sholat/">
+      <div class="teks">
+        <div class="nama">Lokasi dan Pengaturan Waktu Shalat</div>
+        <div class="ket">Jadwal sholat mengikuti lokasi yang dipilih</div>
+      </div>
+      <span class="nilai-kanan" id="lokasi-teks">—</span>
+      <span class="panah-buka">›</span>
+    </a>
+    <div class="baris-atur baris-buka" data-panel="panel-notif" role="button" tabindex="0">
+      <div class="teks">
+        <div class="nama">Notifikasi Waktu Shalat</div>
+        <div class="ket">Pengingat untuk tiap waktu shalat</div>
+      </div>
+      <span class="panah-buka">›</span>
+    </div>
+    <div class="panel-buka" id="panel-notif">
+      <div id="daftar-notif"></div>
+      <p class="catatan">Catatan: bunyi adzan dan pengingat berjalan penuh di aplikasi Android HISANIYAH. Di versi web ini, pilihan Anda tersimpan dan akan dipakai aplikasi.</p>
+    </div>
+    <div class="baris-atur baris-buka" data-panel="panel-hijriah" role="button" tabindex="0">
+      <div class="teks">
+        <div class="nama">Pengaturan Kalender Hijriah</div>
+        <div class="ket">Metode dan penyesuaian tanggal Hijriah</div>
+      </div>
+      <span class="panah-buka">›</span>
+    </div>
+    <div class="panel-buka" id="panel-hijriah">
+      <div class="baris-atur">
+        <div class="teks">
+          <div class="nama">Metode Kalender</div>
+          <div class="ket">Lembaga Falakiyah NU (otomatis)</div>
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:#33655f;padding:10px 0 2px">Penyesuaian Tanggal Hijriah</div>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="0"><span>Otomatis<small>Sesuai hasil perhitungan, tanpa geser</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="1"><span>+1 hari<small>Tanggal Hijriah dimajukan satu hari</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="2"><span>+2 hari<small>Tanggal Hijriah dimajukan dua hari</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="-1"><span>−1 hari<small>Tanggal Hijriah dimundurkan satu hari</small></span></label>
+      <p class="catatan">Penyesuaian berlaku untuk tanggal Hijriah di Beranda, Jadwal Sholat, dan Kalender Hijriah.</p>
+    </div>
+  </div>
+
+  <!-- TENTANG APLIKASI -->
+  <div class="grup-judul">Tentang Aplikasi</div>
+  <div class="kartu-atur">
+    <div class="baris-atur">
+      <div class="teks"><div class="nama">Versi Aplikasi</div></div>
+      <span class="nilai-kanan">1.0</span>
+    </div>
+    <a class="baris-atur" href="https://play.google.com/store/apps/details?id=id.or.hisaniyah" target="_blank" rel="noopener">
+      <div class="teks"><div class="nama">Beri Rating</div><div class="ket">Nilai aplikasi HISANIYAH di Play Store</div></div>
+      <span class="panah-buka">›</span>
+    </a>
+    <div class="baris-atur baris-buka" id="btn-bagikan" role="button" tabindex="0">
+      <div class="teks"><div class="nama">Bagikan Aplikasi</div><div class="ket">Ajak sahabat alumni memakai aplikasi HISANIYAH</div></div>
+      <span class="panah-buka">›</span>
+    </div>
+    <div class="umpan-balik" id="bagikan-umpan"></div>
+    <a class="baris-atur" href="/profil/">
+      <div class="teks"><div class="nama">Pertanyaan Umum (FAQ)</div><div class="ket">Profil dan tanya jawab seputar HISANIYAH</div></div>
+      <span class="panah-buka">›</span>
+    </a>
+    <a class="baris-atur" href="mailto:info@hisaniyah.or.id">
+      <div class="teks"><div class="nama">Beri Masukan</div><div class="ket">Kirim saran dan laporan ke info@hisaniyah.or.id</div></div>
+      <span class="panah-buka">›</span>
+    </a>
+    <div class="baris-atur baris-buka" data-panel="panel-medsos" role="button" tabindex="0">
+      <div class="teks"><div class="nama">Ikuti Media Sosial Kami</div><div class="ket">HISANIYAH TV di berbagai platform</div></div>
+      <span class="panah-buka">›</span>
+    </div>
+    <div class="panel-buka" id="panel-medsos">
+      <a class="baris-atur" href="https://www.tiktok.com/@hisaniyah.tv" target="_blank" rel="noopener"><div class="teks"><div class="nama">TikTok</div><div class="ket">@hisaniyah.tv</div></div><span class="panah-buka">›</span></a>
+      <a class="baris-atur" href="https://www.facebook.com/hisaniyah.tv" target="_blank" rel="noopener"><div class="teks"><div class="nama">Facebook</div><div class="ket">@hisaniyah.tv</div></div><span class="panah-buka">›</span></a>
+      <a class="baris-atur" href="https://www.instagram.com/hisaniyah.tv" target="_blank" rel="noopener"><div class="teks"><div class="nama">Instagram</div><div class="ket">@hisaniyah.tv</div></div><span class="panah-buka">›</span></a>
+      <a class="baris-atur" href="https://www.youtube.com/@hisaniyahtv" target="_blank" rel="noopener"><div class="teks"><div class="nama">YouTube</div><div class="ket">@hisaniyahtv</div></div><span class="panah-buka">›</span></a>
+    </div>
+  </div>
+
+  <button class="btn-keluar" id="btn-keluar" type="button" style="display:none">Logout</button>
+
+  <p class="ket-kecil" style="text-align:center">Aplikasi resmi HISANIYAH — Himpunan Santri-Alumni K.H. Yahya Syabrawi · hisaniyah.or.id</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a class="aktif" href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan<span class="garis" style="display:block"></span></a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js"></script>
+<script>
+(function(){
+  'use strict';
+  const el = id => document.getElementById(id);
+  const bersih = s => String(s == null ? '' : s).replace(/[<>&"]/g, '');
+
+  /* ---------- Panel buka-tutup ---------- */
+  document.querySelectorAll('.baris-buka[data-panel]').forEach(row => {
+    const buka = () => {
+      const p = el(row.getAttribute('data-panel'));
+      if (p) p.classList.toggle('tampil');
+      row.classList.toggle('terbuka');
+    };
+    row.addEventListener('click', buka);
+    row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); buka(); } });
+  });
+
+  /* ---------- Profil & sesi ---------- */
+  let ses = null;
+  try { ses = (typeof HisaData !== 'undefined') ? HisaData.getSession() : null; } catch(e){}
+  if (ses && ses.user) {
+    el('profil-tamu').style.display = 'none';
+    el('profil-masuk').style.display = 'flex';
+    el('btn-keluar').style.display = 'block';
+    const u = ses.user;
+    const nama = u.Nama || u.nama || 'Sahabat Alumni';
+    el('profil-nama').textContent = nama;
+    el('profil-ava').textContent = (nama.trim().charAt(0) || '?').toUpperCase();
+    const email = u.Email || u.email || '';
+    if (email) el('profil-email').textContent = email;
+    (async () => {
+      try {
+        const me = await HisaData.apiCall('auth.me', {});
+        const mu = me && me.user;
+        if (mu) {
+          const n2 = mu.Nama || mu.nama;
+          if (n2) { el('profil-nama').textContent = n2; el('profil-ava').textContent = (String(n2).trim().charAt(0) || '?').toUpperCase(); }
+          const e2 = mu.Email || mu.email;
+          if (e2) el('profil-email').textContent = e2;
+        }
+      } catch(e){}
+    })();
+  }
+  el('btn-keluar').addEventListener('click', async () => {
+    try { await HisaData.apiCall('auth.logout', {}); } catch(e){}
+    try { HisaData.clearSession(); } catch(e){}
+    location.href = '/aplikasi/';
+  });
+
+  /* ---------- Lokasi sholat saat ini ---------- */
+  try {
+    if (typeof ShJadwal !== 'undefined') el('lokasi-teks').textContent = ShJadwal.labelKota(ShJadwal.getKota());
+  } catch(e){}
+
+  /* ---------- Tampilan / tema ---------- */
+  const LABEL_TEMA = { terang: 'Terang', gelap: 'Gelap', perangkat: 'Sesuai Perangkat' };
+  function temaSekarang(){ try { return localStorage.getItem('hisa_tema') || 'terang'; } catch(e){ return 'terang'; } }
+  function gelapAktif(t){
+    if (t === 'gelap') return true;
+    if (t === 'perangkat') { try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch(e){ return false; } }
+    return false;
+  }
+  function terapkanTema(){
+    const t = temaSekarang();
+    document.documentElement.classList.toggle('tema-gelap', gelapAktif(t));
+    el('tema-teks').textContent = LABEL_TEMA[t] || 'Terang';
+    document.querySelectorAll('input[name="tema"]').forEach(r => { r.checked = (r.value === t); });
+  }
+  document.querySelectorAll('input[name="tema"]').forEach(r => r.addEventListener('change', () => {
+    try { localStorage.setItem('hisa_tema', r.value); } catch(e){}
+    terapkanTema();
+  }));
+  terapkanTema();
+
+  /* ---------- Notifikasi waktu shalat ---------- */
+  const WAKTU_NOTIF = [['imsak','Imsak'],['subuh','Subuh'],['terbit','Terbit'],['dhuha','Dhuha'],['dzuhur','Dzuhur'],['ashar','Ashar'],['maghrib','Maghrib'],['isya','Isya']];
+  function bacaNotif(){
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch(e){}
+    const hasil = {};
+    WAKTU_NOTIF.forEach(([k]) => { hasil[k] = (o[k] === undefined) ? true : !!o[k]; });
+    return hasil;
+  }
+  const notif = bacaNotif();
+  const wadah = el('daftar-notif');
+  WAKTU_NOTIF.forEach(([kunci, nama]) => {
+    const baris = document.createElement('div');
+    baris.className = 'baris-atur';
+    baris.innerHTML = '<div class="teks"><div class="nama">' + nama + '</div></div>' +
+      '<label class="saklar"><input type="checkbox" data-notif="' + kunci + '"' + (notif[kunci] ? ' checked' : '') + '><span class="rel"></span></label>';
+    wadah.appendChild(baris);
+  });
+  wadah.querySelectorAll('input[data-notif]').forEach(inp => inp.addEventListener('change', () => {
+    notif[inp.getAttribute('data-notif')] = inp.checked;
+    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(notif)); } catch(e){}
+  }));
+
+  /* ---------- Penyesuaian tanggal Hijriah ---------- */
+  function hijriahSekarang(){ try { return localStorage.getItem('hisa_hijriah_sesuai') || '0'; } catch(e){ return '0'; } }
+  document.querySelectorAll('input[name="hijriah"]').forEach(r => {
+    r.checked = (r.value === hijriahSekarang());
+    r.addEventListener('change', () => { try { localStorage.setItem('hisa_hijriah_sesuai', r.value); } catch(e){} });
+  });
+
+  /* ---------- Bagikan aplikasi ---------- */
+  el('btn-bagikan').addEventListener('click', async () => {
+    const data = { title: 'Aplikasi HISANIYAH', text: 'Aplikasi resmi HISANIYAH — jadwal sholat, Al-Quran, berita & portal alumni.', url: 'https://hisaniyah.or.id/aplikasi/' };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch(e){}
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      el('bagikan-umpan').textContent = 'Tautan aplikasi tersalin — silakan tempel & bagikan.';
+    } catch(e) {
+      el('bagikan-umpan').textContent = 'Bagikan tautan ini: ' + data.url;
+    }
+  });
+})();
+</script>
+</body>
+</html>
