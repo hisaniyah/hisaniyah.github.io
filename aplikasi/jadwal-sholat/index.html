@@ -146,12 +146,13 @@
     btn.disabled = true;
     btn.textContent = '⏳ Mendeteksi lokasi…';
     try {
-      kota = await ShJadwal.deteksiLokasi();
+      kota = await ShJadwal.deteksiLokasi(true);
       try { localStorage.setItem('hisa_lokasi_dicoba', '1'); } catch (e) {}
       segarkanLabelKota();
       muat();
       el('pesan').style.display = 'block';
-      el('pesan').textContent = 'Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + ' — jadwal menyesuaikan.';
+      el('pesan').textContent = 'Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + ' — jadwal menyesuaikan.' +
+        (kota.akurasi > 5000 ? ' Catatan: di laptop/PC lokasi hanya perkiraan dari jaringan internet (ketepatan ±' + Math.round(kota.akurasi / 1000) + ' km) dan bisa meleset jauh — bila tidak sesuai, cari kota secara manual di atas. Di HP (GPS) hasilnya jauh lebih tepat.' : '');
     } catch (e) {
       el('pesan').style.display = 'block';
       el('pesan').textContent = 'Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Silakan izinkan akses lokasi, atau cari kota secara manual di atas.';
