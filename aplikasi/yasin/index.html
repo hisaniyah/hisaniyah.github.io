@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surah Yasin — Aplikasi HISANIYAH</title>
+<meta name="description" content="Surah Yasin lengkap 83 ayat dengan latin dan terjemahan Indonesia di aplikasi HISANIYAH.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.arab { font-family:'Amiri', serif; font-size:26px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+.arab.besar { font-size:29px; text-align:center; }
+.basmalah { font-family:'Amiri', serif; font-size:27px; line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
+.ayat { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+.ayat .no { display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#e6f2f2; color:#016767; font-size:12.5px; font-weight:800; margin-bottom:6px; }
+.ayat .latin { font-size:13.5px; color:#33655f; font-style:italic; margin-top:8px; line-height:1.6; }
+.ayat .arti { font-size:13.5px; color:#5a6b68; margin-top:4px; line-height:1.65; }
+body.sembunyi-latin .latin { display:none; }
+body.sembunyi-arti .arti { display:none; }
+.saklar-baris { display:flex; gap:8px; margin:0 0 14px; }
+.saklar-baris button { flex:1; padding:9px 6px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.saklar-baris button.aktif { background:#016767; color:#fff; }
+.langkah { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:16px; margin-bottom:12px; }
+.langkah h3 { color:#016767; font-size:15px; margin:0 0 4px; }
+.langkah .ket { font-size:12.5px; color:#7a8a8a; margin:0 0 10px; line-height:1.55; }
+.langkah .ayat { border:none; padding:0; margin-bottom:12px; border-radius:0; }
+.langkah .ayat:last-child { margin-bottom:0; }
+.dzikir-besar { text-align:center; padding:6px 0 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Surah Yasin</div>
+      <div class="s">83 ayat · Makkiyah · Jantung Al-Quran</div>
+    </div>
+  </div>
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <div id="daftar-ayat">
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">يٰسۤ ۚ</div>
+      <div class="latin">Yā sīn.</div>
+      <div class="arti">Yā Sīn.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">وَالْقُرْاٰنِ الْحَكِيْمِۙ </div>
+      <div class="latin">Wal-qur&#x27;ānil-ḥakīm(i).</div>
+      <div class="arti">Demi Al-Qur’an yang penuh hikmah,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">اِنَّكَ لَمِنَ الْمُرْسَلِيْنَۙ </div>
+      <div class="latin">Innaka laminal-mursalīn(a).</div>
+      <div class="arti">sesungguhnya engkau (Nabi Muhammad) benar-benar salah seorang dari rasul-rasul</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">عَلٰى صِرَاطٍ مُّسْتَقِيْمٍۗ </div>
+      <div class="latin">‘Alā ṣirāṭim mustaqīm(in).</div>
+      <div class="arti">(yang berada) di atas jalan yang lurus,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">5</span>
+      <div class="arab" lang="ar">تَنْزِيْلَ الْعَزِيْزِ الرَّحِيْمِۙ </div>
+      <div class="latin">Tanzīlal-‘azīzir-raḥīm(i).</div>
+      <div class="arti">(sebagai wahyu) yang diturunkan oleh (Allah) Yang Maha Perkasa lagi Maha Penyayang,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">6</span>
+      <div class="arab" lang="ar">لِتُنْذِرَ قَوْمًا مَّآ اُنْذِرَ اٰبَاۤؤُهُمْ فَهُمْ غٰفِلُوْنَ </div>
+      <div class="latin">Litunżira qaumam mā unżira ābā&#x27;uhum fahum gāfilūn(a).</div>
+      <div class="arti">agar engkau (Nabi Muhammad) memberi peringatan kepada suatu kaum yang nenek moyang mereka belum pernah diberi peringatan, sehingga mereka lalai.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">7</span>
+      <div class="arab" lang="ar">لَقَدْ حَقَّ الْقَوْلُ عَلٰٓى اَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُوْنَ </div>
+      <div class="latin">Laqad ḥaqqal-qaulu ‘alā akṡarihim fahum lā yu&#x27;minūn(a).</div>
+      <div class="arti">Sungguh, benar-benar berlaku perkataan (ketetapan takdir) terhadap kebanyakan mereka, maka mereka tidak akan beriman.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">8</span>
+      <div class="arab" lang="ar">اِنَّا جَعَلْنَا فِيْٓ اَعْنَاقِهِمْ اَغْلٰلًا فَهِيَ اِلَى الْاَذْقَانِ فَهُمْ مُّقْمَحُوْنَ </div>
+      <div class="latin">Innā ja‘alnā fī a‘nāqihim aglālan fa hiya ilal-ażqāni fahum muqmaḥūn(a).</div>
+      <div class="arti">Sesungguhnya Kami telah memasang belenggu di leher mereka, lalu (tangan mereka yang terbelenggu diangkat) ke dagu, karena itu mereka tertengadah.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">9</span>
+      <div class="arab" lang="ar">وَجَعَلْنَا مِنْۢ بَيْنِ اَيْدِيْهِمْ سَدًّا وَّمِنْ خَلْفِهِمْ سَدًّا فَاَغْشَيْنٰهُمْ فَهُمْ لَا يُبْصِرُوْنَ </div>
+      <div class="latin">Wa ja‘alnā mim baini aidīhim saddaw wa min khalfihim saddan fa agsyaināhum fahum lā yubṣirūn(a).</div>
+      <div class="arti">Kami memasang penghalang di hadapan mereka dan di belakang mereka, sehingga Kami menutupi (pandangan) mereka. Mereka pun tidak dapat melihat.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">10</span>
+      <div class="arab" lang="ar">وَسَوَاۤءٌ عَلَيْهِمْ ءَاَنْذَرْتَهُمْ اَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُوْنَ </div>
+      <div class="latin">Wa sawā&#x27;un ‘alaihim a&#x27;anżartahum am lam tunżirhum lā yu&#x27;minūn(a).</div>
+      <div class="arti">Sama saja bagi mereka, apakah engkau (Nabi Muhammad) memberi peringatan kepada mereka atau tidak. Mereka (tetap) tidak akan beriman.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">11</span>
+      <div class="arab" lang="ar">اِنَّمَا تُنْذِرُ مَنِ اتَّبَعَ الذِّكْرَ وَخَشِيَ الرَّحْمٰنَ بِالْغَيْبِۚ فَبَشِّرْهُ بِمَغْفِرَةٍ وَّاَجْرٍ كَرِيْمٍ </div>
+      <div class="latin">Innamā tunżiru manittaba‘aż-żikra  wa khasyiyar-raḥmāna bil-gaib(i), fa basysyirhu bimagfiratiw wa ajrin karīm(in).</div>
+      <div class="arti">Sesungguhnya engkau (Nabi Muhammad) hanya (bisa) memberi peringatan kepada orang-orang yang mau mengikutinya dan yang takut kepada Tuhan Yang Maha Pengasih tanpa melihat-Nya. Berilah mereka kabar gembira dengan ampunan dan pahala yang mulia.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">12</span>
+      <div class="arab" lang="ar">اِنَّا نَحْنُ نُحْيِ الْمَوْتٰى وَنَكْتُبُ مَا قَدَّمُوْا وَاٰثَارَهُمْۗ وَكُلَّ شَيْءٍ اَحْصَيْنٰهُ فِيْٓ اِمَامٍ مُّبِيْنٍ ࣖ</div>
+      <div class="latin">Innā naḥnu nuḥyil-mautā wa naktubu mā qaddamū wa āṡārahum, wa kulla syai&#x27;in aḥṣaināhu fī imāmim mubīn(in).</div>
+      <div class="arti">Sesungguhnya Kamilah yang menghidupkan orang-orang yang mati dan Kami (pulalah) yang mencatat apa yang telah mereka kerjakan dan bekas-bekas yang mereka (tinggalkan). Segala sesuatu Kami kumpulkan dalam kitab induk yang nyata (Lauhulmahfuz).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">13</span>
+      <div class="arab" lang="ar">وَاضْرِبْ لَهُمْ مَّثَلًا اَصْحٰبَ الْقَرْيَةِۘ اِذْ جَاۤءَهَا الْمُرْسَلُوْنَۚ </div>
+      <div class="latin">Waḍrib lahum maṡalan aṣḥābal-qaryah(ti), iż jā&#x27;ahal-mursalūn(a).</div>
+      <div class="arti">Buatlah suatu perumpamaan bagi mereka (kaum kafir Makkah), yaitu penduduk suatu negeri, ketika para utusan datang kepada mereka,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">14</span>
+      <div class="arab" lang="ar">اِذْ اَرْسَلْنَآ اِلَيْهِمُ اثْنَيْنِ فَكَذَّبُوْهُمَا فَعَزَّزْنَا بِثَالِثٍ فَقَالُوْٓا اِنَّآ اِلَيْكُمْ مُّرْسَلُوْنَ </div>
+      <div class="latin">Iż arsalnā ilaihimuṡnaini fa każżabūhumā fa ‘azzaznā biṡāliṡin faqālū innā ilaikum mursalūn(a).</div>
+      <div class="arti">(yaitu) ketika Kami mengutus kepada mereka dua orang utusan, lalu mereka mendustakan keduanya. Kemudian Kami menguatkan dengan (utusan) yang ketiga. Maka, ketiga (utusan itu) berkata, “Sesungguhnya kami adalah orang-orang yang diutus kepadamu.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">15</span>
+      <div class="arab" lang="ar">قَالُوْا مَآ اَنْتُمْ اِلَّا بَشَرٌ مِّثْلُنَاۙ وَمَآ اَنْزَلَ الرَّحْمٰنُ مِنْ شَيْءٍۙ اِنْ اَنْتُمْ اِلَّا تَكْذِبُوْنَ </div>
+      <div class="latin">Qālū mā antum illā basyarum miṡlunā, wa mā anzalar-raḥmānu min syai&#x27;(in), in antum illā takżibūn(a).</div>
+      <div class="arti">Mereka (penduduk negeri) menjawab, “Kamu tidak lain hanyalah manusia seperti kami. (Allah) Yang Maha Pengasih tidak (pernah) menurunkan sesuatu apa pun. Kamu hanyalah berdusta.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">16</span>
+      <div class="arab" lang="ar">قَالُوْا رَبُّنَا يَعْلَمُ اِنَّآ اِلَيْكُمْ لَمُرْسَلُوْنَ </div>
+      <div class="latin">Qālū rabbunā ya‘lamu innā ilaikum lamursalūn(a).</div>
+      <div class="arti">Mereka (para rasul) berkata, “Tuhan kami mengetahui bahwa sesungguhnya kami benar-benar para utusan(-Nya) kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">17</span>
+      <div class="arab" lang="ar">وَمَا عَلَيْنَآ اِلَّا الْبَلٰغُ الْمُبِيْنُ </div>
+      <div class="latin">Wa mā ‘alainā illal-balāgul-mubīn(u).</div>
+      <div class="arti">Adapun kewajiban kami hanyalah menyampaikan (perintah Allah) yang jelas.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">18</span>
+      <div class="arab" lang="ar">قَالُوْٓا اِنَّا تَطَيَّرْنَا بِكُمْۚ  لَىِٕنْ لَّمْ تَنْتَهُوْا لَنَرْجُمَنَّكُمْ وَلَيَمَسَّنَّكُمْ مِّنَّا عَذَابٌ اَلِيْمٌ </div>
+      <div class="latin">Qālū innā taṭayyarnā bikum, la&#x27;il lam tantahū lanarjumannakum wa layamassannakum minnā ‘ażābun alīm(un).</div>
+      <div class="arti">Mereka (penduduk negeri) menjawab, “Sesungguhnya kami bernasib malang karenamu. Sungguh, jika kamu tidak berhenti (menyeru kami), niscaya kami merajam kamu dan kamu pasti akan merasakan siksaan yang pedih dari kami.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">19</span>
+      <div class="arab" lang="ar">قَالُوْا طَاۤىِٕرُكُمْ مَّعَكُمْۗ اَىِٕنْ ذُكِّرْتُمْۗ بَلْ اَنْتُمْ قَوْمٌ مُّسْرِفُوْنَ </div>
+      <div class="latin">Qālū ṭā&#x27;irukum ma‘akum, a&#x27;in żukkirtum, bal antum qaumum musrifūn(a).</div>
+      <div class="arti">Mereka (para rasul) berkata, “Kemalangan kamu itu (akibat perbuatan) kamu sendiri. Apakah karena kamu diberi peringatan, (lalu kamu menjadi malang)? Sebenarnya kamu adalah kaum yang melampaui batas.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">20</span>
+      <div class="arab" lang="ar">وَجَاۤءَ مِنْ اَقْصَا الْمَدِيْنَةِ رَجُلٌ يَّسْعٰى قَالَ يٰقَوْمِ اتَّبِعُوا الْمُرْسَلِيْنَۙ  </div>
+      <div class="latin">Wa jā&#x27;a min aqṣal-madīnati rajuluy yas‘ā qāla yā qaumittabi‘ul-mursalīn(a).</div>
+      <div class="arti">Datanglah dengan bergegas dari ujung kota, seorang laki-laki. Dia berkata, “Wahai kaumku, ikutilah para rasul itu!</div>
+    </div>
+    <div class="ayat">
+      <span class="no">21</span>
+      <div class="arab" lang="ar">اتَّبِعُوْا مَنْ لَّا يَسْـَٔلُكُمْ اَجْرًا وَّهُمْ مُّهْتَدُوْنَ  ۔</div>
+      <div class="latin">Ittabi‘ū mal lā yas&#x27;alukum ajraw wa hum muhtadūn(a).</div>
+      <div class="arti">Ikutilah orang yang tidak meminta imbalan (dalam berdakwah) kepadamu. Mereka adalah orang-orang yang mendapat petunjuk.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">22</span>
+      <div class="arab" lang="ar">وَمَا لِيَ لَآ اَعْبُدُ الَّذِيْ فَطَرَنِيْ وَاِلَيْهِ تُرْجَعُوْنَ </div>
+      <div class="latin">Wa mā liya lā a‘budul-lażī faṭaranī wa ilaihi turja‘ūn(a).</div>
+      <div class="arti">Apa (alasanku) untuk tidak menyembah (Allah) yang telah menciptakanku dan hanya kepada-Nyalah kamu akan dikembalikan?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">23</span>
+      <div class="arab" lang="ar">ءَاَتَّخِذُ مِنْ دُوْنِهٖٓ اٰلِهَةً اِنْ يُّرِدْنِ الرَّحْمٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّيْ شَفَاعَتُهُمْ شَيْـًٔا وَّلَا يُنْقِذُوْنِۚ </div>
+      <div class="latin">A&#x27;attakhiżu min dūnihī ālihatan iy yuridnir-raḥmānu biḍurril lā tugni ‘annī syafā‘atuhum syai&#x27;aw wa lā yunqiżūn(i).</div>
+      <div class="arti">Mengapa aku (harus) mengambil sembahan-sembahan selain-Nya? Jika (Allah) Yang Maha Pengasih menghendaki bencana terhadapku, pasti pertolongan mereka tidak berguna sama sekali bagi diriku dan mereka (juga) tidak dapat menyelamatkanku.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">24</span>
+      <div class="arab" lang="ar">اِنِّيْٓ اِذًا لَّفِيْ ضَلٰلٍ مُّبِيْنٍ </div>
+      <div class="latin">Innī iżal lafī ḍalālim mubīn(in).</div>
+      <div class="arti">Sesungguhnya aku (jika berbuat) begitu, pasti berada dalam kesesatan yang nyata.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">25</span>
+      <div class="arab" lang="ar">اِنِّيْٓ اٰمَنْتُ بِرَبِّكُمْ فَاسْمَعُوْنِۗ  </div>
+      <div class="latin">Innī  āmantu birabbikum fasma‘ūn(i).</div>
+      <div class="arti">Sesungguhnya aku telah beriman kepada Tuhanmu. Maka, dengarkanlah (pengakuan)-ku.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">26</span>
+      <div class="arab" lang="ar">قِيْلَ ادْخُلِ الْجَنَّةَ ۗقَالَ يٰلَيْتَ قَوْمِيْ يَعْلَمُوْنَۙ</div>
+      <div class="latin">Qīladkhulil-jannah(ta), qāla yā laita qaumī ya‘lamūn(a).</div>
+      <div class="arti">Dikatakan (kepadanya), “Masuklah ke surga.” Dia (laki-laki itu) berkata, “Aduhai, sekiranya kaumku mengetahui</div>
+    </div>
+    <div class="ayat">
+      <span class="no">27</span>
+      <div class="arab" lang="ar">بِمَا غَفَرَ لِيْ رَبِّيْ وَجَعَلَنِيْ مِنَ الْمُكْرَمِيْنَ</div>
+      <div class="latin">Bimā gafaralī rabbī wa ja‘alanī minal-mukramīn(a).</div>
+      <div class="arti">(bagaimana) Tuhanku mengampuniku dan menjadikanku termasuk orang-orang yang dimuliakan.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">28</span>
+      <div class="arab" lang="ar">۞ وَمَآ اَنْزَلْنَا عَلٰى قَوْمِهٖ مِنْۢ بَعْدِهٖ مِنْ جُنْدٍ مِّنَ السَّمَاۤءِ وَمَا كُنَّا مُنْزِلِيْنَ  </div>
+      <div class="latin">Wa mā anzalnā ‘alā qaumihī mim ba‘dihī min jundim minas-samā&#x27;i wa mā kunnā munzilīn(a).</div>
+      <div class="arti">Setelah dia (dibunuh), Kami tidak menurunkan satu pasukan pun dari langit kepada kaumnya dan Kami tidak perlu menurunkannya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">29</span>
+      <div class="arab" lang="ar">اِنْ كَانَتْ اِلَّا صَيْحَةً وَّاحِدَةً فَاِذَا هُمْ خٰمِدُوْنَ </div>
+      <div class="latin">In kānat illā ṣaiḥataw wāḥidatan fa&#x27;iżā hum khāmidūn(a).</div>
+      <div class="arti">(Azab mereka) itu cukup dengan satu teriakan saja. Maka, seketika itu mereka mati.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">30</span>
+      <div class="arab" lang="ar">يٰحَسْرَةً عَلَى الْعِبَادِۚ مَا يَأْتِيْهِمْ مِّنْ رَّسُوْلٍ اِلَّا كَانُوْا بِهٖ يَسْتَهْزِءُوْنَ </div>
+      <div class="latin">Yā ḥasratan ‘alal-‘ibād(i), mā ya&#x27;tīhim mir rasūlin illā kānū bihī yastahzi&#x27;ūn(a).</div>
+      <div class="arti">Alangkah besar penyesalan diri para hamba itu. Setiap datang seorang rasul kepada mereka, mereka selalu memperolok-olokkannya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">31</span>
+      <div class="arab" lang="ar">اَلَمْ يَرَوْا كَمْ اَهْلَكْنَا قَبْلَهُمْ مِّنَ الْقُرُوْنِ اَنَّهُمْ اِلَيْهِمْ لَا يَرْجِعُوْنَ </div>
+      <div class="latin">Alam yarau kam ahlaknā qablahum minal-qurūni annahum ilaihim lā yarji‘ūn(a).</div>
+      <div class="arti">Tidakkah mereka mengetahui berapa banyak umat sebelum mereka yang telah Kami binasakan? Mereka (setelah binasa) tidak ada yang kembali kepada mereka (di dunia).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">32</span>
+      <div class="arab" lang="ar">وَاِنْ كُلٌّ لَّمَّا جَمِيْعٌ لَّدَيْنَا مُحْضَرُوْنَ ࣖ</div>
+      <div class="latin">Wa in kullul lammā jamī‘ul ladainā muḥḍarūn(a).</div>
+      <div class="arti">Tidak ada satu (umat) pun, kecuali semuanya akan dihadirkan kepada Kami (untuk dihisab).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">33</span>
+      <div class="arab" lang="ar">وَاٰيَةٌ لَّهُمُ الْاَرْضُ الْمَيْتَةُ ۖاَحْيَيْنٰهَا وَاَخْرَجْنَا مِنْهَا حَبًّا فَمِنْهُ يَأْكُلُوْنَ</div>
+      <div class="latin">Wa āyatul lahumul-arḍul-maitah(tu), aḥyaināhā wa akhrajnā minhā ḥabban faminhu ya&#x27;kulūn(a).</div>
+      <div class="arti">Suatu tanda (kekuasaan-Nya) bagi mereka adalah bumi yang mati (tandus lalu) Kami menghidupkannya dan mengeluarkan darinya biji-bijian kemudian dari (biji-bijian) itu mereka makan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">34</span>
+      <div class="arab" lang="ar">وَجَعَلْنَا فِيْهَا جَنّٰتٍ مِّنْ نَّخِيْلٍ وَّاَعْنَابٍ وَّفَجَّرْنَا فِيْهَا مِنَ الْعُيُوْنِۙ</div>
+      <div class="latin">Wa ja‘alnā fīhā jannātim min nakhīliw wa a‘nābiw wa fajjarnā fīhā minal-‘uyūn(i).</div>
+      <div class="arti">Kami (juga) menjadikan padanya (bumi) kebun-kebun kurma dan anggur serta Kami memancarkan padanya beberapa mata air</div>
+    </div>
+    <div class="ayat">
+      <span class="no">35</span>
+      <div class="arab" lang="ar">لِيَأْكُلُوْا مِنْ ثَمَرِهٖۙ وَمَا عَمِلَتْهُ اَيْدِيْهِمْ ۗ اَفَلَا يَشْكُرُوْنَ </div>
+      <div class="latin">Liya&#x27;kulū min ṡamarihī wa mā ‘amilathu aidīhim, afalā yasykurūn(a).</div>
+      <div class="arti">agar mereka dapat makan dari buahnya, dan dari hasil usaha tangan mereka. Mengapa mereka tidak bersyukur?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">36</span>
+      <div class="arab" lang="ar">سُبْحٰنَ الَّذِيْ خَلَقَ الْاَزْوَاجَ كُلَّهَا مِمَّا تُنْۢبِتُ الْاَرْضُ وَمِنْ اَنْفُسِهِمْ وَمِمَّا لَا يَعْلَمُوْنَ</div>
+      <div class="latin">Subḥānal-lażī khalaqal-azwāja kullahā mimmā tumbitul-arḍu wa min anfusihim wa mimmā lā ya‘lamūn(a).</div>
+      <div class="arti">Maha Suci (Allah) yang telah menciptakan semuanya berpasang-pasangan, baik dari apa yang ditumbuhkan oleh bumi dan dari diri mereka sendiri maupun dari apa yang tidak mereka ketahui.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">37</span>
+      <div class="arab" lang="ar">وَاٰيَةٌ لَّهُمُ الَّيْلُ ۖنَسْلَخُ مِنْهُ النَّهَارَ فَاِذَا هُمْ مُّظْلِمُوْنَۙ</div>
+      <div class="latin">Wa āyatul lahumul-lailu naslakhu minhun-nahāra fa&#x27;iżā hum muẓlimūn(a).</div>
+      <div class="arti">Suatu tanda juga (atas kekuasaan Allah) bagi mereka adalah malam. Kami pisahkan siang dari (malam) itu. Maka, seketika itu mereka (berada dalam) kegelapan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">38</span>
+      <div class="arab" lang="ar">وَالشَّمْسُ تَجْرِيْ لِمُسْتَقَرٍّ لَّهَا ۗذٰلِكَ تَقْدِيْرُ الْعَزِيْزِ الْعَلِيْمِۗ </div>
+      <div class="latin">Wasy-syamsu tajrī limustaqarril lahā, żālika taqdīrul-‘azīzil-‘alīm(i).</div>
+      <div class="arti">(Suatu tanda juga atas kekuasaan Allah bagi mereka adalah) matahari yang berjalan di tempat peredarannya. Demikianlah ketetapan (Allah) Yang Maha Perkasa lagi Maha Mengetahui.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">39</span>
+      <div class="arab" lang="ar">وَالْقَمَرَ قَدَّرْنٰهُ مَنَازِلَ حَتّٰى عَادَ كَالْعُرْجُوْنِ الْقَدِيْمِ </div>
+      <div class="latin">Wal-qamara qaddarnāhu manāzila ḥattā ‘āda kal-‘urjūnil-qadīm(i).</div>
+      <div class="arti">(Begitu juga) bulan, Kami tetapkan bagi(-nya) tempat-tempat peredaran sehingga (setelah ia sampai ke tempat peredaran yang terakhir,) kembalilah ia seperti bentuk tandan yang tua.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">40</span>
+      <div class="arab" lang="ar">لَا الشَّمْسُ يَنْۢبَغِيْ لَهَآ اَنْ تُدْرِكَ الْقَمَرَ وَلَا الَّيْلُ سَابِقُ النَّهَارِ ۗوَكُلٌّ فِيْ فَلَكٍ يَّسْبَحُوْنَ</div>
+      <div class="latin">Lasy-syamsu yambagī lahā an tudrikal-qamara wa lal-lailu sābiqun-nahār(i), wa kullun fī falakiy yasbaḥūn(a).</div>
+      <div class="arti">Tidaklah mungkin bagi matahari mengejar bulan dan malam pun tidak dapat mendahului siang. Masing-masing beredar pada garis edarnya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">41</span>
+      <div class="arab" lang="ar">وَاٰيَةٌ لَّهُمْ اَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِى الْفُلْكِ الْمَشْحُوْنِۙ</div>
+      <div class="latin">Wa āyatul lahum annā ḥamalnā żurriyyatahum fil-fulkil-masyḥūn(i).</div>
+      <div class="arti">Suatu tanda (kebesaran Allah) bagi mereka adalah bahwa Kami mengangkut keturunan mereka dalam kapal yang penuh muatan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">42</span>
+      <div class="arab" lang="ar">وَخَلَقْنَا لَهُمْ مِّنْ مِّثْلِهٖ مَا يَرْكَبُوْنَ</div>
+      <div class="latin">Wa khalaqnā lahum mim miṡlihī mā yarkabūn(a).</div>
+      <div class="arti">(Begitu juga) Kami menciptakan untuk mereka dari jenis itu angkutan (lain) yang mereka kendarai.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">43</span>
+      <div class="arab" lang="ar">وَاِنْ نَّشَأْ نُغْرِقْهُمْ فَلَا صَرِيْخَ لَهُمْ وَلَاهُمْ يُنْقَذُوْنَۙ</div>
+      <div class="latin">Wa in nasya&#x27; nugriqhum falā ṣarīkha lahum wa lā hum yunqażūn(a).</div>
+      <div class="arti">Jika Kami menghendaki, Kami akan menenggelamkan mereka. Kemudian, tidak ada penolong bagi mereka dan tidak (pula) mereka diselamatkan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">44</span>
+      <div class="arab" lang="ar">اِلَّا رَحْمَةً مِّنَّا وَمَتَاعًا اِلٰى حِيْنٍ</div>
+      <div class="latin">Illā raḥmatam minnā wa matā‘an ilā ḥīn(in).</div>
+      <div class="arti">Akan tetapi, (Kami menyelamatkan mereka) karena rahmat yang besar dari Kami dan untuk memberi mereka kesenangan hidup sampai waktu tertentu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">45</span>
+      <div class="arab" lang="ar">وَاِذَا قِيْلَ لَهُمُ اتَّقُوْا مَا بَيْنَ اَيْدِيْكُمْ وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُوْنَ</div>
+      <div class="latin">Wa iżā qīla lahumuttaqū mā baina aidīkum wa mā khalfakum la‘allakum turḥamūn(a).</div>
+      <div class="arti">Ketika dikatakan kepada mereka, “Takutlah kamu akan (siksa) yang ada di hadapanmu (di dunia) dan azab yang ada di belakangmu (akhirat) agar kamu mendapat rahmat,” (maka mereka berpaling).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">46</span>
+      <div class="arab" lang="ar">وَمَا تَأْتِيْهِمْ مِّنْ اٰيَةٍ مِّنْ اٰيٰتِ رَبِّهِمْ اِلَّا كَانُوْا عَنْهَا مُعْرِضِيْنَ </div>
+      <div class="latin">Wa mā ta&#x27;tīhim min āyatim min āyāti rabbihim illā kānū ‘anhā mu‘riḍīn(a).</div>
+      <div class="arti">Tidak satu pun dari tanda-tanda (kebesaran) Tuhan datang kepada mereka, kecuali mereka berpaling darinya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">47</span>
+      <div class="arab" lang="ar">وَاِذَا قِيْلَ لَهُمْ اَنْفِقُوْا مِمَّا رَزَقَكُمُ اللّٰهُ ۙقَالَ الَّذِيْنَ كَفَرُوْا لِلَّذِيْنَ اٰمَنُوْٓا اَنُطْعِمُ مَنْ لَّوْ يَشَاۤءُ اللّٰهُ اَطْعَمَهٗٓ  ۖاِنْ اَنْتُمْ اِلَّا فِيْ ضَلٰلٍ مُّبِيْنٍ</div>
+      <div class="latin">Wa iżā qīla lahum anfiqū mimmā razaqakumullāh(u), qālal-lażīna kafarū lil-lażīna āmanū anuṭ‘imu mal lau yasyā&#x27;ullāhu aṭ‘amah(ū), in antum illā fī ḍalālim mubīn(in).</div>
+      <div class="arti">Apabila dikatakan kepada mereka, “Infakkanlah sebagian rezeki yang diberikan Allah kepadamu,” orang-orang yang kufur itu berkata kepada orang-orang yang beriman, “Apakah pantas kami memberi makan kepada orang-orang yang jika Allah menghendaki, Dia akan memberinya makan? Kamu benar-benar dalam kesesatan yang nyata.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">48</span>
+      <div class="arab" lang="ar">وَيَقُوْلُوْنَ مَتٰى هٰذَا الْوَعْدُ اِنْ كُنْتُمْ صٰدِقِيْنَ</div>
+      <div class="latin">Wa yaqūlūna matā hāżal-wa‘du in kuntum ṣādiqīn(a).</div>
+      <div class="arti">Mereka berkata, “Kapankah janji (hari Kebangkitan) ini (terjadi) jika kamu orang-orang benar?”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">49</span>
+      <div class="arab" lang="ar">مَا يَنْظُرُوْنَ اِلَّا صَيْحَةً وَّاحِدَةً تَأْخُذُهُمْ وَهُمْ يَخِصِّمُوْنَ</div>
+      <div class="latin">Mā yanẓurūna illā ṣaiḥataw wāḥidatan ta&#x27;khużuhum wa hum yakhiṣṣimūn(a).</div>
+      <div class="arti">Mereka hanya menunggu satu teriakan yang akan membinasakan mereka saat mereka (sibuk) bertengkar (tentang urusan dunia).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">50</span>
+      <div class="arab" lang="ar">فَلَا يَسْتَطِيْعُوْنَ تَوْصِيَةً وَّلَآ اِلٰٓى اَهْلِهِمْ يَرْجِعُوْنَ ࣖ  </div>
+      <div class="latin">Falā yastaṭī‘ūna tauṣiyataw wa lā ilā ahlihim yarji‘ūn(a).</div>
+      <div class="arti">Oleh sebab itu, mereka tidak dapat berwasiat dan tidak dapat kembali kepada keluarganya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">51</span>
+      <div class="arab" lang="ar">وَنُفِخَ فِى الصُّوْرِ فَاِذَا هُمْ مِّنَ الْاَجْدَاثِ اِلٰى رَبِّهِمْ يَنْسِلُوْنَ</div>
+      <div class="latin">Wa nufikha fiṣ-ṣūri fa&#x27;iżā hum minal-ajdāṡi ilā rabbihim yansilūn(a).</div>
+      <div class="arti">Sangkakala pun ditiup dan seketika itu mereka bergerak cepat dari kuburnya menuju kepada Tuhannya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">52</span>
+      <div class="arab" lang="ar">قَالُوْا يٰوَيْلَنَا مَنْۢ بَعَثَنَا مِنْ مَّرْقَدِنَا ۜهٰذَا مَا وَعَدَ الرَّحْمٰنُ وَصَدَقَ الْمُرْسَلُوْنَ</div>
+      <div class="latin">Qālū yā wailanā mam ba‘aṡanā mim marqadinā…hāżā mā wa‘adar-raḥmānu wa ṣadaqal-mursalūn(a).</div>
+      <div class="arti">Mereka berkata, “Celakalah kami! Siapakah yang membangkitkan kami dari tempat tidur kami (kubur)?” (Lalu, dikatakan kepada mereka,) “Inilah yang dijanjikan (Allah) Yang Maha Pengasih dan benarlah para rasul(-Nya).”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">53</span>
+      <div class="arab" lang="ar">اِنْ كَانَتْ اِلَّا صَيْحَةً وَّاحِدَةً فَاِذَا هُمْ جَمِيْعٌ لَّدَيْنَا مُحْضَرُوْنَ</div>
+      <div class="latin">In kānat illā ṣaiḥataw wāḥidatan fa&#x27;iżā hum jamī‘ul ladainā muḥḍarūn(a).</div>
+      <div class="arti">Teriakan itu hanya sekali saja, maka seketika itu mereka semua dihadapkan kepada Kami (untuk dihisab).</div>
+    </div>
+    <div class="ayat">
+      <span class="no">54</span>
+      <div class="arab" lang="ar">فَالْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْـًٔا وَّلَا تُجْزَوْنَ اِلَّا مَا كُنْتُمْ تَعْمَلُوْنَ</div>
+      <div class="latin">Fal-yauma lā tuẓlamu nafsun syai&#x27;aw wa lā tujzauna illā mā kuntum ta‘malūn(a).</div>
+      <div class="arti">Pada hari itu tidak ada sama sekali orang yang dirugikan sedikit pun. Kamu tidak akan diberi balasan, kecuali atas apa yang telah kamu kerjakan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">55</span>
+      <div class="arab" lang="ar">اِنَّ اَصْحٰبَ الْجَنَّةِ الْيَوْمَ فِيْ شُغُلٍ فٰكِهُوْنَ ۚ  </div>
+      <div class="latin">Inna aṣḥābal-jannatil-yauma fī syugulin fākihūn(a).</div>
+      <div class="arti">Sesungguhnya penghuni surga pada hari itu berada dalam kesibukan (sehingga tidak sempat berpikir tentang penghuni neraka) lagi bersenang-senang.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">56</span>
+      <div class="arab" lang="ar">هُمْ وَاَزْوَاجُهُمْ فِيْ ظِلٰلٍ عَلَى الْاَرَاۤىِٕكِ مُتَّكِـُٔوْنَ ۚ   </div>
+      <div class="latin">Hum wa azwājuhum fī ẓilālin ‘alal-arā&#x27;iki muttaki&#x27;ūn(a).</div>
+      <div class="arti">Mereka dan pasangan-pasangannya berada dalam tempat yang teduh sambil berbaring di atas ranjang berkelambu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">57</span>
+      <div class="arab" lang="ar">لَهُمْ فِيْهَا فَاكِهَةٌ وَّلَهُمْ مَّا يَدَّعُوْنَ ۚ </div>
+      <div class="latin">Lahum fīhā fākihatuw wa lahum mā yadda‘ūn(a).</div>
+      <div class="arti">Di (surga) itu mereka memperoleh buah-buahan dan apa saja yang mereka inginkan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">58</span>
+      <div class="arab" lang="ar">سَلٰمٌۗ قَوْلًا مِّنْ رَّبٍّ رَّحِيْمٍ</div>
+      <div class="latin">Salāmun qaulam mir rabbir raḥīm(in).</div>
+      <div class="arti">(Kepada mereka dikatakan,) “Salam sejahtera” sebagai ucapan dari Tuhan Yang Maha Penyayang.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">59</span>
+      <div class="arab" lang="ar">وَامْتَازُوا الْيَوْمَ اَيُّهَا الْمُجْرِمُوْنَ</div>
+      <div class="latin">Wamtāzul-yauma  ayyuhal-mujrimūn(a).</div>
+      <div class="arti">(Dikatakan kepada orang-orang kafir,) “Berpisahlah kamu (dari orang-orang mukmin) pada hari ini, wahai para pendurhaka!</div>
+    </div>
+    <div class="ayat">
+      <span class="no">60</span>
+      <div class="arab" lang="ar">۞ اَلَمْ اَعْهَدْ اِلَيْكُمْ يٰبَنِيْٓ اٰدَمَ اَنْ لَّا تَعْبُدُوا الشَّيْطٰنَۚ اِنَّهٗ لَكُمْ عَدُوٌّ مُّبِيْنٌ </div>
+      <div class="latin">Alam a‘had ilaikum yā banī ādama allā ta‘budusy-syaiṭān(a), innahū lakum ‘aduwwum mubīn(un).</div>
+      <div class="arti">Bukankah Aku telah berpesan kepadamu dengan sungguh-sungguh, wahai anak cucu Adam, bahwa janganlah kamu menyembah setan? Sesungguhnya setan itu musuh yang nyata bagi kamu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">61</span>
+      <div class="arab" lang="ar">وَاَنِ اعْبُدُوْنِيْ ۗهٰذَا صِرَاطٌ مُّسْتَقِيْمٌ </div>
+      <div class="latin">Wa ani‘budūnī, hāżā ṣirāṭum mustaqīm(un).</div>
+      <div class="arti">(Begitu juga bahwa) sembahlah Aku. Inilah jalan yang lurus.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">62</span>
+      <div class="arab" lang="ar">وَلَقَدْ اَضَلَّ مِنْكُمْ جِبِلًّا كَثِيْرًا ۗاَفَلَمْ تَكُوْنُوْا تَعْقِلُوْنَ </div>
+      <div class="latin">Wa laqad aḍalla minkum jibillan kaṡīrā(n), afalam takūnū ta‘qilūn(a).</div>
+      <div class="arti">Sungguh, ia (setan itu) benar-benar telah menyesatkan sangat banyak orang dari kamu. Maka, apakah kamu tidak mengerti?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">63</span>
+      <div class="arab" lang="ar">هٰذِهٖ جَهَنَّمُ الَّتِيْ كُنْتُمْ تُوْعَدُوْنَ</div>
+      <div class="latin">Hāżihī jahannamul-latī kuntum tū‘adūn(a).</div>
+      <div class="arti">Inilah (neraka) Jahanam yang dahulu telah diperingatkan kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">64</span>
+      <div class="arab" lang="ar">اِصْلَوْهَا الْيَوْمَ بِمَا كُنْتُمْ تَكْفُرُوْنَ </div>
+      <div class="latin">Iṣlauhal-yauma bimā kuntum takfurūn(a).</div>
+      <div class="arti">Masuklah ke dalamnya pada hari ini karena dahulu kamu mengingkarinya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">65</span>
+      <div class="arab" lang="ar">اَلْيَوْمَ نَخْتِمُ عَلٰٓى اَفْوَاهِهِمْ وَتُكَلِّمُنَآ اَيْدِيْهِمْ وَتَشْهَدُ اَرْجُلُهُمْ بِمَا كَانُوْا يَكْسِبُوْنَ </div>
+      <div class="latin">Al-yauma nakhtimu ‘alā afwāhihim wa tukallimunā aidīhim wa tasyhadu arjuluhum bimā kānū yaksibūn(a).</div>
+      <div class="arti">Pada hari ini Kami membungkam mulut mereka. Tangan merekalah yang berkata kepada Kami dan kaki merekalah yang akan bersaksi terhadap apa yang dahulu mereka kerjakan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">66</span>
+      <div class="arab" lang="ar">وَلَوْ نَشَاۤءُ لَطَمَسْنَا عَلٰٓى اَعْيُنِهِمْ فَاسْتَبَقُوا الصِّرَاطَ فَاَنّٰى يُبْصِرُوْنَ</div>
+      <div class="latin">Wa lau nasyā&#x27;u laṭamasnā ‘alā a‘yunihim fastabaquṣ-ṣirāṭa fa annā yubṣirūn(a). </div>
+      <div class="arti">Seandainya Kami menghendaki, pastilah Kami akan menghapus penglihatan (membutakan) mereka sehingga mereka berlomba-lomba (mencari) jalan (selamat). Maka, bagaimana mungkin mereka dapat melihat?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">67</span>
+      <div class="arab" lang="ar">وَلَوْ نَشَاۤءُ لَمَسَخْنٰهُمْ عَلٰى مَكَانَتِهِمْ فَمَا اسْتَطَاعُوْا مُضِيًّا وَّلَا يَرْجِعُوْنَ ࣖ </div>
+      <div class="latin">Wa lau nasyā&#x27;u lamasakhnāhum ‘alā makānatihim famastaṭā‘ū muḍiyyaw wa lā yarji‘ūn(a).</div>
+      <div class="arti">Seandainya Kami menghendaki, pastilah Kami akan mengubah bentuk mereka di tempat mereka berada, sehingga mereka tidak sanggup meneruskan perjalanan dan juga tidak sanggup pulang kembali.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">68</span>
+      <div class="arab" lang="ar">وَمَنْ نُّعَمِّرْهُ نُنَكِّسْهُ فِى الْخَلْقِۗ اَفَلَا يَعْقِلُوْنَ </div>
+      <div class="latin">Wa man nu‘ammirhu nunakkishu fil-khalq(i), afalā ya‘qilūn(a).</div>
+      <div class="arti">Siapa yang Kami panjangkan umurnya niscaya Kami balik proses penciptaannya (dari kuat menuju lemah). Maka, apakah mereka tidak mengerti?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">69</span>
+      <div class="arab" lang="ar">وَمَا عَلَّمْنٰهُ الشِّعْرَ وَمَا يَنْۢبَغِيْ لَهٗ ۗاِنْ هُوَ اِلَّا ذِكْرٌ وَّقُرْاٰنٌ مُّبِيْنٌ ۙ</div>
+      <div class="latin">Wa mā ‘allamnāhusy-syi‘ra wa mā yambagī lah(ū), in huwa illā żikruw wa qur&#x27;ānum mubīn(un).</div>
+      <div class="arti">Kami tidak mengajarkan syair kepadanya (Nabi Muhammad) dan (bersyair) itu tidaklah pantas baginya. (Wahyu yang Kami turunkan kepadanya) itu tidak lain hanyalah pelajaran dan Al-Qur’an yang jelas</div>
+    </div>
+    <div class="ayat">
+      <span class="no">70</span>
+      <div class="arab" lang="ar">لِّيُنْذِرَ مَنْ كَانَ حَيًّا وَّيَحِقَّ الْقَوْلُ عَلَى الْكٰفِرِيْنَ</div>
+      <div class="latin">Liyunżira man kāna ḥayyaw wa yaḥiqqal-qaulu ‘alal-kāfirīn(a).</div>
+      <div class="arti">agar dia (Nabi Muhammad) memberi peringatan kepada orang-orang yang hidup (hatinya) dan agar ketetapan (azab) terhadap orang-orang kafir itu menjadi pasti.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">71</span>
+      <div class="arab" lang="ar">اَوَلَمْ يَرَوْا اَنَّا خَلَقْنَا لَهُمْ مِّمَّا عَمِلَتْ اَيْدِيْنَآ اَنْعَامًا فَهُمْ لَهَا مٰلِكُوْنَ </div>
+      <div class="latin">Awalam yarau annā khalaqnā lahum mimmā ‘amilat aidīnā an‘āman fahum lahā mālikūn(a).</div>
+      <div class="arti">Tidakkah mereka mengetahui bahwa Kami telah menciptakan untuk mereka hewan-hewan ternak dari ciptaan tangan Kami (sendiri), lalu mereka menjadi pemiliknya?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">72</span>
+      <div class="arab" lang="ar">وَذَلَّلْنٰهَا لَهُمْ فَمِنْهَا رَكُوْبُهُمْ وَمِنْهَا يَأْكُلُوْنَ </div>
+      <div class="latin">Wa żallalnāhā lahum fa minhā rakūbuhum wa minhā ya&#x27;kulūn(a).</div>
+      <div class="arti">Kami menjadikannya (hewan-hewan itu) tunduk kepada mereka. Sebagian di antaranya menjadi tunggangan mereka dan sebagian (lagi) mereka makan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">73</span>
+      <div class="arab" lang="ar">وَلَهُمْ فِيْهَا مَنَافِعُ وَمَشَارِبُۗ اَفَلَا يَشْكُرُوْنَ </div>
+      <div class="latin">Wa lahum fīhā manāfi‘u wa masyārib(u), afalā yasykurūn(a).</div>
+      <div class="arti">Pada dirinya (hewan-hewan ternak itu) terdapat berbagai manfaat dan minuman untuk mereka. Apakah mereka tidak bersyukur?</div>
+    </div>
+    <div class="ayat">
+      <span class="no">74</span>
+      <div class="arab" lang="ar">وَاتَّخَذُوْا مِنْ دُوْنِ اللّٰهِ اٰلِهَةً لَّعَلَّهُمْ يُنْصَرُوْنَ ۗ </div>
+      <div class="latin">Wattakhażū min dūnillāhi ālihatal la‘allahum yunṣarūn(a).</div>
+      <div class="arti">Mereka menjadikan sesembahan selain Allah agar mereka mendapat pertolongan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">75</span>
+      <div class="arab" lang="ar">لَا يَسْتَطِيْعُوْنَ نَصْرَهُمْۙ وَهُمْ لَهُمْ جُنْدٌ مُّحْضَرُوْنَ</div>
+      <div class="latin">Lā yastaṭī‘ūna naṣrahum, wa hum lahum jundum muḥḍarūn(a).</div>
+      <div class="arti">(Sesembahan) itu tidak mampu menolong mereka, padahal (sesembahan) itu adalah tentara yang dihadirkan untuk menjaganya.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">76</span>
+      <div class="arab" lang="ar">فَلَا يَحْزُنْكَ قَوْلُهُمْ ۘاِنَّا نَعْلَمُ مَا يُسِرُّوْنَ وَمَا يُعْلِنُوْنَ </div>
+      <div class="latin">Falā yaḥzunka qauluhum, innā na‘lamu mā yusirrūna wa mā yu‘linūn(a).</div>
+      <div class="arti">Maka, jangan sampai ucapan mereka membuat engkau (Nabi Muhammad) bersedih hati. Sesungguhnya Kami mengetahui apa yang mereka rahasiakan dan apa yang mereka nyatakan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">77</span>
+      <div class="arab" lang="ar">اَوَلَمْ يَرَ الْاِنْسَانُ اَنَّا خَلَقْنٰهُ مِنْ نُّطْفَةٍ فَاِذَا هُوَ خَصِيْمٌ مُّبِيْنٌ </div>
+      <div class="latin">Awalam yaral-insānu annā khalaqnāhu min nuṭfatin fa&#x27;iżā huwa khaṣīmum mubīn(un).</div>
+      <div class="arti">Tidakkah manusia mengetahui bahwa Kami menciptakannya dari setetes mani? Kemudian tiba-tiba saja dia menjadi musuh yang nyata.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">78</span>
+      <div class="arab" lang="ar">وَضَرَبَ لَنَا مَثَلًا وَّنَسِيَ خَلْقَهٗۗ قَالَ مَنْ يُّحْيِ الْعِظَامَ وَهِيَ رَمِيْمٌ </div>
+      <div class="latin">Wa ḍaraba lanā maṡalaw wa nasiya khalqah(ū), qāla may yuḥyil-‘iẓāma wa hiya ramīm(un).</div>
+      <div class="arti">Dia membuat perumpamaan bagi Kami dan melupakan asal penciptaannya. Dia berkata, “Siapakah yang bisa menghidupkan tulang-belulang yang telah hancur luluh?”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">79</span>
+      <div class="arab" lang="ar">قُلْ يُحْيِيْهَا الَّذِيْٓ اَنْشَاَهَآ اَوَّلَ مَرَّةٍ ۗوَهُوَ بِكُلِّ خَلْقٍ عَلِيْمٌ ۙ</div>
+      <div class="latin">Qul yuḥyīhal-lażī ansya&#x27;ahā awwala marrah(tin), wa huwa bikulli khalqin ‘alīm(un).</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), “Yang akan menghidupkannya adalah Zat yang menciptakannya pertama kali. Dia Maha Mengetahui setiap makhluk.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">80</span>
+      <div class="arab" lang="ar"> ۨالَّذِيْ جَعَلَ لَكُمْ مِّنَ الشَّجَرِ الْاَخْضَرِ نَارًاۙ فَاِذَآ اَنْتُمْ مِّنْهُ تُوْقِدُوْنَ </div>
+      <div class="latin">Allażī ja‘ala lakum minasy-syajaril-akhḍari nārā(n), fa&#x27;iżā antum minhu tūqidūn(a).</div>
+      <div class="arti">(Dialah) yang menjadikan api untukmu dari kayu yang hijau. Kemudian, seketika itu kamu menyalakan (api) darinya.”</div>
+    </div>
+    <div class="ayat">
+      <span class="no">81</span>
+      <div class="arab" lang="ar">اَوَلَيْسَ الَّذِيْ خَلَقَ السَّمٰوٰتِ وَالْاَرْضَ بِقٰدِرٍ عَلٰٓى اَنْ يَّخْلُقَ مِثْلَهُمْ ۗبَلٰى وَهُوَ الْخَلّٰقُ الْعَلِيْمُ </div>
+      <div class="latin">Awa laisal-lażī khalaqas-samāwāti wal-arḍa biqādirin ‘alā ay yakhluqa miṡlahum, balā wa huwal-khallāqul-‘alīm(u).</div>
+      <div class="arti">Bukankah Zat yang menciptakan langit dan bumi mampu menciptakan manusia yang serupa mereka itu (di akhirat kelak)? Benar. Dialah yang Maha Banyak Mencipta lagi Maha Mengetahui.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">82</span>
+      <div class="arab" lang="ar">اِنَّمَآ اَمْرُهٗٓ اِذَآ اَرَادَ شَيْـًٔاۖ اَنْ يَّقُوْلَ لَهٗ كُنْ فَيَكُوْنُ </div>
+      <div class="latin">Innamā amruhū iżā arāda syai&#x27;an ay yaqūla lahū kun fa yakūn(u).</div>
+      <div class="arti">Sesungguhnya ketetapan-Nya, jika Dia menghendaki sesuatu, Dia hanya berkata kepadanya, “Jadilah!” Maka, jadilah (sesuatu) itu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">83</span>
+      <div class="arab" lang="ar">فَسُبْحٰنَ الَّذِيْ بِيَدِهٖ مَلَكُوْتُ كُلِّ شَيْءٍ وَّاِلَيْهِ تُرْجَعُوْنَ ࣖ</div>
+      <div class="latin">Fa subḥānal-lażī biyadihī malakūtu kulli syai&#x27;iw wa ilaihi turja‘ūn(a).</div>
+      <div class="arti">Maka, Maha Suci (Allah) yang di tangan-Nya kekuasaan atas segala sesuatu dan kepada-Nya kamu dikembalikan.</div>
+    </div>
+  </div>
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH.</p>
+
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+})();
+</script>
+</body>
+</html>
