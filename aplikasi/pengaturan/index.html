@@ -155,11 +155,14 @@ a.baris-atur { text-decoration: none; }
         </div>
       </div>
       <div style="font-size:13px;font-weight:700;color:#33655f;padding:10px 0 2px">Penyesuaian Tanggal Hijriah</div>
-      <label class="radio-baris"><input type="radio" name="hijriah" value="0"><span>Otomatis<small>Sesuai hasil perhitungan, tanpa geser</small></span></label>
-      <label class="radio-baris"><input type="radio" name="hijriah" value="1"><span>+1 hari<small>Tanggal Hijriah dimajukan satu hari</small></span></label>
-      <label class="radio-baris"><input type="radio" name="hijriah" value="2"><span>+2 hari<small>Tanggal Hijriah dimajukan dua hari</small></span></label>
-      <label class="radio-baris"><input type="radio" name="hijriah" value="-1"><span>−1 hari<small>Tanggal Hijriah dimundurkan satu hari</small></span></label>
-      <p class="catatan">Penyesuaian berlaku untuk tanggal Hijriah di Beranda, Jadwal Sholat, dan Kalender Hijriah.</p>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="-3"><span>−3 Hari<small data-hijriah-pratinjau="-3">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="-2"><span>−2 Hari<small data-hijriah-pratinjau="-2">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="-1"><span>−1 Hari<small data-hijriah-pratinjau="-1">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="0"><span>Otomatis<small data-hijriah-pratinjau="0">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="1"><span>+1 Hari<small data-hijriah-pratinjau="1">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="2"><span>+2 Hari<small data-hijriah-pratinjau="2">Menghitung tanggal hasil…</small></span></label>
+      <label class="radio-baris"><input type="radio" name="hijriah" value="3"><span>+3 Hari<small data-hijriah-pratinjau="3">Menghitung tanggal hasil…</small></span></label>
+      <p class="catatan">Setiap pilihan menampilkan tanggal Hijriah hari ini bila pilihan itu yang dipakai. Penyesuaian berlaku untuk tanggal Hijriah di Beranda, Jadwal Sholat, dan Kalender Hijriah.</p>
     </div>
   </div>
 
@@ -207,7 +210,7 @@ a.baris-atur { text-decoration: none; }
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
-  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
   <a class="aktif" href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan<span class="garis" style="display:block"></span></a>
 </nav>
@@ -290,27 +293,48 @@ a.baris-atur { text-decoration: none; }
   }));
   terapkanTema();
 
-  /* ---------- Notifikasi waktu shalat ---------- */
+  /* ---------- Notifikasi waktu shalat ----------
+     Format 'hisa_notif_sholat' = mode string per waktu: 'adzan' | 'notif' | 'senyap'
+     (sama dengan yang dipakai halaman Jadwal Shalat). Saklar di sini hanya mengenal
+     nyala/mati: nyala bila mode bukan 'senyap'. Nilai boolean lama (true/false)
+     dibaca dengan aman: true -> mode bawaan waktu itu, false -> 'senyap'. */
   const WAKTU_NOTIF = [['imsak','Imsak'],['subuh','Subuh'],['terbit','Terbit'],['dhuha','Dhuha'],['dzuhur','Dzuhur'],['ashar','Ashar'],['maghrib','Maghrib'],['isya','Isya']];
-  function bacaNotif(){
+  const MODE_BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'notif', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
+  const LABEL_MODE = { adzan: 'Adzan berbunyi', notif: 'Notifikasi saja', senyap: 'Senyap' };
+  function modeNyala(kunci){ return MODE_BAWAAN[kunci] !== 'senyap' ? MODE_BAWAAN[kunci] : 'adzan'; }
+  function bacaMode(){
     let o = {};
     try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch(e){}
     const hasil = {};
-    WAKTU_NOTIF.forEach(([k]) => { hasil[k] = (o[k] === undefined) ? true : !!o[k]; });
+    WAKTU_NOTIF.forEach(([k]) => {
+      const v = o[k];
+      if (v === 'adzan' || v === 'notif' || v === 'senyap') hasil[k] = v;
+      else if (typeof v === 'boolean') hasil[k] = v ? modeNyala(k) : 'senyap';
+      else hasil[k] = MODE_BAWAAN[k];
+    });
     return hasil;
   }
-  const notif = bacaNotif();
+  const modeNotif = bacaMode();
+  const modeAwal = Object.assign({}, modeNotif); /* ingat mode 'notif' pilihan pengguna di Jadwal Shalat */
   const wadah = el('daftar-notif');
   WAKTU_NOTIF.forEach(([kunci, nama]) => {
     const baris = document.createElement('div');
     baris.className = 'baris-atur';
-    baris.innerHTML = '<div class="teks"><div class="nama">' + nama + '</div></div>' +
-      '<label class="saklar"><input type="checkbox" data-notif="' + kunci + '"' + (notif[kunci] ? ' checked' : '') + '><span class="rel"></span></label>';
+    baris.innerHTML = '<div class="teks"><div class="nama">' + nama + '</div><div class="ket" data-mode-teks="' + kunci + '">Mode: ' + LABEL_MODE[modeNotif[kunci]] + '</div></div>' +
+      '<label class="saklar"><input type="checkbox" data-notif="' + kunci + '"' + (modeNotif[kunci] !== 'senyap' ? ' checked' : '') + '><span class="rel"></span></label>';
     wadah.appendChild(baris);
   });
   wadah.querySelectorAll('input[data-notif]').forEach(inp => inp.addEventListener('change', () => {
-    notif[inp.getAttribute('data-notif')] = inp.checked;
-    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(notif)); } catch(e){}
+    const kunci = inp.getAttribute('data-notif');
+    if (inp.checked) {
+      /* Mode 'notif' yang dipilih pengguna di halaman Jadwal Shalat tidak ditimpa 'adzan'. */
+      modeNotif[kunci] = (modeAwal[kunci] === 'notif' || modeNotif[kunci] === 'notif') ? 'notif' : modeNyala(kunci);
+    } else {
+      modeNotif[kunci] = 'senyap';
+    }
+    const teks = wadah.querySelector('[data-mode-teks="' + kunci + '"]');
+    if (teks) teks.textContent = 'Mode: ' + LABEL_MODE[modeNotif[kunci]];
+    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(modeNotif)); } catch(e){}
   }));
 
   /* ---------- Penyesuaian tanggal Hijriah ---------- */
@@ -319,6 +343,25 @@ a.baris-atur { text-decoration: none; }
     r.checked = (r.value === hijriahSekarang());
     r.addEventListener('change', () => { try { localStorage.setItem('hisa_hijriah_sesuai', r.value); } catch(e){} });
   });
+  /* Pratinjau: tiap pilihan menampilkan tanggal Hijriah hari ini bila pilihan itu dipakai.
+     hijriHari() sudah menerapkan penyesuaian tersimpan (g), jadi untuk pilihan v
+     tanggal Masehi digeser (v - g) hari agar hasilnya seolah penyesuaian = v. */
+  (async () => {
+    const g = parseInt(hijriahSekarang(), 10) || 0;
+    const hariIni = new Date();
+    await Promise.all([-3, -2, -1, 0, 1, 2, 3].map(async v => {
+      const sel = document.querySelector('[data-hijriah-pratinjau="' + v + '"]');
+      if (!sel) return;
+      try {
+        if (typeof ShJadwal === 'undefined' || !ShJadwal.hijriHari) throw new Error('tanpa ShJadwal');
+        const t = new Date(hariIni); t.setDate(t.getDate() + (v - g));
+        const hj = await ShJadwal.hijriHari(t);
+        sel.textContent = hj && hj.teks ? hj.teks : 'Tidak tersedia';
+      } catch(e) {
+        sel.textContent = v === 0 ? 'Sesuai hasil perhitungan, tanpa geser' : 'Tanggal Hijriah bergeser ' + (v > 0 ? '+' : '−') + Math.abs(v) + ' hari dari otomatis';
+      }
+    }));
+  })();
 
   /* ---------- Bagikan aplikasi ---------- */
   el('btn-bagikan').addEventListener('click', async () => {
