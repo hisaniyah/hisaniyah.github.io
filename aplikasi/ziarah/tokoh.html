@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tokoh Ziarah — Aplikasi HISANIYAH</title>
+<meta name="description" content="Rincian makam tokoh ziarah di aplikasi HISANIYAH: foto, profil sekilas, alamat, dan peta lokasi.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.foto-besar { width:100%; max-height:320px; object-fit:cover; border-radius:16px; margin-top:12px; background:#e6f2f2; display:block; }
+.inisial-besar { width:112px; height:112px; border-radius:50%; background:#016767; color:#fff; font-size:40px; font-weight:800; display:flex; align-items:center; justify-content:center; margin:18px auto 4px; }
+.nama-besar { font-size:20px; font-weight:800; color:#14332f; margin-top:12px; line-height:1.3; }
+.wilayah-besar { font-size:13px; color:#7a8a8a; margin-top:3px; }
+.meta-baris { display:flex; gap:14px; margin-top:8px; font-size:12.5px; color:#5a6b68; align-items:center; }
+.meta-baris .lbl { color:#016767; font-weight:600; }
+.meta-baris .pin { color:#e02424; }
+.kartu-rincian { background:#fff; border:1px solid #e2ebeb; border-radius:16px; padding:15px 16px; margin-top:12px; }
+.kartu-rincian h3 { font-size:12px; font-weight:900; color:#016767; letter-spacing:1.1px; margin:0 0 8px; text-transform:uppercase; }
+.kartu-rincian p { font-size:13.5px; color:#33454a; line-height:1.7; margin:0; }
+.peta-bingkai { width:100%; height:260px; border:0; border-radius:16px; margin-top:12px; background:#e6f2f2; }
+.tombol-arah { display:block; text-align:center; text-decoration:none; margin-top:12px; }
+.tak-ditemukan { text-align:center; padding:32px 8px; color:#7a8a8a; font-size:13.5px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/ziarah/" aria-label="Kembali ke Ziarah">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Makam Tokoh</div>
+      <div class="s">Ziarah — Aplikasi HISANIYAH</div>
+    </div>
+  </div>
+  <div id="rincian"><p class="ket-kecil" style="text-align:center">Memuat rincian tokoh…</p></div>
+  <a class="tombol rangka" href="/aplikasi/ziarah/#amalan" style="text-align:center;text-decoration:none">Buka Amalan Ziarah</a>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/ziarah/data.js"></script>
+<script>
+(function () {
+  var slug = new URLSearchParams(location.search).get('nama') || '';
+  var TOKOH = window.ZIARAH_TOKOH || [];
+  var t = null;
+  TOKOH.forEach(function (x) { if (x.slug === slug) t = x; });
+  var wadah = document.getElementById('rincian');
+  if (!t) {
+    wadah.innerHTML = '<div class="tak-ditemukan">Tokoh tidak ditemukan.<br><a href="/aplikasi/ziarah/" style="color:#016767;font-weight:700">Kembali ke daftar Ziarah</a></div>';
+    return;
+  }
+  document.title = t.nama + ' — Ziarah HISANIYAH';
+  function inisial(nama) {
+    var buang = { 'KH': 1, 'K.H.': 1, 'K.': 1, 'NY.': 1, 'NY': 1, 'HJ.': 1, 'H.': 1, 'GUS': 1, 'DRS.': 1, 'UST.': 1 };
+    var kata2 = nama.replace(/['’]/g, '').split(/\s+/).filter(function (w) { return w && !buang[w.toUpperCase()]; });
+    if (!kata2.length) kata2 = nama.split(/\s+/);
+    return (kata2.slice(0, 2).map(function (w) { return w.charAt(0); }).join('') || '?').toUpperCase();
+  }
+  function jarakKm(a, b) {
+    if (!a || !b) return null;
+    var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  var koord = (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
+  var j = (typeof t.lat === 'number') ? jarakKm(koord, t) : null;
+  var fotoHtml = t.foto
+    ? '<img class="foto-besar" src="/assets/img/ziarah/' + t.foto + '" alt="Foto ' + t.nama + '">'
+    : '<div class="inisial-besar" aria-hidden="true">' + inisial(t.nama) + '</div>';
+  var meta = '<span class="lbl">🕌 Makam Tokoh</span>';
+  if (j !== null) meta += '<span><span class="pin">📍</span> ' + j.toFixed(1) + ' KM dari lokasi Anda</span>';
+  var q = (typeof t.lat === 'number') ? (t.lat + ',' + t.lng) : encodeURIComponent(t.cari || t.nama);
+  wadah.innerHTML =
+    fotoHtml +
+    '<div class="nama-besar">' + t.nama + '</div>' +
+    '<div class="wilayah-besar">' + t.wilayah + '</div>' +
+    '<div class="meta-baris">' + meta + '</div>' +
+    '<div class="kartu-rincian"><h3>Profil Sekilas</h3><p>' + t.profil + '</p></div>' +
+    '<div class="kartu-rincian"><h3>Alamat Makam</h3><p>' + t.alamat + '</p></div>' +
+    '<iframe class="peta-bingkai" title="Peta makam ' + t.nama + '" loading="lazy" src="https://maps.google.com/maps?q=' + q + '&z=16&output=embed"></iframe>' +
+    '<a class="tombol oranye tombol-arah" href="' + t.peta + '" target="_blank" rel="noopener">Petunjuk Arah</a>';
+})();
+</script>
+</body>
+</html>

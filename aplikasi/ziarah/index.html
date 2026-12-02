@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ziarah — Aplikasi HISANIYAH</title>
-<meta name="description" content="Panduan ziarah kubur di aplikasi HISANIYAH: amalan dan doa ziarah, adab ziarah, serta tokoh dan destinasi ziarah Walisongo.">
+<meta name="description" content="Ziarah di aplikasi HISANIYAH: daftar makam masyayikh Raudlatul Ulum dan tokoh Jawa Timur beserta petanya, destinasi ziarah, serta amalan dan adab ziarah kubur.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,11 +12,47 @@
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
 <style>
-.tab-baris { display:flex; gap:8px; margin:0 0 14px; }
-.tab-baris button { flex:1; padding:9px 4px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
-.tab-baris button.aktif { background:#016767; color:#fff; }
+.segmen { display:flex; background:#e3ecec; border-radius:999px; padding:4px; margin:0 0 14px; }
+.segmen button { flex:1; border:none; background:transparent; font-family:inherit; font-size:13.5px; font-weight:700; color:#5a6b68; padding:9px 4px; border-radius:999px; cursor:pointer; }
+.segmen button.aktif { background:#fff; color:#14332f; box-shadow:0 1px 4px rgba(1,76,76,.18); }
 .tab-panel { display:none; }
 .tab-panel.aktif { display:block; }
+.baris-lokasi { display:flex; align-items:center; gap:6px; width:100%; background:none; border:none; font-family:inherit; font-size:14px; color:#14332f; padding:2px 2px 10px; cursor:pointer; text-align:left; }
+.baris-lokasi .pin { color:#e02424; font-size:15px; }
+.baris-lokasi .ganti { color:#016767; font-weight:700; }
+.baris-lokasi .status { margin-left:auto; font-size:11px; color:#7a8a8a; }
+.pil-urut { display:flex; gap:8px; margin:0 0 12px; }
+.pil-urut button { flex:1; padding:8px 4px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+.pil-urut button.aktif { background:#016767; color:#fff; }
+.cari-tokoh { margin:0 0 6px; }
+.cari-tokoh input { width:100%; padding:12px 14px; border:1.5px solid #d7e3e3; border-radius:12px; font:inherit; font-size:13.5px; background:#fff; }
+.cari-tokoh input:focus { outline:2px solid rgba(1,103,103,.35); border-color:#016767; }
+.tk-baris { display:flex; gap:12px; align-items:center; background:#fff; border-bottom:1px solid #e6eeee; padding:12px 6px; text-decoration:none; }
+.tk-foto { flex:0 0 auto; width:58px; height:58px; border-radius:12px; object-fit:cover; background:#e6f2f2; }
+.tk-inisial { flex:0 0 auto; width:58px; height:58px; border-radius:50%; background:#016767; color:#fff; font-size:19px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.tk-isi { flex:1; min-width:0; }
+.tk-nama { display:block; font-size:14.5px; font-weight:800; color:#14332f; line-height:1.3; }
+.tk-wilayah { display:block; font-size:12px; color:#7a8a8a; margin-top:2px; }
+.tk-meta { display:flex; gap:14px; margin-top:5px; font-size:12px; color:#5a6b68; align-items:center; }
+.tk-label { color:#016767; font-weight:600; }
+.tk-jarak { color:#5a6b68; }
+.tk-jarak .pin { color:#e02424; }
+.tk-kosong { padding:18px 6px; color:#7a8a8a; font-size:13px; }
+.judul-grup { font-size:12px; font-weight:900; color:#016767; letter-spacing:1.1px; margin:18px 2px 4px; text-transform:uppercase; }
+.ds-baris { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:13px 14px; margin-bottom:10px; }
+.ds-isi { flex:1; min-width:0; }
+.ds-nama { display:block; font-size:14px; font-weight:800; color:#14332f; }
+.ds-ket { display:block; font-size:12px; color:#7a8a8a; margin-top:2px; line-height:1.5; }
+.ds-peta { flex:0 0 auto; background:#FE880D; color:#fff; font-size:12.5px; font-weight:800; padding:9px 14px; border-radius:999px; text-decoration:none; }
+.ak-item { background:#fff; border:1px solid #e2ebeb; border-radius:14px; margin-bottom:10px; overflow:hidden; }
+.ak-kepala { display:flex; align-items:center; gap:12px; width:100%; background:none; border:none; font-family:inherit; padding:14px; cursor:pointer; text-align:left; }
+.ak-no { flex:0 0 auto; color:#016767; font-size:16px; font-weight:800; min-width:22px; }
+.ak-judul { flex:1; font-size:14px; font-weight:700; color:#14332f; line-height:1.4; }
+.ak-panah { flex:0 0 auto; color:#9db8b8; font-size:22px; font-weight:800; transition:transform .2s; }
+.ak-item.terbuka .ak-panah { transform:rotate(90deg); }
+.ak-isi { display:none; }
+.ak-item.terbuka .ak-isi { display:block; }
+.ak-dalam { border:none; border-top:1px solid #eef4f4; border-radius:0; margin:0; }
 </style>
 </head>
 <body>
@@ -26,50 +62,66 @@
     <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Ziarah</div>
-      <div class="s">Amalan, adab &amp; destinasi ziarah</div>
+      <div class="s">Tokoh, destinasi &amp; amalan ziarah</div>
     </div>
   </div>
-  <p class="ket-kecil" style="margin-bottom:14px">Panduan ziarah kubur: bacaan dan doa yang diamalkan saat berziarah, adab-adabnya, serta daftar tokoh dan destinasi ziarah populer.</p>
-  <div class="tab-baris" role="tablist" aria-label="Bagian Ziarah">
-    <button type="button" class="tab-btn aktif" data-tab="amalan">Amalan</button>
-    <button type="button" class="tab-btn" data-tab="adab">Adab Ziarah</button>
-    <button type="button" class="tab-btn" data-tab="tokoh">Tokoh &amp; Destinasi</button>
+  <p class="ket-kecil" style="margin-bottom:14px">Daftar makam masyayikh Raudlatul Ulum dan tokoh Jawa Timur beserta foto, profil sekilas, dan petanya; serta amalan dan adab ziarah kubur.</p>
+  <div class="segmen" role="tablist" aria-label="Bagian Ziarah">
+    <button type="button" class="seg-btn aktif" data-tab="tokoh">Tokoh</button>
+    <button type="button" class="seg-btn" data-tab="destinasi">Destinasi</button>
+    <button type="button" class="seg-btn" data-tab="amalan">Amalan</button>
   </div>
-  <div class="tab-panel aktif" id="panel-amalan">
+
+  <div class="tab-panel aktif" id="panel-tokoh">
+    <button type="button" class="baris-lokasi" id="bar-lokasi"><span class="pin">📍</span> Lokasi Terdekat <span class="ganti">(Ganti)</span><span class="status" id="status-lokasi"></span></button>
+    <div class="pil-urut" role="group" aria-label="Urutan daftar tokoh">
+      <button type="button" class="aktif" data-urut="ziarah">Urutan Ziarah</button>
+      <button type="button" data-urut="terdekat">Terdekat</button>
+    </div>
+    <div class="cari-tokoh"><input type="search" id="cari-tokoh" placeholder="Cari Makam Tokoh dan Destinasi" aria-label="Cari makam tokoh"></div>
+    <div id="daftar-tokoh"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-destinasi">
+    <p class="ket-kecil" style="margin:0 0 12px">Tempat-tempat ziarah dari daftar tokoh, dikelompokkan per kompleks makam dan destinasi. Ketuk “Peta” untuk membuka lokasi di Google Maps.</p>
+    <div id="daftar-destinasi"></div>
+  </div>
+
+  <div class="tab-panel" id="panel-amalan">
   <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
     <button id="saklar-latin" class="aktif" type="button">Latin</button>
     <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
   </div>
-  <section class="langkah">
-    <h3>1. Salam saat Ziarah Kubur</h3>
-    <p class="ket">Sayyidah A’isyah, istri Rasulullah, pernah bertanya tentang apa yang seharusnya dibaca kala ia pergi ke kuburan. Nabi lalu mengajarkan bacaan ini yang berisi setidaknya tiga hal: mengucapkan salam, mendoakan kebaikan bagi ahli kubur, dan menyadari bahwa peziarah pun suatu saat akan berbaring di dalam tanah. Jawaban Nabi atas pertanyaan Siti A’isyah yang terekam dalam Shahih Muslim itu sekaligus memberi isyarat bahwa…</p>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">1</span><span class="ak-judul">Salam saat Ziarah Kubur</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Sayyidah A’isyah, istri Rasulullah, pernah bertanya tentang apa yang seharusnya dibaca kala ia pergi ke kuburan. Nabi lalu mengajarkan bacaan ini yang berisi setidaknya tiga hal: mengucapkan salam, mendoakan kebaikan bagi ahli kubur, dan menyadari bahwa peziarah pun suatu saat akan berbaring di dalam tanah. Jawaban Nabi atas pertanyaan Siti A’isyah yang terekam dalam Shahih Muslim itu sekaligus memberi isyarat bahwa…</p>
     <div class="ayat">
       <div class="arab" lang="ar">السَّلَامُ عَلَى أَهْلِ الدِّيَارِ مِنَ الْمُؤْمِنِيْنَ وَالْمُسْلِمِـيْنَ وَيَرْحَمُ اللهُ الْمُسْتَقْدِمِيْنَ مِنْكُمْ وَمِنَّا وَالْمُسْتَأْخِرِيْنَ وَإِنَّا إِنْ شَاءَ اللهُ بِكُمْ لَاحِقُوْنَ</div>
       <div class="latin">Assalâmu ‘alâ ahlid diyâr minal mu’minîna wal muslimîn yarḫamukumuLlâhul-mustaqdimîn minkum wa minnâ wal musta’khirîn, wa innâ insyâ-Allâhu bikum lâḫiqûn</div>
       <div class="arti">Assalamu’alaikum, hai para mukmin dan muslim yang bersemayam dalam kubur. Semoga Allah melimpahkan rahmat kepada mereka yang telah mendahului dan yang akan menyusul kalian dan [yang telah mendahului dan akan menyusul] kami. Sesungguhnya kami insyaallah akan menyusul kalian.</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>2. Doa untuk Orang Mati (Laki-laki)</h3>
-    <p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
+    </div></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">2</span><span class="ak-judul">Doa untuk Orang Mati (Laki-laki)</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
     <div class="ayat">
       <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّ (فُلَانَ بْنَ فُلَانٍ) فِيْ ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهِ مِنْ فِتْنَةِ الْقَبْرِ، وَمِنْ عَذَابِ النَّارِ، فَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهُ وَارْحَمْهُ، إِنَّكَ أَنْتَ الْغَفُوْرُ الرَّحِيْمُ</div>
       <div class="latin">Allâhumma inna fulân bin fulân (diganti nama orang yang dimaksud) fî dzimmatika wa ḫabli jiwârika fa qihi min fitnatil qabri, wa min ‘adzâbin nâri, fa anta ahlul wafâ’i wal ḫaqqi, faghfir lahu war ḫamhu, innaka antal ghafûrur raḫîm(u)</div>
       <div class="arti">Ya Allah, sungguh fulan bin fulan (bisa diganti dengan nama orang yang dimaksud) dalam jaminan-Mu dan tali perlindungan-Mu. Peliharalah dia dan fitnah (cobaan) kubur dan siksa neraka. Engkau Maha Menepati Janji dan Mahabenar. Ampunilah dan belaskasihanilah dia. Sungguh Engkau Dzat Yang Maha Pengampun lagi Maha Penyayang.</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>3. Doa untuk Orang Mati (Perempuan)</h3>
-    <p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
+    </div></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">3</span><span class="ak-judul">Doa untuk Orang Mati (Perempuan)</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Rasulullah memanjatkan doa ini kepada orang yang telah meninggal dunia. Doa ini boleh dilantunkan baik dalam shalat jenazah, saat ziarah kubur, atau momen lainnya secara umum. Secara tak langsung, doa ini menginformasikan bahwa fitnah kubur memang benar-benar ada. Redaksi doa yang mengandung tawasul dengan sejumlah nama agung Allah (al-asmaul husna) tersebut bisa dirujuk di hadits shahih riwayat Imam Abu Dawud, Ibnu…</p>
     <div class="ayat">
       <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّ (فُلَانَةَ بِنْتَ فُلَانٍ) فِيْ ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهَا مِنْ فِتْنَةِ الْقَبْرِ، وَمِنْ عَذَابِ النَّارِ، فَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهَا وَارْحَمْهَا، إِنَّكَ أَنْتَ الْغَفُوْرُ الرَّحِيْمُ</div>
       <div class="latin">Allâhumma inna fulânah binti fulân (diganti nama orang yang dimaksud) fî dzimmatika wa ḫabli jiwârika fa qihâ min fitnatil qabri, wa min ‘adzâbin nâri, fa anta ahlul wafâ’i wal ḫaqqi, faghfir lahâ war ḫamhâ, innaka antal ghafûrur raḫîm(u)</div>
       <div class="arti">Ya Allah, sungguh fulanah binti fulan (bisa diganti dengan nama orang yang dimaksud) dalam jaminan-Mu dan tali perlindungan-Mu. Jagalah dia dari fitnah (cobaan) kubur dan siksa neraka. Engkau Maha Menepati Janji dan Mahabenar. Ampunilah dan belaskasihanilah dia. Sungguh Engkau Dzat Yang Maha Pengampun lagi Maha Penyayang.</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>4. Qasidah di Makam Wali</h3>
-    <p class="ket">Qasidah “salam kepada para wali” dianjurkan dibaca saat ziarah ke makam para kekasih Allah sebagai bentuk takzim atau penghormatan. Orang-orang sering menyebut syair ini sebagai qasidah “Salamullahi Ya Sadah”, mengambil nama dari penggalan bait pertama qasidah ini. Qasidah ini diciptakan oleh Habib Abdullah bin ‘Alawi bin Muhammad al-Haddad,</p>
+    </div></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">4</span><span class="ak-judul">Qasidah di Makam Wali</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Qasidah “salam kepada para wali” dianjurkan dibaca saat ziarah ke makam para kekasih Allah sebagai bentuk takzim atau penghormatan. Orang-orang sering menyebut syair ini sebagai qasidah “Salamullahi Ya Sadah”, mengambil nama dari penggalan bait pertama qasidah ini. Qasidah ini diciptakan oleh Habib Abdullah bin ‘Alawi bin Muhammad al-Haddad,</p>
     <div class="ayat">
       <div class="arab" lang="ar">سَـــلَامُ اللهِ يَا سَـــادَةْ ۞ مِنَ الرَّحْمٰنِ يَغْـشَاكُمْ</div>
       <div class="latin">Salâmullâhi yâ sâdah minar-Raḫmâni yaghsyâkum</div>
@@ -129,11 +181,11 @@
       <div class="arab" lang="ar">عَلَى الْمُخْـتَارِ شَـــافِعِنَــا ۞ وَمُـنْقـِذِنَـا وَإِيَّـــــاكُمْ</div>
       <div class="latin">‘Alâl mukhtâri syâfi&#x27;înâ wa munqidzinâ wa iyyâkum</div>
       <div class="arti">Kepada manusia pilihan yang mensyafaati dan menyelamatkan kita.</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>5. Talqin Mayit di Kuburan</h3>
-    <p class="ket">Talqin merupakan aktivitas membimbing atau mengingatkan orang meninggal. Talqin sunnah dilakukan sesaat setelah jenazah dikubur. Susunan bacaan talqin mayit pada aplikasi ini dikutip dari kitab &quot;Majmu&#x27; Syarif&quot;, kitab &quot;Perukunan Melayu&quot;, dan kitab &quot;Maslakul Akhyar&quot; karya Sayyid Utsman bin Yahya. Kalimat di dalam tanda kurung digunakan ketika jenazah berjenis kelamin perempuan, sebagai pengganti kalimat di luar tanda…</p>
+    </div></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">5</span><span class="ak-judul">Talqin Mayit di Kuburan</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Talqin merupakan aktivitas membimbing atau mengingatkan orang meninggal. Talqin sunnah dilakukan sesaat setelah jenazah dikubur. Susunan bacaan talqin mayit pada aplikasi ini dikutip dari kitab &quot;Majmu&#x27; Syarif&quot;, kitab &quot;Perukunan Melayu&quot;, dan kitab &quot;Maslakul Akhyar&quot; karya Sayyid Utsman bin Yahya. Kalimat di dalam tanda kurung digunakan ketika jenazah berjenis kelamin perempuan, sebagai pengganti kalimat di luar tanda…</p>
     <div class="ayat">
       <div class="arab" lang="ar">لَا إِلٰهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ، وَهُوَ حَيٌّ دَائِمٌ لَا يَمُوْتُ، بِيَدِهِ الْخَيْرُ يَفْعَلُ مَا يَشَاءُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ</div>
       <div class="latin">Lâ ilâha illallâhu waḫdahû lâ syarîka lahû, lahul mulku wa lahul ḫamdu yuḫyî wa yumîtu, wa huwa dâ’imun lâ yamûtu, bi yadihil khayru, yaf‘alu mâ yasyâ’u, wa huwa ‘alâ kulli syay’in qadîr(un)</div>
@@ -183,27 +235,25 @@
       <div class="arab" lang="ar">يُثَبِّتُ اللّٰهُ الَّذِيْنَ اٰمَنُوْا بِالْقَوْلِ الثَّابِتِ فِى الْحَيٰوةِ الدُّنْيَا وَفِى الْاٰخِرَةِ. يٰٓاَيَّتُهَا النَّفْسُ الْمُطْمَىِٕنَّةُۙ. ارْجِعِيْٓ اِلٰى رَبِّكِ رَاضِيَةً مَّرْضِيَّةًۚ. فَادْخُلِيْ فِيْ عِبٰدِيْۙ. وَادْخُلِيْ جَنَّتِيْ</div>
       <div class="latin">Yutsabbitullâhulladzîna âmanû bil-qaulits-tsâbiti fil-ḫayâtid-dun-yâ wa fil-âkhirah (QS Ibrahim: 27). Yâ ayyatuhan-nafsul-muthma&#x27;innah, irji‘î ilâ rabbiki râdliyatam mardliyyah, fadkhulî fî ‘ibâdî, wadkhulî jannatî (QS al-Fajr; 27-30).</div>
       <div class="arti">“Allah meneguhkan (iman) orang-orang yang beriman dengan ucapan yang teguh (dalam kehidupan) di dunia dan di akhirat” (QS Ibrahim: 27). “Wahai jiwa yang tenang! Kembalilah kepada Tuhanmu dengan hati yang ridha dan diridhai-Nya. Maka masuklah ke dalam golongan hamba-hamba-Ku, dan masuklah ke dalam surga-Ku” (QS al-Fajr: 27-30).</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>6. Doa saat Takziah</h3>
-    <p class="ket">Teks doa ini merujuk pada hadits Rasulullah sebagaimana terungkap dalam kitab &quot;Al-Adzkâr&quot; karya Muhyiddin Abi Zakariya Yahya ibn Syaraf an-Nawawi.</p>
+    </div></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">6</span><span class="ak-judul">Doa saat Takziah</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Teks doa ini merujuk pada hadits Rasulullah sebagaimana terungkap dalam kitab &quot;Al-Adzkâr&quot; karya Muhyiddin Abi Zakariya Yahya ibn Syaraf an-Nawawi.</p>
     <div class="ayat">
       <div class="arab" lang="ar">أَعْظَمَ اللهُ أَجْرَكَ وَأَحْسَنَ عَزَاءَكَ وَغَفَرَ لِمَيِّتِكَ</div>
       <div class="latin">A‘dlamaLlâhu ajraka wa aḫsana ‘azâ’aka wa ghafara li mayyitika</div>
       <div class="arti">Semoga Allah memperbesar pahalamu, dan menjadikan baik musibahmu, dan mengampuni jenazahmu.</div>
-    </div>
-  </section>
-  <section class="langkah">
-    <h3>Rangkaian Tahlil &amp; Yasin</h3>
-    <p class="ket">Ziarah kubur umumnya dilanjutkan dengan membaca Surah Yasin dan rangkaian tahlil untuk dihadiahkan kepada ahli kubur. Ikuti panduan lengkapnya di halaman Tahlil &amp; Yasin.</p>
-    <a class="tombol" href="/aplikasi/tahlil/" style="text-align:center">Buka Tahlil &amp; Yasin</a>
-  </section>
+    </div></section></div>
   </div>
-  <div class="tab-panel" id="panel-adab">
-  <section class="langkah">
-    <h3>Adab-adab Ziarah Kubur</h3>
-    <p class="ket">Disarikan dari penjelasan Syekh Nawawi al-Bantani dan Syekh Khatib asy-Syirbini (Tafsir as-Siraj al-Munir) sebagaimana dimuat NU Online.</p>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">7</span><span class="ak-judul">Rangkaian Tahlil &amp; Yasin</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Ziarah kubur umumnya dilanjutkan dengan membaca Surah Yasin dan rangkaian tahlil untuk dihadiahkan kepada ahli kubur. Ikuti panduan lengkapnya di halaman Tahlil &amp; Yasin.</p>
+    <a class="tombol" href="/aplikasi/tahlil/" style="text-align:center">Buka Tahlil &amp; Yasin</a></section></div>
+  </div>
+  <div class="ak-item">
+    <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">8</span><span class="ak-judul">Adab-adab Ziarah Kubur</span><span class="ak-panah">›</span></button>
+    <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Disarikan dari penjelasan Syekh Nawawi al-Bantani dan Syekh Khatib asy-Syirbini (Tafsir as-Siraj al-Munir) sebagaimana dimuat NU Online.</p>
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>1. Menghadirkan hati dan meluruskan niat.</b> Datanglah ke kuburan dengan menghadirkan hati: tujuan ziarah adalah menggapai ridha Allah, memperbaiki keburukan hati, dan memberi manfaat kepada mayit — bukan sekadar berkeliling.</p>
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>2. Mengucapkan salam kepada ahli kubur.</b> Saat memasuki area pemakaman, ucapkan salam: “Assalamu&#x27;alaika dâra qaumin mu&#x27;minîn, wa innâ insyâallâhu bikum lâhiqûn” — semoga keselamatan tertuju pada engkau, wahai rumah perkumpulan orang-orang mukmin; sesungguhnya kami, jika Allah menghendaki, akan menyusul kalian.</p>
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>3. Menyapa mayit yang dikenal dari arah wajahnya.</b> Bila menziarahi makam orang yang dikenal, ucapkan salam dengan menyebut namanya dan datangilah dari arah wajahnya, karena menziarahi kuburnya sama seperti berbicara dengannya sewaktu hidup.</p>
@@ -212,70 +262,17 @@
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>6. Menjaga perilaku dan ucapan.</b> Jagalah perilaku yang baik selama berziarah dan jangan mengucapkan perkataan yang buruk.</p>
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>7. Merenungkan keadaan ahli kubur.</b> Renungkan keadaan orang-orang yang telah dikubur: mereka telah terpisah dari keluarga dan orang-orang yang mereka cintai.</p>
     <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>8. Merenungkan teman yang telah mendahului.</b> Renungkan pula keadaan sahabat yang telah meninggal: cita-cita mereka telah terputus dan harta mereka tidak lagi dapat menolong mereka.</p>
-    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>9. Menyadari giliran kita.</b> Hadirkan kesadaran bahwa pada waktunya kita pun akan merasakan kematian dan menyusul mereka, agar ziarah melembutkan hati dan mengingatkan pada akhirat.</p>
-  </section>
+    <p style="font-size:13.5px;color:#14332f;line-height:1.65;margin:0 0 10px"><b>9. Menyadari giliran kita.</b> Hadirkan kesadaran bahwa pada waktunya kita pun akan merasakan kematian dan menyusul mereka, agar ziarah melembutkan hati dan mengingatkan pada akhirat.</p></section></div>
   </div>
-  <div class="tab-panel" id="panel-tokoh">
-  <p class="ket-kecil" style="margin-bottom:14px">Ziarah Walisongo adalah perjalanan berkunjung dan berdoa di makam sembilan wali penyebar Islam di Nusantara: lima makam berada di Jawa Timur, tiga di Jawa Tengah, dan satu di Jawa Barat. Berikut daftarnya beserta destinasi ziarah lain yang kerap dirangkai dalam perjalanan, berdasarkan artikel NU Online “Ziarah Walisongo”.</p>
-  <section class="langkah">
-    <h3>1. Sunan Maulana Malik Ibrahim</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Gresik, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di Kampung Gapura, di dalam kota Gresik, tidak jauh dari pusat kota. Rangkaian ziarah Walisongo kerap diawali atau diakhiri di makam wali tertua di tanah Jawa ini.</p>
-  </section>
-  <section class="langkah">
-    <h3>2. Sunan Ampel</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Surabaya, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di Kampung Ampel, Kota Surabaya. Banyak peziarah mendatangi makamnya terlebih dahulu karena Sunan Ampel diyakini sebagai wali yang paling alim (‘alimul awliya’).</p>
-  </section>
-  <section class="langkah">
-    <h3>3. Sunan Giri</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Gresik, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Sunan Giri bergelar Prabu Satmata. Makamnya berada di sebuah bukit di Dusun Kedhaton, Desa Giri Gajah, Kecamatan Kebomas, Gresik, berupa kompleks dataran bertingkat tiga dengan bagian belakang paling tinggi.</p>
-  </section>
-  <section class="langkah">
-    <h3>4. Sunan Drajat</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Lamongan, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di Desa Drajat, Lamongan. Dapat ditempuh lewat Jalan Daendels (Anyer–Panarukan) dari arah Surabaya maupun Tuban, atau sekitar 30 menit berkendara dari Kota Lamongan.</p>
-  </section>
-  <section class="langkah">
-    <h3>5. Sunan Bonang</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Tuban, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di kompleks pemakaman Desa Kutorejo, Tuban, di sebelah barat alun-alun kota dan Masjid Agung Tuban. Kompleks makamnya dikelilingi tembok dengan empat pintu gerbang.</p>
-  </section>
-  <section class="langkah">
-    <h3>6. Sunan Kalijaga</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Demak, Jawa Tengah</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya terletak di tengah kompleks pemakaman Desa Kadilangu yang dilingkungi dinding dengan pintu gerbang, berjarak sekitar 3 km dari Masjid Agung Demak.</p>
-  </section>
-  <section class="langkah">
-    <h3>7. Sunan Kudus</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Kudus, Jawa Tengah</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Ja&#x27;far Shadiq atau Sunan Kudus dimakamkan di kompleks Masjid Menara Kudus, Desa Kauman, Kudus. Makamnya berada di tengah bangunan induk berbentuk joglo, di antara puluhan makam lain di kawasan itu.</p>
-  </section>
-  <section class="langkah">
-    <h3>8. Sunan Muria</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Kudus, Jawa Tengah</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makamnya berada di Desa Colo, Kecamatan Dawe, di kawasan Gunung Muria, berjarak sekitar 30 km arah utara dari kompleks Masjid Menara Kudus.</p>
-  </section>
-  <section class="langkah">
-    <h3>9. Sunan Gunung Jati</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Cirebon, Jawa Barat</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Satu-satunya makam Walisongo di Jawa Barat dan termasuk yang paling ramai dikunjungi. Kawasannya terletak di Desa Astana, sekitar 6 km dari Kota Cirebon di jalur Cirebon–Indramayu.</p>
-  </section>
-  <section class="langkah">
-    <h3>10. KH Abdurrahman Wahid (Gus Dur) &amp; Para Pendiri NU</h3>
-    <p class="ket" style="color:#016767;font-weight:700">Tebuireng, Jombang, Jawa Timur</p>
-    <p style="font-size:13.5px;color:#5a6b68;line-height:1.65;margin:0">Makam Gus Dur dan para pendiri Nahdlatul Ulama di Tebuireng, Jombang, menjadi salah satu makam terpenting yang dikunjungi dalam rangkaian perjalanan ziarah Walisongo.</p>
-  </section>
   </div>
-  <p class="ket-kecil" style="text-align:center">Teks bacaan bersumber dari NU Online (quran.nu.or.id &amp; nu.or.id), ditanam di situs HISANIYAH.</p>
+  <p class="ket-kecil" style="text-align:center">Teks bacaan bersumber dari NU Online (quran.nu.or.id &amp; nu.or.id), ditanam di situs HISANIYAH. Sumber foto &amp; profil tokoh tercatat di halaman Ziarah.</p>
 
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
-  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
   <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
@@ -283,8 +280,24 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/ziarah/data.js"></script>
 <script>
 (function () {
+  /* ---------- tab segmen ---------- */
+  var btns = document.querySelectorAll('.seg-btn');
+  function aktifkanTab(t) {
+    btns.forEach(function (x) { x.classList.toggle('aktif', x.getAttribute('data-tab') === t); });
+    ['tokoh', 'destinasi', 'amalan'].forEach(function (n) {
+      var p = document.getElementById('panel-' + n);
+      if (p) p.classList.toggle('aktif', n === t);
+    });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { aktifkanTab(b.getAttribute('data-tab')); }); });
+  if (location.hash === '#amalan') aktifkanTab('amalan');
+  if (location.hash === '#destinasi') aktifkanTab('destinasi');
+
+  /* ---------- saklar latin & terjemahan (amalan) ---------- */
   function saklar(id, kelas) {
     var b = document.getElementById(id);
     if (!b) return;
@@ -295,16 +308,98 @@
   }
   saklar('saklar-latin', 'sembunyi-latin');
   saklar('saklar-arti', 'sembunyi-arti');
-  var btns = document.querySelectorAll('.tab-btn');
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      btns.forEach(function (x) { x.classList.toggle('aktif', x === b); });
-      ['amalan', 'adab', 'tokoh'].forEach(function (t) {
-        var p = document.getElementById('panel-' + t);
-        if (p) p.classList.toggle('aktif', t === b.getAttribute('data-tab'));
-      });
+
+  /* ---------- akordeon amalan ---------- */
+  document.querySelectorAll('.ak-kepala').forEach(function (k) {
+    k.addEventListener('click', function () {
+      var it = k.parentElement;
+      var buka = it.classList.toggle('terbuka');
+      k.setAttribute('aria-expanded', buka ? 'true' : 'false');
     });
   });
+
+  /* ---------- data tokoh ---------- */
+  var TOKOH = window.ZIARAH_TOKOH || [];
+  var urutan = 'ziarah'; /* 'ziarah' | 'terdekat' */
+  var kata = '';
+  var wadah = document.getElementById('daftar-tokoh');
+
+  function inisial(nama) {
+    var buang = { 'KH': 1, 'K.H.': 1, 'K.': 1, 'NY.': 1, 'NY': 1, 'HJ.': 1, 'H.': 1, 'GUS': 1, 'DRS.': 1, 'UST.': 1 };
+    var kata2 = nama.replace(/['’]/g, '').split(/\s+/).filter(function (w) { return w && !buang[w.toUpperCase()]; });
+    if (!kata2.length) kata2 = nama.split(/\s+/);
+    return (kata2.slice(0, 2).map(function (w) { return w.charAt(0); }).join('') || '?').toUpperCase();
+  }
+  function jarakKm(a, b) {
+    if (!a || !b) return null;
+    var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
+    var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  function fotoHtml(t) {
+    if (t.foto) return '<img class="tk-foto" src="/assets/img/ziarah/' + t.foto + '" alt="Foto ' + t.nama + '" loading="lazy">';
+    return '<span class="tk-inisial" aria-hidden="true">' + inisial(t.nama) + '</span>';
+  }
+  function barisHtml(t, koord) {
+    var j = (typeof t.lat === 'number') ? jarakKm(koord, t) : null;
+    var meta = '<span class="tk-label">🕌 Makam Tokoh</span>';
+    if (j !== null) meta += '<span class="tk-jarak"><span class="pin">📍</span> ' + j.toFixed(1) + ' KM</span>';
+    return '<a class="tk-baris" href="/aplikasi/ziarah/tokoh.html?nama=' + t.slug + '">' + fotoHtml(t) +
+      '<span class="tk-isi"><span class="tk-nama">' + t.nama + '</span>' +
+      '<span class="tk-wilayah">' + t.wilayah + '</span>' +
+      '<span class="tk-meta">' + meta + '</span></span></a>';
+  }
+  function render() {
+    var koord = (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
+    var saring = function (t) { return !kata || t.nama.toLowerCase().indexOf(kata) >= 0; };
+    var html = '';
+    if (urutan === 'terdekat' && koord) {
+      var semua = TOKOH.filter(saring).slice();
+      semua.sort(function (a, b) { return (jarakKm(koord, a) || 1e9) - (jarakKm(koord, b) || 1e9); });
+      html = semua.map(function (t) { return barisHtml(t, koord); }).join('');
+    } else {
+      var utama = TOKOH.filter(function (t) { return t.grup === 'utama'; }).filter(saring);
+      var jatim = TOKOH.filter(function (t) { return t.grup === 'jatim'; }).filter(saring);
+      html = utama.map(function (t) { return barisHtml(t, koord); }).join('');
+      if (jatim.length) html += '<div class="judul-grup">Tokoh Jawa Timur Lainnya</div>' + jatim.map(function (t) { return barisHtml(t, koord); }).join('');
+    }
+    wadah.innerHTML = html || '<div class="tk-kosong">Tidak ada tokoh yang cocok dengan pencarian.</div>';
+  }
+  render();
+
+  document.querySelectorAll('.pil-urut button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.pil-urut button').forEach(function (x) { x.classList.toggle('aktif', x === b); });
+      urutan = b.getAttribute('data-urut');
+      render();
+    });
+  });
+  var cari = document.getElementById('cari-tokoh');
+  if (cari) cari.addEventListener('input', function () { kata = cari.value.trim().toLowerCase(); render(); });
+
+  /* ---------- lokasi terdekat (ganti) ---------- */
+  var barLokasi = document.getElementById('bar-lokasi');
+  var statusLokasi = document.getElementById('status-lokasi');
+  if (barLokasi) barLokasi.addEventListener('click', function () {
+    if (!window.ShJadwal || !ShJadwal.deteksiLokasi) return;
+    statusLokasi.textContent = 'mencari…';
+    ShJadwal.deteksiLokasi(true).then(function () {
+      statusLokasi.textContent = '';
+      render();
+    }).catch(function () {
+      statusLokasi.textContent = 'lokasi tak ditemukan';
+    });
+  });
+
+  /* ---------- destinasi ---------- */
+  var wadahDs = document.getElementById('daftar-destinasi');
+  if (wadahDs) {
+    wadahDs.innerHTML = (window.ZIARAH_DESTINASI || []).map(function (d) {
+      return '<div class="ds-baris"><div class="ds-isi"><span class="ds-nama">' + d.nama + '</span>' +
+        '<span class="ds-ket">' + d.ket + '</span></div>' +
+        '<a class="ds-peta" href="' + d.peta + '" target="_blank" rel="noopener">Peta</a></div>';
+    }).join('');
+  }
 })();
 </script>
 </body>
