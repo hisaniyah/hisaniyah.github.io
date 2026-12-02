@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qurban — Aplikasi HISANIYAH</title>
+<meta name="description" content="Penjelasan qurban: pengertian, hukum, syarat hewan, tata cara penyembelihan, pembagian daging, niat dan doa menyembelih — Arab, latin, dan arti.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<style>
+.teks{font-size:14.5px;line-height:1.8;color:#2c3e3a;margin:0 0 10px}.teks:last-child{margin-bottom:0}
+ol.list,ul.list{margin:0 0 6px;padding-left:20px;font-size:14.5px;line-height:1.8;color:#2c3e3a}
+ol.list li,ul.list li{margin-bottom:5px}
+.kartu-menu{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e2ebeb;border-left:4px solid #016767;border-radius:14px;padding:14px;margin-bottom:10px}
+.kartu-menu .km-isi{flex:1;min-width:0}.kartu-menu .km-nama{display:block;font-size:14.5px;font-weight:800;color:#14332f}
+.kartu-menu .km-ket{display:block;font-size:12px;color:#7a8a8a;margin-top:2px;line-height:1.5}
+.kartu-menu .km-ikon{flex:0 0 auto;width:44px;height:44px;border-radius:12px;background:#fff7ec;display:flex;align-items:center;justify-content:center;font-size:22px}
+.kartu-menu .km-panah{color:#9db8b8;font-size:20px;font-weight:800}
+.tab-haji{display:flex;background:#e8efef;border-radius:999px;padding:4px;gap:4px;margin:14px 0}
+.tab-haji button{flex:1;border:none;background:transparent;padding:10px;border-radius:999px;font-family:inherit;font-size:14.5px;font-weight:800;color:#5a6b68;cursor:pointer}
+.tab-haji button.aktif{background:#016767;color:#fff;box-shadow:0 2px 8px rgba(1,103,103,.3)}
+.tanya{background:#fff;border:1px solid #e2ebeb;border-left:4px solid #FE880D;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.tanya h4{font-size:14px;color:#016767;margin:0 0 6px}.tanya p{font-size:13.5px;line-height:1.7;color:#2c3e3a;margin:0}
+</style>
+</head>
+<body>
+<div class="app">  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div><div class="t">Qurban</div><div class="s">Panduan ibadah qurban Idul Adha</div></div>
+  </div>  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <section class="langkah">
+    <h3>1. Pengertian &amp; Hukum Qurban</h3>
+    <p class="teks">Qurban (<i>udhiyah</i>) adalah hewan ternak yang disembelih pada hari Idul Adha (10 Dzulhijjah) dan hari-hari tasyrik (11–13 Dzulhijjah) dengan niat mendekatkan diri (<i>taqarrub</i>) kepada Allah. Ibadah ini meneladani ketaatan Nabi Ibrahim dan Nabi Ismail, dan termasuk syiar Islam yang nyata (QS Al-Hajj: 36).</p>
+    <p class="teks">Menurut mazhab Syafi'i, hukum qurban adalah <b>sunnah muakkadah</b> — sunnah yang sangat ditekankan — bagi muslim yang mampu; bagi yang berkeluarga hukumnya sunnah kifayah. Qurban menjadi <b>wajib</b> bila dinazarkan, atau bila seseorang telah menentukan hewan tertentu sebagai hewan qurbannya. Syarat orang yang berqurban: muslim, baligh dan berakal, serta mampu — memiliki kelebihan harta dari kebutuhan pokok dirinya dan keluarganya pada hari raya dan hari tasyrik.</p>
+  </section>
+  <section class="langkah">
+    <h3>2. Syarat &amp; Ketentuan Hewan</h3>
+    <p class="teks">Hewan qurban harus dari golongan hewan ternak: unta, sapi/kerbau, kambing, atau domba — jantan maupun betina. Usia minimalnya:</p>
+    <ul class="list">
+      <li><b>Unta:</b> genap 5 tahun, masuk tahun ke-6.</li>
+      <li><b>Sapi/kerbau:</b> genap 2 tahun, masuk tahun ke-3.</li>
+      <li><b>Kambing (kacang/jawa):</b> genap 2 tahun, masuk tahun ke-3 (menurut sebagian keterangan: genap 1 tahun masuk tahun ke-2 — ikuti ketentuan yang dipakai panitia/ulama setempat).</li>
+      <li><b>Domba:</b> genap 1 tahun, masuk tahun ke-2; atau berumur 6 bulan lebih bila sudah tanggal gigi depannya (<i>jadza'</i>) dan tampak sehat gemuk.</li>
+    </ul>
+    <p class="teks">Hewan harus sehat dan bebas dari cacat yang mengurangi daging atau anggota yang biasa dikonsumsi. Empat cacat yang disepakati membuat qurban tidak sah: <b>buta/picek yang jelas, sakit yang jelas, pincang yang jelas, dan sangat kurus hingga tidak bersumsum</b>. Cacat ringan yang tidak mengurangi daging — seperti tanduk patah atau hewan yang dikebiri — tidak menghalangi sahnya qurban.</p>
+    <ul class="list">
+      <li>Seekor kambing/domba hanya untuk <b>satu orang</b>.</li>
+      <li>Seekor sapi/kerbau/unta boleh untuk <b>tujuh orang</b>.</li>
+    </ul>
+  </section>
+  <section class="langkah">
+    <h3>3. Waktu &amp; Tata Cara Penyembelihan</h3>
+    <p class="teks">Waktu penyembelihan dimulai <b>setelah shalat Idul Adha</b> pada 10 Dzulhijjah hingga <b>terbenam matahari 13 Dzulhijjah</b> (akhir hari tasyrik). Menyembelih sebelum shalat Id tidak terhitung qurban, hanya sedekah daging biasa.</p>
+    <ol class="list">
+      <li>Disunnahkan pekurban menyembelih sendiri hewannya; boleh pula diwakilkan, dan pekurban dianjurkan hadir menyaksikan.</li>
+      <li>Hewan dibaringkan menghadap kiblat, diperlakukan dengan lembut; pisau diasah tajam jauh dari pandangan hewan.</li>
+      <li>Penyembelih membaca basmalah, shalawat, takbir, dan doa (lihat bagian Doa-Doa), lalu menyembelih dengan memotong tenggorokan, kerongkongan, dan dua urat leher secara cepat dan baik.</li>
+      <li>Sejak 1 Dzulhijjah, orang yang telah berniat qurban disunnahkan tidak memotong rambut dan kukunya hingga hewannya disembelih.</li>
+    </ol>
+  </section>
+  <section class="langkah">
+    <h3>4. Pembagian Daging</h3>
+    <p class="teks">Pembagian yang masyhur diamalkan adalah <b>sepertiga-sepertiga</b>:</p>
+    <ul class="list">
+      <li><b>Sepertiga</b> untuk pekurban dan keluarganya.</li>
+      <li><b>Sepertiga</b> dihadiahkan kepada kerabat, tetangga, dan sahabat.</li>
+      <li><b>Sepertiga</b> disedekahkan kepada fakir miskin — bagian ini yang paling ditekankan; daging qurban sunnah dibagikan dalam keadaan mentah.</li>
+    </ul>
+    <p class="teks">Untuk qurban wajib (nazar), pekurban dan keluarga yang wajib ia nafkahi tidak boleh ikut memakannya — seluruhnya untuk fakir miskin. Kulit dan bagian hewan qurban tidak boleh dijual dan tidak boleh dijadikan upah penyembelih; kulit boleh disedekahkan atau dimanfaatkan. Daging boleh disimpan dan dibagikan ke luar daerah bila bermanfaat, dengan mendahulukan orang-orang yang paling membutuhkan.</p>
+  </section>
+  <section class="langkah">
+    <h3>5. Niat Qurban</h3>
+    <p class="ket">Niat qurban dihadirkan di dalam hati ketika hewan ditentukan atau saat disembelih. Lafal niat untuk diri sendiri:</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيْمِ، نَوَيْتُ أَنْ أُضَحِّيَ لِلّٰهِ تَعَالَى</div>
+      <div class="latin">Bismillahir rahmanir rahim, nawaitu an udhahhiya lillahi ta'ala.</div>
+      <div class="arti">“Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang, aku niat berqurban karena Allah Ta'ala.”</div>
+    </div>    <p class="ket">Niat boleh pula diwakilkan: pemilik hewan mewakilkan penyembelihan kepada orang lain, dan niatnya tetap atas nama pemilik.</p>
+  </section>
+  <section class="langkah">
+    <h3>6. Doa Saat Menyembelih</h3>
+    <p class="ket">Urutan bacaan saat menyembelih hewan qurban:</p>
+    <p class="ket"><b>a. Basmalah</b></p>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيْمِ</div>
+      <div class="latin">Bismillahir rahmanir rahim.</div>
+      <div class="arti">“Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.”</div>
+    </div>    <p class="ket"><b>b. Shalawat kepada Rasulullah ﷺ</b></p>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ</div>
+      <div class="latin">Allahumma shalli 'ala sayyidina Muhammad, wa 'ala ali sayyidina Muhammad.</div>
+      <div class="arti">“Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan kepada keluarga junjungan kami Nabi Muhammad.”</div>
+    </div>    <p class="ket"><b>c. Takbir tiga kali dan tahmid</b></p>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللهُ أَكْبَرُ، اَللهُ أَكْبَرُ، اَللهُ أَكْبَرُ، وَلِلّٰهِ الْحَمْدُ</div>
+      <div class="latin">Allahu akbar, Allahu akbar, Allahu akbar, walillahil hamd.</div>
+      <div class="arti">“Allah Maha Besar, Allah Maha Besar, Allah Maha Besar, dan segala puji bagi Allah.”</div>
+    </div>    <p class="ket"><b>d. Doa penyembelihan — untuk diri sendiri:</b></p>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ هٰذِهِ مِنْكَ وَإِلَيْكَ، فَتَقَبَّلْ مِنِّيْ يَا كَرِيْمُ</div>
+      <div class="latin">Allahumma hadzihi minka wa ilaika, fataqabbal minni ya karim.</div>
+      <div class="arti">“Ya Tuhanku, hewan ini adalah nikmat dari-Mu, dan dengan ini aku mendekatkan diri kepada-Mu. Maka wahai Tuhan Yang Maha Pemurah, terimalah qurban dariku.”</div>
+    </div>    <p class="ket"><b>e. Bila menyembelihkan hewan milik orang lain</b> (termasuk patungan tujuh orang), sebutkan nama pemiliknya:</p>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِسْمِ اللهِ وَاللهُ أَكْبَرُ، اَللّٰهُمَّ مِنْكَ وَإِلَيْكَ، فَتَقَبَّلْ مِنْ …</div>
+      <div class="latin">Bismillah wallahu akbar, Allahumma minka wa ilaika, fataqabbal min … (sebutkan nama pemilik hewan qurban).</div>
+      <div class="arti">“Dengan nama Allah dan Allah Maha Besar. Ya Allah, qurban ini dari-Mu dan untuk-Mu, maka terimalah dari … (nama pemilik).”</div>
+    </div>
+  </section>
+  <a class="tombol oranye" href="https://www.baznas.go.id/kurban" target="_blank" rel="noopener" style="text-align:center;margin-top:4px">Salurkan Qurban via BAZNAS</a>
+  <p class="ket-kecil" style="text-align:center">Tautan pelengkap bagi yang ingin menyalurkan qurban melalui lembaga amil zakat nasional.</p>
+</div>
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function(){function s(id,k){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(){document.body.classList.toggle(k);b.classList.toggle('aktif',!document.body.classList.contains(k));});}s('saklar-latin','sembunyi-latin');s('saklar-arti','sembunyi-arti');})();
+</script>
+</body>
+</html>
