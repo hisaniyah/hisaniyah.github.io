@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baca Berita — Aplikasi HISANIYAH</title>
+<meta name="description" content="Baca artikel berita HISANIYAH di dalam aplikasi.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Pembaca artikel wajah aplikasi: kop teal lengket dengan tombol kembali,
+   isi artikel bersih, baris bagikan, dan daftar Berita Lainnya model baris. */
+.kop-lengket { position: sticky; top: 0; z-index: 45; margin: -14px -14px 0; box-shadow: 0 2px 12px rgba(1,60,60,.14); }
+.kop-baca {
+  background: linear-gradient(135deg, #017a7a, var(--teal) 60%, var(--teal-gelap));
+  color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+}
+.kop-baca .kembali {
+  width: 37px; height: 37px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+  background: rgba(255,255,255,.13); color: #fff; display: flex; align-items: center; justify-content: center; flex: none;
+}
+.kop-baca .t { font-size: 16.5px; font-weight: 800; line-height: 1.1; }
+.kop-baca .s { font-size: 10px; opacity: .85; margin-top: 2px; }
+.kop-tombol { margin-left: auto; display: flex; gap: 8px; flex: none; }
+.kop-tombol button {
+  width: 37px; height: 37px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+  background: rgba(255,255,255,.13); color: #fff; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.kop-tombol button.aktif { background: var(--oranye); border-color: transparent; }
+
+.artikel-panel { background: #fff; margin: 12px -14px 0; padding: 16px 16px 6px; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
+.art-chip { display: inline-block; background: var(--teal); color: #fff; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 6px; letter-spacing: .3px; }
+.art-judul { font-size: 21px; font-weight: 800; line-height: 1.32; margin: 11px 0 8px; color: var(--ink); }
+.art-meta { font-size: 12px; color: var(--abu); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.art-hero { border-radius: 14px; overflow: hidden; aspect-ratio: 16/9; margin: 14px 0 4px; background: #dcebe9; }
+.art-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-hero .thumb-ph { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; text-align: center; font-weight: 700; font-size: 12px; padding: 10px; line-height: 1.5; }
+
+.isi-artikel { font-size: 16px; line-height: 1.78; color: var(--ink); padding: 8px 0 4px; overflow-wrap: break-word; }
+.isi-artikel p { margin: 0 0 14px; }
+.isi-artikel h2 { font-size: 18.5px; font-weight: 800; line-height: 1.35; margin: 20px 0 10px; color: var(--teal-gelap); }
+.isi-artikel h3 { font-size: 16.5px; font-weight: 800; line-height: 1.4; margin: 18px 0 8px; color: var(--teal-gelap); }
+.isi-artikel h4 { font-size: 15px; font-weight: 700; margin: 16px 0 8px; }
+.isi-artikel ul, .isi-artikel ol { margin: 0 0 14px; padding-left: 22px; }
+.isi-artikel li { margin-bottom: 6px; }
+.isi-artikel blockquote { margin: 0 0 14px; padding: 10px 14px; border-left: 4px solid var(--oranye); background: #fdf3e7; border-radius: 0 10px 10px 0; font-style: italic; }
+.isi-artikel img { max-width: 100%; height: auto; border-radius: 12px; display: block; margin: 6px auto 14px; }
+.isi-artikel a { color: var(--teal); text-decoration: underline; }
+.isi-artikel figure { margin: 0 0 14px; }
+.isi-artikel figcaption { font-size: 12px; color: var(--abu); text-align: center; margin-top: 6px; }
+
+.baris-bagikan { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 13px 0; border-top: 1px solid var(--garis); }
+.baris-bagikan .label { font-size: 12.5px; font-weight: 700; color: var(--abu); margin-right: 2px; }
+.btn-bagi {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--garis); background: #fff; color: var(--teal);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.btn-bagi svg { width: 19px; height: 19px; }
+.btn-bagi.wa { color: #1faa55; } .btn-bagi.fb { color: #1877f2; } .btn-bagi.x { color: #111; } .btn-bagi.tg { color: #229ed9; }
+.btn-bagi.teks { width: auto; border-radius: 999px; padding: 0 14px; gap: 6px; font: inherit; font-size: 12.5px; font-weight: 700; background: var(--teal); border-color: var(--teal); color: #fff; }
+.toast-bagi {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%) translateY(8px); z-index: 90;
+  background: #123; color: #fff; font-size: 13px; font-weight: 600; padding: 9px 16px; border-radius: 999px;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; box-shadow: 0 6px 20px rgba(0,0,0,.25); max-width: 86vw; text-align: center;
+}
+.toast-bagi.tampil { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.judul-seksi { font-size: 15px; font-weight: 800; color: var(--teal-gelap); margin: 20px 2px 0; }
+.daftar-panel { background: #fff; margin: 10px -14px 0; padding: 2px 14px; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
+.baris-berita { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--garis); }
+.baris-berita:last-child { border-bottom: none; }
+.bb-isi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bb-chip { align-self: flex-start; background: var(--teal); color: #fff; font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 6px; letter-spacing: .3px; }
+.bb-judul { font-size: 14.5px; font-weight: 700; line-height: 1.42; margin-top: 7px; color: var(--ink); }
+.bb-tanggal { font-size: 11.5px; color: var(--abu); margin-top: auto; padding-top: 8px; }
+.bb-foto { width: 84px; height: 84px; flex: none; border-radius: 12px; overflow: hidden; background: #dcebe9; display: block; }
+.bb-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bb-foto .thumb-ph { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; text-align: center; font-weight: 700; font-size: 9px; padding: 5px; line-height: 1.4; }
+
+.pesan-baca { text-align: center; color: #7a8a8a; font-size: 13.5px; padding: 34px 12px; line-height: 1.65; }
+.pesan-baca button, .pesan-baca a.btn {
+  display: inline-block; margin-top: 12px; padding: 10px 20px; border-radius: 999px; border: none; cursor: pointer;
+  background: var(--teal); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none;
+}
+.skel-judul { height: 24px; border-radius: 8px; background: #e3eeee; margin: 14px 0 8px; }
+.skel-garis { height: 13px; border-radius: 6px; background: #e3eeee; margin: 10px 0; }
+.skel-hero { aspect-ratio: 16/9; border-radius: 14px; background: #e3eeee; margin: 14px 0; }
+
+html.tema-gelap .artikel-panel, html.tema-gelap .daftar-panel { background: #173034 !important; border-color: #23484c !important; }
+html.tema-gelap .art-judul, html.tema-gelap .isi-artikel, html.tema-gelap .bb-judul { color: #e6f0ef !important; }
+html.tema-gelap .isi-artikel h2, html.tema-gelap .isi-artikel h3, html.tema-gelap .judul-seksi { color: #7fd1cc !important; }
+html.tema-gelap .isi-artikel blockquote { background: #22383b !important; }
+html.tema-gelap .baris-bagikan, html.tema-gelap .baris-berita { border-color: #23484c !important; }
+html.tema-gelap .btn-bagi { background: #12282b !important; border-color: #2c545a !important; }
+html.tema-gelap .btn-bagi.teks { background: var(--teal) !important; color: #fff !important; }
+html.tema-gelap .skel-judul, html.tema-gelap .skel-garis, html.tema-gelap .skel-hero { background: #22383b !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="kop-lengket">
+    <header class="kop-baca">
+      <a class="kembali" href="/aplikasi/berita/" aria-label="Kembali ke daftar berita"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <div>
+        <div class="t">Berita</div>
+        <div class="s">Baca di aplikasi HISANIYAH</div>
+      </div>
+      <div class="kop-tombol">
+        <button type="button" id="btn-bookmark" aria-label="Simpan berita" aria-pressed="false" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 3h10v18l-5-3.8L7 21z"/></svg></button>
+        <button type="button" id="btn-bagikan" aria-label="Bagikan artikel" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+      </div>
+    </header>
+  </div>
+
+  <div id="artikel-wadah" aria-live="polite">
+    <div class="artikel-panel">
+      <div class="skel-judul" style="width:38%"></div>
+      <div class="skel-judul" style="height:30px"></div>
+      <div class="skel-judul" style="height:30px;width:72%"></div>
+      <div class="skel-garis" style="width:46%"></div>
+      <div class="skel-hero"></div>
+      <div class="skel-garis"></div><div class="skel-garis"></div><div class="skel-garis" style="width:64%"></div>
+    </div>
+  </div>
+  <div id="lainnya-wadah"></div>
+</div>
+
+<div class="toast-bagi" id="toast-bagi" role="status"></div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a class="aktif" href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita<span class="garis" style="display:block"></span></a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  const wadah = document.getElementById('artikel-wadah');
+  const lainnya = document.getElementById('lainnya-wadah');
+  const btnBM = document.getElementById('btn-bookmark');
+  const btnBagi = document.getElementById('btn-bagikan');
+  const toast = document.getElementById('toast-bagi');
+  if (!wadah || typeof HisaData === 'undefined') return;
+  const { esc, sanitize } = HisaData;
+  const BM_KEY = 'hisa_bookmark_berita';
+  const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const slug = new URLSearchParams(location.search).get('slug') || '';
+  let artikel = null;
+
+  function fmtTgl(iso) {
+    if (!iso) return '';
+    const d = new Date(iso + (String(iso).length === 10 ? 'T00:00:00' : ''));
+    if (isNaN(d)) return String(iso);
+    return HARI[d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + ' ' + BULAN_P[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function urlPublik(b) { return 'https://hisaniyah.or.id/berita/' + encodeURIComponent(b.slug) + '/'; }
+  function tautanBaca(b) { return '/aplikasi/berita/baca/?slug=' + encodeURIComponent(b.slug); }
+
+  /* ---------- Bookmark (kunci sama dengan halaman daftar Berita) ---------- */
+  function muatBookmark() {
+    try { const v = JSON.parse(localStorage.getItem(BM_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; }
+    catch (e) { return []; }
+  }
+  function segarkanTombolBM() {
+    if (!artikel) return;
+    const simpan = muatBookmark().includes(artikel.slug);
+    btnBM.classList.toggle('aktif', simpan);
+    btnBM.setAttribute('aria-pressed', String(simpan));
+    btnBM.querySelector('svg').setAttribute('fill', simpan ? 'currentColor' : 'none');
+  }
+  btnBM.addEventListener('click', () => {
+    if (!artikel) return;
+    let bm = muatBookmark();
+    const ada = bm.includes(artikel.slug);
+    bm = ada ? bm.filter(s => s !== artikel.slug) : [artikel.slug, ...bm];
+    try { localStorage.setItem(BM_KEY, JSON.stringify(bm)); } catch (e) {}
+    segarkanTombolBM();
+    tampilToast(ada ? 'Dihapus dari berita tersimpan.' : 'Berita disimpan.');
+  });
+
+  /* ---------- Bagikan ---------- */
+  function tampilToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('tampil');
+    clearTimeout(tampilToast._t);
+    tampilToast._t = setTimeout(() => toast.classList.remove('tampil'), 2400);
+  }
+  function bagikanAsli() {
+    if (!artikel) return;
+    const url = urlPublik(artikel);
+    if (navigator.share) {
+      navigator.share({ title: artikel.judul, text: artikel.judul + ' — HISANIYAH', url: url }).catch(() => {});
+    } else {
+      salinTautan(url);
+    }
+  }
+  function salinTautan(url) {
+    const selesai = () => tampilToast('Tautan artikel tersalin.');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(selesai).catch(() => tampilToast('Tidak dapat menyalin tautan.'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); selesai(); } catch (e) { tampilToast('Tidak dapat menyalin tautan.'); }
+      ta.remove();
+    }
+  }
+  btnBagi.addEventListener('click', bagikanAsli);
+
+  const IKON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+  const IKON_FB = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>';
+  const IKON_X = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>';
+  const IKON_TG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>';
+  const IKON_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h3a5 5 0 0 1 5 5 5 5 0 0 1-5 5h-3m-6 0H6a5 5 0 0 1-5-5 5 5 0 0 1 5-5h3"/><line x1="8" y1="12" x2="16" y2="12"/></svg>';
+  const IKON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>';
+
+  function barBagikan(b) {
+    const q = encodeURIComponent;
+    const teks = b.judul + ' \u2014 HISANIYAH';
+    const url = urlPublik(b);
+    return '<div class="baris-bagikan"><span class="label">Bagikan:</span>' +
+      '<a class="btn-bagi wa" href="https://wa.me/?text=' + q(teks + '\n' + url) + '" target="_blank" rel="noopener" aria-label="Bagikan ke WhatsApp">' + IKON_WA + '</a>' +
+      '<a class="btn-bagi fb" href="https://www.facebook.com/sharer/sharer.php?u=' + q(url) + '" target="_blank" rel="noopener" aria-label="Bagikan ke Facebook">' + IKON_FB + '</a>' +
+      '<a class="btn-bagi x" href="https://twitter.com/intent/tweet?text=' + q(teks) + '&url=' + q(url) + '" target="_blank" rel="noopener" aria-label="Bagikan ke X">' + IKON_X + '</a>' +
+      '<a class="btn-bagi tg" href="https://t.me/share/url?url=' + q(url) + '&text=' + q(teks) + '" target="_blank" rel="noopener" aria-label="Bagikan ke Telegram">' + IKON_TG + '</a>' +
+      '<button type="button" class="btn-bagi" id="btn-salin" aria-label="Salin tautan">' + IKON_LINK + '</button>' +
+      '<button type="button" class="btn-bagi teks" id="btn-bagi-teks">' + IKON_SHARE + '<span>Bagikan</span></button></div>';
+  }
+
+  /* ---------- Statistik tayang: pola yang sama dengan halaman web ----------
+     (satu catatan per perangkat per hari per artikel; path memakai alamat
+     artikel web agar hitungan tayang menyatu dengan versi web). */
+  function catatTayang(b) {
+    try {
+      const url = window.HISA_API_URL;
+      if (!url || !b) return;
+      const path = '/berita/' + b.slug;
+      const tgl = new Date();
+      const kunci = 'hisa_stat_' + tgl.getFullYear() + '-' + String(tgl.getMonth() + 1).padStart(2, '0') + '-' + String(tgl.getDate()).padStart(2, '0') + '_' + path;
+      let unik = false;
+      try { if (!localStorage.getItem(kunci)) { unik = true; localStorage.setItem(kunci, '1'); } } catch (e) {}
+      const body = JSON.stringify({ action: 'public.statistik.catat', token: '', payload: { path: path, slug: b.slug, unik: unik } });
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=utf-8' }));
+      else fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function tampilTidakDitemukan() {
+    wadah.innerHTML = '<div class="artikel-panel"><p class="pesan-baca">Artikel tidak ditemukan atau belum diterbitkan.<br><a class="btn" href="/aplikasi/berita/">Kembali ke Daftar Berita</a></p></div>';
+  }
+  function tampilGagal() {
+    wadah.innerHTML = '<div class="artikel-panel"><p class="pesan-baca">Artikel belum dapat dimuat.<br>Periksa koneksi internet Anda, lalu coba lagi.<br><button type="button" id="baca-ulang">Coba Lagi</button></p></div>';
+    document.getElementById('baca-ulang').addEventListener('click', () => muat(true));
+  }
+
+  function render(b) {
+    artikel = b;
+    document.title = b.judul + ' — Aplikasi HISANIYAH';
+    btnBM.hidden = false;
+    btnBagi.hidden = false;
+    segarkanTombolBM();
+    wadah.innerHTML =
+      '<article class="artikel-panel">' +
+        '<span class="art-chip">' + esc(HisaData.kategoriNama(b.Kategori_ID) || 'Berita') + '</span>' +
+        '<h1 class="art-judul">' + esc(b.judul) + '</h1>' +
+        '<p class="art-meta"><span>' + esc(fmtTgl(b.publish_at)) + '</span><span aria-hidden="true">·</span><span>Oleh ' + esc(b.penulis || 'Admin Media HISANIYAH') + '</span></p>' +
+        '<div class="art-hero">' + HisaData.thumbHTML(b, 'HISANIYAH') + '</div>' +
+        '<div class="isi-artikel">' + sanitize(b.isi || '') + '</div>' +
+        barBagikan(b) +
+      '</article>';
+    HisaData.hydrateMedia(wadah);
+    const btnSalin = document.getElementById('btn-salin');
+    if (btnSalin) btnSalin.addEventListener('click', () => salinTautan(urlPublik(b)));
+    const btnTeks = document.getElementById('btn-bagi-teks');
+    if (btnTeks) btnTeks.addEventListener('click', bagikanAsli);
+
+    /* Berita Lainnya: sesama kategori dulu, lalu terbaru lainnya */
+    const semua = HisaData.terbit().filter(x => x.Berita_ID !== b.Berita_ID);
+    const sekat = semua.filter(x => x.Kategori_ID === b.Kategori_ID);
+    const lain = [...sekat, ...semua.filter(x => x.Kategori_ID !== b.Kategori_ID)].slice(0, 4);
+    if (lain.length) {
+      lainnya.innerHTML = '<h2 class="judul-seksi">Berita Lainnya</h2><div class="daftar-panel">' + lain.map(o =>
+        '<article class="baris-berita"><div class="bb-isi">' +
+          '<span class="bb-chip">' + esc(HisaData.kategoriNama(o.Kategori_ID) || 'Berita') + '</span>' +
+          '<a class="bb-judul" href="' + tautanBaca(o) + '">' + esc(o.judul) + '</a>' +
+          '<span class="bb-tanggal">' + esc(fmtTgl(o.publish_at)) + '</span></div>' +
+          '<a class="bb-foto" href="' + tautanBaca(o) + '" aria-hidden="true" tabindex="-1">' + HisaData.thumbHTML(o, 'HISANIYAH') + '</a>' +
+        '</article>').join('') + '</div>';
+      HisaData.hydrateMedia(lainnya);
+    }
+    catatTayang(b);
+  }
+
+  async function muat(ulang) {
+    try {
+      if (ulang) {
+        HisaData.clearPubCache();
+        await HisaData.apiCall('public.bootstrap', {});
+      }
+      await HisaData.load();
+      const b = (HisaData.cache && HisaData.cache.berita || []).find(x => x.slug === slug && x.status === 'terbit');
+      if (!b) { tampilTidakDitemukan(); return; }
+      render(b);
+    } catch (e) {
+      tampilGagal();
+    }
+  }
+
+  if (!slug) { tampilTidakDitemukan(); } else { muat(false); }
+})();
+</script>
+</body>
+</html>
