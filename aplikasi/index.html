@@ -23,7 +23,7 @@
           <div class="sub">Himpunan Santri-Alumni K.H. Yahya Syabrawi</div>
         </div>
       </div>
-      <a class="lonceng" href="/berita/?kategori=Pengumuman" aria-label="Pengumuman">
+      <a class="lonceng" href="/aplikasi/berita/?kategori=Pengumuman" aria-label="Pengumuman">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#016767" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/></svg>
         <span class="titik"></span>
       </a>
@@ -55,7 +55,7 @@
     <a href="/tv/"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M16 13L9 5M32 13l7-8" stroke="#33454a" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="5" r="2" fill="#FE880D"/><circle cx="39" cy="5" r="2" fill="#FE880D"/><rect x="7" y="13" width="34" height="25" rx="5" fill="#016767"/><path d="M20 20l11 5.5-11 5.5z" fill="#FE880D"/><circle cx="36" cy="33" r="1.8" fill="#fff"/></svg>HISANIYAH TV</a>
     <a href="/pendataan/"><svg width="44" height="44" viewBox="0 0 48 48"><circle cx="13" cy="19" r="5" fill="#f2c79b"/><path d="M8 15a5 5 0 0110 0z" fill="#222"/><path d="M5 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#5aa7a7"/><circle cx="26" cy="16" r="6" fill="#f7d3ab"/><path d="M20 12a6 6 0 0112 0z" fill="#111"/><path d="M17 38c0-6 4-9 9-9s9 3 9 9z" fill="#016767"/><path d="M25 29h2l-1 6z" fill="#FE880D"/><circle cx="39" cy="19" r="5" fill="#f2c79b"/><path d="M34 15a5 5 0 0110 0z" fill="#222"/><path d="M31 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#FE880D"/></svg>Portal Alumni</a>
     <a href="/korda/"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M6 12l10-4 16 5 10-4v26l-10 4-16-5-10 4z" fill="#ffe9c9" stroke="#d9b26a" stroke-width="1.4"/><path d="M16 8v26M32 13v26" stroke="#d9b26a" stroke-width="1.4"/><path d="M24 8c4 5 6 8 6 12a6 6 0 11-12 0c0-4 2-7 6-12z" fill="#FE880D"/><circle cx="24" cy="20" r="2.6" fill="#fff"/></svg>KORDA</a>
-    <a href="/berita/?kategori=Pengumuman"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pengumuman</a>
+    <a href="/aplikasi/berita/?kategori=Pengumuman"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pengumuman</a>
     <a href="/aplikasi/lainnya/"><svg width="44" height="44" viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#016767"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#FE880D"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f4c542"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#5aa7a7"/></svg>Lainnya</a>
   </nav>
 
@@ -70,7 +70,7 @@
   <section class="seksi-berita" aria-label="Berita terbaru">
     <div class="seksi-kepala">
       <h2>Berita Terbaru</h2>
-      <a href="/berita/">Lihat Semua ›</a>
+      <a href="/aplikasi/berita/">Lihat Semua ›</a>
     </div>
     <div id="app-berita" aria-live="polite"></div>
   </section>
@@ -245,7 +245,7 @@
   const annBox = document.getElementById('app-pengumuman');
   if (!box || typeof HisaData === 'undefined') return;
   const { esc, fmtDate } = HisaData;
-  const link = b => '/berita/' + encodeURIComponent(b.slug) + '/';
+  const link = b => '/aplikasi/berita/baca/?slug=' + encodeURIComponent(b.slug);
   const IKON_MEGA = '<svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
 
   function tampilSkeleton() {
@@ -260,10 +260,20 @@
       '<button type="button" class="berita-ulang" id="berita-ulang">Coba Lagi</button></div>';
     document.getElementById('berita-ulang').addEventListener('click', () => muat(true));
   }
+  /* Tautan tujuan pengumuman diatur pengurus di CMS (bisa berupa alamat web).
+     Di aplikasi, alamat artikel web diterjemahkan ke pembaca artikel aplikasi
+     agar pengguna tidak terlempar keluar aplikasi. */
+  function tautanPengumuman(href) {
+    const h = String(href || '');
+    const m = h.match(/^(?:https:\/\/hisaniyah\.or\.id)?\/berita\/([^/?#]+)\/?(?:[?#].*)?$/);
+    if (m) return '/aplikasi/berita/baca/?slug=' + m[1];
+    if (/^(?:https:\/\/hisaniyah\.or\.id)?\/berita\/?$/.test(h)) return '/aplikasi/berita/';
+    return h || '/aplikasi/berita/';
+  }
   function tampilPengumuman(list) {
     if (!annBox) return;
     annBox.innerHTML = (list || []).map(pg =>
-      '<a class="pengumuman-banner" href="' + esc(pg.target_href || '/berita/') + '">' +
+      '<a class="pengumuman-banner" href="' + esc(tautanPengumuman(pg.target_href)) + '">' +
         '<span class="peng-ic">' + IKON_MEGA + '</span>' +
         '<span class="peng-isi"><b>' + esc(pg.judul) + '</b>' + (pg.isi ? '<span>' + esc(pg.isi) + '</span>' : '') + '</span>' +
         '<span class="peng-panah">›</span></a>'
