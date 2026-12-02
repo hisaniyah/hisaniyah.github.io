@@ -147,13 +147,15 @@
     const btn = el('ks-deteksi');
     if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
     try {
-      const k = await ShJadwal.deteksiLokasi();
+      const k = await ShJadwal.deteksiLokasi(!senyap);
+      if (!k.diterapkan) return; /* perkiraan jaringan terlalu kasar — jangan ganti jadwal diam-diam */
       kota = k;
       segarkanLabel();
       muatJadwal();
       if (!senyap) {
         el('ks-pesan').style.display = 'block';
-        el('ks-pesan').textContent = 'Lokasi diperbarui: ' + ShJadwal.labelKota(kota) + ' — jadwal sholat menyesuaikan.';
+        el('ks-pesan').textContent = 'Lokasi diperbarui: ' + ShJadwal.labelKota(kota) + ' — jadwal sholat menyesuaikan.' +
+          (k.akurasi > 5000 ? ' Catatan: lokasi ini perkiraan dari jaringan internet (ketepatan ±' + Math.round(k.akurasi / 1000) + ' km) — bila meleset, pilih kota secara manual di halaman Jadwal Sholat.' : '');
       }
     } catch (e) {
       if (!senyap) {
