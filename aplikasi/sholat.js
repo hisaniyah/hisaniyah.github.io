@@ -30,8 +30,33 @@
   }
   function setKota(k) {
     const simpan = { id: String(k.id), lokasi: k.lokasi || '' };
+    if (k.label) simpan.label = k.label;
     try { localStorage.setItem(KOTA_KEY, JSON.stringify(simpan)); } catch (e) {}
     return simpan;
+  }
+  /* Deteksi lokasi perangkat -> kabupaten/kota terdekat -> jadwal Kemenag (MyQuran).
+     Nama wilayah dari OpenStreetMap Nominatim (tanpa kunci API); label tampilan
+     memakai nama kecamatan/kota setempat + nama kabupaten/kota versi Kemenag. */
+  async function deteksiLokasi() {
+    if (!('geolocation' in navigator)) throw new Error('Perangkat tidak mendukung penentuan lokasi');
+    const pos = await new Promise((res, rej) =>
+      navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: false, timeout: 12000, maximumAge: 600000 }));
+    const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
+    if (!r.ok) throw new Error('Layanan lokasi tidak menjawab');
+    const a = ((await r.json()) || {}).address || {};
+    const wilayah = a.county || a.city || a.state_district || '';
+    const bersih = wilayah.replace(/^(Kabupaten|Kota)\s+/i, '').trim();
+    if (!bersih) throw new Error('Wilayah Anda tidak dikenali');
+    const hasil = await cariKota(bersih);
+    if (!hasil || !hasil.length) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
+    const mauKota = /^Kota\s/i.test(wilayah);
+    const cocokNama = hasil.filter(k => (k.lokasi || '').toUpperCase().includes(bersih.toUpperCase()));
+    const cocokJenis = cocokNama.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
+    const pilih = cocokJenis[0] || cocokNama[0] || hasil[0];
+    const tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
+    const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
+    return setKota({ id: pilih.id, lokasi: pilih.lokasi, label });
   }
   function labelKota(k) { return k.label || judulKota(k.lokasi); }
 
@@ -86,5 +111,5 @@
     return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
   }
 
-  window.ShJadwal = { WAKTU, KOTA_DEFAULT, getKota, setKota, labelKota, judulKota, cariKota, jadwalHari, hijriHari, berikutnya, formatSisa, kunciTanggal, pad };
+  window.ShJadwal = { WAKTU, KOTA_DEFAULT, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, jadwalHari, hijriHari, berikutnya, formatSisa, kunciTanggal, pad };
 })();
