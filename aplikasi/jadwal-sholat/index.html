@@ -23,6 +23,7 @@
   </div>
 
   <div class="cari-kota">
+    <button type="button" id="btn-lokasi" style="display:block;width:100%;padding:11px;margin-bottom:10px;border:none;border-radius:12px;background:#016767;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">📍 Gunakan Lokasi Saya</button>
     <input id="input-kota" type="text" placeholder="Cari kota/kabupaten… mis. Malang, Pasuruan" autocomplete="off">
     <div class="hasil-kota" id="hasil-kota"></div>
     <p class="kota-aktif">Jadwal untuk: <b id="kota-aktif">—</b></p>
@@ -64,7 +65,9 @@
   let offset = 0;
   const NAMA_HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
   function segarkanLabelKota() { el('kota-aktif').textContent = ShJadwal.labelKota(kota); }
+
   async function muat() {
     const tanggal = new Date(); tanggal.setDate(tanggal.getDate() + offset);
     el('tgl-masehi').textContent = NAMA_HARI[tanggal.getDay()] + ', ' + tanggal.getDate() + ' ' + NAMA_BULAN[tanggal.getMonth()] + ' ' + tanggal.getFullYear();
@@ -82,16 +85,36 @@
         kunciAktif = cocok ? cocok[0] : '';
         el('hitung').textContent = 'Berikutnya: ' + br.nama + ' pukul ' + br.waktu.replace(':', '.') + ' WIB';
       }
-      el('daftar-jadwal').innerHTML = ShJadwal.WAKTU.map(([k, n]) => '<div class="baris-jadwal' + (k === kunciAktif ? ' aktif' : '') + '"><span>' + n + (k === kunciAktif ? '<span class="tag-berikutnya">BERIKUTNYA</span>' : '') + '</span><b>' + (j[k] || '--:--') + '</b></div>').join('') + '<div class="baris-jadwal kecil"><span>Imsak</span><b>' + (j.imsak || '--:--') + '</b></div>' + '<div class="baris-jadwal kecil"><span>Dhuha</span><b>' + (j.dhuha || '--:--') + '</b></div>';
-      if (hasil.dariCache) { el('pesan').style.display = 'block'; el('pesan').textContent = 'Koneksi bermasalah — menampilkan jadwal terakhir yang tersimpan di HP Anda.'; }
+      el('daftar-jadwal').innerHTML =
+        ShJadwal.WAKTU.map(([k, n]) =>
+          '<div class="baris-jadwal' + (k === kunciAktif ? ' aktif' : '') + '"><span>' + n + (k === kunciAktif ? '<span class="tag-berikutnya">BERIKUTNYA</span>' : '') + '</span><b>' + (j[k] || '--:--') + '</b></div>'
+        ).join('') +
+        '<div class="baris-jadwal kecil"><span>Imsak</span><b>' + (j.imsak || '--:--') + '</b></div>' +
+        '<div class="baris-jadwal kecil"><span>Dhuha</span><b>' + (j.dhuha || '--:--') + '</b></div>';
+      if (hasil.dariCache) {
+        el('pesan').style.display = 'block';
+        el('pesan').textContent = 'Koneksi bermasalah — menampilkan jadwal terakhir yang tersimpan di HP Anda.';
+      }
     } catch (e) {
       el('daftar-jadwal').innerHTML = '';
       el('pesan').style.display = 'block';
       el('pesan').textContent = 'Maaf, jadwal belum bisa dimuat dan belum ada simpanan di HP Anda. Periksa koneksi internet, lalu coba lagi.';
     }
-    try { const hj = await ShJadwal.hijriHari(tanggal); el('tgl-hijri').textContent = hj.teks || ''; } catch (e) {}
+    try {
+      const hj = await ShJadwal.hijriHari(tanggal);
+      el('tgl-hijri').textContent = hj.teks || '';
+    } catch (e) {}
   }
-  document.querySelectorAll('.pil-tanggal button').forEach(b => { b.addEventListener('click', () => { document.querySelectorAll('.pil-tanggal button').forEach(x => x.classList.remove('aktif')); b.classList.add('aktif'); offset = Number(b.dataset.offset); muat(); }); });
+
+  document.querySelectorAll('.pil-tanggal button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.pil-tanggal button').forEach(x => x.classList.remove('aktif'));
+      b.classList.add('aktif');
+      offset = Number(b.dataset.offset);
+      muat();
+    });
+  });
+
   let jeda = null;
   el('input-kota').addEventListener('input', () => {
     clearTimeout(jeda);
@@ -100,11 +123,44 @@
     jeda = setTimeout(async () => {
       try {
         const hasil = await ShJadwal.cariKota(kata);
-        el('hasil-kota').innerHTML = (hasil || []).map(k => '<button data-id="' + String(k.id).replace(/"/g, '') + '" data-lokasi="' + String(k.lokasi).replace(/"/g, '') + '">' + ShJadwal.judulKota(k.lokasi) + '</button>').join('') || '<p class="ket-kecil">Kota tidak ditemukan. Coba kata lain.</p>';
-      } catch (e) { el('hasil-kota').innerHTML = '<p class="ket-kecil">Pencarian kota gagal — periksa koneksi internet Anda.</p>'; }
+        el('hasil-kota').innerHTML = (hasil || []).map(k =>
+          '<button data-id="' + String(k.id).replace(/"/g, '') + '" data-lokasi="' + String(k.lokasi).replace(/"/g, '') + '">' + ShJadwal.judulKota(k.lokasi) + '</button>'
+        ).join('') || '<p class="ket-kecil">Kota tidak ditemukan. Coba kata lain.</p>';
+      } catch (e) {
+        el('hasil-kota').innerHTML = '<p class="ket-kecil">Pencarian kota gagal — periksa koneksi internet Anda.</p>';
+      }
     }, 350);
   });
-  el('hasil-kota').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (!b) return; kota = ShJadwal.setKota({ id: b.dataset.id, lokasi: b.dataset.lokasi }); el('hasil-kota').innerHTML = ''; el('input-kota').value = ''; segarkanLabelKota(); muat(); });
+  el('hasil-kota').addEventListener('click', e => {
+    const b = e.target.closest('button[data-id]');
+    if (!b) return;
+    kota = ShJadwal.setKota({ id: b.dataset.id, lokasi: b.dataset.lokasi });
+    el('hasil-kota').innerHTML = '';
+    el('input-kota').value = '';
+    segarkanLabelKota();
+    muat();
+  });
+
+  el('btn-lokasi').addEventListener('click', async () => {
+    const btn = el('btn-lokasi');
+    btn.disabled = true;
+    btn.textContent = '⏳ Mendeteksi lokasi…';
+    try {
+      kota = await ShJadwal.deteksiLokasi();
+      try { localStorage.setItem('hisa_lokasi_dicoba', '1'); } catch (e) {}
+      segarkanLabelKota();
+      muat();
+      el('pesan').style.display = 'block';
+      el('pesan').textContent = 'Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + ' — jadwal menyesuaikan.';
+    } catch (e) {
+      el('pesan').style.display = 'block';
+      el('pesan').textContent = 'Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Silakan izinkan akses lokasi, atau cari kota secara manual di atas.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '📍 Gunakan Lokasi Saya';
+    }
+  });
+
   segarkanLabelKota();
   muat();
 })();
