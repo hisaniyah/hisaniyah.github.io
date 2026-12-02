@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Tajwid — Aplikasi HISANIYAH</title>
+<meta name="description" content="Panduan warna tajwid Al-Quran di aplikasi HISANIYAH: arti setiap warna dan penjelasan hukum tajwidnya.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+tajweed.ham_wasl { color:#9E9E9E; }
+tajweed.slnt { color:#B0B0B0; }
+tajweed.laam_shamsiyah { color:#9E9E9E; }
+tajweed.madda_normal { color:#FB8C00; }
+tajweed.madda_permissible { color:#F4511E; }
+tajweed.madda_necessary { color:#D84315; }
+tajweed.madda_obligatory { color:#C62828; }
+tajweed.qalaqah { color:#1565C0; }
+tajweed.ghunnah { color:#2E7D32; }
+tajweed.idgham_ghunnah { color:#43A047; }
+tajweed.idgham_wo_ghunnah { color:#00897B; }
+tajweed.idgham_mutajanisayn { color:#66BB6A; }
+tajweed.idgham_mutaqaribayn { color:#7CB342; }
+tajweed.idgham_shafawi { color:#26A69A; }
+tajweed.ikhafa { color:#8E24AA; }
+tajweed.ikhafa_shafawi { color:#AB47BC; }
+tajweed.iqlab { color:#00ACC1; }
+.grup-judul { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #016767; margin: 18px 0 8px; }
+.kartu-legenda { background: #fff; border: 1px solid #e2ebeb; border-radius: 14px; padding: 2px 14px; }
+.baris-legenda { display: flex; gap: 13px; padding: 13px 0; border-bottom: 1px solid #eef3f3; }
+.baris-legenda:last-child { border-bottom: none; }
+.contoh { flex: 0 0 64px; text-align: center; background: #f7fbfb; border: 1px solid #e2ebeb; border-radius: 12px; padding: 8px 2px 6px; font-family: 'Amiri', serif; font-size: 25px; line-height: 1.5; direction: rtl; color: #14332f; align-self: flex-start; }
+.baris-legenda .teks { flex: 1 1 auto; min-width: 0; }
+.baris-legenda .nama { font-size: 14px; font-weight: 800; color: #14332f; }
+.baris-legenda .jelas { font-size: 12.5px; color: #5a6b68; line-height: 1.6; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/quran/pengaturan/" aria-label="Kembali ke Pengaturan Al-Quran">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Panduan Tajwid</div>
+      <div class="s">Arti warna-warna tajwid pada teks Al-Quran</div>
+    </div>
+  </div>
+
+  <p class="ket-kecil">Saat Warna Tajwid aktif, sebagian huruf pada teks Arab diberi warna mengikuti hukum tajwidnya. Berikut arti setiap warna yang dipakai, sesuai penandaan pada data teks tajwid Quran.com.</p>
+
+  <div class="grup-judul">Mad (Panjang Bacaan)</div>
+  <div class="kartu-legenda">
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="madda_normal">قَا</tajweed>لَ</div>
+      <div class="teks"><div class="nama">Mad Thabi'i — Mad Normal</div><div class="jelas">Panjang bacaan dasar: huruf mad (alif, wawu, ya) dibaca panjang 2 harakat.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="madda_obligatory">جَآ</tajweed>ءَ</div>
+      <div class="teks"><div class="nama">Mad Wajib Muttashil</div><div class="jelas">Mad bertemu hamzah dalam satu kata. Wajib dipanjangkan 4–5 harakat.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="madda_permissible">يَٰٓ</tajweed>أَيُّهَا</div>
+      <div class="teks"><div class="nama">Mad Jaiz Munfashil</div><div class="jelas">Mad pada akhir kata bertemu hamzah di awal kata berikutnya. Boleh dipanjangkan 2, 4, atau 5 harakat.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="madda_necessary">لٓ</tajweed>مٓ</div>
+      <div class="teks"><div class="nama">Mad Lazim</div><div class="jelas">Mad yang bertemu sukun asli (termasuk pada huruf-huruf muqaththa'ah di awal surah). Wajib dipanjangkan 6 harakat.</div></div>
+    </div>
+  </div>
+
+  <div class="grup-judul">Ghunnah, Idgham, Ikhfa &amp; Iqlab</div>
+  <div class="kartu-legenda">
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="ghunnah">نّ</tajweed> <tajweed class="ghunnah">مّ</tajweed></div>
+      <div class="teks"><div class="nama">Ghunnah</div><div class="jelas">Suara dengung yang keluar dari rongga hidung selama kurang lebih 2 harakat, misalnya pada nun dan mim yang bertasydid.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="idgham_ghunnah">نْ</tajweed> ي</div>
+      <div class="teks"><div class="nama">Idgham bi Ghunnah</div><div class="jelas">Nun sukun atau tanwin bertemu salah satu huruf ي ن م و: bunyi nun lebur ke huruf berikutnya disertai dengung.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="idgham_wo_ghunnah">نْ</tajweed> ل</div>
+      <div class="teks"><div class="nama">Idgham bila Ghunnah</div><div class="jelas">Nun sukun atau tanwin bertemu lam (ل) atau ra (ر): bunyi nun lebur sepenuhnya tanpa dengung.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="idgham_mutajanisayn">تْ</tajweed> ط</div>
+      <div class="teks"><div class="nama">Idgham Mutajanisain</div><div class="jelas">Dua huruf yang sama makhrajnya tetapi berbeda sifat bertemu; huruf pertama lebur ke huruf kedua.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="idgham_mutaqaribayn">لْ</tajweed> ق</div>
+      <div class="teks"><div class="nama">Idgham Mutaqaribain</div><div class="jelas">Dua huruf yang berdekatan makhraj dan sifatnya bertemu; huruf pertama lebur ke huruf kedua.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="idgham_shafawi">مْ</tajweed> م</div>
+      <div class="teks"><div class="nama">Idgham Syafawi</div><div class="jelas">Mim sukun bertemu mim: bunyi mim lebur ke mim berikutnya disertai dengung.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="ikhafa">نْ</tajweed> س</div>
+      <div class="teks"><div class="nama">Ikhfa Haqiqi</div><div class="jelas">Nun sukun atau tanwin bertemu salah satu dari 15 huruf ikhfa: dibaca samar — antara jelas dan lebur — disertai dengung.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="ikhafa_shafawi">مْ</tajweed> ب</div>
+      <div class="teks"><div class="nama">Ikhfa Syafawi</div><div class="jelas">Mim sukun bertemu ba (ب): bunyi mim dibaca samar disertai dengung.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="iqlab">نْ</tajweed> ب</div>
+      <div class="teks"><div class="nama">Iqlab</div><div class="jelas">Nun sukun atau tanwin bertemu ba (ب): bunyi nun berubah menjadi mim, dibaca samar disertai dengung.</div></div>
+    </div>
+  </div>
+
+  <div class="grup-judul">Qalqalah &amp; Huruf Khusus</div>
+  <div class="kartu-legenda">
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="qalaqah">قْ</tajweed> <tajweed class="qalaqah">دْ</tajweed></div>
+      <div class="teks"><div class="nama">Qalqalah</div><div class="jelas">Huruf qalqalah (ق ط ب ج د) dibaca dengan pantulan bunyi, terutama ketika berharakat sukun.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="ham_wasl">ٱ</tajweed>قْرَأْ</div>
+      <div class="teks"><div class="nama">Hamzah Washal</div><div class="jelas">Hamzah yang hanya dibaca bila bacaan dimulai darinya. Bila disambung dengan kata sebelumnya, hamzah ini tidak dibaca.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="laam_shamsiyah">ل</tajweed>شَّمْسِ</div>
+      <div class="teks"><div class="nama">Lam Syamsiyah</div><div class="jelas">Lam pada kata sandang "al-" yang lebur (idgham) ke huruf syamsiyah sesudahnya, sehingga lam tidak terdengar jelas.</div></div>
+    </div>
+    <div class="baris-legenda">
+      <div class="contoh" lang="ar"><tajweed class="slnt">۟</tajweed></div>
+      <div class="teks"><div class="nama">Huruf yang Tidak Dibaca</div><div class="jelas">Huruf atau tanda yang tertulis dalam mushaf Utsmani tetapi tidak diucapkan saat membaca, ditandai warna abu muda.</div></div>
+    </div>
+  </div>
+
+  <p class="ket-kecil" style="text-align:center">Penandaan warna mengikuti data teks Utsmani bertajwid dari Quran.com; penjelasan mengikuti kaidah tajwid yang baku. Warna dapat dimatikan di Pengaturan Al-Quran.</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+</body>
+</html>
