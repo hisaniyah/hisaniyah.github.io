@@ -25,6 +25,18 @@
 .tab-quran button.aktif { background: #016767; color: #fff; }
 .pesan-quran { text-align: center; color: #7a8a8a; font-size: 13px; padding: 26px 10px; line-height: 1.6; }
 .pesan-quran button { margin-top: 10px; padding: 9px 22px; border-radius: 999px; border: 1.5px solid #016767; background: #016767; color: #fff; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.ikon-kop { margin-left: auto; display: flex; gap: 8px; }
+.ikon-kop a, .ikon-kop button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #cfe0e0; background: #fff; color: #016767; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; padding: 0; }
+.kartu-terakhir { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, #017a7a, #016767 60%, #015454); color: #fff; border-radius: 14px; padding: 13px 15px; margin-bottom: 12px; }
+.kartu-terakhir .info { flex: 1 1 auto; min-width: 0; }
+.kartu-terakhir .label { font-size: 10.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #ffd9ae; }
+.kartu-terakhir .isi-t { font-size: 14.5px; font-weight: 800; margin-top: 2px; }
+.kartu-terakhir .waktu { font-size: 11.5px; color: #bfe3e0; margin-top: 1px; }
+.kartu-terakhir a { flex: 0 0 auto; background: #FE880D; color: #fff; font-size: 12.5px; font-weight: 800; text-decoration: none; padding: 9px 14px; border-radius: 999px; }
+.judul-bagian { font-size: 13px; font-weight: 800; color: #016767; margin: 16px 0 9px; text-transform: uppercase; letter-spacing: .5px; }
+.baris-riwayat { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.baris-riwayat .baris-surah { flex: 1 1 auto; margin-bottom: 0; }
+.btn-hapus-bm { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; border: 1px solid #f0d5d5; background: #fdf1f1; color: #b3261e; font-size: 15px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -36,22 +48,29 @@
       <div class="t">Al-Quran</div>
       <div class="s">114 surah · 30 juz · Arab, latin &amp; terjemahan</div>
     </div>
+    <div class="ikon-kop">
+      <button type="button" id="ikon-bookmark" aria-label="Bookmark dan riwayat baca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+      <a href="/aplikasi/quran/pengaturan/" aria-label="Pengaturan Al-Quran"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.63-2-3.46-2.49 1a7 7 0 0 0-2.42-1.4L13.66 2.6h-3.32l-.39 2.51a7 7 0 0 0-2.42 1.4l-2.49-1-2 3.46 2.1 1.63a7 7 0 0 0 0 2.8l-2.1 1.63 2 3.46 2.49-1a7 7 0 0 0 2.42 1.4l.39 2.51h3.32l.39-2.51a7 7 0 0 0 2.42-1.4l2.49 1 2-3.46-2.1-1.63c.1-.45.14-.92.14-1.4z"/></svg></a>
+    </div>
   </div>
 
   <div class="tab-quran" role="tablist" aria-label="Cara membaca">
-    <button type="button" id="tab-surah" class="aktif">Per Surah</button>
-    <button type="button" id="tab-juz">Per Juz</button>
+    <button type="button" id="tab-surah" class="aktif">Surah</button>
+    <button type="button" id="tab-juz">Juz</button>
+    <button type="button" id="tab-riwayat">Riwayat</button>
   </div>
 
-  <div class="cari-surah">
+  <div class="cari-surah" id="kotak-cari">
     <input id="input-cari" type="search" placeholder="Cari Nama Surah" autocomplete="off" aria-label="Cari nama surah">
   </div>
+
+  <div id="kartu-terakhir"></div>
 
   <div id="daftar-surah">
     <p class="pesan-quran">Memuat daftar surah…</p>
   </div>
 
-  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH.</p>
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH. Teks tajwid &amp; nomor halaman mushaf Madinah: Quran.com.</p>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -68,12 +87,75 @@
 (function () {
   var wadah = document.getElementById('daftar-surah');
   var input = document.getElementById('input-cari');
+  var kotakCari = document.getElementById('kotak-cari');
+  var kartuTerakhir = document.getElementById('kartu-terakhir');
   var tabSurah = document.getElementById('tab-surah');
   var tabJuz = document.getElementById('tab-juz');
+  var tabRiwayat = document.getElementById('tab-riwayat');
   var semua = [];
   var semuaJuz = [];
   var metaSurah = {};
-  var mode = new URLSearchParams(location.search).get('tab') === 'juz' ? 'juz' : 'surah';
+  var tabAwal = new URLSearchParams(location.search).get('tab');
+  var mode = (tabAwal === 'juz' || tabAwal === 'riwayat') ? tabAwal : 'surah';
+
+  function lsJson(k, bawaan) {
+    try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : bawaan; } catch (e) { return bawaan; }
+  }
+  function namaSurah(s) {
+    var m = metaSurah[s];
+    return m ? m.namaLatin : 'Surah ' + s;
+  }
+  function waktuLalu(ts) {
+    if (!ts) return '';
+    var d = Date.now() - ts;
+    if (d < 60000) return 'Baru saja';
+    if (d < 3600000) return Math.floor(d / 60000) + ' menit lalu';
+    if (d < 86400000) return Math.floor(d / 3600000) + ' jam lalu';
+    return Math.floor(d / 86400000) + ' hari lalu';
+  }
+
+  function tampilTerakhir() {
+    if (mode !== 'surah') { kartuTerakhir.innerHTML = ''; return; }
+    var t = lsJson('hisa_quran_terakhir', null);
+    if (!t || !t.s || !t.a) { kartuTerakhir.innerHTML = ''; return; }
+    kartuTerakhir.innerHTML = '<div class="kartu-terakhir"><div class="info">' +
+      '<div class="label">Terakhir Dibaca</div>' +
+      '<div class="isi-t">' + esc(namaSurah(t.s)) + ' · Ayat ' + t.a + '</div>' +
+      '<div class="waktu">' + esc(waktuLalu(t.ts)) + '</div></div>' +
+      '<a href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '">Lanjutkan ›</a></div>';
+  }
+
+  function tampilRiwayat() {
+    var html = '';
+    var t = lsJson('hisa_quran_terakhir', null);
+    html += '<div class="judul-bagian">Terakhir Dibaca</div>';
+    if (t && t.s && t.a) {
+      html += '<a class="baris-surah" href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '">' +
+        '<span class="lencana">' + t.s + '</span>' +
+        '<span class="info"><span class="nama">' + esc(namaSurah(t.s)) + '</span>' +
+        '<span class="ket" style="display:block">Ayat ' + t.a + ' · ' + esc(waktuLalu(t.ts)) + '</span></span>' +
+        '<span class="arab-nama" lang="ar">' + esc((metaSurah[t.s] || {}).nama || '') + '</span></a>';
+    } else {
+      html += '<p class="pesan-quran">Belum ada riwayat baca. Ayat terakhir yang Anda baca akan tercatat di sini.</p>';
+    }
+    var bm = lsJson('hisa_quran_bookmark', []);
+    if (!Array.isArray(bm)) bm = [];
+    bm = bm.slice().sort(function (x, y) { return (y.ts || 0) - (x.ts || 0); });
+    html += '<div class="judul-bagian">Bookmark Ayat</div>';
+    if (!bm.length) {
+      html += '<p class="pesan-quran">Belum ada bookmark. Buka menu ⋮ pada sebuah ayat di pembaca, lalu pilih "Bookmark Ayat".</p>';
+    } else {
+      html += bm.map(function (b) {
+        return '<div class="baris-riwayat"><a class="baris-surah" href="/aplikasi/quran/baca/?s=' + b.s + '&a=' + b.a + '">' +
+          '<span class="lencana">' + b.s + '</span>' +
+          '<span class="info"><span class="nama">' + esc(namaSurah(b.s)) + '</span>' +
+          '<span class="ket" style="display:block">Ayat ' + b.a + ' · ' + esc(waktuLalu(b.ts)) + '</span></span>' +
+          '<span class="arab-nama" lang="ar">' + esc((metaSurah[b.s] || {}).nama || '') + '</span></a>' +
+          '<button type="button" class="btn-hapus-bm" data-hapus="' + b.s + ':' + b.a + '" aria-label="Hapus bookmark ' + esc(namaSurah(b.s)) + ' ayat ' + b.a + '">🗑</button></div>';
+      }).join('');
+    }
+    wadah.innerHTML = html;
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -134,16 +216,35 @@
   function aturTab() {
     tabSurah.classList.toggle('aktif', mode === 'surah');
     tabJuz.classList.toggle('aktif', mode === 'juz');
+    tabRiwayat.classList.toggle('aktif', mode === 'riwayat');
+    kotakCari.style.display = mode === 'riwayat' ? 'none' : '';
     input.placeholder = mode === 'juz' ? 'Cari Juz (nama atau nomor)' : 'Cari Nama Surah';
     input.setAttribute('aria-label', input.placeholder);
     try {
-      history.replaceState(null, '', mode === 'juz' ? '?tab=juz' : location.pathname);
+      history.replaceState(null, '', (mode === 'juz' || mode === 'riwayat') ? '?tab=' + mode : location.pathname);
     } catch (e) {}
-    saring();
+    tampilTerakhir();
+    if (mode === 'riwayat') tampilRiwayat();
+    else saring();
   }
 
   tabSurah.addEventListener('click', function () { mode = 'surah'; aturTab(); });
   tabJuz.addEventListener('click', function () { mode = 'juz'; aturTab(); });
+  tabRiwayat.addEventListener('click', function () { mode = 'riwayat'; aturTab(); });
+  document.getElementById('ikon-bookmark').addEventListener('click', function () { mode = 'riwayat'; aturTab(); });
+
+  wadah.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var btn = t.closest ? t.closest('[data-hapus]') : null;
+    if (!btn) return;
+    var bagian = btn.getAttribute('data-hapus').split(':');
+    var s = parseInt(bagian[0], 10), a = parseInt(bagian[1], 10);
+    var bm = lsJson('hisa_quran_bookmark', []);
+    if (!Array.isArray(bm)) bm = [];
+    bm = bm.filter(function (b) { return !(b.s === s && b.a === a); });
+    try { localStorage.setItem('hisa_quran_bookmark', JSON.stringify(bm)); } catch (e) {}
+    tampilRiwayat();
+  });
 
   function muat() {
     wadah.innerHTML = '<p class="pesan-quran">Memuat daftar…</p>';
