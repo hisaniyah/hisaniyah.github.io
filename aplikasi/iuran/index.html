@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iuran Anggota — Aplikasi HISANIYAH</title>
+<meta name="description" content="Periksa tagihan iuran anggota HISANIYAH, bayar iuran, dan lihat riwayat pembayaran Anda.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+  .lencana { display:inline-block; padding:3px 10px; border-radius:999px; font-size:10.5px; font-weight:800; letter-spacing:.3px; white-space:nowrap; }
+  .lencana.belum { background:#fde8e8; color:#b02a2a; }
+  .lencana.menunggu { background:#fff3d6; color:#9a6b00; }
+  .lencana.lunas, .lencana.terverifikasi { background:#d9f5e3; color:#157347; }
+  .lencana.terbebas { background:#e3eded; color:#41605c; }
+  .lencana.ditolak { background:#fde2e2; color:#b02a2a; }
+  .baris-tagihan { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #eef3f3; }
+  .baris-tagihan:last-child { border-bottom:none; }
+  .baris-tagihan .per { font-size:13.5px; font-weight:700; color:#33454a; }
+  .baris-tagihan .nom { font-size:12.5px; color:#56706d; margin-top:2px; }
+  .btn-bayar { flex:none; border:none; border-radius:11px; background:var(--oranye); color:#14201f; font:inherit; font-size:12.5px; font-weight:800; padding:9px 15px; cursor:pointer; }
+  .btn-bayar:disabled { opacity:.55; cursor:wait; }
+  .panel-bayar { background:#eef7f5; border:1px solid #cfe6e1; border-radius:13px; padding:13px; margin:4px 0 12px; font-size:13px; line-height:1.6; }
+  .panel-bayar .rek { font-weight:800; color:var(--teal); white-space:pre-line; }
+  .panel-bayar img.qris { display:block; width:100%; max-width:260px; margin:10px auto; border-radius:10px; border:1px solid #cfe6e1; background:#fff; }
+  .panel-bayar input[type=file] { width:100%; margin-top:6px; font:inherit; font-size:12.5px; }
+  .nama-berkas { font-size:11.5px; color:#56706d; margin-top:5px; }
+  .kartu-alumni { background:linear-gradient(135deg,#016767,#014545); color:#fff; border-radius:16px; padding:15px; margin-top:12px; }
+  .kartu-alumni .nm { font-size:16.5px; font-weight:800; }
+  .kartu-alumni .mt { font-size:12px; opacity:.92; margin-top:3px; }
+  .baris-riwayat { padding:11px 0; border-bottom:1px solid #eef3f3; font-size:13px; }
+  .baris-riwayat:last-child { border-bottom:none; }
+  .baris-riwayat .atas { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .baris-riwayat .kode { font-weight:800; color:var(--teal); }
+  .baris-riwayat .mt { color:#56706d; font-size:12px; margin-top:3px; line-height:1.55; }
+  .btn-bagi { border:1.5px solid var(--teal); background:#fff; color:var(--teal); border-radius:10px; font:inherit; font-size:11.5px; font-weight:800; padding:6px 12px; cursor:pointer; flex:none; }
+  .pesan { border-radius:13px; padding:13px; font-size:13.5px; line-height:1.6; margin-top:12px; display:none; }
+  .pesan.tampil { display:block; }
+  .pesan.gagal { background:#fdecec; border:1px solid #f3c2c2; color:#7c2222; }
+  .pesan.info { background:#fff7ec; border:1px solid #ffe3c2; color:#6d4a12; }
+  .pesan.sukses { background:#e9f9ef; border:1px solid #bfe8cd; color:#14532d; }
+  .kode-besar { font-size:19px; font-weight:800; color:var(--teal); letter-spacing:.5px; }
+  .js-toast { display:none; position:fixed; left:50%; bottom:92px; transform:translateX(-50%); background:#173a3a; color:#fff; font-size:12.5px; font-weight:700; padding:9px 15px; border-radius:99px; z-index:70; max-width:calc(100% - 40px); text-align:center; }
+  .js-toast.tampil { display:block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Iuran Anggota</div>
+      <div class="s">Periksa tagihan &amp; bayar iuran HISANIYAH</div>
+    </div>
+  </div>
+
+  <!-- ===== LAYAR PERIKSA ===== -->
+  <section class="kartu" id="layar-periksa">
+    <p style="font-size:13.5px;line-height:1.65;color:#33454a">Masukkan <b>Nomor KTA</b> Anda untuk melihat tagihan iuran per periode. Anda juga dapat membayarkan iuran anggota keluarga dengan memasukkan nomor KTA mereka.</p>
+    <div class="kolom-input">
+      <label for="in-nomor">Nomor KTA</label>
+      <input id="in-nomor" type="text" inputmode="text" autocomplete="off" placeholder="contoh: HIS-2026-0001" style="text-transform:uppercase">
+    </div>
+    <button class="tombol rangka" id="btn-nomor-saya" type="button" style="display:none;margin-top:10px">Pakai nomor KTA saya</button>
+    <button class="tombol" id="btn-periksa" type="button">Periksa</button>
+    <div class="pesan gagal" id="pesan-periksa" role="alert"></div>
+  </section>
+
+  <!-- ===== HASIL PERIKSA ===== -->
+  <div id="hasil" style="display:none">
+    <div class="kartu-alumni" id="kartu-alumni"></div>
+
+    <div class="pesan info" id="pesan-tutup">Iuran belum dibuka untuk saat ini. Silakan periksa kembali nanti atau hubungi pengurus HISANIYAH.</div>
+
+    <section class="kartu" id="blok-tagihan">
+      <h2 style="font-size:14.5px;font-weight:800;color:var(--teal)">Tagihan Iuran</h2>
+      <div id="daftar-tagihan"></div>
+      <div id="area-bayar"></div>
+      <div class="pesan sukses" id="pesan-bayar-sukses"></div>
+      <div class="pesan gagal" id="pesan-bayar-gagal" role="alert"></div>
+    </section>
+
+    <section class="kartu" id="blok-riwayat">
+      <h2 style="font-size:14.5px;font-weight:800;color:var(--teal)">Riwayat Pembayaran</h2>
+      <div id="daftar-riwayat"><p class="ket-kecil">Memuat riwayat…</p></div>
+    </section>
+  </div>
+
+  <p class="ket-kecil">Pembayaran diverifikasi oleh pengurus sebelum berstatus lunas. Simpan kode bukti pembayaran Anda (dimulai dengan IUR-) untuk keperluan pengecekan.</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<div class="js-toast" id="toast"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const { esc, fmtDate } = HisaData;
+  const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  const STATUS_TAGIHAN = { belum: 'Belum Bayar', menunggu: 'Menunggu Verifikasi', lunas: 'Lunas', terbebas: 'Dibebaskan' };
+  const STATUS_BAYAR = { menunggu: 'Menunggu Verifikasi', terverifikasi: 'Terverifikasi', ditolak: 'Ditolak' };
+
+  let hasilPeriksa = null;   // jawaban terakhir iuran.periksa
+  let nomorAktif = '';       // nomor KTA yang sedang ditampilkan
+  let tagihanDipilih = null; // tagihan yang panel bayarnya sedang terbuka
+  let buktiSiap = null;      // {nama, mime, data_base64}
+
+  function toast(teks, lama) {
+    const t = el('toast');
+    t.textContent = teks; t.classList.add('tampil');
+    clearTimeout(toast._j);
+    toast._j = setTimeout(() => t.classList.remove('tampil'), lama || 3400);
+  }
+  function pesan(id, teks) { const p = el(id); p.textContent = teks || ''; p.classList.toggle('tampil', !!teks); }
+
+  /* ---------- Isian otomatis dari sesi masuk ---------- */
+  (async () => {
+    const ses = HisaData.getSession();
+    if (!ses) return;
+    try {
+      const me = await HisaData.apiCall('auth.me', {});
+      const kelola = me.kelola || [];
+      const diri = kelola.find(k => k.relasi && k.relasi.Hubungan === 'Diri Sendiri') || kelola[0];
+      const no = diri && diri.alumni && diri.alumni.no_anggota;
+      if (no) {
+        const btn = el('btn-nomor-saya');
+        btn.style.display = '';
+        btn.addEventListener('click', () => { el('in-nomor').value = no; periksa(); });
+      }
+    } catch (e) { /* sesi tidak valid / server belum siap — isian manual tetap bisa */ }
+  })();
+
+  /* ---------- Periksa ---------- */
+  el('btn-periksa').addEventListener('click', periksa);
+  el('in-nomor').addEventListener('keydown', e => { if (e.key === 'Enter') periksa(); });
+
+  async function periksa() {
+    const no = el('in-nomor').value.trim().toUpperCase();
+    pesan('pesan-periksa', '');
+    if (!no) { pesan('pesan-periksa', 'Isi dulu Nomor KTA-nya, ya.'); el('in-nomor').focus(); return; }
+    const btn = el('btn-periksa');
+    btn.disabled = true; btn.textContent = 'Memeriksa…';
+    try {
+      const d = await HisaData.apiCall('iuran.periksa', { no_anggota: no });
+      hasilPeriksa = d; nomorAktif = no; tagihanDipilih = null; buktiSiap = null;
+      renderHasil();
+      muatRiwayat();
+    } catch (e) {
+      el('hasil').style.display = 'none';
+      pesan('pesan-periksa', 'Belum dapat memeriksa iuran: ' + (e.message || 'terjadi gangguan') + '. Periksa nomor KTA dan koneksi Anda, lalu coba lagi.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Periksa';
+    }
+  }
+
+  function renderHasil() {
+    const d = hasilPeriksa;
+    const a = d.alumni || {};
+    el('kartu-alumni').innerHTML =
+      '<div class="nm">' + esc(a.nama || '-') + '</div>' +
+      '<div class="mt">No. KTA: <b>' + esc(a.no_anggota || nomorAktif) + '</b>' + (a.korda ? ' · KORDA ' + esc(a.korda) : '') + '</div>' +
+      (d.periode_label ? '<div class="mt">Periode iuran: ' + esc(d.periode_label) + '</div>' : '');
+    el('hasil').style.display = '';
+    el('pesan-tutup').classList.toggle('tampil', d.aktif === false);
+    el('blok-tagihan').style.display = d.aktif === false ? 'none' : '';
+    pesan('pesan-bayar-sukses', ''); pesan('pesan-bayar-gagal', '');
+    el('area-bayar').innerHTML = '';
+    const tg = d.tagihan || [];
+    el('daftar-tagihan').innerHTML = tg.length ? tg.map(t =>
+      '<div class="baris-tagihan">' +
+        '<div><div class="per">' + esc(t.periode_label || t.periode_key || 'Iuran') + '</div>' +
+        '<div class="nom">' + rupiah(t.nominal) + '</div></div>' +
+        '<span style="display:flex;gap:8px;align-items:center;flex:none">' +
+          '<span class="lencana ' + esc(t.status) + '">' + esc(STATUS_TAGIHAN[t.status] || t.status) + '</span>' +
+          (t.status === 'belum' ? '<button type="button" class="btn-bayar" data-bayar="' + esc(t.id) + '">Bayar</button>' : '') +
+        '</span>' +
+      '</div>').join('')
+      : '<p class="ket-kecil">Belum ada tagihan iuran untuk nomor ini.</p>';
+    el('hasil').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------- Panel bayar ---------- */
+  el('daftar-tagihan').addEventListener('click', e => {
+    const b = e.target.closest('[data-bayar]');
+    if (!b) return;
+    const t = (hasilPeriksa.tagihan || []).find(x => String(x.id) === b.dataset.bayar);
+    if (t) bukaPanelBayar(t);
+  });
+
+  function bukaPanelBayar(t) {
+    tagihanDipilih = t; buktiSiap = null;
+    pesan('pesan-bayar-sukses', ''); pesan('pesan-bayar-gagal', '');
+    const d = hasilPeriksa;
+    el('area-bayar').innerHTML =
+      '<div class="panel-bayar">' +
+        '<div style="font-weight:800;color:var(--teal)">Bayar Iuran — ' + esc(t.periode_label || '') + ' · ' + rupiah(t.nominal) + '</div>' +
+        (d.rekening ? '<div style="margin-top:8px">Transfer ke rekening berikut:<br><span class="rek">' + esc(d.rekening) + '</span></div>' : '') +
+        (d.qris_url ? '<img class="qris" src="' + esc(d.qris_url) + '" alt="QRIS pembayaran iuran HISANIYAH">' : '') +
+        '<div class="kolom-input"><label>Metode pembayaran</label>' +
+          '<div class="pil-dzikir" id="pil-metode" style="margin-top:0">' +
+            '<button type="button" data-metode="transfer" class="aktif">Transfer Bank</button>' +
+            '<button type="button" data-metode="qris">QRIS</button>' +
+            '<button type="button" data-metode="tunai">Tunai via Pengurus</button>' +
+          '</div></div>' +
+        '<div class="kolom-input"><label for="in-bukti">Unggah bukti pembayaran (foto/gambar)</label>' +
+          '<input type="file" id="in-bukti" accept="image/*,.pdf">' +
+          '<div class="nama-berkas" id="nama-berkas">Belum ada berkas dipilih. Untuk pembayaran tunai, unggah foto tanda terima dari pengurus.</div></div>' +
+        '<button class="tombol oranye" type="button" id="btn-kirim-bayar">Kirim Pembayaran</button>' +
+      '</div>';
+    let metode = 'transfer';
+    el('pil-metode').addEventListener('click', e => {
+      const b = e.target.closest('[data-metode]'); if (!b) return;
+      metode = b.dataset.metode;
+      el('pil-metode').querySelectorAll('button').forEach(x => x.classList.toggle('aktif', x === b));
+    });
+    el('in-bukti').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0];
+      buktiSiap = null;
+      if (!f) { el('nama-berkas').textContent = 'Belum ada berkas dipilih.'; return; }
+      el('nama-berkas').textContent = 'Memproses berkas…';
+      try {
+        buktiSiap = await bacaBukti(f);
+        el('nama-berkas').textContent = 'Berkas siap: ' + f.name;
+      } catch (err) {
+        el('nama-berkas').textContent = 'Berkas gagal dibaca. Coba berkas lain.';
+      }
+    });
+    el('btn-kirim-bayar').addEventListener('click', async () => {
+      if (!buktiSiap) { toast('Unggah dulu bukti pembayarannya, ya.'); return; }
+      const btn = el('btn-kirim-bayar');
+      btn.disabled = true; btn.textContent = 'Mengirim…';
+      pesan('pesan-bayar-gagal', '');
+      try {
+        const r = await HisaData.apiCall('iuran.bayar', {
+          no_anggota: nomorAktif, tagihan_id: tagihanDipilih.id, metode: metode, bukti: buktiSiap
+        });
+        el('area-bayar').innerHTML = '';
+        pesan('pesan-bayar-sukses', '');
+        const ps = el('pesan-bayar-sukses');
+        ps.innerHTML = 'Pembayaran terkirim. Kode bukti Anda: <span class="kode-besar">' + esc(r.kode || '-') + '</span><br>Status: <b>Menunggu Verifikasi</b> — pengurus akan memeriksa bukti Anda. Simpan kode ini baik-baik.';
+        ps.classList.add('tampil');
+        toast('Pembayaran terkirim — menunggu verifikasi pengurus.');
+        // Segarkan daftar tagihan & riwayat agar status terbaru tampil.
+        try { hasilPeriksa = await HisaData.apiCall('iuran.periksa', { no_anggota: nomorAktif }); renderHasil(); pesan('pesan-bayar-sukses', ''); const ps2 = el('pesan-bayar-sukses'); ps2.innerHTML = ps.innerHTML; ps2.classList.add('tampil'); } catch (e2) {}
+        muatRiwayat();
+      } catch (err) {
+        pesan('pesan-bayar-gagal', 'Pembayaran belum terkirim: ' + (err.message || 'terjadi gangguan') + '. Coba lagi sebentar lagi.');
+        btn.disabled = false; btn.textContent = 'Kirim Pembayaran';
+      }
+    });
+    el('area-bayar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* Baca berkas bukti → {nama, mime, data_base64}. Gambar diperkecil via
+     canvas (maks lebar 1000px, JPEG 0.85) mengikuti pola unggah foto proyek;
+     berkas non-gambar (PDF) dibaca apa adanya. */
+  function bacaBukti(file) {
+    if (!/^image\//.test(file.type)) {
+      return new Promise((res, rej) => {
+        const rd = new FileReader();
+        rd.onload = () => res({ nama: file.name, mime: file.type || 'application/octet-stream', data_base64: String(rd.result).split(',')[1] || '' });
+        rd.onerror = rej;
+        rd.readAsDataURL(file);
+      });
+    }
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const skala = Math.min(1, 1000 / img.naturalWidth);
+          const cv = document.createElement('canvas');
+          cv.width = Math.round(img.naturalWidth * skala);
+          cv.height = Math.round(img.naturalHeight * skala);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(url);
+          res({ nama: file.name.replace(/\.[^.]+$/, '') + '.jpg', mime: 'image/jpeg', data_base64: cv.toDataURL('image/jpeg', 0.85).split(',')[1] });
+        } catch (e) { URL.revokeObjectURL(url); rej(e); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('gambar tidak terbaca')); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- Riwayat ---------- */
+  async function muatRiwayat() {
+    const box = el('daftar-riwayat');
+    box.innerHTML = '<p class="ket-kecil">Memuat riwayat…</p>';
+    try {
+      const list = await HisaData.apiCall('iuran.riwayat', { no_anggota: nomorAktif });
+      renderRiwayat(Array.isArray(list) ? list : []);
+    } catch (e) {
+      // Cadangan: riwayat ringkas dari hasil periksa (5 terakhir).
+      const ringkas = (hasilPeriksa && hasilPeriksa.riwayat) || [];
+      if (ringkas.length) renderRiwayat(ringkas);
+      else box.innerHTML = '<p class="ket-kecil">Riwayat belum dapat dimuat saat ini.</p>';
+    }
+  }
+
+  function renderRiwayat(list) {
+    const box = el('daftar-riwayat');
+    if (!list.length) { box.innerHTML = '<p class="ket-kecil">Belum ada pembayaran tercatat untuk nomor ini.</p>'; return; }
+    box.innerHTML = list.map(r =>
+      '<div class="baris-riwayat">' +
+        '<div class="atas"><span class="kode">' + esc(r.kode || '-') + '</span>' +
+        '<span style="display:flex;gap:8px;align-items:center"><span class="lencana ' + esc(r.status) + '">' + esc(STATUS_BAYAR[r.status] || r.status) + '</span>' +
+        '<button type="button" class="btn-bagi" data-bagi="' + esc(r.kode || '') + '">Bagikan</button></span></div>' +
+        '<div class="mt">' + esc(r.periode_label || '') + ' · ' + rupiah(r.nominal) + (r.metode ? ' · ' + esc(r.metode) : '') +
+        (r.created_at ? '<br>' + esc(fmtDate(String(r.created_at).slice(0, 10))) : '') +
+        (r.status === 'ditolak' && r.alasan_tolak ? '<br>Ditolak: ' + esc(r.alasan_tolak) : '') + '</div>' +
+      '</div>').join('');
+    box.querySelectorAll('[data-bagi]').forEach(b => b.addEventListener('click', () => {
+      const r = list.find(x => String(x.kode) === b.dataset.bagi);
+      if (r) bagikan(r);
+    }));
+  }
+
+  async function bagikan(r) {
+    const teks = 'Bukti Pembayaran Iuran HISANIYAH\n' +
+      'Kode: ' + (r.kode || '-') + '\n' +
+      'Nomor KTA: ' + nomorAktif + '\n' +
+      'Periode: ' + (r.periode_label || '-') + '\n' +
+      'Nominal: ' + rupiah(r.nominal) + '\n' +
+      'Status: ' + (STATUS_BAYAR[r.status] || r.status || '-');
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Bukti Iuran HISANIYAH', text: teks }); } catch (e) { /* dibatalkan pengguna */ }
+    } else if (navigator.clipboard) {
+      try { await navigator.clipboard.writeText(teks); toast('Ringkasan bukti tersalin ke papan klip.'); }
+      catch (e) { toast('Tidak dapat menyalin. Kode bukti: ' + (r.kode || '-')); }
+    } else {
+      toast('Kode bukti: ' + (r.kode || '-'));
+    }
+  }
+})();
+</script>
+</body>
+</html>
