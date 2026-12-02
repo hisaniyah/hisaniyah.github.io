@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baca Al-Quran per Juz — Aplikasi HISANIYAH</title>
+<meta name="description" content="Baca Al-Quran per juz dengan latin dan terjemahan Indonesia di aplikasi HISANIYAH.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.arab { font-family:'Amiri', serif; font-size:26px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+.basmalah { font-family:'Amiri', serif; font-size:27px; line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
+.ayat { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+.ayat .no { display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#e6f2f2; color:#016767; font-size:12.5px; font-weight:800; margin-bottom:6px; }
+.ayat .latin { font-size:13.5px; color:#33655f; font-style:italic; margin-top:8px; line-height:1.6; }
+.ayat .arti { font-size:13.5px; color:#5a6b68; margin-top:4px; line-height:1.65; }
+body.sembunyi-latin .latin { display:none; }
+body.sembunyi-arti .arti { display:none; }
+.saklar-baris { display:flex; gap:8px; margin:0 0 14px; }
+.saklar-baris button { flex:1; padding:9px 6px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.saklar-baris button.aktif { background:#016767; color:#fff; }
+.kepala-surah { text-align:center; background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:16px 14px 13px; margin:16px 0 12px; }
+.kepala-surah .arab-besar { font-family:'Amiri', serif; font-size:32px; color:#016767; line-height:1.6; }
+.kepala-surah .ket { font-size:12.5px; color:#7a8a8a; margin-top:3px; }
+.pemisah-surah { text-align:center; background:#e6f2f2; border:1px dashed #9fc6c6; border-radius:12px; padding:10px 12px; margin:16px 0 12px; font-size:13px; font-weight:800; color:#016767; }
+.pemisah-surah .ket { display:block; font-size:12px; font-weight:600; color:#5a7a76; margin-top:2px; }
+.nav-surah { display:flex; gap:8px; align-items:stretch; margin:14px 0 4px; }
+.nav-surah a { flex:1; text-align:center; padding:11px 6px; border-radius:12px; border:1.5px solid #016767; color:#016767; background:#fff; font-size:12.5px; font-weight:700; text-decoration:none; line-height:1.35; }
+.nav-surah a.tengah { flex:0 0 auto; padding-left:14px; padding-right:14px; background:#016767; color:#fff; }
+.nav-surah a.nonaktif { opacity:.35; pointer-events:none; }
+.pesan-quran { text-align:center; color:#7a8a8a; font-size:13px; padding:26px 10px; line-height:1.6; }
+.pesan-quran button { margin-top:10px; padding:9px 22px; border-radius:999px; border:1.5px solid #016767; background:#016767; color:#fff; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.ayat-kepala { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.ayat-kepala .no { margin-bottom:0; }
+.ayat-kepala .label-surah { font-size:11px; font-weight:700; color:#9db8b5; }
+.btn-ayat { width:32px; height:32px; border-radius:50%; border:1.5px solid #016767; background:#fff; color:#016767; font-size:13px; cursor:pointer; line-height:1; padding:0; }
+.btn-ayat.memutar { background:#FE880D; border-color:#FE880D; color:#fff; }
+.ayat.diputar { border-color:#FE880D; box-shadow:0 0 0 2px rgba(254,136,13,.25); }
+.putar-surah { display:block; width:100%; padding:12px; margin:0 0 12px; border:none; border-radius:12px; background:#016767; color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.putar-surah:active { background:#015858; }
+.player { position:fixed; left:50%; transform:translateX(-50%); bottom:64px; width:min(560px, calc(100% - 16px)); z-index:60; display:flex; align-items:center; gap:10px; background:#0b3d3a; color:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+.player[hidden] { display:none; }
+.pl-main { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; background:#FE880D; color:#fff; font-size:17px; cursor:pointer; line-height:1; }
+.pl-info { flex:1; min-width:0; }
+.pl-judul { font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-status { font-size:11.5px; color:#bfe3e0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-qari { flex:0 1 118px; min-width:0; padding:8px 6px; border-radius:10px; border:1px solid #2a6b66; background:#0e4a45; color:#fff; font-family:inherit; font-size:12px; }
+.pl-stop { flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:1px solid #2a6b66; background:transparent; color:#fff; font-size:13px; cursor:pointer; line-height:1; }
+body.player-aktif { padding-bottom:86px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/quran/?tab=juz" aria-label="Kembali ke Daftar Juz">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t" id="judul-juz">Baca Al-Quran</div>
+      <div class="s" id="sub-juz">Memuat juz…</div>
+    </div>
+  </div>
+
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+
+  <div id="isi-juz">
+    <p class="pesan-quran">Memuat ayat-ayat…</p>
+  </div>
+
+  <div class="nav-surah" id="nav-juz" style="display:none">
+    <a id="taut-sebelum" href="#">‹ Juz<br>Sebelumnya</a>
+    <a class="tengah" href="/aplikasi/quran/?tab=juz">Daftar<br>Juz</a>
+    <a id="taut-berikut" href="#">Juz<br>Berikutnya ›</a>
+  </div>
+
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH. Audio murottal diputar dari server equran.id.</p>
+</div>
+
+<div class="player" id="player" hidden>
+  <button type="button" class="pl-main" id="pl-toggle" aria-label="Putar atau jeda">⏸</button>
+  <div class="pl-info">
+    <div class="pl-judul" id="pl-judul">Murottal</div>
+    <div class="pl-status" id="pl-status">—</div>
+  </div>
+  <select class="pl-qari" id="pl-qari" aria-label="Pilih qari">
+    <option value="05">Misyari Rasyid Al-Afasi</option>
+    <option value="01">Abdullah Al-Juhany</option>
+    <option value="02">Abdul Muhsin Al-Qasim</option>
+    <option value="03">Abdurrahman as-Sudais</option>
+    <option value="04">Ibrahim Al-Dossari</option>
+    <option value="06">Yasser Al-Dosari</option>
+  </select>
+  <button type="button" class="pl-stop" id="pl-stop" aria-label="Berhenti memutar">✕</button>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  var BASMALAH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+  var isi = document.getElementById('isi-juz');
+  var nav = document.getElementById('nav-juz');
+
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var juzNo = parseInt(new URLSearchParams(location.search).get('j'), 10);
+  if (!juzNo || juzNo < 1 || juzNo > 30) {
+    location.replace('/aplikasi/quran/?tab=juz');
+    return;
+  }
+
+  /* ===== Pemutar murottal (audio per ayat, streaming dari equran.id) ===== */
+  var QARI = {
+    '01': ['Abdullah-Al-Juhany', 'Abdullah Al-Juhany'],
+    '02': ['Abdul-Muhsin-Al-Qasim', 'Abdul Muhsin Al-Qasim'],
+    '03': ['Abdurrahman-as-Sudais', 'Abdurrahman as-Sudais'],
+    '04': ['Ibrahim-Al-Dossari', 'Ibrahim Al-Dossari'],
+    '05': ['Misyari-Rasyid-Al-Afasi', 'Misyari Rasyid Al-Afasi'],
+    '06': ['Yasser-Al-Dosari', 'Yasser Al-Dosari']
+  };
+  var audio = new Audio();
+  audio.preload = 'auto';
+  var daftarPutar = []; /* [{s, n, namaLatin}] berurutan satu juz */
+  var au = { mode: null, idx: 0, jeda: false, label: '' };
+  var elPlayer = document.getElementById('player');
+  var elJudul = document.getElementById('pl-judul');
+  var elStatus = document.getElementById('pl-status');
+  var elToggle = document.getElementById('pl-toggle');
+  var elQari = document.getElementById('pl-qari');
+  try {
+    var q = localStorage.getItem('hisa_qari');
+    if (q && QARI[q]) elQari.value = q;
+  } catch (e) {}
+
+  function pad3(n) { return ('00' + n).slice(-3); }
+  function urlAudio(s, n) {
+    var f = QARI[elQari.value] || QARI['05'];
+    return 'https://cdn.equran.id/audio-partial/' + f[0] + '/' + pad3(s) + pad3(n) + '.mp3';
+  }
+  function kunciAyat(s, n) { return s + ':' + n; }
+  function sorot(idx) {
+    var lama = isi.querySelectorAll('.ayat.diputar, .btn-ayat.memutar');
+    for (var i = 0; i < lama.length; i++) lama[i].classList.remove('diputar', 'memutar');
+    var btnLain = isi.querySelectorAll('.btn-ayat');
+    for (var j = 0; j < btnLain.length; j++) { if (!btnLain[j].classList.contains('memutar')) btnLain[j].textContent = '▶'; }
+    if (idx < 0 || !daftarPutar[idx]) return;
+    var a = daftarPutar[idx];
+    var blok = isi.querySelector('.ayat[data-k="' + kunciAyat(a.s, a.n) + '"]');
+    if (blok) {
+      blok.classList.add('diputar');
+      var b = blok.querySelector('.btn-ayat');
+      if (b) { b.classList.add('memutar'); b.textContent = '⏸'; }
+    }
+  }
+  function tampilPlayer(status) {
+    elPlayer.hidden = false;
+    document.body.classList.add('player-aktif');
+    elJudul.textContent = au.label + ' — ' + (QARI[elQari.value] || QARI['05'])[1];
+    if (status) elStatus.textContent = status;
+    elToggle.textContent = au.jeda ? '▶' : '⏸';
+  }
+  function statusAyat(idx) {
+    var a = daftarPutar[idx];
+    return 'Ayat ' + (idx + 1) + ' dari ' + daftarPutar.length + ' · Surah ' + a.namaLatin + ' ayat ' + a.n;
+  }
+  function putarIdx(idx, mode) {
+    var a = daftarPutar[idx];
+    if (!a) { berhenti(); return; }
+    au.mode = mode; au.idx = idx; au.jeda = false;
+    audio.src = urlAudio(a.s, a.n);
+    var janji = audio.play();
+    if (janji && janji.catch) janji.catch(function () {});
+    sorot(idx);
+    tampilPlayer(statusAyat(idx));
+    var blok = isi.querySelector('.ayat[data-k="' + kunciAyat(a.s, a.n) + '"]');
+    if (blok && mode === 'juz') blok.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function berhenti() {
+    audio.pause();
+    au.mode = null; au.idx = 0; au.jeda = false;
+    sorot(-1);
+    elPlayer.hidden = true;
+    document.body.classList.remove('player-aktif');
+  }
+  audio.addEventListener('ended', function () {
+    if (au.mode === 'juz' && au.idx < daftarPutar.length - 1) putarIdx(au.idx + 1, 'juz');
+    else berhenti();
+  });
+  audio.addEventListener('error', function () {
+    if (!au.mode) return;
+    if (au.mode === 'juz' && au.idx < daftarPutar.length - 1) { putarIdx(au.idx + 1, 'juz'); return; }
+    tampilPlayer('Audio gagal dimuat — periksa koneksi internet.');
+    au.jeda = true; elToggle.textContent = '▶';
+  });
+  elToggle.addEventListener('click', function () {
+    if (!au.mode) return;
+    if (audio.paused) { audio.play(); au.jeda = false; } else { audio.pause(); au.jeda = true; }
+    elToggle.textContent = au.jeda ? '▶' : '⏸';
+    var b = isi.querySelector('.btn-ayat.memutar');
+    if (b) b.textContent = au.jeda ? '▶' : '⏸';
+  });
+  document.getElementById('pl-stop').addEventListener('click', berhenti);
+  elQari.addEventListener('change', function () {
+    try { localStorage.setItem('hisa_qari', elQari.value); } catch (e) {}
+    if (au.mode) putarIdx(au.idx, au.mode);
+  });
+
+  function siapkanAudio() {
+    var btnJuz = document.getElementById('putar-juz');
+    if (btnJuz) btnJuz.addEventListener('click', function () { putarIdx(0, 'juz'); });
+    isi.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.classList || !t.classList.contains('btn-ayat')) return;
+      var idx = parseInt(t.getAttribute('data-idx'), 10);
+      if (au.mode === 'ayat' && au.idx === idx && !audio.paused) { audio.pause(); au.jeda = true; tampilPlayer(statusAyat(idx)); t.textContent = '▶'; elToggle.textContent = '▶'; return; }
+      if (au.mode === 'ayat' && au.idx === idx && audio.paused && audio.src) { audio.play(); au.jeda = false; t.textContent = '⏸'; tampilPlayer(statusAyat(idx)); return; }
+      putarIdx(idx, 'ayat');
+    });
+  }
+
+  function gagal() {
+    nav.style.display = 'none';
+    isi.innerHTML = '<p class="pesan-quran">Ayat-ayat juz ini belum dapat dimuat.<br>Periksa koneksi internet Anda, lalu coba lagi.<br><button type="button" id="tombol-ulang">Coba Lagi</button></p>';
+    document.getElementById('tombol-ulang').addEventListener('click', muat);
+  }
+
+  function ambilJson(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+
+  function muat() {
+    isi.innerHTML = '<p class="pesan-quran">Memuat ayat-ayat…</p>';
+    Promise.all([ambilJson('/aplikasi/quran/data/juz.json'), ambilJson('/aplikasi/quran/data/daftar.json')])
+      .then(function (hasil) {
+        var semuaJuz = hasil[0];
+        var daftar = hasil[1];
+        var meta = {};
+        daftar.forEach(function (d) { meta[d.nomor] = d; });
+        var jz = null;
+        semuaJuz.forEach(function (x) { if (x.juz === juzNo) jz = x; });
+        if (!jz) throw new Error('juz tidak ditemukan');
+
+        var sMulai = jz.mulai.s, sAkhir = jz.selesai.s;
+        var grupPerlu = {};
+        for (var s = sMulai; s <= sAkhir; s++) grupPerlu[Math.floor((s - 1) / 19) + 1] = true;
+        var nomorGrup = Object.keys(grupPerlu);
+        return Promise.all(nomorGrup.map(function (g) { return ambilJson('/aplikasi/quran/data/grup-' + g + '.json'); }))
+          .then(function (arrGrup) {
+            var perSurah = {};
+            arrGrup.forEach(function (arr) { arr.forEach(function (d) { perSurah[d.nomor] = d; }); });
+            return { jz: jz, meta: meta, perSurah: perSurah };
+          });
+      })
+      .then(function (ctx) {
+        var jz = ctx.jz, meta = ctx.meta, perSurah = ctx.perSurah;
+        var m0 = meta[jz.mulai.s];
+        document.title = 'Juz ' + jz.juz + ' — Aplikasi HISANIYAH';
+        document.getElementById('judul-juz').textContent = 'Juz ' + jz.juz + ' · ' + jz.nama;
+        document.getElementById('sub-juz').textContent = 'Mulai ' + m0.namaLatin + ' ayat ' + jz.mulai.a + ' · ' + jz.jumlahAyat + ' ayat';
+        au.label = 'Juz ' + jz.juz + ' ' + jz.nama;
+
+        var html = '<button type="button" class="putar-surah" id="putar-juz">▶ Putar Juz Ini</button>';
+        daftarPutar = [];
+
+        for (var s = jz.mulai.s; s <= jz.selesai.s; s++) {
+          var d = perSurah[s];
+          var m = meta[s];
+          if (!d || !m) throw new Error('data surah ' + s + ' tidak ditemukan');
+          var aDari = (s === jz.mulai.s) ? jz.mulai.a : 1;
+          var aSampai = (s === jz.selesai.s) ? jz.selesai.a : m.jumlahAyat;
+
+          if (aDari === 1) {
+            html += '<div class="kepala-surah"><div class="arab-besar" lang="ar">' + esc(m.nama) + '</div>' +
+              '<div class="ket">' + esc(m.namaLatin) + ' — ' + esc(m.arti) + ' · ' + m.jumlahAyat + ' ayat · Diturunkan di ' + esc(m.tempatTurun) + '</div></div>';
+            if (s !== 1 && s !== 9) html += '<div class="basmalah" lang="ar">' + BASMALAH + '</div>';
+          } else {
+            html += '<div class="pemisah-surah">Surah ' + esc(m.namaLatin) + '<span class="ket">Juz ini mulai dari ayat ' + aDari + '</span></div>';
+          }
+
+          for (var i = 0; i < d.ayat.length; i++) {
+            var a = d.ayat[i];
+            if (a.n < aDari || a.n > aSampai) continue;
+            var idx = daftarPutar.length;
+            daftarPutar.push({ s: s, n: a.n, namaLatin: m.namaLatin });
+            html += '<div class="ayat" data-k="' + s + ':' + a.n + '"><div class="ayat-kepala"><span class="no">' + a.n + '</span>' +
+              '<span class="label-surah">' + esc(m.namaLatin) + '</span>' +
+              '<button type="button" class="btn-ayat" data-idx="' + idx + '" aria-label="Putar Surah ' + esc(m.namaLatin) + ' ayat ' + a.n + '">▶</button></div>' +
+              '<div class="arab" lang="ar">' + esc(a.ar) + '</div>' +
+              '<div class="latin">' + esc(a.lt) + '</div>' +
+              '<div class="arti">' + esc(a.id) + '</div></div>';
+          }
+        }
+
+        if (daftarPutar.length !== jz.jumlahAyat) throw new Error('jumlah ayat tidak cocok');
+        isi.innerHTML = html;
+        siapkanAudio();
+
+        var sebelum = document.getElementById('taut-sebelum');
+        var berikut = document.getElementById('taut-berikut');
+        if (juzNo > 1) { sebelum.href = '/aplikasi/quran/baca-juz/?j=' + (juzNo - 1); sebelum.classList.remove('nonaktif'); }
+        else { sebelum.removeAttribute('href'); sebelum.classList.add('nonaktif'); }
+        if (juzNo < 30) { berikut.href = '/aplikasi/quran/baca-juz/?j=' + (juzNo + 1); berikut.classList.remove('nonaktif'); }
+        else { berikut.removeAttribute('href'); berikut.classList.add('nonaktif'); }
+        nav.style.display = 'flex';
+      })
+      .catch(gagal);
+  }
+
+  muat();
+})();
+</script>
+</body>
+</html>
