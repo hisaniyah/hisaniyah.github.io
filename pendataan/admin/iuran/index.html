@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iuran Anggota — Admin HISANIYAH</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/variables.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/admin.css">
+</head>
+<body>
+<header class="admin-top" id="admin-top"></header>
+<div class="admin-wrap">
+  <nav class="admin-side" id="admin-side" aria-label="Menu admin"></nav>
+  <main class="admin-main"><h1>Iuran Anggota</h1>
+<p class="admin-sub">Verifikasi pembayaran iuran, rekap per KORDA, pengaturan, dan pembuatan tagihan massal.</p>
+
+<div class="panel"><h2>Verifikasi Pembayaran</h2>
+<p style="color:var(--ink-soft);margin-bottom:12px">Pembayaran berstatus <b>menunggu</b> dari aplikasi. Periksa bukti transfer, lalu setujui atau tolak dengan alasan.</p>
+<div id="list-verifikasi"><p>Memuat…</p></div></div>
+
+<div class="panel"><h2>Rekap per KORDA</h2>
+<div id="list-rekap"><p>Memuat…</p></div></div>
+
+<div id="blok-pusat" style="display:none">
+  <div class="panel"><h2>Pengaturan Iuran</h2>
+  <form id="form-pengaturan" class="form-grid">
+    <div class="field"><label style="display:flex;gap:11px;align-items:center">Iuran dibuka (aktif) <span class="switch"><input type="checkbox" id="p-aktif"><i></i></span></label></div>
+    <div class="field"><label for="p-nominal">Nominal default (Rp)</label><input id="p-nominal" type="number" min="0" step="1000" placeholder="mis. 50000"></div>
+    <div class="field"><label for="p-label">Label periode</label><input id="p-label" maxlength="60" placeholder="mis. Iuran 2027"></div>
+    <div class="field"><label for="p-key">Kunci periode</label><input id="p-key" maxlength="40" placeholder="mis. 2027"></div>
+    <div class="field full"><label for="p-rekening">Teks rekening tujuan</label><textarea id="p-rekening" rows="2" maxlength="300" placeholder="mis. BNI 1234567890 a.n. HISANIYAH"></textarea></div>
+    <div class="field full"><label for="p-qris">URL gambar QRIS</label><input id="p-qris" maxlength="500" placeholder="https://… (kosongkan bila tidak memakai QRIS)"></div>
+    <div class="field full"><button class="btn btn-teal" type="submit" style="padding:11px 22px">Simpan Pengaturan</button></div>
+  </form></div>
+
+  <div class="panel"><h2>Buat Tagihan Massal</h2>
+  <p style="color:var(--ink-soft);margin-bottom:12px">Membuat tagihan satu periode untuk semua alumni terverifikasi yang belum mempunyai tagihan periode tersebut.</p>
+  <form id="form-tagihan" class="form-grid">
+    <div class="field"><label for="t-label">Label periode *</label><input id="t-label" required maxlength="60" placeholder="mis. Iuran 2027"></div>
+    <div class="field"><label for="t-key">Kunci periode *</label><input id="t-key" required maxlength="40" placeholder="mis. 2027"></div>
+    <div class="field"><label for="t-nominal">Nominal (Rp) *</label><input id="t-nominal" type="number" required min="1" step="1000" placeholder="mis. 50000"></div>
+    <div class="field full"><button class="btn btn-teal" type="submit" style="padding:11px 22px">Buat Tagihan</button></div>
+  </form></div>
+</div>
+<p class="admin-sub" id="ket-bukan-pusat" style="display:none">Pengaturan iuran dan pembuatan tagihan massal hanya untuk Pengurus Pusat. Admin KORDA dapat memverifikasi pembayaran dan melihat rekap di atas.</p>
+</main>
+</div>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/assets/js/pages/admin.js"></script>
+<script>renderAdminShell('/pendataan/admin/iuran/');</script>
+<script>
+(async () => {
+  const { esc, fmtDate } = HisaData;
+  const rupiah = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+  const ses = HisaData.getSession();
+  const role = ses && ses.user ? ses.user.Role : '';
+  const pusat = ['super_admin', 'pengurus_pusat'].includes(role);
+  if (pusat) document.getElementById('blok-pusat').style.display = '';
+  else document.getElementById('ket-bukan-pusat').style.display = '';
+
+  const boxV = document.getElementById('list-verifikasi');
+  const boxR = document.getElementById('list-rekap');
+  let dataRekap = null;
+
+  async function muat() {
+    boxV.innerHTML = '<p>Memuat…</p>'; boxR.innerHTML = '<p>Memuat…</p>';
+    try {
+      dataRekap = await HisaData.apiCall('iuran.rekap', {});
+    } catch (e) {
+      const pesanGagal = '<p style="color:var(--ink-soft)">Belum dapat dimuat: ' + esc(e.message || 'server belum merespons') + '. Pastikan Anda masuk sebagai pengurus, lalu muat ulang halaman.</p>';
+      boxV.innerHTML = pesanGagal; boxR.innerHTML = pesanGagal;
+      return;
+    }
+    renderVerifikasi();
+    renderRekap();
+    isiPengaturan();
+  }
+
+  function renderVerifikasi() {
+    const list = (dataRekap && dataRekap.menunggu) || [];
+    if (!list.length) { boxV.innerHTML = '<p>Tidak ada pembayaran menunggu verifikasi. 🎉</p>'; return; }
+    boxV.innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Tanggal</th><th>Alumni</th><th>KORDA</th><th>Periode</th><th>Nominal</th><th>Metode</th><th>Bukti</th><th>Aksi</th></tr></thead><tbody>' +
+      list.map(m => '<tr>' +
+        '<td style="white-space:nowrap">' + esc(m.created_at ? fmtDate(String(m.created_at).slice(0, 10)) : '') + '<br><small style="color:var(--ink-soft)">' + esc(m.kode || '') + '</small></td>' +
+        '<td><strong>' + esc(m.nama || '-') + '</strong><br><small style="color:var(--ink-soft)">' + esc(m.no_anggota || '') + '</small></td>' +
+        '<td>' + esc(m.korda || '-') + '</td>' +
+        '<td>' + esc(m.periode_label || '') + '</td>' +
+        '<td style="white-space:nowrap">' + rupiah(m.nominal) + '</td>' +
+        '<td>' + esc(m.metode || '') + '</td>' +
+        '<td>' + (m.bukti_url ? '<a href="' + esc(m.bukti_url) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Lihat Bukti</a>' : '<span style="color:var(--ink-soft)">—</span>') + '</td>' +
+        '<td><div class="row-actions"><button class="abtn solid" data-setujui="' + esc(m.id) + '">Setujui</button><button class="abtn danger" data-tolak="' + esc(m.id) + '">Tolak</button></div></td>' +
+      '</tr>').join('') + '</tbody></table></div>';
+  }
+
+  function renderRekap() {
+    const per = (dataRekap && dataRekap.per_korda) || [];
+    const tot = (dataRekap && dataRekap.total) || {};
+    const barisTotal = '<tr style="font-weight:800;background:#F7FBFB"><td>Total Keseluruhan</td><td>' + (tot.total_tagihan ?? per.reduce((s, k) => s + (k.total_tagihan || 0), 0)) + '</td><td>' + (tot.lunas ?? per.reduce((s, k) => s + (k.lunas || 0), 0)) + '</td><td>' + (tot.belum ?? per.reduce((s, k) => s + (k.belum || 0), 0)) + '</td><td>' + (tot.menunggu ?? per.reduce((s, k) => s + (k.menunggu || 0), 0)) + '</td><td style="white-space:nowrap">' + rupiah(tot.total_lunas_rp ?? per.reduce((s, k) => s + (k.total_lunas_rp || 0), 0)) + '</td></tr>';
+    boxR.innerHTML = per.length || tot.total_tagihan !== undefined
+      ? '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>KORDA</th><th>Total Tagihan</th><th>Lunas</th><th>Belum</th><th>Menunggu</th><th>Total Lunas</th></tr></thead><tbody>' +
+        per.map(k => '<tr><td><strong>' + esc(k.nama_korda || '-') + '</strong></td><td>' + (k.total_tagihan || 0) + '</td><td>' + (k.lunas || 0) + '</td><td>' + (k.belum || 0) + '</td><td>' + (k.menunggu || 0) + '</td><td style="white-space:nowrap">' + rupiah(k.total_lunas_rp) + '</td></tr>').join('') +
+        barisTotal + '</tbody></table></div>'
+      : '<p>Belum ada data rekap.</p>';
+  }
+
+  function isiPengaturan() {
+    if (!pusat || !dataRekap || !dataRekap.pengaturan) return;
+    const p = dataRekap.pengaturan;
+    document.getElementById('p-aktif').checked = p.iuran_aktif === true || p.iuran_aktif === 'TRUE' || p.iuran_aktif === 'true';
+    document.getElementById('p-nominal').value = p.iuran_nominal_default ?? '';
+    document.getElementById('p-label').value = p.iuran_periode_label || '';
+    document.getElementById('p-key').value = p.iuran_periode_key || '';
+    document.getElementById('p-rekening').value = p.iuran_rekening || '';
+    document.getElementById('p-qris').value = p.iuran_qris_url || '';
+    // Awalan formulir buat tagihan mengikuti periode & nominal aktif.
+    if (!document.getElementById('t-label').value) document.getElementById('t-label').value = p.iuran_periode_label || '';
+    if (!document.getElementById('t-key').value) document.getElementById('t-key').value = p.iuran_periode_key || '';
+    if (!document.getElementById('t-nominal').value) document.getElementById('t-nominal').value = p.iuran_nominal_default ?? '';
+  }
+
+  boxV.addEventListener('click', async e => {
+    const ok = e.target.closest('[data-setujui]'), no = e.target.closest('[data-tolak]');
+    if (!ok && !no) return;
+    const btn = ok || no;
+    const m = ((dataRekap && dataRekap.menunggu) || []).find(x => String(x.id) === btn.dataset.setujui || String(x.id) === btn.dataset.tolak);
+    let payload;
+    if (ok) {
+      if (!confirm('Setujui pembayaran ' + (m ? m.kode : '') + ' dari ' + (m ? m.nama : '') + ' (' + rupiah(m ? m.nominal : 0) + ')? Tagihan akan berstatus LUNAS.')) return;
+      payload = { pembayaran_id: ok.dataset.setujui, keputusan: 'setujui' };
+    } else {
+      const alasan = prompt('Alasan penolakan pembayaran ' + (m ? m.kode : '') + ' (wajib diisi, akan tampil ke alumni):');
+      if (alasan === null) return;
+      if (!alasan.trim()) { toast('Alasan penolakan wajib diisi'); return; }
+      payload = { pembayaran_id: no.dataset.tolak, keputusan: 'tolak', alasan: alasan.trim() };
+    }
+    btn.disabled = true;
+    try {
+      await HisaData.apiCall('iuran.verifikasi', payload);
+      toast(ok ? 'Pembayaran disetujui — tagihan lunas' : 'Pembayaran ditolak');
+      muat();
+    } catch (err) {
+      toast('Gagal: ' + (err.message || 'coba lagi'));
+      btn.disabled = false;
+    }
+  });
+
+  if (pusat) {
+    document.getElementById('form-pengaturan').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.disabled = true;
+      try {
+        const terbaru = await HisaData.apiCall('iuran.pengaturan', { simpan: {
+          iuran_aktif: document.getElementById('p-aktif').checked,
+          iuran_nominal_default: Number(document.getElementById('p-nominal').value || 0),
+          iuran_periode_label: document.getElementById('p-label').value.trim(),
+          iuran_periode_key: document.getElementById('p-key').value.trim(),
+          iuran_rekening: document.getElementById('p-rekening').value.trim(),
+          iuran_qris_url: document.getElementById('p-qris').value.trim()
+        } });
+        if (dataRekap) dataRekap.pengaturan = terbaru || dataRekap.pengaturan;
+        isiPengaturan();
+        toast('Pengaturan iuran disimpan');
+      } catch (err) { toast('Gagal menyimpan: ' + (err.message || 'coba lagi')); }
+      btn.disabled = false;
+    });
+
+    document.getElementById('form-tagihan').addEventListener('submit', async e => {
+      e.preventDefault();
+      const label = document.getElementById('t-label').value.trim();
+      const key = document.getElementById('t-key').value.trim();
+      const nominal = Number(document.getElementById('t-nominal').value || 0);
+      if (!confirm('Buat tagihan massal?\n\nPeriode: ' + label + ' (' + key + ')\nNominal: ' + rupiah(nominal) + ' per alumni\n\nTagihan dibuat untuk semua alumni terverifikasi yang belum mempunyai tagihan periode ini. Lanjutkan?')) return;
+      const btn = e.target.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Membuat…';
+      try {
+        const r = await HisaData.apiCall('iuran.tagihan.buat', { periode_label: label, periode_key: key, nominal: nominal });
+        toast('Tagihan dibuat: ' + (r.dibuat || 0) + ' · dilewati: ' + (r.dilewati || 0));
+        muat();
+      } catch (err) { toast('Gagal membuat tagihan: ' + (err.message || 'coba lagi')); }
+      btn.disabled = false; btn.textContent = 'Buat Tagihan';
+    });
+  }
+
+  muat();
+})();
+</script>
+</body>
+</html>
