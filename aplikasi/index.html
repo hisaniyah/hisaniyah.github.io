@@ -33,7 +33,7 @@
   <section class="kartu-sholat" aria-label="Jadwal sholat">
     <svg class="siluet" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 6c5 6 5 10 0 15-5-5-5-9 0-15zM20 58V38a14 14 0 0112-13.8V58M100 58V38a14 14 0 00-12-13.8V58M38 58V30a22 22 0 0144 0v28" fill="#fff"/></svg>
     <div class="ks-atas">
-      <a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/jadwal-sholat/">Ganjaran, Gondanglegi &nbsp;›</a>
+      <span class="ks-lokasi-baris"><a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/jadwal-sholat/">Ganjaran, Gondanglegi &nbsp;›</a><button type="button" class="ks-deteksi" id="ks-deteksi" aria-label="Perbarui lokasi saya" title="Perbarui lokasi saya">📍</button></span>
       <span class="ks-hijri" id="ks-hijri">Memuat tanggal Hijriah…</span>
     </div>
     <div class="ks-count" id="ks-count">--:--:--</div>
@@ -137,8 +137,43 @@
 
   /* ---------- Jadwal sholat & hitung mundur ---------- */
   const el = id => document.getElementById(id);
-  const kota = ShJadwal.getKota();
-  el('ks-lokasi').innerHTML = ShJadwal.labelKota(kota).replace(/</g, '') + ' &nbsp;›';
+  let kota = ShJadwal.getKota();
+  function segarkanLabel() { el('ks-lokasi').innerHTML = ShJadwal.labelKota(kota).replace(/</g, '') + ' &nbsp;›'; }
+  segarkanLabel();
+
+  /* Lokasi mengikuti perangkat: deteksi otomatis sekali pada kunjungan pertama
+     (bila belum ada kota tersimpan), dan kapan pun lewat tombol 📍. */
+  async function deteksiDanTerapkan(senyap) {
+    const btn = el('ks-deteksi');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
+    try {
+      const k = await ShJadwal.deteksiLokasi();
+      kota = k;
+      segarkanLabel();
+      muatJadwal();
+      if (!senyap) {
+        el('ks-pesan').style.display = 'block';
+        el('ks-pesan').textContent = 'Lokasi diperbarui: ' + ShJadwal.labelKota(kota) + ' — jadwal sholat menyesuaikan.';
+      }
+    } catch (e) {
+      if (!senyap) {
+        el('ks-pesan').style.display = 'block';
+        el('ks-pesan').textContent = 'Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Jadwal tetap untuk ' + ShJadwal.labelKota(kota) + '; Anda juga bisa memilih kota di halaman Jadwal Sholat.';
+      }
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '📍'; }
+    }
+  }
+  const btnDeteksi = el('ks-deteksi');
+  if (btnDeteksi) btnDeteksi.addEventListener('click', () => deteksiDanTerapkan(false));
+  try {
+    const sudahAda = !!localStorage.getItem('hisa_aplikasi_kota');
+    const sudahDicoba = !!localStorage.getItem('hisa_lokasi_dicoba');
+    if (!sudahAda && !sudahDicoba) {
+      localStorage.setItem('hisa_lokasi_dicoba', '1');
+      deteksiDanTerapkan(true);
+    }
+  } catch (e) {}
   let targetBerikut = null, namaBerikut = '', intervalId = null;
 
   function gambarStrip(jadwal, kunciAktif) {
