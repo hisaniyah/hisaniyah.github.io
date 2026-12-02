@@ -31,6 +31,22 @@ body.sembunyi-arti .arti { display:none; }
 .nav-surah a.nonaktif { opacity:.35; pointer-events:none; }
 .pesan-quran { text-align:center; color:#7a8a8a; font-size:13px; padding:26px 10px; line-height:1.6; }
 .pesan-quran button { margin-top:10px; padding:9px 22px; border-radius:999px; border:1.5px solid #016767; background:#016767; color:#fff; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.ayat-kepala { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.ayat-kepala .no { margin-bottom:0; }
+.btn-ayat { width:32px; height:32px; border-radius:50%; border:1.5px solid #016767; background:#fff; color:#016767; font-size:13px; cursor:pointer; line-height:1; padding:0; }
+.btn-ayat.memutar { background:#FE880D; border-color:#FE880D; color:#fff; }
+.ayat.diputar { border-color:#FE880D; box-shadow:0 0 0 2px rgba(254,136,13,.25); }
+.putar-surah { display:block; width:100%; padding:12px; margin:0 0 12px; border:none; border-radius:12px; background:#016767; color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.putar-surah:active { background:#015858; }
+.player { position:fixed; left:50%; transform:translateX(-50%); bottom:64px; width:min(560px, calc(100% - 16px)); z-index:60; display:flex; align-items:center; gap:10px; background:#0b3d3a; color:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+.player[hidden] { display:none; }
+.pl-main { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; background:#FE880D; color:#fff; font-size:17px; cursor:pointer; line-height:1; }
+.pl-info { flex:1; min-width:0; }
+.pl-judul { font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-status { font-size:11.5px; color:#bfe3e0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-qari { flex:0 1 118px; min-width:0; padding:8px 6px; border-radius:10px; border:1px solid #2a6b66; background:#0e4a45; color:#fff; font-family:inherit; font-size:12px; }
+.pl-stop { flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:1px solid #2a6b66; background:transparent; color:#fff; font-size:13px; cursor:pointer; line-height:1; }
+body.player-aktif { padding-bottom:86px; }
 </style>
 </head>
 <body>
@@ -59,7 +75,24 @@ body.sembunyi-arti .arti { display:none; }
     <a id="taut-berikut" href="#">Surah<br>Berikutnya ›</a>
   </div>
 
-  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH.</p>
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH. Audio murottal diputar dari server equran.id.</p>
+</div>
+
+<div class="player" id="player" hidden>
+  <button type="button" class="pl-main" id="pl-toggle" aria-label="Putar atau jeda">⏸</button>
+  <div class="pl-info">
+    <div class="pl-judul" id="pl-judul">Murottal</div>
+    <div class="pl-status" id="pl-status">—</div>
+  </div>
+  <select class="pl-qari" id="pl-qari" aria-label="Pilih qari">
+    <option value="05">Misyari Rasyid Al-Afasi</option>
+    <option value="01">Abdullah Al-Juhany</option>
+    <option value="02">Abdul Muhsin Al-Qasim</option>
+    <option value="03">Abdurrahman as-Sudais</option>
+    <option value="04">Ibrahim Al-Dossari</option>
+    <option value="06">Yasser Al-Dosari</option>
+  </select>
+  <button type="button" class="pl-stop" id="pl-stop" aria-label="Berhenti memutar">✕</button>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -101,6 +134,108 @@ body.sembunyi-arti .arti { display:none; }
     return;
   }
 
+  /* ===== Pemutar murottal (audio per ayat, streaming dari equran.id) ===== */
+  var QARI = {
+    '01': ['Abdullah-Al-Juhany', 'Abdullah Al-Juhany'],
+    '02': ['Abdul-Muhsin-Al-Qasim', 'Abdul Muhsin Al-Qasim'],
+    '03': ['Abdurrahman-as-Sudais', 'Abdurrahman as-Sudais'],
+    '04': ['Ibrahim-Al-Dossari', 'Ibrahim Al-Dossari'],
+    '05': ['Misyari-Rasyid-Al-Afasi', 'Misyari Rasyid Al-Afasi'],
+    '06': ['Yasser-Al-Dosari', 'Yasser Al-Dosari']
+  };
+  var audio = new Audio();
+  audio.preload = 'auto';
+  var au = { mode: null, ayat: 0, total: 0, namaLatin: '', jeda: false };
+  var elPlayer = document.getElementById('player');
+  var elJudul = document.getElementById('pl-judul');
+  var elStatus = document.getElementById('pl-status');
+  var elToggle = document.getElementById('pl-toggle');
+  var elQari = document.getElementById('pl-qari');
+  try {
+    var q = localStorage.getItem('hisa_qari');
+    if (q && QARI[q]) elQari.value = q;
+  } catch (e) {}
+
+  function pad3(n) { return ('00' + n).slice(-3); }
+  function urlAudio(n) {
+    var f = QARI[elQari.value] || QARI['05'];
+    return 'https://cdn.equran.id/audio-partial/' + f[0] + '/' + pad3(nomor) + pad3(n) + '.mp3';
+  }
+  function sorot(n) {
+    var lama = isi.querySelectorAll('.ayat.diputar, .btn-ayat.memutar');
+    for (var i = 0; i < lama.length; i++) lama[i].classList.remove('diputar', 'memutar');
+    if (!n) return;
+    var blok = isi.querySelector('.ayat[data-n="' + n + '"]');
+    if (blok) {
+      blok.classList.add('diputar');
+      var b = blok.querySelector('.btn-ayat');
+      if (b) { b.classList.add('memutar'); b.textContent = '⏸'; }
+    }
+    var btnLain = isi.querySelectorAll('.btn-ayat');
+    for (var j = 0; j < btnLain.length; j++) { if (!btnLain[j].classList.contains('memutar')) btnLain[j].textContent = '▶'; }
+  }
+  function tampilPlayer(status) {
+    elPlayer.hidden = false;
+    document.body.classList.add('player-aktif');
+    elJudul.textContent = 'Surah ' + au.namaLatin + ' — ' + (QARI[elQari.value] || QARI['05'])[1];
+    if (status) elStatus.textContent = status;
+    elToggle.textContent = au.jeda ? '▶' : '⏸';
+  }
+  function putarAyat(n, mode) {
+    au.mode = mode; au.ayat = n; au.jeda = false;
+    audio.src = urlAudio(n);
+    var janji = audio.play();
+    if (janji && janji.catch) janji.catch(function () {});
+    sorot(n);
+    tampilPlayer(mode === 'surah' ? 'Ayat ' + n + ' dari ' + au.total : 'Ayat ' + n);
+    var blok = isi.querySelector('.ayat[data-n="' + n + '"]');
+    if (blok && mode === 'surah') blok.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function berhenti() {
+    audio.pause();
+    au.mode = null; au.ayat = 0; au.jeda = false;
+    sorot(0);
+    elPlayer.hidden = true;
+    document.body.classList.remove('player-aktif');
+  }
+  audio.addEventListener('ended', function () {
+    if (au.mode === 'surah' && au.ayat < au.total) putarAyat(au.ayat + 1, 'surah');
+    else berhenti();
+  });
+  audio.addEventListener('error', function () {
+    if (!au.mode) return;
+    if (au.mode === 'surah' && au.ayat < au.total) { putarAyat(au.ayat + 1, 'surah'); return; }
+    tampilPlayer('Audio gagal dimuat — periksa koneksi internet.');
+    au.jeda = true; elToggle.textContent = '▶';
+  });
+  elToggle.addEventListener('click', function () {
+    if (!au.mode) return;
+    if (audio.paused) { audio.play(); au.jeda = false; } else { audio.pause(); au.jeda = true; }
+    elToggle.textContent = au.jeda ? '▶' : '⏸';
+    var b = isi.querySelector('.btn-ayat.memutar');
+    if (b) b.textContent = au.jeda ? '▶' : '⏸';
+  });
+  document.getElementById('pl-stop').addEventListener('click', berhenti);
+  elQari.addEventListener('change', function () {
+    try { localStorage.setItem('hisa_qari', elQari.value); } catch (e) {}
+    if (au.mode && au.ayat) putarAyat(au.ayat, au.mode);
+  });
+
+  function siapkanAudio(d) {
+    au.total = d.jumlahAyat;
+    au.namaLatin = d.namaLatin;
+    var btnSurah = document.getElementById('putar-surah');
+    if (btnSurah) btnSurah.addEventListener('click', function () { putarAyat(1, 'surah'); });
+    isi.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t.classList || !t.classList.contains('btn-ayat')) return;
+      var n = parseInt(t.getAttribute('data-putar'), 10);
+      if (au.mode === 'ayat' && au.ayat === n && !audio.paused) { audio.pause(); au.jeda = true; tampilPlayer('Ayat ' + n); t.textContent = '▶'; elToggle.textContent = '▶'; return; }
+      if (au.mode === 'ayat' && au.ayat === n && audio.paused && audio.src) { audio.play(); au.jeda = false; t.textContent = '⏸'; tampilPlayer('Ayat ' + n); return; }
+      putarAyat(n, 'ayat');
+    });
+  }
+
   function gagal() {
     nav.style.display = 'none';
     isi.innerHTML = '<p class="pesan-quran">Ayat-ayat surah ini belum dapat dimuat.<br>Periksa koneksi internet Anda, lalu coba lagi.<br><button type="button" id="tombol-ulang">Coba Lagi</button></p>';
@@ -130,14 +265,18 @@ body.sembunyi-arti .arti { display:none; }
           html += '<div class="basmalah" lang="ar">' + BASMALAH + '</div>';
         }
 
+        html += '<button type="button" class="putar-surah" id="putar-surah">▶ Putar Surah Ini</button>';
+
         html += d.ayat.map(function (a) {
-          return '<div class="ayat"><span class="no">' + a.n + '</span>' +
+          return '<div class="ayat" data-n="' + a.n + '"><div class="ayat-kepala"><span class="no">' + a.n + '</span>' +
+            '<button type="button" class="btn-ayat" data-putar="' + a.n + '" aria-label="Putar ayat ' + a.n + '">▶</button></div>' +
             '<div class="arab" lang="ar">' + esc(a.ar) + '</div>' +
             '<div class="latin">' + esc(a.lt) + '</div>' +
             '<div class="arti">' + esc(a.id) + '</div></div>';
         }).join('');
 
         isi.innerHTML = html;
+        siapkanAudio(d);
 
         var sebelum = document.getElementById('taut-sebelum');
         var berikut = document.getElementById('taut-berikut');
