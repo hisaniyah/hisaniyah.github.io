@@ -10,6 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.lonceng .lencana {
+  position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px;
+  background: var(--oranye); color: #fff; border: 2px solid #fff; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; line-height: 15px; text-align: center; display: none;
+}
+.lonceng .lencana.tampil { display: block; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -23,9 +31,9 @@
           <div class="sub">Himpunan Santri-Alumni K.H. Yahya Syabrawi</div>
         </div>
       </div>
-      <a class="lonceng" href="/aplikasi/berita/?kategori=Pengumuman" aria-label="Pengumuman">
+      <a class="lonceng" href="/aplikasi/notifikasi/" aria-label="Notifikasi">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#016767" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/></svg>
-        <span class="titik"></span>
+        <span class="lencana" id="lonceng-lencana"></span>
       </a>
     </div>
   </div>
@@ -54,7 +62,7 @@
     <a href="/aplikasi/ziarah/"><img src="/assets/img/ikon-ziarah.png" width="44" height="44" alt="" style="object-fit:contain">Ziarah</a>
     <a href="/tv/"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M16 13L9 5M32 13l7-8" stroke="#33454a" stroke-width="2.4" stroke-linecap="round"/><circle cx="9" cy="5" r="2" fill="#FE880D"/><circle cx="39" cy="5" r="2" fill="#FE880D"/><rect x="7" y="13" width="34" height="25" rx="5" fill="#016767"/><path d="M20 20l11 5.5-11 5.5z" fill="#FE880D"/><circle cx="36" cy="33" r="1.8" fill="#fff"/></svg>HISANIYAH TV</a>
     <a href="/pendataan/"><svg width="44" height="44" viewBox="0 0 48 48"><circle cx="13" cy="19" r="5" fill="#f2c79b"/><path d="M8 15a5 5 0 0110 0z" fill="#222"/><path d="M5 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#5aa7a7"/><circle cx="26" cy="16" r="6" fill="#f7d3ab"/><path d="M20 12a6 6 0 0112 0z" fill="#111"/><path d="M17 38c0-6 4-9 9-9s9 3 9 9z" fill="#016767"/><path d="M25 29h2l-1 6z" fill="#FE880D"/><circle cx="39" cy="19" r="5" fill="#f2c79b"/><path d="M34 15a5 5 0 0110 0z" fill="#222"/><path d="M31 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#FE880D"/></svg>Portal Alumni</a>
-    <a href="/korda/"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M6 12l10-4 16 5 10-4v26l-10 4-16-5-10 4z" fill="#ffe9c9" stroke="#d9b26a" stroke-width="1.4"/><path d="M16 8v26M32 13v26" stroke="#d9b26a" stroke-width="1.4"/><path d="M24 8c4 5 6 8 6 12a6 6 0 11-12 0c0-4 2-7 6-12z" fill="#FE880D"/><circle cx="24" cy="20" r="2.6" fill="#fff"/></svg>KORDA</a>
+    <a href="/aplikasi/korda/"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M6 12l10-4 16 5 10-4v26l-10 4-16-5-10 4z" fill="#ffe9c9" stroke="#d9b26a" stroke-width="1.4"/><path d="M16 8v26M32 13v26" stroke="#d9b26a" stroke-width="1.4"/><path d="M24 8c4 5 6 8 6 12a6 6 0 11-12 0c0-4 2-7 6-12z" fill="#FE880D"/><circle cx="24" cy="20" r="2.6" fill="#fff"/></svg>KORDA</a>
     <a href="/aplikasi/berita/?kategori=Pengumuman"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pengumuman</a>
     <a href="/aplikasi/lainnya/"><svg width="44" height="44" viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#016767"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#FE880D"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f4c542"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#5aa7a7"/></svg>Lainnya</a>
   </nav>
@@ -341,6 +349,45 @@
     }
   }
   muat(false);
+})();
+</script>
+<script>
+/* ---------- Lencana notifikasi belum terbaca (lonceng -> /aplikasi/notifikasi/) ----------
+   Hitungan kasar dari data public.bootstrap yang sama dengan pusat notifikasi:
+   pengumuman terbit + 10 berita terbaru, dibandingkan dengan simpanan
+   'hisa_notif_terbaca' dan dihormati saklar jenis 'hisa_notif_jenis'. */
+(function () {
+  const lencana = document.getElementById('lonceng-lencana');
+  if (!lencana || typeof HisaData === 'undefined') return;
+  (async () => {
+    try {
+      await HisaData.load();
+      const data = HisaData.cache || {};
+      let jenis = { pengumuman: true, berita: true, acara: true };
+      try { Object.assign(jenis, JSON.parse(localStorage.getItem('hisa_notif_jenis') || '{}') || {}); } catch (e) {}
+      let terbaca = { ids: [] };
+      try { terbaca = JSON.parse(localStorage.getItem('hisa_notif_terbaca') || 'null') || terbaca; } catch (e) {}
+      const sudah = {};
+      (terbaca.ids || []).forEach(id => { sudah[id] = 1; });
+      let belum = 0;
+      (data.pengumuman || []).filter(p => p.is_published).forEach(p => {
+        const kat = String(p.kategori || p.Kategori || '').toLowerCase();
+        const acara = kat.includes('acara') || kat.includes('kegiatan') || p.ikon === 'calendar';
+        if (!(acara ? jenis.acara : jenis.pengumuman)) return;
+        if (!sudah['pg:' + (p.Pengumuman_ID || p.judul)]) belum++;
+      });
+      if (jenis.berita) {
+        [...(data.berita || [])].filter(b => b.status === 'terbit')
+          .sort((a, b) => String(b.publish_at || '').localeCompare(String(a.publish_at || '')))
+          .slice(0, 10)
+          .forEach(b => { if (!sudah['br:' + (b.Berita_ID || b.slug)]) belum++; });
+      }
+      if (belum > 0) {
+        lencana.textContent = belum > 99 ? '99+' : String(belum);
+        lencana.classList.add('tampil');
+      }
+    } catch (e) { /* lencana tetap tersembunyi bila data gagal dimuat */ }
+  })();
 })();
 </script>
 </body>
