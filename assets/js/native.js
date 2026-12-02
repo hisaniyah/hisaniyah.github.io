@@ -115,6 +115,99 @@
     'html.wajah-portal .badge, html.wajah-portal .chip, html.wajah-portal .label-status { background: #FE880D !important; color: #fff !important; }',
     'html.wajah-portal input, html.wajah-portal select, html.wajah-portal textarea { border-radius: 10px !important; }',
     'html.wajah-portal input:focus, html.wajah-portal select:focus, html.wajah-portal textarea:focus { border-color: #016767 !important; outline-color: #FE880D !important; }',
+    /* --- Pendalaman wajah aplikasi portal (Butir 1) ---
+       Semua aturan di blok ini berawalan html.wajah-portal (atau
+       html.tema-gelap.wajah-portal untuk padanan gelapnya) sehingga mode
+       web biasa tidak berubah sama sekali. Sasaran: isi halaman terasa
+       seperti aplikasi terpasang — lebar kolom aplikasi, kartu bersih
+       radius besar, tombol besar mudah ketuk, baris menu berpanah,
+       formulir nyaman, tanpa elemen khas web (sidebar, navigasi bawah
+       portal, dekorasi gelombang, remah halaman). */
+    /* Lebar isi seperti aplikasi: kolom tunggal terpusat maks 560px. */
+    'html.wajah-portal .portal-content, html.wajah-portal .portal-form-main { max-width: 560px !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; padding: 18px 16px 28px !important; box-sizing: border-box !important; }',
+    'html.wajah-portal .portal-login-wrap { max-width: 560px !important; padding: 26px 18px 0 !important; }',
+    'html.wajah-portal .container { max-width: 560px !important; padding-left: 16px !important; padding-right: 16px !important; }',
+    /* Kerangka dashboard web disembunyikan: kop aplikasi menggantikan
+       topbar/sidebar, nav-bawah aplikasi menggantikan navigasi portal. */
+    'html.wajah-portal .portal-shell { display: block !important; background: #f6f8f7 !important; min-height: 0 !important; }',
+    'html.wajah-portal .portal-sidebar, html.wajah-portal .portal-overlay, html.wajah-portal .portal-bnav { display: none !important; }',
+    'html.wajah-portal .portal-formwrap { background: #f6f8f7 !important; min-height: 0 !important; }',
+    /* Topbar portal tersisa hanya sebagai baris tombol Keluar (pil oranye). */
+    'html.wajah-portal .portal-topbar { background: transparent !important; border-bottom: none !important; padding: 10px 16px 0 !important; justify-content: flex-end !important; position: static !important; max-width: 560px !important; margin: 0 auto !important; width: 100% !important; box-sizing: border-box !important; }',
+    'html.wajah-portal .portal-topbar .burger, html.wajah-portal .portal-topbar .brand-mini { display: none !important; }',
+    'html.wajah-portal .portal-keluar { min-height: 40px !important; padding: 9px 18px !important; font-size: 13.5px !important; }',
+    /* Dekorasi & tautan khas web pada halaman masuk portal. */
+    'html.wajah-portal .portal-swoosh, html.wajah-portal .portal-wave, html.wajah-portal .portal-kembali-web { display: none !important; }',
+    'html.wajah-portal .portal-page { background: #f6f8f7 !important; }',
+    'html.wajah-portal .portal-page::before { display: none !important; }',
+    'html.wajah-portal .portal-logo { width: 84px !important; height: 84px !important; }',
+    'html.wajah-portal .portal-org { font-size: 12.5px !important; }',
+    'html.wajah-portal .portal-card { border-radius: 20px !important; padding: 24px 20px !important; margin-top: 22px !important; box-shadow: 0 8px 24px rgba(1,80,80,.10) !important; border: 1px solid #e2ebeb !important; }',
+    'html.wajah-portal .portal-gbtn { min-height: 56px !important; border-radius: 14px !important; font-size: 15.5px !important; }',
+    /* Judul bergaya aplikasi. */
+    'html.wajah-portal .portal-title { font-size: 27px !important; margin-top: 10px !important; }',
+    'html.wajah-portal .portal-sub { font-size: 14px !important; }',
+    'html.wajah-portal h1 { font-size: 22px !important; font-weight: 800 !important; line-height: 1.25 !important; }',
+    'html.wajah-portal h2 { font-size: 19px !important; font-weight: 800 !important; line-height: 1.3 !important; }',
+    'html.wajah-portal .portal-greet { font-size: 13.5px !important; }',
+    'html.wajah-portal .portal-greet strong { font-size: 23px !important; margin-top: 1px !important; }',
+    /* Kartu & panel portal. */
+    'html.wajah-portal .portal-panel { border-radius: 18px !important; border: 1px solid #e2ebeb !important; box-shadow: 0 4px 14px rgba(1,80,80,.06) !important; padding: 18px 16px !important; }',
+    'html.wajah-portal .portal-stat { border-radius: 16px !important; }',
+    'html.wajah-portal .notice { border-radius: 16px !important; padding: 14px 16px !important; font-size: 14px !important; line-height: 1.55 !important; }',
+    /* Ubin Akses Cepat jadi kartu aplikasi. */
+    'html.wajah-portal .portal-tiles, html.wajah-portal .portal-tiles.dua { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }',
+    'html.wajah-portal .portal-tile { border-radius: 18px !important; padding: 18px 10px 15px !important; font-size: 14px !important; border: 1px solid #d9ebe9 !important; }',
+    'html.wajah-portal .portal-tile .ic { border-radius: 16px !important; }',
+    /* Baris data & baris menu jadi baris aplikasi berpanah. */
+    'html.wajah-portal .prow { border-radius: 16px !important; border: 1px solid #e2ebeb !important; box-shadow: 0 3px 10px rgba(1,80,80,.05) !important; padding: 13px 14px !important; }',
+    'html.wajah-portal .prow .ava { width: 44px !important; height: 44px !important; }',
+    'html.wajah-portal .prow .chev, html.wajah-portal .menu-row .chev { width: 28px !important; height: 28px !important; flex: none !important; display: grid !important; place-items: center !important; background: #eef5f4 !important; border-radius: 50% !important; color: #016767 !important; font-size: 17px !important; }',
+    'html.wajah-portal .menu-row { padding: 14px 2px !important; min-height: 56px !important; box-sizing: border-box !important; }',
+    'html.wajah-portal .menu-row .ic { border-radius: 14px !important; }',
+    'html.wajah-portal .prow:active, html.wajah-portal .menu-row:active, html.wajah-portal .portal-tile:active { background: #eef5f4 !important; }',
+    /* Lencana status jadi chip pil. */
+    'html.wajah-portal .st { border-radius: 999px !important; padding: 5px 12px !important; }',
+    'html.wajah-portal .role-badge { border-radius: 999px !important; padding: 6px 14px !important; }',
+    /* Pesan status jadi chip lembut bila berisi teks. */
+    'html.wajah-portal #login-status:not(:empty), html.wajah-portal #form-status:not(:empty), html.wajah-portal #foto-status:not(:empty) { display: inline-block !important; background: #eef5f4 !important; color: #016767 !important; border-radius: 999px !important; padding: 7px 14px !important; font-size: 13px !important; }',
+    'html.wajah-portal .foto-kta-status:not(:empty) { background: #eef5f4 !important; color: #016767 !important; border-radius: 999px !important; padding: 5px 12px !important; font-size: 12.5px !important; }',
+    /* Tombol: sasaran ketuk besar; sekunder jadi pil rangka. */
+    'html.wajah-portal .btn { min-height: 48px !important; border-radius: 14px !important; font-size: 15px !important; padding: 12px 20px !important; justify-content: center !important; }',
+    'html.wajah-portal .btn-orange { background: #FE880D !important; border-color: #FE880D !important; color: #fff !important; }',
+    'html.wajah-portal .btn-outline { border-radius: 999px !important; background: #fff !important; }',
+    'html.wajah-portal .btn:active { transform: scale(.985) !important; }',
+    /* KTA digital tampil menonjol. */
+    'html.wajah-portal .kartu-anggota { border-radius: 20px !important; box-shadow: 0 14px 30px rgba(1,80,80,.30) !important; margin-left: auto !important; margin-right: auto !important; }',
+    'html.wajah-portal .kta-aksi { gap: 10px !important; }',
+    'html.wajah-portal .kta-aksi .btn { flex: 1 1 150px !important; }',
+    /* Profil akun. */
+    'html.wajah-portal .panel-profil .ava, html.wajah-portal .profil-besar .ava { width: 88px !important; height: 88px !important; box-shadow: 0 8px 20px rgba(1,103,103,.25) !important; }',
+    'html.wajah-portal .profil-besar .nama { font-size: 20px !important; }',
+    /* Formulir: label kecil tebal, isian tinggi nyaman, satu kolom. */
+    'html.wajah-portal .form-grid { grid-template-columns: 1fr !important; gap: 14px !important; }',
+    'html.wajah-portal .field label { font-size: 12px !important; font-weight: 800 !important; letter-spacing: .4px !important; text-transform: uppercase !important; color: #016767 !important; }',
+    'html.wajah-portal .field input, html.wajah-portal .field select, html.wajah-portal .field textarea { min-height: 50px !important; border-radius: 12px !important; font-size: 16px !important; padding: 12px 14px !important; border: 1.5px solid #d5e3e1 !important; background: #fff !important; box-sizing: border-box !important; }',
+    'html.wajah-portal .field textarea { min-height: 76px !important; }',
+    'html.wajah-portal #sambutan { border-radius: 16px !important; }',
+    'html.wajah-portal .portal-backlink { display: none !important; }',
+    'html.wajah-portal #foto-preview { border-radius: 16px !important; }',
+    /* Tabel data: gulir menyamping dengan kepala teal muda. */
+    'html.wajah-portal table { display: block !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; border-radius: 14px !important; }',
+    'html.wajah-portal thead th { background: #e2f0ee !important; color: #016767 !important; }',
+    'html.wajah-portal th, html.wajah-portal td { padding: 10px 12px !important; font-size: 13.5px !important; white-space: nowrap !important; }',
+    /* KORDA publik saat mode aplikasi: hero ringkas tanpa remah, kartu
+       wilayah satu kolom bergaya aplikasi. */
+    'html.wajah-portal .page-hero { padding: 18px 0 20px !important; }',
+    'html.wajah-portal .page-hero h1 { color: #fff !important; }',
+    'html.wajah-portal .page-hero p { font-size: 13.5px !important; margin-top: 6px !important; }',
+    'html.wajah-portal .crumb { display: none !important; }',
+    'html.wajah-portal .section { padding: 18px 0 8px !important; }',
+    'html.wajah-portal .grid-2, html.wajah-portal .grid-3 { grid-template-columns: 1fr !important; gap: 12px !important; }',
+    'html.wajah-portal .card { border: 1px solid #e2ebeb !important; box-shadow: 0 4px 14px rgba(1,80,80,.06) !important; }',
+    'html.wajah-portal .korda-card, html.wajah-portal .info-card { padding: 18px 16px !important; }',
+    'html.wajah-portal .korda-card dl { gap: 9px !important; font-size: 14px !important; }',
+    'html.wajah-portal .korda-card dl > div { background: #f6f8f7 !important; border-radius: 12px !important; padding: 9px 12px !important; }',
     /* Kop aplikasi ringkas di halaman portal: tombol kembali + judul. */
     'html.wajah-portal .kop-aplikasi { position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 10px; background: #fff; border-bottom: 1px solid #e2ebeb; padding: 10px 14px; box-sizing: border-box; }',
     'html.wajah-portal .kop-aplikasi .kop-kembali { flex: none; width: 36px; height: 36px; border: 1px solid #e2ebeb; border-radius: 50%; background: #f6f8f7; color: #016767; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }',
@@ -122,6 +215,27 @@
     'html.tema-gelap.wajah-portal .kop-aplikasi { background: #12282b !important; border-bottom-color: #23484c !important; }',
     'html.tema-gelap.wajah-portal .kop-aplikasi .kop-judul { color: #35c4bb !important; }',
     'html.tema-gelap.wajah-portal .kop-aplikasi .kop-kembali { background: #173034 !important; border-color: #23484c !important; color: #35c4bb !important; }',
+    /* Padanan gelap pendalaman wajah portal: permukaan kartu, baris,
+       isian, dan teks mengikuti palet gelap generik di bawah. */
+    'html.tema-gelap.wajah-portal body, html.tema-gelap.wajah-portal .portal-shell, html.tema-gelap.wajah-portal .portal-formwrap, html.tema-gelap.wajah-portal .portal-page { background: #0b1719 !important; }',
+    'html.tema-gelap.wajah-portal .portal-panel, html.tema-gelap.wajah-portal .portal-card, html.tema-gelap.wajah-portal .portal-stat, html.tema-gelap.wajah-portal .prow, html.tema-gelap.wajah-portal .card { background: #173034 !important; border-color: #23484c !important; color: #e6f0ef !important; box-shadow: none !important; }',
+    'html.tema-gelap.wajah-portal h1, html.tema-gelap.wajah-portal h2, html.tema-gelap.wajah-portal .portal-title, html.tema-gelap.wajah-portal .portal-greet strong, html.tema-gelap.wajah-portal .profil-besar .nama { color: #e6f0ef !important; }',
+    'html.tema-gelap.wajah-portal .portal-org, html.tema-gelap.wajah-portal .portal-sub, html.tema-gelap.wajah-portal .portal-greet, html.tema-gelap.wajah-portal .profil-besar .email { color: #a9c0be !important; }',
+    'html.tema-gelap.wajah-portal .portal-tile { background: #14312b !important; border-color: #23484c !important; color: #cfe0e0 !important; }',
+    'html.tema-gelap.wajah-portal .portal-tile small { color: #a9c0be !important; }',
+    'html.tema-gelap.wajah-portal .prow .ava { background: #12282b !important; color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal .prow .chev, html.tema-gelap.wajah-portal .menu-row .chev { background: #12282b !important; color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal .menu-row { color: #e6f0ef !important; border-bottom-color: #23484c !important; }',
+    'html.tema-gelap.wajah-portal .menu-row .teks span, html.tema-gelap.wajah-portal .prow .siapa span { color: #a9c0be !important; }',
+    'html.tema-gelap.wajah-portal .prow:active, html.tema-gelap.wajah-portal .menu-row:active, html.tema-gelap.wajah-portal .portal-tile:active { background: #1d3d42 !important; }',
+    'html.tema-gelap.wajah-portal .field label { color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal .field input, html.tema-gelap.wajah-portal .field select, html.tema-gelap.wajah-portal .field textarea { background: #12282b !important; border-color: #2c545a !important; color: #e6f0ef !important; }',
+    'html.tema-gelap.wajah-portal #login-status:not(:empty), html.tema-gelap.wajah-portal #form-status:not(:empty), html.tema-gelap.wajah-portal #foto-status:not(:empty), html.tema-gelap.wajah-portal .foto-kta-status:not(:empty) { background: #173034 !important; color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal .btn-outline { background: transparent !important; color: #35c4bb !important; border-color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal thead th { background: #12282b !important; color: #35c4bb !important; }',
+    'html.tema-gelap.wajah-portal .korda-card dl > div { background: #12282b !important; }',
+    'html.tema-gelap.wajah-portal .korda-card dd, html.tema-gelap.wajah-portal .info-card p { color: #a9c0be !important; }',
+    'html.tema-gelap.wajah-portal #sambutan { background: #2b2113 !important; color: #f0d9ae !important; }',
     /* --- Tema gelap generik mode aplikasi (kelas 'tema-gelap' di <html>) --- */
     'html.tema-gelap body { background: #0b1719 !important; }',
     'html.tema-gelap .app { background: #102326 !important; color: #e6f0ef !important; }',
