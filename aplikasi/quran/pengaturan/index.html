@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Al-Quran — Aplikasi HISANIYAH</title>
+<meta name="description" content="Pengaturan Al-Quran di aplikasi HISANIYAH: warna tajwid, qori murottal, mode baca, dan preferensi membaca.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.grup-judul { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #016767; margin: 18px 0 8px; }
+.kartu-atur { background: #fff; border: 1px solid #e2ebeb; border-radius: 14px; padding: 2px 14px; margin-bottom: 6px; }
+.baris-atur { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eef3f3; }
+.baris-atur:last-child { border-bottom: none; }
+.baris-atur .teks { flex: 1 1 auto; min-width: 0; }
+.baris-atur .nama { font-size: 14px; font-weight: 700; color: #14332f; }
+.baris-atur .ket { font-size: 12px; color: #7a8a8a; margin-top: 2px; line-height: 1.55; }
+.baris-atur a.panah { color: #016767; font-size: 17px; font-weight: 800; text-decoration: none; }
+a.baris-atur { text-decoration: none; }
+.saklar { position: relative; width: 48px; height: 27px; flex: 0 0 auto; display: inline-block; }
+.saklar input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+.saklar .rel { position: absolute; inset: 0; background: #cfd8d8; border-radius: 999px; transition: .2s; }
+.saklar .rel::after { content: ''; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.saklar input:checked + .rel { background: #016767; }
+.saklar input:checked + .rel::after { transform: translateX(21px); }
+.pilih-qari { flex: 0 1 170px; min-width: 0; padding: 9px 8px; border-radius: 10px; border: 1.5px solid #cfe0e0; background: #fff; color: #14332f; font-family: inherit; font-size: 13px; }
+.radio-baris { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #eef3f3; cursor: pointer; font-size: 14px; font-weight: 600; color: #14332f; }
+.radio-baris:last-child { border-bottom: none; }
+.radio-baris input { accent-color: #016767; width: 17px; height: 17px; }
+.radio-baris small { display: block; font-weight: 500; font-size: 12px; color: #7a8a8a; margin-top: 2px; }
+.blok-geser { padding: 12px 0 4px; }
+.blok-geser label { display: block; font-size: 13px; font-weight: 700; color: #33655f; margin-bottom: 4px; }
+.blok-geser input[type=range] { width: 100%; accent-color: #016767; }
+.pratinjau { background: #f7fbfb; border: 1px dashed #cfe0e0; border-radius: 12px; padding: 12px 14px; margin: 8px 0 12px; }
+.pratinjau .p-arab { font-family: 'Amiri', serif; direction: rtl; text-align: center; color: #016767; line-height: 2; }
+.pratinjau .p-latin { text-align: center; color: #33655f; font-style: italic; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/quran/" aria-label="Kembali ke Al-Quran">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Pengaturan Al-Quran</div>
+      <div class="s">Tajwid, murottal, tampilan &amp; preferensi membaca</div>
+    </div>
+  </div>
+
+  <div class="grup-judul">Quran Tajwid</div>
+  <div class="kartu-atur">
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Warna Tajwid</div>
+        <div class="ket">Huruf Arab diberi warna sesuai hukum tajwidnya di pembaca per surah dan per juz.</div>
+      </div>
+      <label class="saklar"><input type="checkbox" id="sw-tajwid"><span class="rel"></span></label>
+    </div>
+    <a class="baris-atur" href="/aplikasi/quran/tajwid/">
+      <div class="teks">
+        <div class="nama">Panduan Tajwid</div>
+        <div class="ket">Arti setiap warna dan penjelasan hukum tajwidnya.</div>
+      </div>
+      <span class="panah">›</span>
+    </a>
+  </div>
+
+  <div class="grup-judul">Qori' Murottal</div>
+  <div class="kartu-atur">
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Pilih Qori</div>
+        <div class="ket">Suara murottal yang dipakai tombol putar per ayat dan per surah.</div>
+      </div>
+      <select class="pilih-qari" id="pilih-qari" aria-label="Pilih qori">
+        <option value="05">Misyari Rasyid Al-Afasi</option>
+        <option value="01">Abdullah Al-Juhany</option>
+        <option value="02">Abdul Muhsin Al-Qasim</option>
+        <option value="03">Abdurrahman as-Sudais</option>
+        <option value="04">Ibrahim Al-Dossari</option>
+        <option value="06">Yasser Al-Dosari</option>
+      </select>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Kelola Audio</div>
+        <div class="ket">Di versi web ini audio murottal diputar secara streaming dari server equran.id, sehingga belum ada berkas audio yang diunduh atau tersimpan di perangkat. Unduhan audio untuk didengar tanpa internet akan tersedia di aplikasi Android.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grup-judul">Tampilan</div>
+  <div class="kartu-atur">
+    <div style="padding:2px 0">
+      <label class="radio-baris"><input type="radio" name="mode-bawaan" value="halaman"><span>Per Halaman<small>Teks Arab mengalir seperti mushaf, per halaman mushaf Madinah.</small></span></label>
+      <label class="radio-baris"><input type="radio" name="mode-bawaan" value="ayat"><span>Baris Per Ayat<small>Satu kartu per ayat, lengkap dengan latin dan terjemahan.</small></span></label>
+      <label class="radio-baris"><input type="radio" name="mode-bawaan" value="tanya"><span>Selalu Tanya<small>Setiap membuka surah, tampilkan pilihan tampilan membaca.</small></span></label>
+    </div>
+  </div>
+
+  <div class="grup-judul">Preferensi Membaca</div>
+  <div class="kartu-atur">
+    <div class="blok-geser">
+      <label for="geser-arab">Ukuran Teks Arab <span id="nilai-arab" style="color:#7a8a8a"></span></label>
+      <input type="range" id="geser-arab" min="24" max="44" step="1">
+    </div>
+    <div class="blok-geser">
+      <label for="geser-latin">Ukuran Teks Latin <span id="nilai-latin" style="color:#7a8a8a"></span></label>
+      <input type="range" id="geser-latin" min="12" max="20" step="1">
+    </div>
+    <div class="pratinjau">
+      <div class="p-arab" id="pratinjau-arab" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div class="p-latin" id="pratinjau-latin">Bismillahirrahmanirrahim</div>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Tampilkan Latin</div>
+        <div class="ket">Keadaan awal saklar Latin saat membuka pembaca.</div>
+      </div>
+      <label class="saklar"><input type="checkbox" id="sw-latin"><span class="rel"></span></label>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Tampilkan Terjemahan</div>
+        <div class="ket">Keadaan awal saklar Terjemahan saat membuka pembaca.</div>
+      </div>
+      <label class="saklar"><input type="checkbox" id="sw-terjemah"><span class="rel"></span></label>
+    </div>
+  </div>
+
+  <div class="grup-judul">Ayat Terakhir Dibaca</div>
+  <div class="kartu-atur">
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Penanda Otomatis</div>
+        <div class="ket">Ayat yang sedang terbaca di layar otomatis tercatat sebagai terakhir dibaca saat Anda menggulir.</div>
+      </div>
+      <label class="saklar"><input type="checkbox" id="sw-penanda"><span class="rel"></span></label>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Pengingat Membaca</div>
+        <div class="ket">Pengingat harian untuk melanjutkan bacaan akan aktif penuh di aplikasi Android (notifikasi perangkat). Di versi web, riwayat bacaan Anda tetap tercatat dan bisa dilanjutkan dari tab Riwayat.</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="ket-kecil" style="text-align:center">Semua pengaturan tersimpan di perangkat ini dan langsung berlaku di pembaca Al-Quran.</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function ikatSaklar(id, kunci, bawaanNyala) {
+    var el = document.getElementById(id);
+    var v = lsGet(kunci);
+    el.checked = bawaanNyala ? v !== 'off' : v === 'on';
+    el.addEventListener('change', function () {
+      lsSet(kunci, el.checked ? 'on' : 'off');
+    });
+  }
+  ikatSaklar('sw-tajwid', 'hisa_quran_tajwid', true);
+  ikatSaklar('sw-latin', 'hisa_quran_latin', true);
+  ikatSaklar('sw-terjemah', 'hisa_quran_terjemah', true);
+  ikatSaklar('sw-penanda', 'hisa_quran_penanda', true);
+
+  var QARI_VALID = { '01': 1, '02': 1, '03': 1, '04': 1, '05': 1, '06': 1 };
+  var selQari = document.getElementById('pilih-qari');
+  var q = lsGet('hisa_qari');
+  selQari.value = (q && QARI_VALID[q]) ? q : '05';
+  selQari.addEventListener('change', function () { lsSet('hisa_qari', selQari.value); });
+
+  var modeTersimpan = lsGet('hisa_quran_mode');
+  var nilaiMode = (modeTersimpan === 'halaman' || modeTersimpan === 'ayat') ? modeTersimpan : 'tanya';
+  var radios = document.querySelectorAll('input[name="mode-bawaan"]');
+  for (var i = 0; i < radios.length; i++) {
+    radios[i].checked = radios[i].value === nilaiMode;
+    radios[i].addEventListener('change', function () {
+      if (this.value === 'tanya') lsDel('hisa_quran_mode');
+      else lsSet('hisa_quran_mode', this.value);
+    });
+  }
+
+  var geserArab = document.getElementById('geser-arab');
+  var geserLatin = document.getElementById('geser-latin');
+  var pArab = document.getElementById('pratinjau-arab');
+  var pLatin = document.getElementById('pratinjau-latin');
+  function segarkanPratinjau() {
+    pArab.style.fontSize = geserArab.value + 'px';
+    pLatin.style.fontSize = geserLatin.value + 'px';
+    document.getElementById('nilai-arab').textContent = '(' + geserArab.value + 'px)';
+    document.getElementById('nilai-latin').textContent = '(' + geserLatin.value + 'px)';
+  }
+  geserArab.value = parseInt(lsGet('hisa_quran_ukuran_arab'), 10) || 26;
+  geserLatin.value = parseInt(lsGet('hisa_quran_ukuran_latin'), 10) || 14;
+  geserArab.addEventListener('input', function () {
+    lsSet('hisa_quran_ukuran_arab', geserArab.value);
+    segarkanPratinjau();
+  });
+  geserLatin.addEventListener('input', function () {
+    lsSet('hisa_quran_ukuran_latin', geserLatin.value);
+    segarkanPratinjau();
+  });
+  segarkanPratinjau();
+})();
+</script>
+</body>
+</html>
