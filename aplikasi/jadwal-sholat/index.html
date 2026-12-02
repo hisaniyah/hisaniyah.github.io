@@ -137,6 +137,7 @@
       <div class="bulan" id="label-bulan">—</div>
       <button type="button" class="panah" id="bulan-tambah" aria-label="Bulan berikutnya">›</button>
       <button type="button" class="unduh" id="btn-pdf">⬇ PDF</button>
+      <button type="button" class="unduh" id="btn-wa" style="background:#FE880D">Bagikan ke WA</button>
     </div>
     <p class="lok" id="lok-bulanan"></p>
     <div class="js-gulir"><table class="js-tabel" id="tabel-bulanan"></table></div>
@@ -180,6 +181,7 @@
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/lokasi.js"></script>
 <script>
 (function () {
   const el = id => document.getElementById(id);
@@ -476,6 +478,11 @@
   let bulanTampil = null;   /* Date hari pertama bulan yang ditampilkan */
   let dataBulanan = null;   /* { baris: [...], rentangHijri: '...' } */
   function formatDMS(lat, lon) {
+    /* Sumber bersama HisaLokasi; cadangan rumus setempat (hasil sama). */
+    if (window.HisaLokasi && typeof HisaLokasi.formatDMS === 'function') {
+      const hasil = HisaLokasi.formatDMS(lat, lon);
+      if (hasil) return hasil;
+    }
     function dms(v, positif, negatif) {
       const a = Math.abs(v);
       const d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round((((a - d) * 60) - m) * 60);
@@ -484,9 +491,16 @@
     return dms(lat, 'LU', 'LS') + '  ' + dms(lon, 'BT', 'BB');
   }
   async function ambilKoordinat() {
+    /* Koordinat dari lokasi bersama; cadangan koordinat lama ShJadwal.
+       Bentuk kembalian diseragamkan { lat, lon } untuk pemanggil lama. */
     try {
+      if (window.HisaLokasi && typeof HisaLokasi.get === 'function') {
+        const bersama = HisaLokasi.get();
+        if (bersama && isFinite(bersama.lat) && isFinite(bersama.lng)) return { lat: bersama.lat, lon: bersama.lng };
+      }
       if (typeof ShJadwal.koordinat === 'function') {
         const k = await ShJadwal.koordinat();
+        if (k && isFinite(k.lat) && isFinite(k.lng)) return { lat: k.lat, lon: k.lng };
         if (k && isFinite(k.lat) && isFinite(k.lon)) return k;
       }
     } catch (e) {}
@@ -579,6 +593,133 @@
     if (!dataBulanan) { await muatBulanan(); }
     if (dataBulanan) window.print();
     else toast('Jadwal sebulan belum termuat — PDF belum dapat dibuat.');
+  });
+
+  /* ================= PDF ASLI + BAGIKAN KE WA =================
+     Generator PDF teks mentah tanpa pustaka luar: halaman A4, kop judul +
+     lokasi + koordinat DMS, tabel monospace 8 waktu, catatan kaki mengikuti
+     teks cetak. Hasilnya Blob application/pdf dibungkus File. */
+  function teksPdfAman(s) {
+    return String(s == null ? '' : s)
+      .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+      .replace(/[–—]/g, '-').replace(/·/g, '-').replace(/°/g, ' deg ')
+      .replace(/[^\x20-\x7E]/g, '');
+  }
+  function lolosPdf(s) { return teksPdfAman(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
+  function padKiri(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+  async function buatFilePdfBulanan() {
+    if (!dataBulanan || !bulanTampil) return null;
+    const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
+    const koor = await ambilKoordinat();
+    let bulanHijriBerjalan = '';
+    const selHijri = (b) => {
+      const num = (b.hj && b.hj.num) || [];
+      const tglH = num[4], blnH = bulanTahunDariHijri((b.hj || {}).teks);
+      if (tglH === undefined || tglH === null || tglH === '') return '-';
+      if (blnH && blnH !== bulanHijriBerjalan) { bulanHijriBerjalan = blnH; return tglH + ' ' + blnH.split(' ')[0]; }
+      return String(tglH);
+    };
+    const kepalaTabel = padKiri('Hari', 8) + padKiri('Tgl', 4) + padKiri('Hijriah', 15) +
+      ['Imsak', 'Subuh', 'Terbit', 'Dhuha', 'Zuhur', 'Ashar', 'Maghrib', 'Isya'].map(w => padKiri(w, 8)).join('');
+    const barisTeks = dataBulanan.baris.map(b =>
+      padKiri(NAMA_HARI[b.d.getDay()], 8) + padKiri(b.d.getDate(), 4) + padKiri(selHijri(b), 15) +
+      ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'].map(k => padKiri(b.h[k] || '--:--', 8)).join('')
+    );
+    const kop = [
+      'Jadwal Shalat Bulan ' + NAMA_BULAN[bl] + ' ' + th + (dataBulanan.rentangHijri ? ' (' + dataBulanan.rentangHijri + ')' : ''),
+      ShJadwal.labelKota(kota) + ' - ' + ShJadwal.judulKota(kota.lokasi) + ', Indonesia',
+      koor ? ('Koordinat: ' + formatDMS(koor.lat, koor.lon)) : 'Koordinat: -',
+      'Metode: Lembaga Falakiyah NU, Indonesia'
+    ];
+    const kaki = [
+      'Jadwal ini dibuat dari Aplikasi HISANIYAH (hisaniyah.or.id) dengan data jadwal shalat resmi',
+      'Kementerian Agama RI untuk kota/kabupaten setempat, disajikan melalui MyQuran API. Imsak dan',
+      'Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag. Aplikasi ini',
+      'hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk akurasi.'
+    ];
+    /* Susun aliran isi per halaman (A4: 595 x 842 pt, margin 36 pt). */
+    const BARIS_PER_HAL = 48;
+    const halaman = [];
+    for (let i = 0; i < barisTeks.length; i += BARIS_PER_HAL) halaman.push(barisTeks.slice(i, i + BARIS_PER_HAL));
+    if (!halaman.length) halaman.push([]);
+    const isiHalaman = halaman.map((barisHal, idx) => {
+      const ops = [];
+      let y = 806;
+      if (idx === 0) {
+        ops.push('BT /F2 13 Tf 36 ' + y + ' Td (' + lolosPdf(kop[0]) + ') Tj ET'); y -= 16;
+        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[1]) + ') Tj ET'); y -= 12;
+        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[2]) + ') Tj ET'); y -= 12;
+        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[3]) + ') Tj ET'); y -= 20;
+      } else {
+        ops.push('BT /F2 11 Tf 36 ' + y + ' Td (' + lolosPdf(kop[0] + ' (lanjutan)') + ') Tj ET'); y -= 20;
+      }
+      ops.push('BT /F2 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(kepalaTabel) + ') Tj ET'); y -= 6;
+      ops.push('36 ' + y + ' m 559 ' + y + ' l S'); y -= 12;
+      barisHal.forEach(b => {
+        ops.push('BT /F1 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(b) + ') Tj ET');
+        y -= 11;
+      });
+      if (idx === halaman.length - 1) {
+        y -= 8;
+        kaki.forEach(l => { ops.push('BT /F1 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(l) + ') Tj ET'); y -= 10; });
+      }
+      ops.push('BT /F1 7.5 Tf 36 24 Td (Halaman ' + (idx + 1) + ' dari ' + halaman.length + ') Tj ET');
+      return ops.join('\n');
+    });
+    /* Rakit objek PDF: 1 katalog, 2 halaman-induk, 3-4 font, lalu per halaman
+       2 objek (Page + aliran isi). */
+    const objek = [];
+    const nomorFont1 = 3, nomorFont2 = 4;
+    let nomor = 5;
+    const nomorHalaman = [];
+    isiHalaman.forEach(() => { nomorHalaman.push(nomor, nomor + 1); nomor += 2; });
+    objek[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+    objek[2] = '<< /Type /Pages /Kids [' + nomorHalaman.filter((_, i) => i % 2 === 0).map(n => n + ' 0 R').join(' ') + '] /Count ' + isiHalaman.length + ' >>';
+    objek[nomorFont1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
+    objek[nomorFont2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>';
+    isiHalaman.forEach((isi, i) => {
+      const nPage = nomorHalaman[i * 2], nIsi = nomorHalaman[i * 2 + 1];
+      objek[nPage] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + nomorFont1 + ' 0 R /F2 ' + nomorFont2 + ' 0 R >> >> /Contents ' + nIsi + ' 0 R >>';
+      objek[nIsi] = '<< /Length ' + isi.length + ' >>\nstream\n' + isi + '\nendstream';
+    });
+    let pdf = '%PDF-1.4\n';
+    const ofset = [0];
+    for (let n = 1; n < objek.length; n++) {
+      if (!objek[n]) continue;
+      ofset[n] = pdf.length;
+      pdf += n + ' 0 obj\n' + objek[n] + '\nendobj\n';
+    }
+    const awalXref = pdf.length;
+    const jumlah = objek.length;
+    pdf += 'xref\n0 ' + jumlah + '\n0000000000 65535 f \n';
+    for (let n = 1; n < jumlah; n++) pdf += String(ofset[n] || 0).padStart(10, '0') + ' 00000 n \n';
+    pdf += 'trailer\n<< /Size ' + jumlah + ' /Root 1 0 R >>\nstartxref\n' + awalXref + '\n%%EOF';
+    const namaBerkas = 'jadwal-sholat-' + NAMA_BULAN[bl].toLowerCase() + '-' + th + '.pdf';
+    return new File([pdf], namaBerkas, { type: 'application/pdf' });
+  }
+  el('btn-wa').addEventListener('click', async () => {
+    if (!dataBulanan) { await muatBulanan(); }
+    if (!dataBulanan) { toast('Jadwal sebulan belum termuat — PDF belum dapat dibuat.'); return; }
+    const berkas = await buatFilePdfBulanan();
+    if (!berkas) { toast('PDF belum dapat dibuat.'); return; }
+    const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
+    const teksPengantar = 'Jadwal Shalat HISANIYAH — ' + NAMA_BULAN[bl] + ' ' + th + ' · ' + ShJadwal.labelKota(kota) + ' (berkas PDF terlampir)';
+    let bisaBerkas = false;
+    try { bisaBerkas = !!(navigator.canShare && navigator.canShare({ files: [berkas] })); } catch (e) {}
+    if (bisaBerkas) {
+      try { await navigator.share({ files: [berkas], title: 'Jadwal Shalat ' + NAMA_BULAN[bl] + ' ' + th, text: teksPengantar }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    /* Cadangan: unduh PDF lalu buka WhatsApp dengan teks pengantar. */
+    try {
+      const url = URL.createObjectURL(berkas);
+      const a = document.createElement('a');
+      a.href = url; a.download = berkas.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e) {}
+    window.open('https://wa.me/?text=' + encodeURIComponent(teksPengantar + ' — berkas PDF-nya baru saja terunduh, silakan lampirkan berkas ' + berkas.name + ' dari folder unduhan Anda.'), '_blank');
+    toast('PDF terunduh — lampirkan berkas ' + berkas.name + ' pada percakapan WhatsApp yang terbuka.', 5200);
   });
 
   /* ================= MULAI ================= */
