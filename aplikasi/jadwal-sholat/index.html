@@ -3,54 +3,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jadwal Sholat — Aplikasi HISANIYAH</title>
-<meta name="description" content="Jadwal sholat harian HISANIYAH berdasarkan data Kemenag (MyQuran API), lengkap dengan tanggal Hijriah.">
+<title>Jadwal Shalat — Aplikasi HISANIYAH</title>
+<meta name="description" content="Jadwal shalat HISANIYAH berdasarkan data Kemenag (MyQuran API): harian, sebulan, notifikasi adzan, dan unduh PDF.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+  .js-kop { position: sticky; top: 0; z-index: 30; background: #016767; color: #fff; display: flex; align-items: center; gap: 6px; padding: 10px 12px; margin: -14px -14px 0; }
+  .js-kop .judul { font-size: 17px; font-weight: 800; flex: 1; }
+  .js-kop a, .js-kop button { color: #fff; background: none; border: none; font-size: 19px; cursor: pointer; padding: 6px; line-height: 1; text-decoration: none; font-family: inherit; }
+  .js-hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #0a7d7d, #016767 55%, #014f4f); color: #fff; margin: 0 -14px; padding: 20px 18px 16px; text-align: center; }
+  .js-hero .siluet { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; opacity: .13; pointer-events: none; }
+  .js-hero .lokasi { position: relative; font-size: 13.5px; font-weight: 700; }
+  .js-hero .lokasi .pin { color: #ff5252; }
+  .js-hero .lokasi button { background: none; border: none; color: #bfe8e8; font-size: 11.5px; text-decoration: underline; cursor: pointer; font-family: inherit; }
+  .js-hero .berikutnya { position: relative; font-size: 30px; font-weight: 800; margin-top: 8px; letter-spacing: .2px; }
+  .js-hero .hitung { position: relative; font-size: 17px; font-weight: 600; opacity: .92; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .js-hero .aksi { position: relative; display: flex; justify-content: space-between; margin-top: 14px; }
+  .js-hero .aksi button, .js-hero .aksi a { background: none; border: none; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; }
+  .js-hero .aksi button:disabled { opacity: .6; }
+  .js-cari { display: none; background: #fff; border: 1px solid #e6eeee; border-radius: 14px; padding: 12px; margin-top: 12px; }
+  .js-cari.terbuka { display: block; }
+  .js-cari input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1.5px solid #d7e4e4; border-radius: 11px; font-family: inherit; font-size: 13.5px; }
+  .js-cari .hasil button { display: block; width: 100%; text-align: left; background: #f2f8f8; border: 1px solid #e0eeee; border-radius: 10px; padding: 9px 11px; margin-top: 7px; font-family: inherit; font-size: 13px; cursor: pointer; }
+  .js-tgl { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e6eeee; border-radius: 16px; padding: 12px 10px; margin-top: 14px; box-shadow: 0 4px 14px rgba(1, 80, 80, .06); }
+  .js-tgl .panah { background: none; border: none; font-size: 24px; color: #016767; cursor: pointer; padding: 4px 10px; line-height: 1; font-family: inherit; }
+  .js-tgl .tengah { flex: 1; text-align: center; }
+  .js-tgl .masehi { font-size: 15.5px; font-weight: 800; color: #173a3a; }
+  .js-tgl .hijri { font-size: 12.5px; color: #7a8a8a; margin-top: 2px; }
+  .js-baris { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e6eeee; border-radius: 13px; padding: 11px 13px; margin-top: 8px; font-size: 14px; }
+  .js-baris .ikon { font-size: 17px; width: 24px; text-align: center; color: #5b7a76; }
+  .js-baris .nama { flex: 1; font-weight: 600; color: #24403e; }
+  .js-baris .jam { font-weight: 800; font-variant-numeric: tabular-nums; color: #173a3a; }
+  .js-baris.berjalan { background: #e4f5ec; border-color: #bfe6cf; }
+  .js-baris .notif { background: none; border: none; cursor: pointer; font-size: 17px; padding: 4px 2px; line-height: 1; font-family: inherit; }
+  .js-baris .notif small { display: block; font-size: 8.5px; color: #7a8a8a; margin-top: 2px; }
+  .js-banner { display: none; background: #016767; color: #fff; border-radius: 13px; padding: 12px 14px; margin-top: 12px; font-size: 13.5px; font-weight: 700; align-items: center; gap: 10px; }
+  .js-banner.tampil { display: flex; }
+  .js-banner button { margin-left: auto; background: rgba(255,255,255,.18); color: #fff; border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-family: inherit; font-weight: 700; }
+  .js-tombol-bulan { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 1.5px solid #016767; background: #fff; color: #016767; border-radius: 13px; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .js-bulanan { display: none; margin-top: 14px; }
+  .js-bulanan.terbuka { display: block; }
+  .js-bulanan .kepala { display: flex; align-items: center; gap: 6px; }
+  .js-bulanan .kepala .panah { background: none; border: none; font-size: 22px; color: #016767; cursor: pointer; padding: 4px 9px; font-family: inherit; }
+  .js-bulanan .kepala .bulan { flex: 1; text-align: center; font-weight: 800; font-size: 15px; color: #173a3a; }
+  .js-bulanan .kepala .unduh { background: #016767; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-family: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+  .js-bulanan .lok { font-size: 12px; color: #56706d; margin: 8px 2px 0; }
+  .js-gulir { overflow-x: auto; margin-top: 10px; border: 1px solid #e6eeee; border-radius: 12px; }
+  table.js-tabel { border-collapse: collapse; width: 100%; font-size: 11.5px; min-width: 560px; }
+  table.js-tabel th { background: #016767; color: #fff; padding: 7px 6px; text-align: center; font-weight: 700; white-space: nowrap; }
+  table.js-tabel td { padding: 6px; text-align: center; border-bottom: 1px solid #eef4f4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.js-tabel td:first-child, table.js-tabel th:first-child { text-align: left; }
+  table.js-tabel tr.ganjil td { background: #eafaf1; }
+  table.js-tabel tr.hari-ini td { background: #cdeeda; font-weight: 800; }
+  .js-lapis { display: none; position: fixed; inset: 0; background: rgba(10, 40, 40, .5); z-index: 60; align-items: flex-end; justify-content: center; }
+  .js-lapis.terbuka { display: flex; }
+  .js-lembar { background: #fff; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 10px 18px 22px; box-sizing: border-box; }
+  .js-lembar .pegangan { width: 42px; height: 4.5px; background: #dfe9e9; border-radius: 99px; margin: 2px auto 12px; }
+  .js-lembar button.pilihan { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: none; border-bottom: 1px solid #eef3f3; padding: 14px 2px; font-family: inherit; font-size: 14.5px; font-weight: 600; color: #24403e; cursor: pointer; text-align: left; }
+  .js-dialog { background: #fff; width: calc(100% - 36px); max-width: 440px; border-radius: 16px; padding: 18px; box-sizing: border-box; align-self: center; }
+  .js-dialog h3 { margin: 0 0 8px; font-size: 15.5px; color: #173a3a; }
+  .js-dialog p { font-size: 13px; line-height: 1.6; color: #43584f; margin: 0 0 8px; }
+  .js-dialog button { width: 100%; margin-top: 6px; padding: 11px; border: none; border-radius: 11px; background: #016767; color: #fff; font-family: inherit; font-weight: 800; cursor: pointer; }
+  .js-toast { display: none; position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #173a3a; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 15px; border-radius: 99px; z-index: 70; max-width: calc(100% - 40px); text-align: center; }
+  .js-toast.tampil { display: block; }
+  #cetak-bulanan { display: none; }
+  @media print {
+    body { background: #fff !important; }
+    .app, .nav-bawah, .js-lapis, .js-toast { display: none !important; }
+    #cetak-bulanan { display: block !important; font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #000; }
+    #cetak-bulanan .c-kop { display: flex; gap: 14px; align-items: flex-start; }
+    #cetak-bulanan .c-kop img { width: 74px; height: 74px; object-fit: contain; }
+    #cetak-bulanan h1 { font-size: 17px; margin: 2px 0 4px; }
+    #cetak-bulanan .c-lok { font-size: 12px; margin: 0 0 2px; }
+    #cetak-bulanan .c-koor { font-size: 11px; color: #333; margin: 0 0 12px; }
+    #cetak-bulanan table { border-collapse: collapse; width: 100%; font-size: 11px; }
+    #cetak-bulanan th { background: #016767; color: #fff; padding: 6px 5px; text-align: center; }
+    #cetak-bulanan td { padding: 5px; text-align: center; border-bottom: 1px solid #dde8e8; }
+    #cetak-bulanan td:first-child, #cetak-bulanan th:first-child { text-align: left; }
+    #cetak-bulanan tr.ganjil td { background: #eafaf1; }
+    #cetak-bulanan .c-kaki { font-size: 10.5px; color: #333; line-height: 1.55; margin-top: 12px; }
+    @page { margin: 12mm; }
+  }
+</style>
 </head>
 <body>
 <div class="app">
-  <div class="judul-halaman">
-    <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
-    <div>
-      <div class="t">Jadwal Sholat</div>
-      <div class="s">Sumber: Kemenag via MyQuran API</div>
+  <div class="js-kop">
+    <a href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
+    <div class="judul">Jadwal Shalat</div>
+    <button type="button" id="btn-bagikan" aria-label="Bagikan jadwal">🔗</button>
+    <button type="button" id="btn-info" aria-label="Informasi jadwal shalat">ⓘ</button>
+    <a href="/aplikasi/pengaturan/" aria-label="Pengaturan">⚙</a>
+  </div>
+
+  <div class="js-hero">
+    <svg class="siluet" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><g fill="#ffffff"><rect x="0" y="62" width="360" height="28"/><path d="M30 62a16 16 0 0 1 32 0z"/><rect x="44" y="30" width="4" height="20"/><circle cx="46" cy="27" r="4"/><path d="M96 62a22 22 0 0 1 44 0z"/><rect x="116" y="18" width="5" height="26"/><circle cx="118.5" cy="14" r="5"/><path d="M168 62a26 26 0 0 1 52 0z"/><rect x="191" y="8" width="6" height="32"/><circle cx="194" cy="5" r="4"/><path d="M238 62a22 22 0 0 1 44 0z"/><rect x="258" y="18" width="5" height="26"/><circle cx="260.5" cy="14" r="5"/><path d="M300 62a16 16 0 0 1 32 0z"/><rect x="314" y="30" width="4" height="20"/><circle cx="316" cy="27" r="4"/></g></svg>
+    <div class="lokasi"><span class="pin">📍</span> <span id="label-lokasi">—</span> <button type="button" id="btn-ganti-kota">(Ganti)</button></div>
+    <div class="berikutnya" id="hero-berikutnya">Memuat…</div>
+    <div class="hitung" id="hero-hitung"></div>
+    <div class="aksi">
+      <button type="button" id="btn-update">◎ Update</button>
+      <a href="/aplikasi/kiblat/">🧭 Arah Kiblat</a>
     </div>
   </div>
 
-  <div class="cari-kota">
-    <button type="button" id="btn-lokasi" style="display:block;width:100%;padding:11px;margin-bottom:10px;border:none;border-radius:12px;background:#016767;color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer">📍 Gunakan Lokasi Saya</button>
+  <div class="js-cari" id="kotak-cari">
     <input id="input-kota" type="text" placeholder="Cari kota/kabupaten… mis. Malang, Pasuruan" autocomplete="off">
-    <div class="hasil-kota" id="hasil-kota"></div>
-    <p class="kota-aktif">Jadwal untuk: <b id="kota-aktif">—</b></p>
+    <div class="hasil" id="hasil-kota"></div>
   </div>
 
-  <div class="pil-tanggal" role="tablist" aria-label="Pilihan hari">
-    <button data-offset="0" class="aktif">Hari Ini</button>
-    <button data-offset="1">Besok</button>
-    <button data-offset="2">Lusa</button>
-  </div>
+  <div class="js-banner" id="banner-tiba" role="alert"><span id="banner-teks"></span><button type="button" id="banner-tutup">Tutup</button></div>
+  <div id="pesan" class="ks-pesan" style="display:none;background:#fff3e0;color:#7a4a00;border:1px solid #ffe3c2;margin-top:12px"></div>
 
-  <section class="kartu" style="text-align:center">
-    <div id="tgl-masehi" style="font-size:15px;font-weight:800;color:#016767">Memuat tanggal…</div>
-    <div id="tgl-hijri" style="font-size:12.5px;color:#7a8a8a;margin-top:3px"></div>
-    <div id="hitung" style="font-size:12px;color:#9a5b00;margin-top:6px;font-weight:700"></div>
-  </section>
+  <div class="js-tgl">
+    <button type="button" class="panah" id="hari-kurang" aria-label="Hari sebelumnya">‹</button>
+    <div class="tengah">
+      <div class="masehi" id="tgl-masehi">Memuat tanggal…</div>
+      <div class="hijri" id="tgl-hijri"></div>
+    </div>
+    <button type="button" class="panah" id="hari-tambah" aria-label="Hari berikutnya">›</button>
+  </div>
 
   <div id="daftar-jadwal" aria-live="polite"></div>
-  <div id="pesan" class="ks-pesan" style="display:none;background:#fff3e0;color:#7a4a00;border:1px solid #ffe3c2"></div>
 
-  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Pilihan kota tersimpan otomatis di HP Anda. Imsak dan Dhuha ditampilkan sebagai pelengkap.</p>
+  <button type="button" class="js-tombol-bulan" id="btn-bulanan">📅 Lihat Jadwal Shalat Bulanan</button>
+
+  <section class="js-bulanan" id="tampilan-bulanan" aria-label="Jadwal shalat sebulan">
+    <div class="kepala">
+      <button type="button" class="panah" id="bulan-kurang" aria-label="Bulan sebelumnya">‹</button>
+      <div class="bulan" id="label-bulan">—</div>
+      <button type="button" class="panah" id="bulan-tambah" aria-label="Bulan berikutnya">›</button>
+      <button type="button" class="unduh" id="btn-pdf">⬇ PDF</button>
+    </div>
+    <p class="lok" id="lok-bulanan"></p>
+    <div class="js-gulir"><table class="js-tabel" id="tabel-bulanan"></table></div>
+    <p class="ket-kecil">Tombol PDF membuka tampilan cetak jadwal sebulan — pilih "Simpan sebagai PDF" pada menu cetak untuk menyimpannya sebagai berkas PDF.</p>
+  </section>
+
+  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk mengatur bunyi: 🔊 adzan, 🔔 notifikasi, 🚫 senyap. Bunyi adzan berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
 </div>
+
+<div class="js-lapis" id="lapis-bagikan">
+  <div class="js-lembar">
+    <div class="pegangan"></div>
+    <button type="button" class="pilihan" id="bagikan-hari-ini">🔗 Bagikan jadwal shalat hari ini</button>
+    <button type="button" class="pilihan" id="bagikan-bulanan">📅 Lihat jadwal shalat bulanan</button>
+  </div>
+</div>
+
+<div class="js-lapis" id="lapis-info" style="align-items:center">
+  <div class="js-dialog">
+    <h3>Tentang Jadwal Shalat</h3>
+    <p>Jadwal shalat dan tanggal Hijriah pada halaman ini diambil dari data resmi <b>Kementerian Agama RI</b> yang disajikan melalui <b>MyQuran API</b> — jadwal per kota/kabupaten Kemenag, bukan hitungan koordinat pribadi.</p>
+    <p>Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag dan dapat digeser melalui menu Pengaturan bila diperlukan.</p>
+    <p>Notifikasi berbunyi bekerja saat halaman/aplikasi terbuka. Untuk bunyi adzan dari latar atau saat layar terkunci, gunakan aplikasi HISANIYAH versi Android.</p>
+    <button type="button" id="info-tutup">Mengerti</button>
+  </div>
+</div>
+
+<div class="js-toast" id="toast"></div>
+
+<section id="cetak-bulanan" aria-hidden="true"></section>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
-  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
   <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
@@ -62,109 +183,408 @@
 <script>
 (function () {
   const el = id => document.getElementById(id);
-  let kota = ShJadwal.getKota();
-  let offset = 0;
+  const API = 'https://api.myquran.com/v2';
+  const ADZAN_URL = 'https://www.islamcan.com/audio/adhan/azan2.mp3';
   const NAMA_HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  /* 8 waktu: kunci API, nama tampil, ikon sederhana */
+  const DELAPAN = [
+    ['imsak', 'Imsak', '☾'], ['subuh', 'Subuh', '⛅'], ['terbit', 'Terbit', '🌅'], ['dhuha', 'Dhuha', '☀'],
+    ['dzuhur', 'Zuhur', '☀'], ['ashar', 'Ashar', '⛅'], ['maghrib', 'Maghrib', '🌇'], ['isya', 'Isya', '☾']
+  ];
+  /* ---------- Mode notifikasi per waktu (localStorage hisa_notif_sholat) ----------
+     Format baru: objek kunci -> 'adzan' | 'notif' | 'senyap'.
+     Format lama dari Pengaturan berupa boolean dibaca juga: true = mode bawaan, false = 'senyap'. */
+  const MODE_IKON = { adzan: '🔊', notif: '🔔', senyap: '🚫' };
+  const MODE_LABEL = { adzan: 'Adzan', notif: 'Notifikasi', senyap: 'Senyap' };
+  const MODE_BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'notif', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
+  const URUTAN_MODE = ['adzan', 'notif', 'senyap'];
+  function bacaMode() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) {}
+    const hasil = {};
+    DELAPAN.forEach(([k]) => {
+      const v = o[k];
+      if (v === 'adzan' || v === 'notif' || v === 'senyap') hasil[k] = v;
+      else if (v === false) hasil[k] = 'senyap';
+      else hasil[k] = MODE_BAWAAN[k];
+    });
+    return hasil;
+  }
+  function simpanMode() {
+    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(modeNotif)); } catch (e) {}
+  }
+  let modeNotif = bacaMode();
 
-  function segarkanLabelKota() { el('kota-aktif').textContent = ShJadwal.labelKota(kota); }
+  let kota = ShJadwal.getKota();
+  let geserHari = 0;
+  let jadwalHariIni = null;   /* jadwal tanggal hari ini (untuk hero + pemeriksa bunyi) */
+  let jadwalTampil = null;    /* jadwal tanggal yang sedang ditampilkan */
+  const sudahBunyi = {};      /* kunci+tanggal -> true */
+  let audioAdzan = null;
 
-  async function muat() {
-    const tanggal = new Date(); tanggal.setDate(tanggal.getDate() + offset);
+  function toast(teks, lama) {
+    const t = el('toast');
+    t.textContent = teks;
+    t.classList.add('tampil');
+    clearTimeout(toast._j);
+    toast._j = setTimeout(() => t.classList.remove('tampil'), lama || 3400);
+  }
+  function pesan(teks) {
+    const p = el('pesan');
+    if (!teks) { p.style.display = 'none'; p.textContent = ''; return; }
+    p.style.display = 'block'; p.textContent = teks;
+  }
+  function labelLokasi() { el('label-lokasi').textContent = ShJadwal.labelKota(kota); }
+
+  /* ================= HARIAN ================= */
+  function kunciBerjalan(j, sekarang) {
+    let aktif = '';
+    for (const [k] of DELAPAN) {
+      if (!j[k]) continue;
+      const [jj, mm] = j[k].split(':').map(Number);
+      const t = new Date(sekarang); t.setHours(jj, mm, 0, 0);
+      if (t <= sekarang) aktif = k;
+    }
+    return aktif;
+  }
+  function gambarDaftar(j, adalahHariIni) {
+    const berjalan = adalahHariIni ? kunciBerjalan(j, new Date()) : '';
+    el('daftar-jadwal').innerHTML = DELAPAN.map(([k, n, ikon]) =>
+      '<div class="js-baris' + (k === berjalan ? ' berjalan' : '') + '">' +
+        '<span class="ikon" aria-hidden="true">' + ikon + '</span>' +
+        '<span class="nama">' + n + '</span>' +
+        '<span class="jam">' + (j[k] || '--:--') + '</span>' +
+        '<button type="button" class="notif" data-notif="' + k + '" title="Mode bunyi: ' + MODE_LABEL[modeNotif[k]] + ' — ketuk untuk mengganti" aria-label="Mode bunyi ' + n + ': ' + MODE_LABEL[modeNotif[k]] + '. Ketuk untuk mengganti.">' + MODE_IKON[modeNotif[k]] + '<small>' + MODE_LABEL[modeNotif[k]] + '</small></button>' +
+      '</div>'
+    ).join('');
+  }
+  async function muatHarian() {
+    const offsetDiminta = geserHari;
+    const tanggal = new Date(); tanggal.setDate(tanggal.getDate() + geserHari);
     el('tgl-masehi').textContent = NAMA_HARI[tanggal.getDay()] + ', ' + tanggal.getDate() + ' ' + NAMA_BULAN[tanggal.getMonth()] + ' ' + tanggal.getFullYear();
     el('tgl-hijri').textContent = '';
-    el('hitung').textContent = '';
     el('daftar-jadwal').innerHTML = '<p class="ket-kecil">Memuat jadwal…</p>';
-    el('pesan').style.display = 'none';
+    pesan('');
     try {
       const hasil = await ShJadwal.jadwalHari(kota.id, tanggal);
-      const j = hasil.jadwal;
-      let kunciAktif = '';
-      if (offset === 0) {
-        const br = ShJadwal.berikutnya(j, null, new Date());
-        const cocok = ShJadwal.WAKTU.find(([, n]) => n === br.nama);
-        kunciAktif = cocok ? cocok[0] : '';
-        el('hitung').textContent = 'Berikutnya: ' + br.nama + ' pukul ' + br.waktu.replace(':', '.') + ' WIB';
-      }
-      el('daftar-jadwal').innerHTML =
-        ShJadwal.WAKTU.map(([k, n]) =>
-          '<div class="baris-jadwal' + (k === kunciAktif ? ' aktif' : '') + '"><span>' + n + (k === kunciAktif ? '<span class="tag-berikutnya">BERIKUTNYA</span>' : '') + '</span><b>' + (j[k] || '--:--') + '</b></div>'
-        ).join('') +
-        '<div class="baris-jadwal kecil"><span>Imsak</span><b>' + (j.imsak || '--:--') + '</b></div>' +
-        '<div class="baris-jadwal kecil"><span>Dhuha</span><b>' + (j.dhuha || '--:--') + '</b></div>';
-      if (hasil.dariCache) {
-        el('pesan').style.display = 'block';
-        el('pesan').textContent = 'Koneksi bermasalah — menampilkan jadwal terakhir yang tersimpan di HP Anda.';
-      }
+      jadwalTampil = hasil.jadwal;
+      if (geserHari === 0) jadwalHariIni = hasil.jadwal;
+      gambarDaftar(hasil.jadwal, geserHari === 0);
+      if (hasil.dariCache) pesan('Koneksi bermasalah — menampilkan jadwal terakhir yang tersimpan di HP Anda.');
     } catch (e) {
+      jadwalTampil = null;
       el('daftar-jadwal').innerHTML = '';
-      el('pesan').style.display = 'block';
-      el('pesan').textContent = 'Maaf, jadwal belum bisa dimuat dan belum ada simpanan di HP Anda. Periksa koneksi internet, lalu coba lagi.';
+      pesan('Maaf, jadwal belum bisa dimuat dan belum ada simpanan di HP Anda. Periksa koneksi internet, lalu coba lagi.');
     }
     try {
       const hj = await ShJadwal.hijriHari(tanggal);
-      el('tgl-hijri').textContent = hj.teks || '';
+      if (offsetDiminta === geserHari) el('tgl-hijri').textContent = hj.teks || '';
     } catch (e) {}
   }
+  async function muatHariIniSenyap() {
+    try { const h = await ShJadwal.jadwalHari(kota.id, new Date()); jadwalHariIni = h.jadwal; } catch (e) {}
+  }
 
-  document.querySelectorAll('.pil-tanggal button').forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll('.pil-tanggal button').forEach(x => x.classList.remove('aktif'));
-      b.classList.add('aktif');
-      offset = Number(b.dataset.offset);
-      muat();
-    });
+  el('hari-kurang').addEventListener('click', () => { geserHari--; muatHarian(); });
+  el('hari-tambah').addEventListener('click', () => { geserHari++; muatHarian(); });
+
+  el('daftar-jadwal').addEventListener('click', e => {
+    const b = e.target.closest('button[data-notif]');
+    if (!b) return;
+    const k = b.getAttribute('data-notif');
+    const berikut = URUTAN_MODE[(URUTAN_MODE.indexOf(modeNotif[k]) + 1) % URUTAN_MODE.length];
+    modeNotif[k] = berikut;
+    simpanMode();
+    if ((berikut === 'adzan' || berikut === 'notif') && 'Notification' in window && Notification.permission === 'default') {
+      try { Notification.requestPermission(); } catch (err) {}
+    }
+    const nama = (DELAPAN.find(d => d[0] === k) || [])[1] || k;
+    toast('Bunyi ' + nama + ': ' + MODE_LABEL[berikut]);
+    if (jadwalTampil) gambarDaftar(jadwalTampil, geserHari === 0);
   });
 
-  let jeda = null;
+  /* ================= HERO: berikutnya + hitung mundur ================= */
+  function segarkanHero() {
+    if (!jadwalHariIni) return;
+    const sekarang = new Date();
+    const br = ShJadwal.berikutnya(jadwalHariIni, null, sekarang);
+    el('hero-berikutnya').textContent = br.nama + ' ' + br.waktu + ' WIB';
+    const sisa = br.target - sekarang;
+    const s = Math.max(0, Math.floor(sisa / 1000));
+    const p = ShJadwal.pad;
+    el('hero-hitung').textContent = '- ' + p(Math.floor(s / 3600)) + ' : ' + p(Math.floor((s % 3600) / 60)) + ' : ' + p(s % 60);
+  }
+
+  /* ================= BUNYI SAAT WAKTU TIBA ================= */
+  function bipLembut() {
+    try {
+      const Konteks = window.AudioContext || window.webkitAudioContext;
+      if (!Konteks) return;
+      const ctx = new Konteks();
+      [0, 0.45, 0.9].forEach((jeda, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = i === 2 ? 660 : 880;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + jeda);
+        g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + jeda + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + jeda + 0.38);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + jeda); o.stop(ctx.currentTime + jeda + 0.42);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 2200);
+    } catch (e) {}
+  }
+  function putarAdzan() {
+    try {
+      if (!audioAdzan) audioAdzan = new Audio(ADZAN_URL);
+      audioAdzan.currentTime = 0;
+      const janji = audioAdzan.play();
+      if (janji && janji.catch) janji.catch(() => bipLembut());
+    } catch (e) { bipLembut(); }
+  }
+  function tampilBanner(teks) {
+    el('banner-teks').textContent = teks;
+    el('banner-tiba').classList.add('tampil');
+    clearTimeout(tampilBanner._j);
+    tampilBanner._j = setTimeout(() => el('banner-tiba').classList.remove('tampil'), 60000);
+  }
+  el('banner-tutup').addEventListener('click', () => {
+    el('banner-tiba').classList.remove('tampil');
+    if (audioAdzan) { try { audioAdzan.pause(); } catch (e) {} }
+  });
+  function periksaWaktuTiba() {
+    if (!jadwalHariIni) return;
+    const sekarang = new Date();
+    const tglKunci = ShJadwal.kunciTanggal(sekarang);
+    for (const [k, nama] of DELAPAN.map(d => [d[0], d[1]])) {
+      const jam = jadwalHariIni[k];
+      if (!jam) continue;
+      const [jj, mm] = jam.split(':').map(Number);
+      const t = new Date(sekarang); t.setHours(jj, mm, 0, 0);
+      const selisih = sekarang - t;
+      const kunci = k + '|' + tglKunci;
+      if (selisih >= 0 && selisih < 90000 && !sudahBunyi[kunci]) {
+        sudahBunyi[kunci] = true;
+        const mode = modeNotif[k];
+        if (mode === 'senyap') continue;
+        tampilBanner('🕌 Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification('Waktu ' + nama + ' telah tiba', { body: 'Pukul ' + jam + ' WIB · ' + ShJadwal.labelKota(kota), tag: 'hisa-sholat-' + k }); } catch (e) {}
+        }
+        if (mode === 'adzan') putarAdzan();
+      }
+    }
+  }
+  document.addEventListener('pointerdown', function prima() {
+    if (audioAdzan) return;
+    audioAdzan = new Audio(ADZAN_URL);
+    audioAdzan.preload = 'auto';
+    document.removeEventListener('pointerdown', prima);
+  });
+  setInterval(() => { segarkanHero(); periksaWaktuTiba(); }, 1000);
+
+  /* ================= LOKASI: Update + ganti kota ================= */
+  el('btn-update').addEventListener('click', async () => {
+    const btn = el('btn-update');
+    btn.disabled = true;
+    const teksAsli = btn.textContent;
+    btn.textContent = '◎ Mendeteksi…';
+    try {
+      kota = await ShJadwal.deteksiLokasi(true);
+      try { localStorage.setItem('hisa_lokasi_dicoba', '1'); } catch (e) {}
+      labelLokasi();
+      geserHari = 0;
+      await muatHariIniSenyap(); await muatHarian();
+      bulanTampil = null; dataBulanan = null;
+      toast('Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + (kota.akurasi > 5000 ? ' (perkiraan jaringan — bila meleset, pakai (Ganti) untuk memilih kota manual)' : ''));
+    } catch (e) {
+      toast('Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Izinkan akses lokasi atau pilih kota lewat (Ganti).', 5200);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = teksAsli;
+    }
+  });
+  el('btn-ganti-kota').addEventListener('click', () => {
+    el('kotak-cari').classList.toggle('terbuka');
+    if (el('kotak-cari').classList.contains('terbuka')) el('input-kota').focus();
+  });
+  let jedaKetik = null;
   el('input-kota').addEventListener('input', () => {
-    clearTimeout(jeda);
+    clearTimeout(jedaKetik);
     const kata = el('input-kota').value.trim();
     if (kata.length < 3) { el('hasil-kota').innerHTML = ''; return; }
-    jeda = setTimeout(async () => {
+    jedaKetik = setTimeout(async () => {
       try {
         const hasil = await ShJadwal.cariKota(kata);
         el('hasil-kota').innerHTML = (hasil || []).map(k =>
-          '<button data-id="' + String(k.id).replace(/"/g, '') + '" data-lokasi="' + String(k.lokasi).replace(/"/g, '') + '">' + ShJadwal.judulKota(k.lokasi) + '</button>'
+          '<button type="button" data-id="' + String(k.id).replace(/"/g, '') + '" data-lokasi="' + String(k.lokasi).replace(/"/g, '') + '">' + ShJadwal.judulKota(k.lokasi) + '</button>'
         ).join('') || '<p class="ket-kecil">Kota tidak ditemukan. Coba kata lain.</p>';
       } catch (e) {
         el('hasil-kota').innerHTML = '<p class="ket-kecil">Pencarian kota gagal — periksa koneksi internet Anda.</p>';
       }
     }, 350);
   });
-  el('hasil-kota').addEventListener('click', e => {
+  el('hasil-kota').addEventListener('click', async e => {
     const b = e.target.closest('button[data-id]');
     if (!b) return;
     kota = ShJadwal.setKota({ id: b.dataset.id, lokasi: b.dataset.lokasi });
     el('hasil-kota').innerHTML = '';
     el('input-kota').value = '';
-    segarkanLabelKota();
-    muat();
+    el('kotak-cari').classList.remove('terbuka');
+    labelLokasi();
+    geserHari = 0;
+    bulanTampil = null; dataBulanan = null;
+    await muatHariIniSenyap(); await muatHarian();
+    toast('Jadwal untuk: ' + ShJadwal.labelKota(kota));
   });
 
-  el('btn-lokasi').addEventListener('click', async () => {
-    const btn = el('btn-lokasi');
-    btn.disabled = true;
-    btn.textContent = '⏳ Mendeteksi lokasi…';
-    try {
-      kota = await ShJadwal.deteksiLokasi(true);
-      try { localStorage.setItem('hisa_lokasi_dicoba', '1'); } catch (e) {}
-      segarkanLabelKota();
-      muat();
-      el('pesan').style.display = 'block';
-      el('pesan').textContent = 'Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + ' — jadwal menyesuaikan.' +
-        (kota.akurasi > 5000 ? ' Catatan: di laptop/PC lokasi hanya perkiraan dari jaringan internet (ketepatan ±' + Math.round(kota.akurasi / 1000) + ' km) dan bisa meleset jauh — bila tidak sesuai, cari kota secara manual di atas. Di HP (GPS) hasilnya jauh lebih tepat.' : '');
-    } catch (e) {
-      el('pesan').style.display = 'block';
-      el('pesan').textContent = 'Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Silakan izinkan akses lokasi, atau cari kota secara manual di atas.';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '📍 Gunakan Lokasi Saya';
+  /* ================= BAGIKAN & INFO ================= */
+  function bukaLapis(id) { el(id).classList.add('terbuka'); }
+  function tutupLapis(id) { el(id).classList.remove('terbuka'); }
+  ['lapis-bagikan', 'lapis-info'].forEach(id => {
+    el(id).addEventListener('click', e => { if (e.target === el(id)) tutupLapis(id); });
+  });
+  el('btn-bagikan').addEventListener('click', () => bukaLapis('lapis-bagikan'));
+  el('btn-info').addEventListener('click', () => bukaLapis('lapis-info'));
+  el('info-tutup').addEventListener('click', () => tutupLapis('lapis-info'));
+  el('bagikan-bulanan').addEventListener('click', () => { tutupLapis('lapis-bagikan'); tampilkanBulanan(); });
+  el('btn-bulanan').addEventListener('click', tampilkanBulanan);
+  el('bagikan-hari-ini').addEventListener('click', async () => {
+    tutupLapis('lapis-bagikan');
+    let j = jadwalHariIni;
+    if (!j) { await muatHariIniSenyap(); j = jadwalHariIni; }
+    if (!j) { toast('Jadwal hari ini belum termuat — periksa koneksi internet.'); return; }
+    const t = new Date();
+    let hjTeks = '';
+    try { hjTeks = (await ShJadwal.hijriHari(t)).teks || ''; } catch (e) {}
+    const baris = DELAPAN.map(([k, n]) => n + ' ' + (j[k] || '--:--'));
+    const teks = 'Jadwal Shalat HISANIYAH\n' +
+      NAMA_HARI[t.getDay()] + ', ' + t.getDate() + ' ' + NAMA_BULAN[t.getMonth()] + ' ' + t.getFullYear() + (hjTeks ? ' · ' + hjTeks : '') + '\n' +
+      '📍 ' + ShJadwal.labelKota(kota) + '\n' + baris.join('\n') +
+      '\nSumber: Kemenag via MyQuran · hisaniyah.or.id/aplikasi/jadwal-sholat/';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Jadwal Shalat HISANIYAH', text: teks }); } catch (e) {}
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(teks); toast('Jadwal hari ini tersalin — silakan tempel untuk membagikan.'); }
+      catch (e) { toast('Peramban tidak mendukung berbagi pada perangkat ini.'); }
+    } else {
+      toast('Peramban tidak mendukung berbagi pada perangkat ini.');
     }
   });
 
-  segarkanLabelKota();
-  muat();
+  /* ================= SEBULAN + PDF ================= */
+  let bulanTampil = null;   /* Date hari pertama bulan yang ditampilkan */
+  let dataBulanan = null;   /* { baris: [...], rentangHijri: '...' } */
+  function formatDMS(lat, lon) {
+    function dms(v, positif, negatif) {
+      const a = Math.abs(v);
+      const d = Math.floor(a), m = Math.floor((a - d) * 60), s = Math.round((((a - d) * 60) - m) * 60);
+      return d + '°' + m + "'" + s + '" ' + (v >= 0 ? positif : negatif);
+    }
+    return dms(lat, 'LU', 'LS') + '  ' + dms(lon, 'BT', 'BB');
+  }
+  async function ambilKoordinat() {
+    try {
+      if (typeof ShJadwal.koordinat === 'function') {
+        const k = await ShJadwal.koordinat();
+        if (k && isFinite(k.lat) && isFinite(k.lon)) return k;
+      }
+    } catch (e) {}
+    return null;
+  }
+  function bulanTahunDariHijri(teks) {
+    /* "21 Jumadil Akhir 1448 H" -> "Jumadil Akhir 1448" */
+    return (teks || '').replace(/^\d+\s+/, '').replace(/\s*H$/, '').trim();
+  }
+  async function muatBulanan() {
+    const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
+    el('label-bulan').textContent = NAMA_BULAN[bl] + ' ' + th;
+    el('tabel-bulanan').innerHTML = '<tr><td colspan="11" style="text-align:center;padding:16px">Memuat jadwal sebulan…</td></tr>';
+    el('lok-bulanan').textContent = '';
+    dataBulanan = null;
+    let hariList = [];
+    try {
+      const r = await fetch(API + '/sholat/jadwal/' + kota.id + '/' + th + '/' + ShJadwal.pad(bl + 1));
+      const j = await r.json();
+      if (!j.status || !j.data || !Array.isArray(j.data.jadwal)) throw new Error('data bulanan tidak tersedia');
+      hariList = j.data.jadwal;
+    } catch (e) {
+      el('tabel-bulanan').innerHTML = '<tr><td colspan="11" style="text-align:center;padding:16px">Jadwal sebulan belum bisa dimuat — periksa koneksi internet, lalu coba lagi.</td></tr>';
+      return;
+    }
+    const hijris = await Promise.all(hariList.map(h => {
+      const d = new Date(h.date + 'T00:00:00');
+      return ShJadwal.hijriHari(d).catch(() => null);
+    }));
+    const hariIniKunci = ShJadwal.kunciTanggal(new Date());
+    const baris = hariList.map((h, i) => ({ h, hj: hijris[i], d: new Date(h.date + 'T00:00:00') }));
+    const myPertama = bulanTahunDariHijri(baris.length ? (baris[0].hj || {}).teks : '');
+    const myTerakhir = bulanTahunDariHijri(baris.length ? (baris[baris.length - 1].hj || {}).teks : '');
+    const rentang = !myPertama ? '' : (myPertama === myTerakhir ? myPertama : myPertama + ' – ' + myTerakhir);
+    dataBulanan = { baris, rentangHijri: rentang };
+    let bulanHijriBerjalan = '';
+    const selHijri = (b) => {
+      const num = (b.hj && b.hj.num) || [];
+      const tglH = num[4], blnH = bulanTahunDariHijri((b.hj || {}).teks);
+      if (tglH === undefined || tglH === null || tglH === '') return '—';
+      if (blnH && blnH !== bulanHijriBerjalan) { bulanHijriBerjalan = blnH; return tglH + ' ' + blnH.split(' ')[0]; }
+      return String(tglH);
+    };
+    el('tabel-bulanan').innerHTML =
+      '<tr><th>Hari</th><th>Tanggal</th><th>Hijriah</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
+      baris.map((b, i) =>
+        '<tr class="' + (i % 2 ? 'ganjil' : '') + (ShJadwal.kunciTanggal(b.d) === hariIniKunci ? ' hari-ini' : '') + '">' +
+        '<td>' + NAMA_HARI[b.d.getDay()] + '</td><td>' + b.d.getDate() + '</td><td>' + selHijri(b) + '</td>' +
+        '<td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
+        '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
+      ).join('');
+    const koor = await ambilKoordinat();
+    el('lok-bulanan').textContent = '📍 ' + ShJadwal.labelKota(kota) + ' — ' + ShJadwal.judulKota(kota.lokasi) + (koor ? ' · Koordinat: ' + formatDMS(koor.lat, koor.lon) : '');
+    siapkanCetak(koor);
+  }
+  function siapkanCetak(koor) {
+    if (!dataBulanan) { el('cetak-bulanan').innerHTML = ''; return; }
+    const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
+    let bulanHijriBerjalan = '';
+    const selHijri = (b) => {
+      const num = (b.hj && b.hj.num) || [];
+      const tglH = num[4], blnH = bulanTahunDariHijri((b.hj || {}).teks);
+      if (tglH === undefined || tglH === null || tglH === '') return '—';
+      if (blnH && blnH !== bulanHijriBerjalan) { bulanHijriBerjalan = blnH; return tglH + ' ' + blnH; }
+      return String(tglH);
+    };
+    el('cetak-bulanan').innerHTML =
+      '<div class="c-kop"><img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH"><div>' +
+      '<h1>Jadwal Shalat Bulan ' + NAMA_BULAN[bl] + ' ' + th + (dataBulanan.rentangHijri ? ' (' + dataBulanan.rentangHijri + ')' : '') + '</h1>' +
+      '<p class="c-lok">' + ShJadwal.labelKota(kota) + ' — ' + ShJadwal.judulKota(kota.lokasi) + ', Indonesia</p>' +
+      (koor ? '<p class="c-koor">Koordinat: ' + formatDMS(koor.lat, koor.lon) + '</p>' : '<p class="c-koor"></p>') +
+      '</div></div>' +
+      '<table><tr><th>Hari</th><th>' + NAMA_BULAN[bl] + '</th><th>Hijriah</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
+      dataBulanan.baris.map((b, i) =>
+        '<tr class="' + (i % 2 ? 'ganjil' : '') + '"><td>' + NAMA_HARI[b.d.getDay()] + '</td><td>' + b.d.getDate() + '</td><td>' + selHijri(b) + '</td>' +
+        '<td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
+        '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
+      ).join('') + '</table>' +
+      '<p class="c-kaki">Jadwal ini dibuat dari Aplikasi HISANIYAH (hisaniyah.or.id) dengan data jadwal shalat resmi Kementerian Agama RI untuk kota/kabupaten setempat, disajikan melalui MyQuran API. Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag. Aplikasi ini hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk memastikan akurasi.</p>';
+  }
+  function tampilkanBulanan() {
+    if (!bulanTampil) { const t = new Date(); bulanTampil = new Date(t.getFullYear(), t.getMonth(), 1); }
+    el('tampilan-bulanan').classList.add('terbuka');
+    el('tampilan-bulanan').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!dataBulanan) muatBulanan();
+  }
+  el('bulan-kurang').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() - 1, 1); muatBulanan(); });
+  el('bulan-tambah').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() + 1, 1); muatBulanan(); });
+  el('btn-pdf').addEventListener('click', async () => {
+    if (!dataBulanan) { await muatBulanan(); }
+    if (dataBulanan) window.print();
+    else toast('Jadwal sebulan belum termuat — PDF belum dapat dibuat.');
+  });
+
+  /* ================= MULAI ================= */
+  labelLokasi();
+  muatHariIniSenyap().then(() => { segarkanHero(); });
+  muatHarian();
 })();
 </script>
 </body>
