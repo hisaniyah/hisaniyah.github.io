@@ -6,8 +6,6 @@
 <title>Beranda Aplikasi — HISANIYAH</title>
 <meta name="description" content="Beranda aplikasi HISANIYAH: jadwal sholat, KTA digital, berita, HISANIYAH TV, dan portal alumni.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#016767">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -65,6 +63,16 @@
     <div class="label">HIKMAH HARI INI</div>
     <p class="isi" id="hikmah-isi"></p>
     <p class="sumber" id="hikmah-sumber"></p>
+  </section>
+
+  <div id="app-pengumuman"></div>
+
+  <section class="seksi-berita" aria-label="Berita terbaru">
+    <div class="seksi-kepala">
+      <h2>Berita Terbaru</h2>
+      <a href="/berita/">Lihat Semua ›</a>
+    </div>
+    <div id="app-berita" aria-live="polite"></div>
   </section>
 </div>
 
@@ -189,6 +197,101 @@
     } catch (e) { el('ks-hijri').textContent = ''; }
   }
   muatJadwal();
+})();
+</script>
+<script>
+/* ---------- Pengumuman & Berita Terbaru (data public.bootstrap, jalur sama seperti beranda web) ---------- */
+(function () {
+  const box = document.getElementById('app-berita');
+  const annBox = document.getElementById('app-pengumuman');
+  if (!box || typeof HisaData === 'undefined') return;
+  const { esc, fmtDate } = HisaData;
+  const link = b => '/berita/' + encodeURIComponent(b.slug) + '/';
+  const IKON_MEGA = '<svg width="21" height="21" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+
+  function tampilSkeleton() {
+    let baris = '';
+    for (let i = 0; i < 3; i++) {
+      baris += '<div class="berita-skel"><span class="skel-foto"></span><span class="skel-teks"><i class="l1"></i><i class="l2"></i><i class="l3"></i></span></div>';
+    }
+    box.innerHTML = baris;
+  }
+  function tampilGagal() {
+    box.innerHTML = '<div class="berita-gagal"><p>Berita belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
+      '<button type="button" class="berita-ulang" id="berita-ulang">Coba Lagi</button></div>';
+    document.getElementById('berita-ulang').addEventListener('click', () => muat(true));
+  }
+  function tampilPengumuman(list) {
+    if (!annBox) return;
+    annBox.innerHTML = (list || []).map(pg =>
+      '<a class="pengumuman-banner" href="' + esc(pg.target_href || '/berita/') + '">' +
+        '<span class="peng-ic">' + IKON_MEGA + '</span>' +
+        '<span class="peng-isi"><b>' + esc(pg.judul) + '</b>' + (pg.isi ? '<span>' + esc(pg.isi) + '</span>' : '') + '</span>' +
+        '<span class="peng-panah">›</span></a>'
+    ).join('');
+  }
+  function tampilBerita(items, katNama) {
+    if (!items.length) {
+      box.innerHTML = '<p class="berita-kosong">Belum ada berita.</p>';
+      return;
+    }
+    const u = items[0];
+    let html =
+      '<a class="berita-utama" href="' + link(u) + '">' +
+        '<span class="berita-foto-besar">' + HisaData.thumbHTML(u) + '</span>' +
+        '<span class="berita-utama-isi">' +
+          '<span class="chip">' + esc(katNama(u.Kategori_ID) || 'Berita') + '</span>' +
+          '<span class="berita-judul-besar">' + esc(u.judul) + '</span>' +
+          (u.ringkasan ? '<span class="berita-ringkasan">' + esc(u.ringkasan) + '</span>' : '') +
+          '<span class="berita-meta">' + esc(fmtDate(u.publish_at)) + '</span>' +
+        '</span></a>';
+    html += items.slice(1, 7).map(b =>
+      '<a class="berita-baris" href="' + link(b) + '">' +
+        '<span class="berita-foto-kecil">' + HisaData.thumbHTML(b, 'HISANIYAH') + '</span>' +
+        '<span class="berita-baris-isi">' +
+          '<span class="berita-judul">' + esc(b.judul) + '</span>' +
+          '<span class="berita-meta"><b>' + esc(katNama(b.Kategori_ID) || 'Berita') + '</b> · ' + esc(fmtDate(b.publish_at)) + '</span>' +
+        '</span></a>'
+    ).join('');
+    box.innerHTML = html;
+    HisaData.hydrateMedia(box);
+  }
+  /* Bentuk data mentah bootstrap disamakan dengan keluaran HisaData.terbit()/pengumumanAktif() */
+  function dariDataMentah(data) {
+    const items = [...(data.berita || [])]
+      .filter(b => b.status === 'terbit')
+      .sort((a, b) => (b.publish_at || '').localeCompare(a.publish_at || ''));
+    const ann = (data.pengumuman || []).filter(p => p.is_published);
+    const katNama = id => { const k = (data.kategori || []).find(x => x.Kategori_ID === id); return k ? k.nama : ''; };
+    return { items, ann, katNama };
+  }
+  async function muat(ulang) {
+    tampilSkeleton();
+    try {
+      if (ulang) {
+        /* Coba lagi: paksa ambil langsung dari server, lewati cache publik */
+        HisaData.clearPubCache();
+        const data = await HisaData.apiCall('public.bootstrap', {});
+        const h = dariDataMentah(data || {});
+        if (!h.items.length && !h.ann.length && !(data && (data.kategori || []).length)) { tampilGagal(); return; }
+        tampilPengumuman(h.ann);
+        tampilBerita(h.items, h.katNama);
+        return;
+      }
+      await HisaData.load();
+      const items = HisaData.terbit();
+      const ann = HisaData.pengumumanAktif();
+      const mentah = HisaData.cache || {};
+      const adaData = items.length || ann.length ||
+        (mentah.kategori || []).length || (mentah.berita || []).length || (mentah.pengumuman || []).length;
+      if (!adaData) { tampilGagal(); return; }
+      tampilPengumuman(ann);
+      tampilBerita(items, id => HisaData.kategoriNama(id));
+    } catch (e) {
+      tampilGagal();
+    }
+  }
+  muat(false);
 })();
 </script>
 </body>
