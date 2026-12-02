@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berita — Aplikasi HISANIYAH</title>
+<meta name="description" content="Berita dan artikel HISANIYAH di aplikasi: kabar kegiatan HISANIYAH, alumni, organisasi, pengumuman, pendidikan, dan KORDA.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Berita wajah aplikasi (mencontoh layar Artikel NU Online):
+   kop teal, baris kategori lengket di atas, daftar baris bersih tanpa kartu. */
+.kop-lengket { position: sticky; top: 0; z-index: 45; margin: -14px -14px 0; box-shadow: 0 2px 12px rgba(1,60,60,.14); }
+.kop-berita {
+  background: linear-gradient(135deg, #017a7a, var(--teal) 60%, var(--teal-gelap));
+  color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+}
+.kop-berita img { width: 30px; height: 30px; object-fit: contain; }
+.kop-berita .t { font-size: 16.5px; font-weight: 800; line-height: 1.1; }
+.kop-berita .s { font-size: 10px; opacity: .85; margin-top: 2px; }
+.kop-tombol { margin-left: auto; display: flex; gap: 8px; flex: none; }
+.kop-tombol button {
+  width: 37px; height: 37px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+  background: rgba(255,255,255,.13); color: #fff; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.kop-tombol button.aktif { background: var(--oranye); border-color: transparent; }
+.cari-baris { background: #fff; padding: 10px 14px; border-bottom: 1px solid var(--garis); }
+.cari-baris input {
+  width: 100%; padding: 11px 13px; border: 1.5px solid #cfe0e0; border-radius: 13px;
+  font: inherit; font-size: 14px; background: #fff; color: var(--ink);
+}
+.cari-baris input:focus { outline: 2px solid rgba(1,103,103,.35); border-color: var(--teal); }
+.kat-baris {
+  display: flex; gap: 19px; overflow-x: auto; background: #fff; padding: 11px 14px 0;
+  border-bottom: 1px solid var(--garis); scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.kat-baris::-webkit-scrollbar { display: none; }
+.kat-btn {
+  background: none; border: none; border-bottom: 3px solid transparent; font: inherit;
+  font-size: 13.5px; font-weight: 600; color: #7a8a8a; white-space: nowrap; cursor: pointer;
+  padding: 0 0 8px;
+}
+.kat-btn.aktif { color: var(--teal); font-weight: 800; border-bottom-color: var(--oranye); }
+
+.daftar-panel { background: #fff; margin: 12px -14px 0; padding: 2px 14px; border-top: 1px solid var(--garis); border-bottom: 1px solid var(--garis); }
+.baris-berita { display: flex; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--garis); }
+.baris-berita:last-child { border-bottom: none; }
+.bb-isi { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bb-chip {
+  align-self: flex-start; background: var(--teal); color: #fff; font-size: 10px; font-weight: 800;
+  padding: 3px 9px; border-radius: 6px; letter-spacing: .3px;
+}
+.bb-judul { font-size: 14.5px; font-weight: 700; line-height: 1.42; margin-top: 7px; color: var(--ink); }
+.bb-bawah { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+.bb-tanggal { font-size: 11.5px; color: var(--abu); }
+.bb-bookmark { background: none; border: none; cursor: pointer; color: #9db8b8; padding: 2px; line-height: 0; }
+.bb-bookmark.tersimpan { color: var(--oranye); }
+.bb-foto { width: 84px; height: 84px; flex: none; border-radius: 12px; overflow: hidden; background: #dcebe9; display: block; }
+.bb-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bb-foto .thumb-ph { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; text-align: center; font-weight: 700; font-size: 9px; padding: 5px; line-height: 1.4; }
+
+/* Tema gelap generik (kelas dari native.js) untuk permukaan khusus halaman ini */
+html.tema-gelap .daftar-panel, html.tema-gelap .kat-baris, html.tema-gelap .cari-baris { background: #173034 !important; border-color: #23484c !important; }
+html.tema-gelap .baris-berita { border-bottom-color: #23484c !important; }
+html.tema-gelap .bb-judul { color: #e6f0ef !important; }
+html.tema-gelap .cari-baris input { background: #12282b !important; color: #e6f0ef !important; border-color: #2c545a !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="kop-lengket">
+    <header class="kop-berita">
+      <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+      <div>
+        <div class="t">Berita</div>
+        <div class="s">Kabar &amp; artikel HISANIYAH</div>
+      </div>
+      <div class="kop-tombol">
+        <button type="button" id="btn-cari" aria-label="Cari berita" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.6 16.6"/></svg></button>
+        <button type="button" id="btn-tersimpan" aria-label="Berita tersimpan" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 3h10v18l-5-3.8L7 21z"/></svg></button>
+      </div>
+    </header>
+    <div class="cari-baris" id="cari-baris" hidden>
+      <input type="search" id="kolom-cari" placeholder="Cari judul berita…" autocomplete="off" aria-label="Cari judul berita">
+    </div>
+    <nav class="kat-baris" id="kat-baris" aria-label="Kategori berita"></nav>
+  </div>
+
+  <div id="daftar-wadah" aria-live="polite"></div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a class="aktif" href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita<span class="garis" style="display:block"></span></a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  const wadah = document.getElementById('daftar-wadah');
+  const katBaris = document.getElementById('kat-baris');
+  const cariBaris = document.getElementById('cari-baris');
+  const kolomCari = document.getElementById('kolom-cari');
+  const btnCari = document.getElementById('btn-cari');
+  const btnTersimpan = document.getElementById('btn-tersimpan');
+  if (!wadah || typeof HisaData === 'undefined') return;
+  const { esc } = HisaData;
+  const BM_KEY = 'hisa_bookmark_berita';
+  const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const BULAN_P = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const tautan = b => '/berita/' + encodeURIComponent(b.slug) + '/';
+
+  function fmtTgl(iso) {
+    if (!iso) return '';
+    const d = new Date(iso + (String(iso).length === 10 ? 'T00:00:00' : ''));
+    if (isNaN(d)) return String(iso);
+    return HARI[d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + ' ' + BULAN_P[ d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  /* ---------- Bookmark (localStorage: daftar slug) ---------- */
+  function muatBookmark() {
+    try { const v = JSON.parse(localStorage.getItem(BM_KEY) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; }
+    catch (e) { return []; }
+  }
+  function simpanBookmark(list) { try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch (e) {} }
+  let bookmark = muatBookmark();
+  const sudahSimpan = slug => bookmark.includes(slug);
+  function alihBookmark(slug) {
+    bookmark = sudahSimpan(slug) ? bookmark.filter(s => s !== slug) : [slug, ...bookmark];
+    simpanBookmark(bookmark);
+  }
+  const ikonBM = aktif => '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (aktif ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.9"><path d="M7 3h10v18l-5-3.8L7 21z"/></svg>';
+
+  /* ---------- Keadaan tampilan ---------- */
+  const state = { items: [], cats: [], katNama: () => '', katAktif: '', cari: '', modeBM: false };
+
+  function bangunKategori() {
+    const semua = [{ Kategori_ID: '', nama: 'Terkini' }, ...state.cats];
+    katBaris.innerHTML = semua.map(c =>
+      '<button type="button" class="kat-btn' + (state.katAktif === c.Kategori_ID ? ' aktif' : '') + '" data-kat="' + esc(c.Kategori_ID) + '">' + esc(c.nama) + '</button>'
+    ).join('');
+  }
+
+  function saring() {
+    const kata = state.cari.trim().toLowerCase();
+    return state.items.filter(b => {
+      if (state.katAktif && b.Kategori_ID !== state.katAktif) return false;
+      if (state.modeBM && !sudahSimpan(b.slug)) return false;
+      if (kata && !String(b.judul || '').toLowerCase().includes(kata)) return false;
+      return true;
+    });
+  }
+
+  function render() {
+    const items = saring();
+    if (!items.length) {
+      let pesan = 'Belum ada berita pada pilihan ini.';
+      if (state.modeBM && !state.cari && !state.katAktif) pesan = 'Belum ada berita tersimpan. Ketuk ikon penanda pada berita untuk menyimpannya di sini.';
+      else if (state.cari) pesan = 'Tidak ada berita yang cocok dengan pencarian \u201C' + state.cari.trim() + '\u201D.';
+      wadah.innerHTML = '<p class="berita-kosong">' + esc(pesan) + '</p>';
+      return;
+    }
+    wadah.innerHTML = '<div class="daftar-panel">' + items.map(b => {
+      const simpan = sudahSimpan(b.slug);
+      return '<article class="baris-berita">' +
+        '<div class="bb-isi">' +
+          '<span class="bb-chip">' + esc(state.katNama(b.Kategori_ID) || 'Berita') + '</span>' +
+          '<a class="bb-judul" href="' + tautan(b) + '">' + esc(b.judul) + '</a>' +
+          '<div class="bb-bawah"><span class="bb-tanggal">' + esc(fmtTgl(b.publish_at)) + '</span>' +
+          '<button type="button" class="bb-bookmark' + (simpan ? ' tersimpan' : '') + '" data-bm="' + esc(b.slug) + '" aria-label="' + (simpan ? 'Hapus dari tersimpan' : 'Simpan berita') + '" aria-pressed="' + simpan + '">' + ikonBM(simpan) + '</button></div>' +
+        '</div>' +
+        '<a class="bb-foto" href="' + tautan(b) + '" aria-hidden="true" tabindex="-1">' + HisaData.thumbHTML(b, 'HISANIYAH') + '</a>' +
+      '</article>';
+    }).join('') + '</div>';
+    HisaData.hydrateMedia(wadah);
+  }
+
+  function tampilSkeleton() {
+    let baris = '';
+    for (let i = 0; i < 4; i++) {
+      baris += '<div class="berita-skel"><span class="skel-foto"></span><span class="skel-teks"><i class="l1"></i><i class="l2"></i><i class="l3"></i></span></div>';
+    }
+    wadah.innerHTML = baris;
+  }
+  function tampilGagal() {
+    wadah.innerHTML = '<div class="berita-gagal"><p>Berita belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
+      '<button type="button" class="berita-ulang" id="muat-ulang">Coba Lagi</button></div>';
+    document.getElementById('muat-ulang').addEventListener('click', () => muat(true));
+  }
+
+  /* Bentuk data mentah bootstrap disamakan dengan keluaran HisaData (sama seperti Beranda aplikasi) */
+  function dariDataMentah(data) {
+    const items = [...(data.berita || [])]
+      .filter(b => b.status === 'terbit')
+      .sort((a, b) => (b.publish_at || '').localeCompare(a.publish_at || ''));
+    const cats = data.kategori || [];
+    const katNama = id => { const k = cats.find(x => x.Kategori_ID === id); return k ? k.nama : ''; };
+    return { items, cats, katNama };
+  }
+
+  async function muat(ulang) {
+    tampilSkeleton();
+    try {
+      if (ulang) {
+        HisaData.clearPubCache();
+        const data = await HisaData.apiCall('public.bootstrap', {});
+        const h = dariDataMentah(data || {});
+        if (!h.items.length && !h.cats.length) { tampilGagal(); return; }
+        state.items = h.items; state.cats = h.cats; state.katNama = h.katNama;
+      } else {
+        await HisaData.load();
+        const items = HisaData.terbit();
+        const cats = (HisaData.cache && HisaData.cache.kategori) || [];
+        if (!items.length && !cats.length) { tampilGagal(); return; }
+        state.items = items; state.cats = cats; state.katNama = id => HisaData.kategoriNama(id);
+      }
+      bangunKategori();
+      render();
+    } catch (e) {
+      tampilGagal();
+    }
+  }
+
+  /* ---------- Peristiwa ---------- */
+  katBaris.addEventListener('click', e => {
+    const b = e.target.closest('[data-kat]');
+    if (!b) return;
+    state.katAktif = b.dataset.kat;
+    katBaris.querySelectorAll('.kat-btn').forEach(x => x.classList.toggle('aktif', x === b));
+    render();
+  });
+  wadah.addEventListener('click', e => {
+    const bm = e.target.closest('[data-bm]');
+    if (!bm) return;
+    alihBookmark(bm.dataset.bm);
+    render();
+  });
+  btnCari.addEventListener('click', () => {
+    const buka = cariBaris.hidden;
+    cariBaris.hidden = !buka;
+    btnCari.classList.toggle('aktif', buka);
+    btnCari.setAttribute('aria-expanded', String(buka));
+    if (buka) { kolomCari.focus(); }
+    else if (state.cari) { state.cari = ''; kolomCari.value = ''; render(); }
+  });
+  kolomCari.addEventListener('input', () => { state.cari = kolomCari.value; render(); });
+  btnTersimpan.addEventListener('click', () => {
+    state.modeBM = !state.modeBM;
+    btnTersimpan.classList.toggle('aktif', state.modeBM);
+    btnTersimpan.setAttribute('aria-pressed', String(state.modeBM));
+    render();
+  });
+
+  muat(false);
+})();
+</script>
+</body>
+</html>
