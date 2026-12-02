@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifikasi — Aplikasi HISANIYAH</title>
+<meta name="description" content="Pusat notifikasi aplikasi HISANIYAH: pengumuman resmi, berita baru, acara, dan pengingat waktu sholat.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Saklar (pola sama dengan halaman Pengaturan) */
+.saklar { position: relative; width: 48px; height: 27px; flex: 0 0 auto; display: inline-block; }
+.saklar input { opacity: 0; width: 100%; height: 100%; position: absolute; margin: 0; cursor: pointer; z-index: 2; }
+.saklar .rel { position: absolute; inset: 0; background: #cfd8d8; border-radius: 999px; transition: .2s; }
+.saklar .rel::after { content: ''; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.saklar input:checked + .rel { background: #016767; }
+.saklar input:checked + .rel::after { transform: translateX(21px); }
+
+.nt-kartu { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 6px 14px; margin-top: 12px; }
+.nt-baris { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--garis); }
+.nt-baris:last-child { border-bottom: none; }
+.nt-baris .teks { flex: 1; min-width: 0; }
+.nt-baris .nama { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.nt-baris .ket { font-size: 11px; color: var(--abu); margin-top: 1px; line-height: 1.45; }
+
+.nt-banner {
+  display: none; margin-top: 12px; background: linear-gradient(135deg, #017a7a, var(--teal) 60%, var(--teal-gelap));
+  color: #fff; border-radius: 16px; padding: 14px; font-size: 13.5px; line-height: 1.55;
+}
+.nt-banner.tampil { display: block; }
+.nt-banner b { font-size: 15px; }
+.nt-banner button {
+  margin-top: 9px; padding: 8px 16px; border-radius: 10px; border: none; background: var(--oranye);
+  color: #fff; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+}
+
+.nt-entri {
+  display: flex; gap: 11px; background: #fff; border: 1px solid var(--garis); border-radius: 16px;
+  padding: 12px; margin-top: 9px; align-items: flex-start;
+}
+.nt-ikon {
+  width: 40px; height: 40px; flex: none; border-radius: 12px; background: #e2f0ee; color: var(--teal);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.nt-ikon.oranye { background: #fff1de; color: #c96a00; }
+.nt-titik {
+  position: absolute; top: -3px; right: -3px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--oranye); border: 2px solid #fff;
+}
+.nt-isi { flex: 1; min-width: 0; }
+.nt-jenis { font-size: 10px; font-weight: 800; letter-spacing: .8px; color: var(--oranye); }
+.nt-judul { font-size: 13.5px; font-weight: 700; line-height: 1.4; margin-top: 2px; color: var(--ink); }
+.nt-ringkasan {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 12px; color: #56706d; line-height: 1.5; margin-top: 3px;
+}
+.nt-tanggal { font-size: 11px; color: var(--abu); margin-top: 5px; }
+html.tema-gelap .nt-kartu, html.tema-gelap .nt-entri { background: #173034 !important; border-color: #23484c !important; }
+html.tema-gelap .nt-baris { border-bottom-color: #23484c !important; }
+html.tema-gelap .nt-baris .nama, html.tema-gelap .nt-judul { color: #e6f0ef !important; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Notifikasi</div>
+      <div class="s">Pusat kabar &amp; pengingat aplikasi</div>
+    </div>
+  </div>
+
+  <div class="nt-banner" id="banner-sholat" role="alert"></div>
+
+  <h2 class="kelompok">PUSAT NOTIFIKASI</h2>
+  <div id="nt-umpan" aria-live="polite"><p class="berita-kosong">Memuat notifikasi…</p></div>
+
+  <h2 class="kelompok">PENGATURAN NOTIFIKASI</h2>
+  <div class="nt-kartu" id="nt-jenis"></div>
+
+  <p class="ket-kecil">Yang aktif sekarang: pusat notifikasi ini dan pengingat waktu sholat <b>saat aplikasi dibuka</b>. Notifikasi dorong (push) yang tetap berbunyi saat aplikasi tertutup menyusul pada aplikasi Android resmi di Play Store.</p>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06.06A2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var K_JENIS = 'hisa_notif_jenis';
+  var K_TERBACA = 'hisa_notif_terbaca';
+  var K_INGAT = 'hisa_notif_sholat_diingatkan';
+  var JENIS_BAWAAN = { sholat: true, pengumuman: true, berita: true, acara: true, iuran: true, kta: true, hijriah: true };
+  var JENIS_LABEL = [
+    ['sholat', 'Waktu Sholat', 'Pengingat bunyi saat waktu sholat tiba (aplikasi terbuka)'],
+    ['pengumuman', 'Pengumuman Resmi', 'Pengumuman dari pengurus HISANIYAH'],
+    ['berita', 'Berita Baru', 'Berita & artikel terbaru HISANIYAH'],
+    ['acara', 'Acara', 'Pengumuman berkategori acara/kegiatan'],
+    ['iuran', 'Iuran', 'Kabar iuran anggota (menyusul bila ada)'],
+    ['kta', 'KTA & Keanggotaan', 'Kabar kartu anggota & keanggotaan (menyusul bila ada)'],
+    ['hijriah', 'Kalender Hijriah', 'Tanggal Hijriah hari ini']
+  ];
+  function bacaJenis() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(K_JENIS) || '{}') || {}; } catch (e) {}
+    var hasil = {};
+    Object.keys(JENIS_BAWAAN).forEach(function (k) { hasil[k] = (k in o) ? !!o[k] : JENIS_BAWAAN[k]; });
+    return hasil;
+  }
+  var jenis = bacaJenis();
+  function bacaTerbaca() {
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(K_TERBACA) || 'null'); } catch (e) {}
+    if (!o || !Array.isArray(o.ids)) o = { ids: [], dibukaPada: '' };
+    return o;
+  }
+  var el = function (id) { return document.getElementById(id); };
+  var esc = (typeof HisaData !== 'undefined' && HisaData.esc) ? HisaData.esc : function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var fmtDate = (typeof HisaData !== 'undefined' && HisaData.fmtDate) ? HisaData.fmtDate : function (s) { return s || ''; };
+
+  var IKON = {
+    pengumuman: '<svg width="20" height="20" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="currentColor"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="currentColor" opacity=".65"/></svg>',
+    acara: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    berita: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>',
+    hijriah: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 13.5A8.5 8.5 0 1110.5 4 6.8 6.8 0 0020 13.5z"/></svg>'
+  };
+  var LABEL_JENIS = { pengumuman: 'PENGUMUMAN', acara: 'ACARA', berita: 'BERITA', hijriah: 'KALENDER HIJRIAH' };
+
+  /* ---------- Saklar jenis notifikasi ---------- */
+  var wadahJenis = el('nt-jenis');
+  wadahJenis.innerHTML = JENIS_LABEL.map(function (j) {
+    return '<div class="nt-baris"><div class="teks"><div class="nama">' + j[1] + '</div>' +
+      '<div class="ket">' + j[2] + '</div></div>' +
+      '<label class="saklar"><input type="checkbox" data-jenis="' + j[0] + '"' + (jenis[j[0]] ? ' checked' : '') +
+      '><span class="rel"></span></label></div>';
+  }).join('');
+  wadahJenis.querySelectorAll('input[data-jenis]').forEach(function (inp) {
+    inp.addEventListener('change', function () {
+      jenis[inp.getAttribute('data-jenis')] = inp.checked;
+      try { localStorage.setItem(K_JENIS, JSON.stringify(jenis)); } catch (e) {}
+      muatUmpan();
+      aturPengingat();
+    });
+  });
+
+  /* ---------- Pusat notifikasi ---------- */
+  var dataBootstrap = null;
+  function adalahAcara(p) {
+    var kat = String(p.kategori || p.Kategori || '').toLowerCase();
+    return kat.indexOf('acara') >= 0 || kat.indexOf('kegiatan') >= 0 || p.ikon === 'calendar';
+  }
+  function bangunEntri(data) {
+    var entri = [];
+    (data.pengumuman || []).filter(function (p) { return p.is_published; }).forEach(function (p) {
+      var acara = adalahAcara(p);
+      entri.push({
+        id: 'pg:' + (p.Pengumuman_ID || p.judul),
+        jenis: acara ? 'acara' : 'pengumuman',
+        judul: p.judul || 'Pengumuman',
+        ringkasan: p.isi || '',
+        tanggal: p.published_at || '',
+        href: '/aplikasi/berita/?kategori=Pengumuman'
+      });
+    });
+    (data.berita || []).filter(function (b) { return b.status === 'terbit'; })
+      .sort(function (a, b) { return String(b.publish_at || '').localeCompare(String(a.publish_at || '')); })
+      .slice(0, 10).forEach(function (b) {
+        entri.push({
+          id: 'br:' + (b.Berita_ID || b.slug),
+          jenis: 'berita',
+          judul: b.judul || 'Berita',
+          ringkasan: b.ringkasan || '',
+          tanggal: b.publish_at || '',
+          href: '/aplikasi/berita/baca/?slug=' + encodeURIComponent(b.slug || '')
+        });
+      });
+    entri.sort(function (a, b) { return String(b.tanggal || '').localeCompare(String(a.tanggal || '')); });
+    return entri;
+  }
+  async function muatUmpan() {
+    var umpan = el('nt-umpan');
+    try {
+      if (!dataBootstrap) dataBootstrap = await HisaData.load();
+      var entri = bangunEntri(dataBootstrap || {});
+      if (jenis.hijriah && typeof ShJadwal !== 'undefined') {
+        try {
+          var kini = new Date();
+          var hj = await ShJadwal.hijriHari(kini);
+          if (hj && hj.teks) {
+            entri.unshift({
+              id: 'hj:' + ShJadwal.kunciTanggal(kini), jenis: 'hijriah',
+              judul: 'Hari ini: ' + hj.teks.replace(/\s*H$/, '') + ' H',
+              ringkasan: 'Tanggal Hijriah hari ini menurut kalender aplikasi HISANIYAH.',
+              tanggal: ShJadwal.kunciTanggal(kini), href: '/aplikasi/kalender-hijriah/'
+            });
+          }
+        } catch (e) {}
+      }
+      entri = entri.filter(function (e) { return jenis[e.jenis]; });
+      var terbaca = bacaTerbaca();
+      var himpunan = {};
+      terbaca.ids.forEach(function (id) { himpunan[id] = 1; });
+      if (!entri.length) {
+        umpan.innerHTML = '<p class="berita-kosong">Belum ada notifikasi. Aktifkan jenis notifikasi di pengaturan di bawah.</p>';
+      } else {
+        umpan.innerHTML = entri.map(function (e) {
+          return '<a class="nt-entri" href="' + esc(e.href) + '">' +
+            '<span class="nt-ikon' + (e.jenis === 'acara' || e.jenis === 'pengumuman' ? ' oranye' : '') + '">' +
+              (IKON[e.jenis] || IKON.berita) + (himpunan[e.id] ? '' : '<span class="nt-titik"></span>') + '</span>' +
+            '<span class="nt-isi"><span class="nt-jenis">' + (LABEL_JENIS[e.jenis] || 'KABAR') + '</span>' +
+              '<span class="nt-judul" style="display:block">' + esc(e.judul) + '</span>' +
+              (e.ringkasan ? '<span class="nt-ringkasan">' + esc(e.ringkasan) + '</span>' : '') +
+              (e.tanggal ? '<span class="nt-tanggal" style="display:block">' + esc(fmtDate(e.tanggal)) + '</span>' : '') +
+            '</span></a>';
+        }).join('');
+      }
+      /* Setelah tampil, tandai yang terlihat sebagai terbaca (untuk kunjungan
+         berikutnya & lencana di Beranda). */
+      var baru = {};
+      terbaca.ids.forEach(function (id) { baru[id] = 1; });
+      entri.forEach(function (e) { baru[e.id] = 1; });
+      try {
+        localStorage.setItem(K_TERBACA, JSON.stringify({
+          ids: Object.keys(baru).slice(-300), dibukaPada: new Date().toISOString()
+        }));
+      } catch (e) {}
+    } catch (e) {
+      umpan.innerHTML = '<div class="berita-gagal"><p>Notifikasi belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
+        '<button type="button" class="berita-ulang" onclick="location.reload()">Coba Lagi</button></div>';
+    }
+  }
+
+  /* ---------- Pengingat waktu sholat (saat halaman hidup) ---------- */
+  var audioCtx = null;
+  function bunyiLembut() {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      [523.25, 783.99].forEach(function (freq, i) {
+        var t0 = audioCtx.currentTime + i * 0.22;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(0.1, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t0); osc.stop(t0 + 0.4);
+      });
+    } catch (e) {}
+  }
+  var jadwalHariIni = null, kunciHariIni = '', timerId = null;
+  function modeSholat() {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) {}
+    return o;
+  }
+  async function periksaSholat() {
+    if (!jenis.sholat || typeof ShJadwal === 'undefined') return;
+    var kini = new Date();
+    var kunci = ShJadwal.kunciTanggal(kini);
+    try {
+      if (kunci !== kunciHariIni || !jadwalHariIni) {
+        var kota = ShJadwal.getKota();
+        var hasil = await ShJadwal.jadwalHari(kota.id, kini);
+        jadwalHariIni = hasil.jadwal; kunciHariIni = kunci;
+      }
+    } catch (e) { return; }
+    var hhmm = ShJadwal.pad(kini.getHours()) + ':' + ShJadwal.pad(kini.getMinutes());
+    var mode = modeSholat();
+    var ingat = {};
+    try { ingat = JSON.parse(localStorage.getItem(K_INGAT) || '{}') || {}; } catch (e) {}
+    if (ingat.tanggal !== kunci) ingat = { tanggal: kunci, waktu: [] };
+    ShJadwal.WAKTU.forEach(function (pasangan) {
+      var k = pasangan[0], nama = pasangan[1];
+      if (!jadwalHariIni[k] || jadwalHariIni[k] !== hhmm) return;
+      if (mode[k] === 'senyap') return;
+      if (ingat.waktu.indexOf(k) >= 0) return;
+      ingat.waktu.push(k);
+      try { localStorage.setItem(K_INGAT, JSON.stringify(ingat)); } catch (e) {}
+      var banner = el('banner-sholat');
+      banner.innerHTML = '🕌 <b>Waktu ' + esc(nama) + ' telah tiba</b> (' + esc(hhmm) + ')<br>' +
+        'Semoga ibadah kita diterima Allah SWT.' +
+        '<br><button type="button" id="banner-tutup">Tutup</button>';
+      banner.classList.add('tampil');
+      document.getElementById('banner-tutup').addEventListener('click', function () {
+        banner.classList.remove('tampil');
+      });
+      bunyiLembut();
+      try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) {}
+    });
+  }
+  function aturPengingat() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (jenis.sholat) { periksaSholat(); timerId = setInterval(periksaSholat, 20000); }
+  }
+
+  muatUmpan();
+  aturPengingat();
+})();
+</script>
+</body>
+</html>
