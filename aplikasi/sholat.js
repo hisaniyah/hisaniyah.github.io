@@ -95,8 +95,18 @@
       throw e;
     }
   }
+  /* Penyesuaian tanggal Hijriah dari Pengaturan (localStorage
+     'hisa_hijriah_sesuai': -1 | 0 | 1 | 2 hari; bawaan 0 = tanpa geser).
+     Tanggal Masehi yang dimintakan ke API digeser sebanyak nilai itu,
+     sehingga tanggal Hijriah yang tampil ikut bergeser. */
+  function geserHijriah() {
+    try { return parseInt(localStorage.getItem('hisa_hijriah_sesuai') || '0', 10) || 0; } catch (e) { return 0; }
+  }
   async function hijriHari(tanggal) {
-    const data = await ambilJSON(API + '/cal/hijr/' + kunciTanggal(tanggal));
+    let t = tanggal;
+    const g = geserHijriah();
+    if (g) { t = new Date(tanggal); t.setDate(t.getDate() + g); }
+    const data = await ambilJSON(API + '/cal/hijr/' + kunciTanggal(t));
     return { teks: (data.date && data.date[1]) || '', num: data.num || [] };
   }
   /* Waktu sholat berikutnya dari jadwal hari ini (dan Subuh besok bila Isya lewat). */
