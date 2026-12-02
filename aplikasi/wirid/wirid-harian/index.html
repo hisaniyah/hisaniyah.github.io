@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
 </head>
 <body>
+<script>if(localStorage.getItem('hisa_wirid_terjemah')!=='1'){document.body.className+=' sembunyi-latin sembunyi-arti';}</script>
 
 <div class="app">
   <div class="judul-halaman">
@@ -25,10 +26,14 @@
   </div>
 
   <p class="ket-kecil" style="margin-bottom:14px">Kumpulan wirid harian: wirid sesudah shalat fardhu, wirid sebelum Subuh, Wirdul Lathif pagi dan petang, wirid menjelang tidur, dan wirid setelah shalat Jumat.</p>
-  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  <div class="alat-baca" aria-label="Pengaturan bacaan">
+    <button id="saklar-terjemah" class="tombol" type="button" aria-pressed="false">Terjemah</button>
+    <span class="penanda-posisi" id="penanda-posisi"></span>
+    <button id="tombol-aa" class="tombol tombol-ikon" type="button" aria-label="Ubah ukuran huruf Arab">aA</button>
+    <button id="tombol-bookmark" class="tombol tombol-ikon" type="button" aria-label="Tandai halaman ini" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+    <button id="tombol-info" class="tombol tombol-ikon" type="button" aria-label="Info halaman ini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></svg></button>
   </div>
+  <div class="panel-info" id="panel-info" hidden>Teks bacaan pada halaman ini bersumber dari NU Online (nu.or.id), ditanam di situs HISANIYAH. Tampilan awal hanya teks Arab &mdash; aktifkan tombol <b>Terjemah</b> untuk menampilkan latin dan terjemahannya. Tombol <b>aA</b> mengubah ukuran huruf Arab; ikon penanda menyimpan halaman ini sebagai bookmark.</div>
   <nav class="daftar-isi" aria-label="Daftar bacaan">
     <a href="#bacaan-wirid-bakda-shalat-fardhu">1. Wirid Bakda Shalat Fardhu</a>
     <a href="#bacaan-wirid-sebelum-shalat-subuh">2. Wirid Sebelum Shalat Subuh</a>
@@ -801,7 +806,7 @@
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
-  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
   <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
   <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
 </nav>
@@ -812,20 +817,7 @@
 <script src="/assets/js/native.js"></script>
 
 
-<script>
-(function () {
-  function saklar(id, kelas) {
-    var b = document.getElementById(id);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      document.body.classList.toggle(kelas);
-      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
-    });
-  }
-  saklar('saklar-latin', 'sembunyi-latin');
-  saklar('saklar-arti', 'sembunyi-arti');
-})();
-</script>
+<script src="/aplikasi/wirid/baca.js"></script>
 
 </body>
 </html>
