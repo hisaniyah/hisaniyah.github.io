@@ -1,0 +1,392 @@
+[
+ {
+  "juz": 1,
+  "nama": "Alif Lam Mim",
+  "mulai": {
+   "s": 1,
+   "a": 1
+  },
+  "selesai": {
+   "s": 2,
+   "a": 141
+  },
+  "jumlahAyat": 148
+ },
+ {
+  "juz": 2,
+  "nama": "Sayaqul",
+  "mulai": {
+   "s": 2,
+   "a": 142
+  },
+  "selesai": {
+   "s": 2,
+   "a": 252
+  },
+  "jumlahAyat": 111
+ },
+ {
+  "juz": 3,
+  "nama": "Tilkar Rusul",
+  "mulai": {
+   "s": 2,
+   "a": 253
+  },
+  "selesai": {
+   "s": 3,
+   "a": 92
+  },
+  "jumlahAyat": 126
+ },
+ {
+  "juz": 4,
+  "nama": "Lan Tanalu",
+  "mulai": {
+   "s": 3,
+   "a": 93
+  },
+  "selesai": {
+   "s": 4,
+   "a": 23
+  },
+  "jumlahAyat": 131
+ },
+ {
+  "juz": 5,
+  "nama": "Wal Muhsanat",
+  "mulai": {
+   "s": 4,
+   "a": 24
+  },
+  "selesai": {
+   "s": 4,
+   "a": 147
+  },
+  "jumlahAyat": 124
+ },
+ {
+  "juz": 6,
+  "nama": "La Yuhibbullah",
+  "mulai": {
+   "s": 4,
+   "a": 148
+  },
+  "selesai": {
+   "s": 5,
+   "a": 81
+  },
+  "jumlahAyat": 110
+ },
+ {
+  "juz": 7,
+  "nama": "Wa Iza Sami'u",
+  "mulai": {
+   "s": 5,
+   "a": 82
+  },
+  "selesai": {
+   "s": 6,
+   "a": 110
+  },
+  "jumlahAyat": 149
+ },
+ {
+  "juz": 8,
+  "nama": "Wa Lau Annana",
+  "mulai": {
+   "s": 6,
+   "a": 111
+  },
+  "selesai": {
+   "s": 7,
+   "a": 87
+  },
+  "jumlahAyat": 142
+ },
+ {
+  "juz": 9,
+  "nama": "Qalal Mala'u",
+  "mulai": {
+   "s": 7,
+   "a": 88
+  },
+  "selesai": {
+   "s": 8,
+   "a": 40
+  },
+  "jumlahAyat": 159
+ },
+ {
+  "juz": 10,
+  "nama": "Wa A'lamu",
+  "mulai": {
+   "s": 8,
+   "a": 41
+  },
+  "selesai": {
+   "s": 9,
+   "a": 92
+  },
+  "jumlahAyat": 127
+ },
+ {
+  "juz": 11,
+  "nama": "Ya'tazirun",
+  "mulai": {
+   "s": 9,
+   "a": 93
+  },
+  "selesai": {
+   "s": 11,
+   "a": 5
+  },
+  "jumlahAyat": 151
+ },
+ {
+  "juz": 12,
+  "nama": "Wa Mamin Da'bbah",
+  "mulai": {
+   "s": 11,
+   "a": 6
+  },
+  "selesai": {
+   "s": 12,
+   "a": 52
+  },
+  "jumlahAyat": 170
+ },
+ {
+  "juz": 13,
+  "nama": "Wa Ma Ubarri'u",
+  "mulai": {
+   "s": 12,
+   "a": 53
+  },
+  "selesai": {
+   "s": 14,
+   "a": 52
+  },
+  "jumlahAyat": 154
+ },
+ {
+  "juz": 14,
+  "nama": "Rubama",
+  "mulai": {
+   "s": 15,
+   "a": 1
+  },
+  "selesai": {
+   "s": 16,
+   "a": 128
+  },
+  "jumlahAyat": 227
+ },
+ {
+  "juz": 15,
+  "nama": "Subhanallazi",
+  "mulai": {
+   "s": 17,
+   "a": 1
+  },
+  "selesai": {
+   "s": 18,
+   "a": 74
+  },
+  "jumlahAyat": 185
+ },
+ {
+  "juz": 16,
+  "nama": "Qalal Alam",
+  "mulai": {
+   "s": 18,
+   "a": 75
+  },
+  "selesai": {
+   "s": 20,
+   "a": 135
+  },
+  "jumlahAyat": 269
+ },
+ {
+  "juz": 17,
+  "nama": "Iqtaraba",
+  "mulai": {
+   "s": 21,
+   "a": 1
+  },
+  "selesai": {
+   "s": 22,
+   "a": 78
+  },
+  "jumlahAyat": 190
+ },
+ {
+  "juz": 18,
+  "nama": "Qadd Aflaha",
+  "mulai": {
+   "s": 23,
+   "a": 1
+  },
+  "selesai": {
+   "s": 25,
+   "a": 20
+  },
+  "jumlahAyat": 202
+ },
+ {
+  "juz": 19,
+  "nama": "Wa Qalallazina",
+  "mulai": {
+   "s": 25,
+   "a": 21
+  },
+  "selesai": {
+   "s": 27,
+   "a": 55
+  },
+  "jumlahAyat": 339
+ },
+ {
+  "juz": 20,
+  "nama": "A'man Khalaqa",
+  "mulai": {
+   "s": 27,
+   "a": 56
+  },
+  "selesai": {
+   "s": 29,
+   "a": 45
+  },
+  "jumlahAyat": 171
+ },
+ {
+  "juz": 21,
+  "nama": "Utlu Ma Uhiya",
+  "mulai": {
+   "s": 29,
+   "a": 46
+  },
+  "selesai": {
+   "s": 33,
+   "a": 30
+  },
+  "jumlahAyat": 178
+ },
+ {
+  "juz": 22,
+  "nama": "Wa Man Yaqnut",
+  "mulai": {
+   "s": 33,
+   "a": 31
+  },
+  "selesai": {
+   "s": 36,
+   "a": 27
+  },
+  "jumlahAyat": 169
+ },
+ {
+  "juz": 23,
+  "nama": "Wa Mali",
+  "mulai": {
+   "s": 36,
+   "a": 28
+  },
+  "selesai": {
+   "s": 39,
+   "a": 31
+  },
+  "jumlahAyat": 357
+ },
+ {
+  "juz": 24,
+  "nama": "Faman Azlam",
+  "mulai": {
+   "s": 39,
+   "a": 32
+  },
+  "selesai": {
+   "s": 41,
+   "a": 46
+  },
+  "jumlahAyat": 175
+ },
+ {
+  "juz": 25,
+  "nama": "Ilaahi Yuraddu",
+  "mulai": {
+   "s": 41,
+   "a": 47
+  },
+  "selesai": {
+   "s": 45,
+   "a": 37
+  },
+  "jumlahAyat": 246
+ },
+ {
+  "juz": 26,
+  "nama": "Ha Mim",
+  "mulai": {
+   "s": 46,
+   "a": 1
+  },
+  "selesai": {
+   "s": 51,
+   "a": 30
+  },
+  "jumlahAyat": 195
+ },
+ {
+  "juz": 27,
+  "nama": "Qala Fama Khatbukum",
+  "mulai": {
+   "s": 51,
+   "a": 31
+  },
+  "selesai": {
+   "s": 57,
+   "a": 29
+  },
+  "jumlahAyat": 399
+ },
+ {
+  "juz": 28,
+  "nama": "Qad Sami'ullah",
+  "mulai": {
+   "s": 58,
+   "a": 1
+  },
+  "selesai": {
+   "s": 66,
+   "a": 12
+  },
+  "jumlahAyat": 137
+ },
+ {
+  "juz": 29,
+  "nama": "Tabarakallazi",
+  "mulai": {
+   "s": 67,
+   "a": 1
+  },
+  "selesai": {
+   "s": 77,
+   "a": 50
+  },
+  "jumlahAyat": 431
+ },
+ {
+  "juz": 30,
+  "nama": "Juz 'Amma",
+  "mulai": {
+   "s": 78,
+   "a": 1
+  },
+  "selesai": {
+   "s": 114,
+   "a": 6
+  },
+  "jumlahAyat": 564
+ }
+]
