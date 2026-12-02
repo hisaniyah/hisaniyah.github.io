@@ -8,7 +8,8 @@ const ADMIN_NAV = [
   {label:'Statistik Alumni', href:'/pendataan/admin/pengurus/', icon:'chart', match:'/pendataan/admin/pengurus/'},
   {label:'Data Alumni', href:'/pendataan/admin/pengurus/alumni/', icon:'users', match:'/pendataan/admin/pengurus/alumni/'},
   {label:'Pengguna & Peran', href:'/pendataan/admin/pengurus/pengguna/', icon:'user', match:'/pendataan/admin/pengurus/pengguna/'},
-  {label:'KORDA & Angkatan', href:'/pendataan/admin/pengurus/wilayah/', icon:'pin', match:'/pendataan/admin/pengurus/wilayah/', pusat:true}
+  {label:'KORDA & Angkatan', href:'/pendataan/admin/pengurus/wilayah/', icon:'pin', match:'/pendataan/admin/pengurus/wilayah/', pusat:true},
+  {label:'Iuran Anggota', href:'/pendataan/admin/iuran/', icon:'id', match:'/pendataan/admin/iuran/'}
 ];
 function renderAdminShell(activeMatch){
   const top = document.getElementById('admin-top');
@@ -37,7 +38,7 @@ function renderAdminShell(activeMatch){
       + `<a href="/pendataan/akun/?view=akun">${icon('user')}Akun</a>`;
     let grup = '';
     tampil.forEach(n => {
-      const g = n.href.includes('/pengurus/') ? 'pengurus' : 'cms';
+      const g = (n.href.includes('/pengurus/') || n.href.includes('/admin/iuran/')) ? 'pengurus' : 'cms';
       if (g !== grup) { grup = g; html += `<p class="nav-label">${g === 'cms' ? 'Menu CMS' : 'Menu Pengurus'}</p>`; }
       html += `<a href="${n.href}"${n.match === activeMatch ? ' class="active"' : ''}>${icon(n.icon)}${n.label}</a>`;
     });
@@ -71,7 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const ses = HisaData.getSession();
     const main = document.querySelector('.admin-main');
     if (!main) return;
-    const halamanPengurus = location.pathname.includes('/admin/pengurus');
+    const halamanPengurus = location.pathname.includes('/admin/pengurus') || location.pathname.includes('/admin/iuran');
     const peran = ses ? ses.user.Role : '';
     const bolehPengurus = ['super_admin', 'pengurus_pusat', 'admin_korda'].includes(peran);
     const bolehCMS = ['super_admin', 'pengurus_pusat', 'penulis'].includes(peran);
