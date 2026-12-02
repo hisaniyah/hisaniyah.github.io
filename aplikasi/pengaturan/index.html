@@ -18,6 +18,26 @@
 .profil-kartu { background: #fff; border: 1px solid var(--garis); border-radius: 16px; padding: 14px; margin-top: 14px; display: flex; align-items: center; gap: 12px; }
 .profil-ava { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; overflow: hidden; }
 .profil-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+#profil-masuk .profil-ava img { object-fit: cover; }
+.lembar-latar { position: fixed; inset: 0; background: rgba(10,30,32,.55); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
+.lembar-latar.tampil { display: flex; }
+.lembar-bawah { background: #fff; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 10px 18px 24px; box-sizing: border-box; }
+.lembar-bawah .pegangan { width: 42px; height: 4.5px; background: #dfe9e9; border-radius: 99px; margin: 2px auto 12px; }
+.lembar-bawah h3 { margin: 0 0 6px; font-size: 16.5px; color: var(--teal-gelap); }
+.tombol-lembar { display: block; width: 100%; padding: 13px; margin-top: 10px; border-radius: 12px; border: 1.5px solid var(--teal); background: var(--teal); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tombol-lembar.rangka { background: #fff; color: var(--teal); }
+.tombol-lembar:disabled { opacity: .55; cursor: default; }
+.lapis-wilayah { position: fixed; inset: 0; background: #f4f8f8; z-index: 65; display: none; overflow-y: auto; }
+.lapis-wilayah.tampil { display: block; }
+.wil-dalam { max-width: 480px; margin: 0 auto; padding: 14px 14px 30px; box-sizing: border-box; }
+.wil-kepala { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; background: #f4f8f8; padding: 6px 0 10px; z-index: 2; }
+.wil-kepala button { border: 1.5px solid var(--teal); background: #fff; color: var(--teal); width: 36px; height: 36px; border-radius: 50%; font-size: 17px; font-weight: 800; cursor: pointer; flex: none; }
+.wil-judul { font-size: 16px; font-weight: 800; color: #14332f; }
+.wil-sub { font-size: 11.5px; color: var(--abu); margin-top: 1px; }
+.wil-cari input { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1.5px solid #d7e3e3; border-radius: 12px; font: inherit; font-size: 13.5px; background: #fff; }
+.wil-item { display: flex; align-items: center; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e2ebeb; border-radius: 12px; padding: 13px 14px; margin-top: 8px; font: inherit; font-size: 14px; font-weight: 700; color: #14332f; cursor: pointer; text-align: left; }
+.wil-item .panah-buka { margin-left: auto; }
+.wil-grup { font-size: 11.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #016767; margin: 16px 0 2px; }
 .profil-isi { flex: 1; min-width: 0; }
 .profil-nama { font-size: 14.5px; font-weight: 800; color: #14332f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .profil-email { font-size: 12px; color: var(--abu); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -121,14 +141,43 @@ a.baris-atur { text-decoration: none; }
       </div>
       <span class="panah-buka">›</span>
     </a>
-    <a class="baris-atur" href="/aplikasi/jadwal-sholat/">
+    <div class="baris-atur" id="baris-pilih-lokasi" role="button" tabindex="0" aria-haspopup="dialog">
       <div class="teks">
-        <div class="nama">Lokasi dan Pengaturan Waktu Shalat</div>
-        <div class="ket">Jadwal sholat mengikuti lokasi yang dipilih</div>
+        <div class="nama">Pilih Lokasi</div>
+        <div class="ket">Lokasi dan Pengaturan Waktu Shalat — jadwal sholat mengikuti lokasi yang dipilih</div>
       </div>
       <span class="nilai-kanan" id="lokasi-teks">—</span>
       <span class="panah-buka">›</span>
-    </a>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Koordinat</div>
+        <div class="ket" id="lokasi-koordinat">—</div>
+      </div>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Ketinggian</div>
+        <div class="ket" id="lokasi-ketinggian">—</div>
+      </div>
+    </div>
+    <p class="catatan">Ketinggian diperoleh otomatis dari koordinat lokasi Anda dan membuat waktu Maghrib dan Terbit lebih akurat.</p>
+    <div style="font-size:13px;font-weight:700;color:#33655f;padding:10px 0 2px">Perhitungan Waktu Shalat</div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Pengaturan Otomatis</div>
+        <div class="ket">Metode dan parameter perhitungan mengikuti ketetapan yang berlaku</div>
+      </div>
+      <label class="saklar"><input type="checkbox" id="saklar-otomatis"><span class="rel"></span></label>
+    </div>
+    <div class="baris-atur">
+      <div class="teks">
+        <div class="nama">Metode Perhitungan</div>
+        <div class="ket">Metode yang terpilih saat ini</div>
+      </div>
+      <span class="nilai-kanan" style="color:#016767;font-weight:700">Lembaga Falakiyah NU, Indonesia ✓</span>
+    </div>
+    <div class="umpan-balik" id="lokasi-umpan"></div>
     <div class="baris-atur baris-buka" data-panel="panel-notif" role="button" tabindex="0">
       <div class="teks">
         <div class="nama">Notifikasi Waktu Shalat</div>
@@ -207,6 +256,32 @@ a.baris-atur { text-decoration: none; }
   <p class="ket-kecil" style="text-align:center">Aplikasi resmi HISANIYAH — Himpunan Santri-Alumni K.H. Yahya Syabrawi · hisaniyah.or.id</p>
 </div>
 
+<div class="lembar-latar" id="lembar-lokasi" role="dialog" aria-modal="true" aria-labelledby="lembar-lokasi-judul">
+  <div class="lembar-bawah">
+    <div class="pegangan"></div>
+    <h3 id="lembar-lokasi-judul">Sesuaikan lokasimu, yuk!</h3>
+    <p class="catatan" style="padding-top:0">Waktu shalat serta arah kiblat akan menyesuaikan lokasi yang Anda pilih. Pilih lokasi dari daftar kota, atau gunakan lokasi perangkat Anda saat ini.</p>
+    <button type="button" class="tombol-lembar" id="btn-cari-lokasi">Cari Lokasi</button>
+    <button type="button" class="tombol-lembar rangka" id="btn-lokasi-saat-ini">Lokasi Saat Ini</button>
+    <div class="umpan-balik" id="lembar-umpan"></div>
+  </div>
+</div>
+
+<div class="lapis-wilayah" id="lapis-wilayah" role="dialog" aria-modal="true" aria-labelledby="wil-judul">
+  <div class="wil-dalam">
+    <div class="wil-kepala">
+      <button type="button" id="wil-kembali" aria-label="Kembali">←</button>
+      <div>
+        <div class="wil-judul" id="wil-judul">Pilih Provinsi</div>
+        <div class="wil-sub" id="wil-sub">Ketuk provinsi untuk melihat kabupaten/kotanya</div>
+      </div>
+    </div>
+    <div class="wil-cari"><input type="search" id="wil-input" placeholder="Cari provinsi…" autocomplete="off" aria-label="Cari wilayah"></div>
+    <div id="wil-daftar"></div>
+    <div class="umpan-balik" id="wil-umpan"></div>
+  </div>
+</div>
+
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
@@ -219,6 +294,7 @@ a.baris-atur { text-decoration: none; }
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/lokasi.js"></script>
 <script>
 (function(){
   'use strict';
@@ -243,22 +319,37 @@ a.baris-atur { text-decoration: none; }
     el('profil-tamu').style.display = 'none';
     el('profil-masuk').style.display = 'flex';
     el('btn-keluar').style.display = 'block';
-    const u = ses.user;
-    const nama = u.Nama || u.nama || 'Sahabat Alumni';
-    el('profil-nama').textContent = nama;
-    el('profil-ava').textContent = (nama.trim().charAt(0) || '?').toUpperCase();
-    const email = u.Email || u.email || '';
-    if (email) el('profil-email').textContent = email;
+    /* Foto Google pengguna sebagai avatar bulat; cadangan inisial huruf
+       bila foto kosong atau gagal dimuat. */
+    const pasangProfil = (u) => {
+      if (!u) return;
+      const nama = u.Nama || u.nama;
+      if (nama) el('profil-nama').textContent = nama;
+      const email = u.Email || u.email;
+      if (email) el('profil-email').textContent = email;
+      const ava = el('profil-ava');
+      const inisial = () => {
+        const n = el('profil-nama').textContent || 'Sahabat Alumni';
+        ava.textContent = (n.trim().charAt(0) || '?').toUpperCase();
+      };
+      const foto = u.Foto || u.foto || '';
+      if (foto && /^https:\/\//i.test(foto)) {
+        const img = new Image();
+        img.alt = 'Foto profil ' + (nama || 'pengguna');
+        img.referrerPolicy = 'no-referrer';
+        img.onload = () => { ava.textContent = ''; ava.appendChild(img); };
+        img.onerror = inisial;
+        img.src = foto;
+        inisial(); /* tampilkan inisial selama foto dimuat */
+      } else {
+        inisial();
+      }
+    };
+    pasangProfil(ses.user);
     (async () => {
       try {
         const me = await HisaData.apiCall('auth.me', {});
-        const mu = me && me.user;
-        if (mu) {
-          const n2 = mu.Nama || mu.nama;
-          if (n2) { el('profil-nama').textContent = n2; el('profil-ava').textContent = (String(n2).trim().charAt(0) || '?').toUpperCase(); }
-          const e2 = mu.Email || mu.email;
-          if (e2) el('profil-email').textContent = e2;
-        }
+        if (me && me.user) pasangProfil(me.user);
       } catch(e){}
     })();
   }
@@ -268,10 +359,220 @@ a.baris-atur { text-decoration: none; }
     location.href = '/aplikasi/';
   });
 
-  /* ---------- Lokasi sholat saat ini ---------- */
-  try {
-    if (typeof ShJadwal !== 'undefined') el('lokasi-teks').textContent = ShJadwal.labelKota(ShJadwal.getKota());
-  } catch(e){}
+  /* ---------- Lokasi bersama & Pengaturan Waktu Shalat ----------
+     Sumber tampilan: HisaLokasi (lokasi bersama). Kota jadwal tetap dari
+     ShJadwal dan diselaraskan setiap lokasi berubah. Data wilayah berjenjang
+     Provinsi -> Kab/Kota berasal dari MyQuran /sholat/kota/semua (518 kota,
+     terverifikasi 2 Des 2026): respons hanya memuat {id, lokasi} — TANPA
+     provinsi dan TANPA koordinat. Dua digit awal id mengelompokkan kota per
+     wilayah (01 Aceh ... 16 Jawa Timur ... 34 Papua Barat), sehingga provinsi
+     diturunkan dari awalan id; empat provinsi hasil pemekaran Papua dipisah
+     dengan daftar nama kota statis di bawah. Koordinat kota manual dikosongkan
+     (tidak dikarang) — GPS mengisinya saat tersedia. */
+  const API_MYQURAN = 'https://api.myquran.com/v2';
+  const PAPUA = ['KAB. BIAK NUMFOR','KAB. JAYAPURA','KAB. KEEROM','KAB. KEPULAUAN YAPEN','KAB. MAMBERAMO RAYA','KAB. SARMI','KAB. SUPIORI','KAB. WAROPEN','KOTA JAYAPURA','KAB. YAPEN WAROPEN'];
+  const PAPUA_SELATAN = ['KAB. ASMAT','KAB. BOVEN DIGOEL','KAB. MAPPI','KAB. MERAUKE'];
+  const PAPUA_TENGAH = ['KAB. DEIYAI','KAB. DOGIYAI','KAB. INTAN JAYA','KAB. MIMIKA','KAB. NABIRE','KAB. PANIAI','KAB. PUNCAK','KAB. PUNCAK JAYA'];
+  const PAPUA_PEGUNUNGAN = ['KAB. JAYAWIJAYA','KAB. LANNY JAYA','KAB. MAMBERAMO TENGAH','KAB. NDUGA','KAB. PEGUNUNGAN BINTANG','KAB. TOLIKARA','KAB. YAHUKIMO','KAB. YALIMO'];
+  const PAPUA_BARAT = ['KAB. FAKFAK','KAB. KAIMANA','KAB. MANOKWARI','KAB. MANOKWARI SELATAN','KAB. PEGUNUNGAN ARFAK','KAB. TELUK BINTUNI','KAB. TELUK WONDAMA'];
+  const PAPUA_BARAT_DAYA = ['KAB. MAYBRAT','KAB. RAJA AMPAT','KAB. SORONG','KAB. SORONG SELATAN','KAB. TAMBRAUW','KOTA SORONG'];
+  const PROVINSI = [
+    ['Aceh','01'],['Sumatera Utara','02'],['Sumatera Barat','03'],['Riau','04'],['Kepulauan Riau','05'],
+    ['Jambi','06'],['Bengkulu','07'],['Sumatera Selatan','08'],['Kepulauan Bangka Belitung','09'],['Lampung','10'],
+    ['Banten','11'],['Jawa Barat','12'],['DKI Jakarta','13'],['Jawa Tengah','14'],['DI Yogyakarta','15'],
+    ['Jawa Timur','16'],['Bali','17'],['Nusa Tenggara Barat','18'],['Nusa Tenggara Timur','19'],
+    ['Kalimantan Barat','20'],['Kalimantan Selatan','21'],['Kalimantan Tengah','22'],['Kalimantan Timur','23'],
+    ['Kalimantan Utara','24'],['Gorontalo','25'],['Sulawesi Selatan','26'],['Sulawesi Tenggara','27'],
+    ['Sulawesi Tengah','28'],['Sulawesi Utara','29'],['Sulawesi Barat','30'],['Maluku','31'],['Maluku Utara','32'],
+    ['Papua','33',PAPUA],['Papua Selatan','33',PAPUA_SELATAN],['Papua Tengah','33',PAPUA_TENGAH],
+    ['Papua Pegunungan','33',PAPUA_PEGUNUNGAN],['Papua Barat','34',PAPUA_BARAT],['Papua Barat Daya','34',PAPUA_BARAT_DAYA]
+  ].map(([nama, pref, daftar]) => ({ nama, pref, daftar: daftar || null }));
+
+  let ketinggianDiminta = false;
+  function segarkanLokasi() {
+    let loc = null;
+    try { loc = (typeof HisaLokasi !== 'undefined') ? HisaLokasi.get() : null; } catch(e){}
+    let nama = (loc && loc.nama) || '';
+    if (!nama) {
+      try { if (typeof ShJadwal !== 'undefined') nama = ShJadwal.labelKota(ShJadwal.getKota()); } catch(e){}
+    }
+    el('lokasi-teks').textContent = nama || '—';
+    const punya = !!(loc && typeof loc.lat === 'number' && typeof loc.lng === 'number');
+    el('lokasi-koordinat').textContent = punya ? HisaLokasi.formatDMS(loc.lat, loc.lng) : 'Belum tersedia — gunakan "Lokasi Saat Ini" untuk mengisinya dari GPS';
+    if (punya && typeof loc.ketinggian === 'number') {
+      el('lokasi-ketinggian').textContent = loc.ketinggian + ' meter';
+    } else {
+      el('lokasi-ketinggian').textContent = punya ? 'Sedang diambil dari koordinat…' : 'Belum tersedia';
+      if (punya && !ketinggianDiminta && typeof HisaLokasi !== 'undefined' && HisaLokasi.ambilKetinggian) {
+        ketinggianDiminta = true; /* tetap true bila gagal agar tidak mengulang tanpa henti */
+        HisaLokasi.ambilKetinggian(loc.lat, loc.lng).then(nilai => {
+          if (typeof nilai === 'number') { ketinggianDiminta = false; segarkanLokasi(); }
+          else el('lokasi-ketinggian').textContent = 'Belum tersedia';
+        }).catch(() => { el('lokasi-ketinggian').textContent = 'Belum tersedia'; });
+      }
+    }
+  }
+  segarkanLokasi();
+
+  /* Saklar Pengaturan Otomatis (bawaan aktif) */
+  const saklarOtomatis = el('saklar-otomatis');
+  try { saklarOtomatis.checked = localStorage.getItem('hisa_sholat_otomatis') !== '0'; } catch(e){ saklarOtomatis.checked = true; }
+  saklarOtomatis.addEventListener('change', () => {
+    try { localStorage.setItem('hisa_sholat_otomatis', saklarOtomatis.checked ? '1' : '0'); } catch(e){}
+    el('lokasi-umpan').textContent = saklarOtomatis.checked
+      ? 'Pengaturan otomatis aktif — metode Lembaga Falakiyah NU, Indonesia.'
+      : 'Pengaturan otomatis nonaktif — metode tetap Lembaga Falakiyah NU, Indonesia.';
+  });
+
+  /* Lembar bawah Pilih Lokasi */
+  const lembar = el('lembar-lokasi');
+  const bukaLembar = () => { el('lembar-umpan').textContent = ''; lembar.classList.add('tampil'); };
+  const tutupLembar = () => lembar.classList.remove('tampil');
+  el('baris-pilih-lokasi').addEventListener('click', bukaLembar);
+  el('baris-pilih-lokasi').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaLembar(); } });
+  lembar.addEventListener('click', e => { if (e.target === lembar) tutupLembar(); });
+  el('btn-lokasi-saat-ini').addEventListener('click', async () => {
+    const btn = el('btn-lokasi-saat-ini');
+    btn.disabled = true;
+    const awal = btn.textContent;
+    btn.textContent = 'Mendeteksi…';
+    try {
+      /* deteksiGPS() sekaligus menyelaraskan kota jadwal lewat ShJadwal.deteksiLokasi(). */
+      if (typeof HisaLokasi !== 'undefined' && HisaLokasi.deteksiGPS) await HisaLokasi.deteksiGPS();
+      else if (typeof ShJadwal !== 'undefined') await ShJadwal.deteksiLokasi(true);
+      ketinggianDiminta = false;
+      segarkanLokasi();
+      tutupLembar();
+      el('lokasi-umpan').textContent = 'Lokasi diperbarui dari GPS perangkat Anda.';
+    } catch(e) {
+      el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Cari Lokasi.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = awal;
+    }
+  });
+
+  /* ---------- Wilayah berjenjang: Provinsi -> Kab/Kota ---------- */
+  let semuaKota = null;
+  let wilMode = 'provinsi';
+  let wilProv = null;
+  async function muatSemuaKota() {
+    if (semuaKota) return semuaKota;
+    try {
+      const r = await fetch(API_MYQURAN + '/sholat/kota/semua');
+      const j = await r.json();
+      if (!j.status || !Array.isArray(j.data)) throw new Error('data kota tidak tersedia');
+      semuaKota = j.data;
+    } catch(e) {
+      try {
+        const tersimpan = JSON.parse(localStorage.getItem('hisa_kota_semua_v1') || 'null');
+        if (Array.isArray(tersimpan) && tersimpan.length) semuaKota = tersimpan;
+      } catch(err){}
+      if (!semuaKota) throw e;
+    }
+    try { localStorage.setItem('hisa_kota_semua_v1', JSON.stringify(semuaKota)); } catch(e){}
+    return semuaKota;
+  }
+  function kotaProvinsi(prov) {
+    if (!semuaKota) return [];
+    if (prov.daftar) {
+      const himpunan = {};
+      prov.daftar.forEach(n => { himpunan[n] = 1; });
+      return semuaKota.filter(k => himpunan[(k.lokasi || '').toUpperCase()]);
+    }
+    return semuaKota.filter(k => String(k.id).indexOf(prov.pref) === 0);
+  }
+  function judulKotaAman(lokasi) {
+    try { if (typeof ShJadwal !== 'undefined' && ShJadwal.judulKota) return ShJadwal.judulKota(lokasi); } catch(e){}
+    return String(lokasi || '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+  }
+  function tombolWil(teks, dataAttr, nilai) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wil-item';
+    b.innerHTML = bersih(teks) + '<span class="panah-buka">›</span>';
+    b.setAttribute(dataAttr, nilai);
+    return b;
+  }
+  function renderWilayah() {
+    const kata = el('wil-input').value.trim().toLowerCase();
+    const daftar = el('wil-daftar');
+    daftar.innerHTML = '';
+    el('wil-umpan').textContent = '';
+    if (wilMode === 'provinsi') {
+      el('wil-judul').textContent = 'Pilih Provinsi';
+      el('wil-sub').textContent = 'Ketuk provinsi untuk melihat kabupaten/kotanya';
+      el('wil-input').placeholder = 'Cari provinsi…';
+      PROVINSI.filter(p => !kata || p.nama.toLowerCase().indexOf(kata) >= 0).forEach(p => {
+        daftar.appendChild(tombolWil(p.nama, 'data-prov', p.nama));
+      });
+      /* Jalan lain: pencarian bebas langsung ke kota (min. 3 huruf). */
+      if (kata.length >= 3 && semuaKota) {
+        const cocok = semuaKota.filter(k => (k.lokasi || '').toLowerCase().indexOf(kata) >= 0).slice(0, 20);
+        if (cocok.length) {
+          const g = document.createElement('div');
+          g.className = 'wil-grup';
+          g.textContent = 'Kota yang cocok';
+          daftar.appendChild(g);
+          cocok.forEach(k => daftar.appendChild(tombolWil(judulKotaAman(k.lokasi), 'data-kota', String(k.id))));
+        }
+      }
+      if (!daftar.children.length) daftar.innerHTML = '<p class="catatan">Provinsi tidak ditemukan. Coba kata lain.</p>';
+    } else {
+      el('wil-judul').textContent = wilProv.nama;
+      el('wil-sub').textContent = 'Pilih kabupaten/kota — jadwal sholat akan mengikuti kota ini';
+      el('wil-input').placeholder = 'Cari kabupaten/kota di ' + wilProv.nama + '…';
+      const kotaList = kotaProvinsi(wilProv).filter(k => !kata || (k.lokasi || '').toLowerCase().indexOf(kata) >= 0);
+      kotaList.forEach(k => daftar.appendChild(tombolWil(judulKotaAman(k.lokasi), 'data-kota', String(k.id))));
+      if (!kotaList.length) daftar.innerHTML = '<p class="catatan">Kabupaten/kota tidak ditemukan di provinsi ini.</p>';
+    }
+  }
+  async function bukaWilayah() {
+    el('lapis-wilayah').classList.add('tampil');
+    wilMode = 'provinsi';
+    wilProv = null;
+    el('wil-input').value = '';
+    el('wil-daftar').innerHTML = '<p class="catatan">Memuat daftar wilayah…</p>';
+    try {
+      await muatSemuaKota();
+      renderWilayah();
+    } catch(e) {
+      el('wil-daftar').innerHTML = '';
+      el('wil-umpan').textContent = 'Daftar wilayah belum bisa dimuat — periksa koneksi internet, lalu coba lagi.';
+    }
+  }
+  function tutupWilayah() { el('lapis-wilayah').classList.remove('tampil'); }
+  el('btn-cari-lokasi').addEventListener('click', () => { tutupLembar(); bukaWilayah(); });
+  el('wil-kembali').addEventListener('click', () => {
+    if (wilMode === 'kota') { wilMode = 'provinsi'; wilProv = null; el('wil-input').value = ''; renderWilayah(); }
+    else tutupWilayah();
+  });
+  let jedaWil = null;
+  el('wil-input').addEventListener('input', () => { clearTimeout(jedaWil); jedaWil = setTimeout(renderWilayah, 180); });
+  el('wil-daftar').addEventListener('click', async e => {
+    const bProv = e.target.closest('button[data-prov]');
+    if (bProv) {
+      wilProv = PROVINSI.find(p => p.nama === bProv.getAttribute('data-prov')) || null;
+      if (wilProv) { wilMode = 'kota'; el('wil-input').value = ''; renderWilayah(); }
+      return;
+    }
+    const bKota = e.target.closest('button[data-kota]');
+    if (!bKota || !semuaKota) return;
+    const kotaPilih = semuaKota.find(k => String(k.id) === bKota.getAttribute('data-kota'));
+    if (!kotaPilih) return;
+    const namaTampil = judulKotaAman(kotaPilih.lokasi);
+    /* Koordinat kota dari API tidak tersedia: lokasi bersama menyimpan nama
+       + kota MyQuran saja, koordinat dikosongkan (diisi GPS saat tersedia). */
+    if (typeof HisaLokasi !== 'undefined' && HisaLokasi.setManual) {
+      HisaLokasi.setManual({ nama: namaTampil, kotaId: kotaPilih.id, kotaLokasi: kotaPilih.lokasi });
+    } else if (typeof ShJadwal !== 'undefined') {
+      ShJadwal.setKota({ id: kotaPilih.id, lokasi: kotaPilih.lokasi });
+    }
+    ketinggianDiminta = false;
+    segarkanLokasi();
+    tutupWilayah();
+    el('lokasi-umpan').textContent = 'Lokasi diubah ke ' + namaTampil + '. Jadwal sholat mengikuti kota ini.';
+  });
 
   /* ---------- Tampilan / tema ---------- */
   const LABEL_TEMA = { terang: 'Terang', gelap: 'Gelap', perangkat: 'Sesuai Perangkat' };
