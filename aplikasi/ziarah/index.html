@@ -280,6 +280,7 @@
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/lokasi.js"></script>
 <script src="/aplikasi/ziarah/data.js"></script>
 <script>
 (function () {
@@ -330,10 +331,20 @@
     return (kata2.slice(0, 2).map(function (w) { return w.charAt(0); }).join('') || '?').toUpperCase();
   }
   function jarakKm(a, b) {
+    if (window.HisaLokasi && typeof HisaLokasi.jarakKm === 'function') return HisaLokasi.jarakKm(a, b);
     if (!a || !b) return null;
     var R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
     var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
     return 2 * R * Math.asin(Math.sqrt(s));
+  }
+  /* Koordinat acuan jarak: lokasi bersama (GPS) HisaLokasi; cadangan
+     koordinat lama ShJadwal bila lokasi bersama belum punya koordinat. */
+  function koordAcuan() {
+    if (window.HisaLokasi && typeof HisaLokasi.get === 'function') {
+      var bersama = HisaLokasi.get();
+      if (bersama && typeof bersama.lat === 'number' && typeof bersama.lng === 'number') return bersama;
+    }
+    return (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
   }
   function fotoHtml(t) {
     if (t.foto) return '<img class="tk-foto" src="/assets/img/ziarah/' + t.foto + '" alt="Foto ' + t.nama + '" loading="lazy">';
@@ -349,7 +360,7 @@
       '<span class="tk-meta">' + meta + '</span></span></a>';
   }
   function render() {
-    var koord = (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
+    var koord = koordAcuan();
     var saring = function (t) { return !kata || t.nama.toLowerCase().indexOf(kata) >= 0; };
     var html = '';
     if (urutan === 'terdekat' && koord) {
@@ -364,12 +375,17 @@
     }
     wadah.innerHTML = html || '<div class="tk-kosong">Tidak ada tokoh yang cocok dengan pencarian.</div>';
   }
+  function terapkanPilUrut() {
+    document.querySelectorAll('.pil-urut button').forEach(function (x) { x.classList.toggle('aktif', x.getAttribute('data-urut') === urutan); });
+  }
+  /* Bawaan: TERDEKAT bila lokasi bersama tersedia; 'ziarah' tetap pilihan lain. */
+  if (koordAcuan()) { urutan = 'terdekat'; terapkanPilUrut(); }
   render();
 
   document.querySelectorAll('.pil-urut button').forEach(function (b) {
     b.addEventListener('click', function () {
-      document.querySelectorAll('.pil-urut button').forEach(function (x) { x.classList.toggle('aktif', x === b); });
       urutan = b.getAttribute('data-urut');
+      terapkanPilUrut();
       render();
     });
   });
@@ -379,16 +395,40 @@
   /* ---------- lokasi terdekat (ganti) ---------- */
   var barLokasi = document.getElementById('bar-lokasi');
   var statusLokasi = document.getElementById('status-lokasi');
-  if (barLokasi) barLokasi.addEventListener('click', function () {
-    if (!window.ShJadwal || !ShJadwal.deteksiLokasi) return;
-    statusLokasi.textContent = 'mencari…';
-    ShJadwal.deteksiLokasi(true).then(function () {
-      statusLokasi.textContent = '';
+  function segarkanStatusLokasi() {
+    var bersama = (window.HisaLokasi && typeof HisaLokasi.get === 'function') ? HisaLokasi.get() : null;
+    var koord = koordAcuan();
+    if (!statusLokasi) return;
+    if (!koord) statusLokasi.textContent = 'Lokasi belum aktif — ketuk untuk mengaktifkan';
+    else if (bersama && typeof bersama.akurasi === 'number' && bersama.akurasi > 5000) statusLokasi.textContent = 'lokasi perkiraan (kurang akurat)';
+    else statusLokasi.textContent = '';
+  }
+  function mintaLokasi() {
+    var janji = null;
+    if (window.HisaLokasi && typeof HisaLokasi.deteksiGPS === 'function') janji = HisaLokasi.deteksiGPS();
+    else if (window.ShJadwal && ShJadwal.deteksiLokasi) janji = ShJadwal.deteksiLokasi(true);
+    if (!janji) return Promise.reject(new Error('tanpa layanan lokasi'));
+    return janji.then(function () {
+      if (koordAcuan() && urutan !== 'terdekat') { urutan = 'terdekat'; terapkanPilUrut(); }
+      segarkanStatusLokasi();
       render();
-    }).catch(function () {
-      statusLokasi.textContent = 'lokasi tak ditemukan';
+    });
+  }
+  if (barLokasi) barLokasi.addEventListener('click', function () {
+    statusLokasi.textContent = 'mencari…';
+    mintaLokasi().catch(function () {
+      statusLokasi.textContent = 'Lokasi belum aktif — ketuk untuk mengaktifkan';
     });
   });
+  /* Saat halaman dibuka: lokasi belum ada / akurasi buruk -> coba GPS senyap.
+     Penolakan izin ditangani anggun lewat status di bar lokasi. */
+  (function lokasiAwal() {
+    var bersama = (window.HisaLokasi && typeof HisaLokasi.get === 'function') ? HisaLokasi.get() : null;
+    var buruk = !koordAcuan() || (bersama && typeof bersama.akurasi === 'number' && bersama.akurasi > 5000);
+    segarkanStatusLokasi();
+    if (!buruk) return;
+    mintaLokasi().catch(function () { segarkanStatusLokasi(); });
+  })();
 
   /* ---------- destinasi ---------- */
   var wadahDs = document.getElementById('daftar-destinasi');
