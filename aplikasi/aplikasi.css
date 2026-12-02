@@ -50,7 +50,6 @@ a { text-decoration: none; color: inherit; }
 .ks-hijri { text-align: right; }
 .ks-count { margin-top: 10px; font-size: 36px; font-weight: 800; letter-spacing: 1px; line-height: 1; position: relative; font-variant-numeric: tabular-nums; }
 .ks-menuju { font-size: 12px; opacity: .92; margin-top: 5px; position: relative; }
-.ks-jam { font-size: 12.5px; font-weight: 700; opacity: .95; margin-top: 6px; position: relative; font-variant-numeric: tabular-nums; }
 .ks-strip { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.25); text-align: center; font-size: 10px; position: relative; }
 .ks-strip .w b { display: block; font-weight: 800; font-size: 12px; margin-top: 3px; }
 .ks-strip .w { opacity: .92; padding: 4px 5px; }

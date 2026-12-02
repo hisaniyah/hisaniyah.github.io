@@ -37,7 +37,6 @@
       <span class="ks-hijri" id="ks-hijri">Memuat tanggal Hijriah…</span>
     </div>
     <div class="ks-count" id="ks-count">--:--:--</div>
-    <div class="ks-jam" id="ks-jam">Jam sekarang --:--:--</div>
     <div class="ks-menuju" id="ks-menuju">Memuat jadwal sholat…</div>
     <div class="ks-strip" id="ks-strip"></div>
     <div class="ks-pesan" id="ks-pesan" style="display:none"></div>
@@ -188,14 +187,6 @@
     const f = ShJadwal.WAKTU.find(([, n]) => n === nama);
     return f ? f[0] : '';
   }
-  function gambarJam() {
-    const s = new Date();
-    const p = ShJadwal.pad;
-    el('ks-jam').textContent = 'Jam sekarang ' + p(s.getHours()) + ':' + p(s.getMinutes()) + ':' + p(s.getSeconds()) + ' WIB';
-  }
-  gambarJam();
-  setInterval(gambarJam, 1000);
-
   function mulaiHitung() {
     if (intervalId) clearInterval(intervalId);
     const tik = () => {
@@ -206,15 +197,6 @@
     };
     tik();
     intervalId = setInterval(tik, 1000);
-    if (!mulaiHitung._visPasang) {
-      mulaiHitung._visPasang = true;
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState !== 'visible') return;
-        gambarJam();
-        if (targetBerikut && targetBerikut - new Date() <= 0) muatJadwal();
-        else tik();
-      });
-    }
   }
   async function muatJadwal() {
     const hariIni = new Date();
