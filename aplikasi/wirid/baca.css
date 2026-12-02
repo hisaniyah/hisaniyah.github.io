@@ -1,7 +1,7 @@
 /* Gaya bersama halaman bacaan Wirid & Doa (mengikuti pola halaman Tahlil) */
-.arab { font-family:'Amiri', serif; font-size:26px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
-.arab.besar { font-size:29px; text-align:center; }
-.basmalah { font-family:'Amiri', serif; font-size:27px; line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
+.arab { font-family:'Amiri', serif; font-size:var(--ukuran-arab,26px); line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+.arab.besar { font-size:calc(var(--ukuran-arab,26px) + 3px); text-align:center; }
+.basmalah { font-family:'Amiri', serif; font-size:calc(var(--ukuran-arab,26px) + 1px); line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
 .ayat { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
 .ayat .no { display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#e6f2f2; color:#016767; font-size:12.5px; font-weight:800; margin-bottom:6px; }
 .ayat .latin { font-size:13.5px; color:#33655f; font-style:italic; margin-top:8px; line-height:1.6; }
@@ -23,10 +23,25 @@ body.sembunyi-arti .arti { display:none; }
 .daftar-isi a:last-child { border-bottom:none; }
 /* Daftar kategori bernomor (halaman indeks Wirid & Doa, model NU Online) */
 .kat-baris { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:13px 14px; margin-bottom:10px; text-decoration:none; }
-.kat-no { flex:0 0 auto; width:44px; height:44px; border-radius:10px; background:#016767; color:#fff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.kat-no { flex:0 0 auto; width:44px; height:44px; border-radius:10px; background:#d9efe7; color:#016767; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+/* Bilah alat halaman baca (model NU Online): Terjemah, penanda posisi, aA, bookmark, info */
+.alat-baca { display:flex; align-items:center; gap:8px; margin:0 0 14px; }
+.alat-baca .tombol { height:38px; min-width:38px; padding:0 10px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:5px; }
+.alat-baca .tombol.aktif { background:#016767; color:#fff; }
+.alat-baca .tombol.tombol-ikon { padding:0; width:38px; }
+.alat-baca .penanda-posisi { flex:1; text-align:center; font-size:12.5px; font-weight:700; color:#7a8a8a; }
+.panel-info { background:#eef6f4; border:1px solid #cfe4e0; border-radius:12px; padding:11px 14px; margin:-4px 0 14px; font-size:12.5px; color:#33655f; line-height:1.6; }
+/* Tab segmen (Wirid | Doa / Tahlil | Yasin) */
+.tab-segmen { display:flex; background:#e8efef; border-radius:999px; padding:4px; gap:4px; }
+.tab-segmen button { flex:1; border:none; background:transparent; padding:9px 10px; border-radius:999px; font-family:inherit; font-size:14px; font-weight:700; color:#5a6b68; cursor:pointer; }
+.tab-segmen button.aktif { background:#fff; color:#14332f; box-shadow:0 1px 4px rgba(1,103,103,.18); }
+/* Kotak cari indeks */
+.kotak-cari { display:flex; align-items:center; gap:8px; background:#f1f5f5; border-radius:12px; padding:11px 14px; margin-bottom:14px; }
+.kotak-cari input { flex:1; border:none; background:transparent; font-family:inherit; font-size:14px; color:#14332f; outline:none; }
+.kotak-cari input::placeholder { color:#9db0ad; }
 .kat-isi { flex:1; min-width:0; }
 .kat-nama { display:block; font-size:14.5px; font-weight:800; color:#14332f; }
 .kat-jml { display:block; font-size:12px; color:#7a8a8a; margin-top:2px; }
 .kat-panah { flex:0 0 auto; color:#9db8b8; font-size:20px; font-weight:800; }
 /* Baris Asmaul Husna */
-.ayat.asma .arab { font-size:24px; }
+.ayat.asma .arab { font-size:calc(var(--ukuran-arab,26px) - 2px); }
