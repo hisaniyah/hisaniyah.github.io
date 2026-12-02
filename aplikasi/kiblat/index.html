@@ -149,6 +149,7 @@
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/lokasi.js"></script>
 <script>
 (function () {
   const KAABA = { lat: 21.4225, lng: 39.8262 };
@@ -233,9 +234,16 @@
 
   /* ---------- Lokasi & sudut ---------- */
   function segarkanDariKoordinat() {
-    const k = (window.ShJadwal && ShJadwal.koordinat) ? ShJadwal.koordinat() : null;
+    /* Sumber koordinat: lokasi bersama HisaLokasi; cadangan ShJadwal.koordinat(). */
+    let k = null;
+    if (window.HisaLokasi && typeof HisaLokasi.get === 'function') {
+      const bersama = HisaLokasi.get();
+      if (bersama && typeof bersama.lat === 'number' && typeof bersama.lng === 'number') k = bersama;
+    }
+    if (!k && window.ShJadwal && ShJadwal.koordinat) k = ShJadwal.koordinat();
+    const bersamaNama = (window.HisaLokasi && HisaLokasi.get()) ? (HisaLokasi.get().nama || '') : '';
     const kota = (window.ShJadwal && ShJadwal.getKota) ? ShJadwal.getKota() : null;
-    el('label-lokasi').textContent = kota ? ShJadwal.labelKota(kota) : 'Lokasi belum diketahui';
+    el('label-lokasi').textContent = bersamaNama || (kota ? ShJadwal.labelKota(kota) : 'Lokasi belum diketahui');
     if (k) {
       sudut = sudutKiblat(k.lat, k.lng);
       el('angka-derajat').textContent = sudut.toFixed(2) + '°';
@@ -265,7 +273,8 @@
     b.textContent = 'Mendeteksi…';
     pesan('');
     try {
-      await ShJadwal.deteksiLokasi(true);
+      if (window.HisaLokasi && typeof HisaLokasi.deteksiGPS === 'function') await HisaLokasi.deteksiGPS();
+      else await ShJadwal.deteksiLokasi(true);
     } catch (e) {
       /* Koordinat tetap tersimpan oleh deteksiLokasi walau pencarian kota gagal;
          periksa lagi sebelum menyatakan gagal. */
