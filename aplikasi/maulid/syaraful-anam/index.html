@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maulid Syaraful Anam — Maulid &amp; Qasidah HISANIYAH — Aplikasi HISANIYAH</title>
+<meta name="description" content="Bacaan Maulid Syaraful Anam lengkap di aplikasi HISANIYAH: teks Arab, latin, dan terjemahan.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/maulid/" aria-label="Kembali ke Maulid & Qasidah">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Maulid Syaraful Anam</div>
+      <div class="s">Maulid &amp; Qasidah</div>
+    </div>
+  </div>
+  <p class="ket-kecil" style="margin-bottom:14px">&quot;Maulid Syaraf al-Anam&quot; merupakan untaian prosa dan syair karya Imam Syihabud Din Ahmad bin ‘Ali bin Qasim al-Maliki al-Bukhari al-Andalusi al-Mursi al-Lakhmi atau yang populer dengan sebutan al-Hariri. Sebagaimana umumnya kitab maulid, Maulid Syaraful Anam juga berisi biografi dan pujian kepada Rasulullah. Naskah dalam aplikasi ini diseleraskan dengan naskah dalam kitab “Majmu’ah Mawâlid Syarafil Anam wa Ad‘iyyah” terbitan Menara Kudus, Jawa Tengah (tanpa tahun: 2-71).</p>
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <nav class="daftar-isi" aria-label="Daftar bacaan">
+    <a href="#bacaan-syaraful-anam">1. As-salâmu ‘alaik ...</a>
+    <a href="#bacaan-ash-shalatu-alan-nabiyy">2. Ash-shalâtu ‘alan nabiyy …</a>
+    <a href="#bacaan-inna-fatana">3. Innâ fataḫnâ ...</a>
+    <a href="#bacaan-alamdulillahil-ladzi">4. Alḫamdulillâhil ladzî…</a>
+    <a href="#bacaan-la-ilaha-illallah">5. Lâilâha illallâh …</a>
+    <a href="#bacaan-qauluhu-taala">6. Qauluhu ta‘âlâ …</a>
+    <a href="#bacaan-tanaqqalta-fi">7. Tanaqqalta fî ...</a>
+    <a href="#bacaan-wa-an-yazid">8. Wa ‘an yazîd ...</a>
+    <a href="#bacaan-wulidal-abibu">9. Wulidal ḫabîbu ...</a>
+    <a href="#bacaan-wa-wadlaatil-abib">10. Wa wadla‘atil ḫabîb ...</a>
+    <a href="#bacaan-amadu-hadi">11. Aḫmadu hâdî ...</a>
+    <a href="#bacaan-hadza-kafani">12. Hâdzâ kafanî ...</a>
+    <a href="#bacaan-ramaqat-aminatu">13. Ramaqat âminatu ...</a>
+    <a href="#bacaan-fi-mitsli-usnika">14. Fî mitsli ḫusnika …</a>
+    <a href="#bacaan-shalla-alaikallahu">15. Shalla ‘alaikallâhu …</a>
+    <a href="#bacaan-fa-subana-man-baraza">16. Fa subḫâna man baraza ...</a>
+    <a href="#bacaan-allahu-allahu-allahu">17. Allâhu Allâhu Allâhu ...</a>
+    <a href="#bacaan-fa-lamma-ana-awanu">18. Fa lammâ âna awânu ...</a>
+    <a href="#bacaan-mahallul-qiyam-ya-nabi-salam">19. Mahallul Qiyâm: Yâ nabî salam ….</a>
+    <a href="#bacaan-fa-lamma-asyraqa">20. Fa lammâ asyraqa ...</a>
+    <a href="#bacaan-wa-lamma-wulida">21. Wa lammâ wulida ...</a>
+    <a href="#bacaan-shalatullahi-alal-hadi">22. Shalâtullahi ‘alal hâdî ...</a>
+    <a href="#bacaan-wa-lamma-wulida">23. Qâla ahlus-siyari ...</a>
+    <a href="#bacaan-fazat-alimatu">24. Fâzat ḫalîmatu ...</a>
+    <a href="#bacaan-qalat-alimatu-fajitu">25. Qâlat ḫalîmatu faji’tu ...</a>
+    <a href="#bacaan-taallama-linahul-ghushnu">26. Ta‘allama lînahul ghushnu ...</a>
+    <a href="#bacaan-qalat-alimatu-fa-akhadztuhu">27. Qâlat ḫalîmatu fa-akhadztuhu ...</a>
+    <a href="#bacaan-man-mitslu-amada">28. Man mitslu aḫmada ...</a>
+    <a href="#bacaan-qalat-alimatu-fa-ma-zala-indi">29. Qâlat ḫalîmatu fa mâ zâla ‘indî ...</a>
+    <a href="#bacaan-ya-maulidan-qad-awa">30. Yâ maulidan qad ḫawâ ...</a>
+    <a href="#bacaan-sammahu-rabbul-alamin">31. Sammâhu rabbul ‘âlamîn ...</a>
+    <a href="#bacaan-maula-ya-shalli-wa-sallim">32. Maulâ ya shalli wa sallim ...</a>
+    <a href="#bacaan-qala-abdul-waidi">33. Qâla ‘abdul wâḫidi ...</a>
+    <a href="#bacaan-la-ilaha-illallah">34. Lâ ilâha illallâh ...</a>
+    <a href="#bacaan-faqalat-innaka-lanabiyyun">35. Faqâlat innaka lanabiyyun ...</a>
+    <a href="#bacaan-shalatun-wa-taslimun">36. Shalâtun wa taslîmun ...</a>
+    <a href="#bacaan-fi-hubbi-sayyidina-muammad">37. Fî ḫubbi sayyidinâ muḫammad ….</a>
+    <a href="#bacaan-shadaqallahulaliyyul">38. Shadaqallâhul’aliyyul …</a>
+    <a href="#bacaan-ilahi-tammimin-nama-i">39. Ilâhî tammimin na‘mâ-i …</a>
+  </nav>
+  <section class="langkah" id="bacaan-syaraful-anam">
+    <h3>1. As-salâmu ‘alaik ...</h3>
+    <div class="dzikir-besar">
+      <div class="arab besar" lang="ar">مولد شَرَف الْأنام</div>
+      <div class="latin" style="font-size:13.5px;color:#33655f;font-style:italic;margin-top:8px;line-height:1.6">Maulid Syarafil-Anâm</div>
+      <div class="arti" style="font-size:13.5px;color:#5a6b68;margin-top:4px;line-height:1.65">Kisah Kelahiran Manusia Termulia</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّـــلَامُ عَلَيْـــكَ زَيْنَ الْأَنْبِيَـــــاءِ ۞ السَّلَامُ عَلَيْكَ أَتْقَى الْأَتْقِيَــــاءِ</div>
+      <div class="latin">Assalâmu ‘alaika zainal-anbiyâ’i ۞ Assalâmu ‘alaika atqal-atqiyâ’i</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai sebaik-baiknya nabi. Keselamatan semoga tetap tercurah kepadamu, wahai setakwa-takwanya orang bertakwa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ أَصْفَى الْأَصْفِيَـاءِ ۞ السَّلَامُ عَلَيْكَ أَزْكَى الْأَزْكِيَاءِ</div>
+      <div class="latin">Assalâmu ‘alaika ashfal-‘ashfiyâ’i ۞ Assalâmu ‘alaika azkal-azkiyâ’i</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai sebersih-bersihnya orang yang bersih. Keselamatan semoga tercurah untukmu, wahai sesuci-sucinya orang yang suci.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ مِنْ رَّبِ السَّمَاءِ ۞ السَّلامُ عَلَيْكَ دَامَ بِلَا انْقِضَاءِ</div>
+      <div class="latin">Assalâmu ‘alaika min rabbis-samâ’i ۞ Assalâmu ‘alaika dâma bilân-qidlâ’i</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu dari Tuhan penguasa langit. Keselamatan semoga tercurah untukmu selama-lamanya tanpa henti.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ أَحْمَــدُ يَــا حَبِيْبِيْ ۞ السَّلَامُ عَلَيْكَ طٰــــهٰ يَـــا طَبِيْبِيْ</div>
+      <div class="latin">Assalâmu ‘alaika aḫmadu yâ ḫabîbi ۞ Assalâmu ‘alaika thâhâ yâ thabîbî</div>
+      <div class="arti">Keselamatan semoga tetap tercurah kepadamu, wahai Ahmad, wahai kekasihku. Keselamatan semoga tetap tercurah kepadamu, wahai Thaha, wahai dokterku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا مِسْكِيْ وَطِيْبِيْ ۞ السَّلَامُ عَلَيْكَ يَا مَاحِيَ الذُّنُوْبِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ miskî wathibî ۞ Assalâmu ‘alaika yâ mâ ḫiyadz-dzunûbi</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai misikku, wahai pewangiku. Keselamatan semoga tercurah untukmu, wahai penghapus dosa-dosa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلامُ عَلَيْكَ يَــا عَوْنَ الْغَرِيْبِ ۞ السَّلَامُ عَلَيْكَ أَحْمَــدُ يَـــا مُحَــمَّدْ</div>
+      <div class="latin">Assalâmu ‘alaika yâ ‘aunal-gharîbi ۞ Assalâmu ‘alaika aḫmadu yâ muḫammad</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai penolong orang yang asing. Keselamatan semoga tercurah untukmu, wahai Ahmad, wahai Muhammad.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ طٰــــهٰ يَـــا مُمَجَّـــدْ ۞ السَّلَامُ عَلَيْكَ يَا كَهْفًــــا وَمَقْصَدْ</div>
+      <div class="latin">Assalâmu ‘alaika yâ thâhâ yâ mumajjad ۞ Assalâmu ‘alaika yâ kahfan wa maqshad</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai nabi yang diagungkan. Keselamatan semoga tercurah untukmu, wahai tempat perlindungan, wahai sosok yang dituju.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا حُسْنًا تَفَرَّدْ ۞ السَّلَامُ عَلَيْكَ يَا جَـــالِي الْكُرُوْبِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ ḫusnan tafarrad ۞ Assalâmu ‘alaika yâ jâlil-karûbi</div>
+      <div class="arti">Keselamatan semoga tercurah untukmu, wahai nabi yang menyendiri dengan kebaikan. Keselamatan semoga tercurah untukmu, wahai pembuka segala kemelut.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا خَــيْرَ الْأَنَامِ ۞ السَّلَامُ عَلَيْكَ يَا بَدْرَ التَّمَـــامِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ khairal-anâmi ۞ Assalâmu ‘alaika yâ badrat-tamâmi</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai makhluk terbaik. Keselamatan semoga tetap tercurah untukmu, wahai purnama kesempurnaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَـا نُوْرَ الظَّلَامِ ۞ السَّلَامُ عَلَيْكَ يَا كُلَّ الْمَـــرَامِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ nûradh-dhalâmi۞ Assalâmu ‘alaika yâ kullal-murâmi</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai cahaya penerang kegelapan. Keselamatan semoga tetap tercurah untukmu, wahai seluruh harapan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا ذَا الْمُعْجِزَاتِ ۞ السَّلَامُ عَلَيْكَ يَـــا ذَا الْبَيِّنَاتِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ dzal-mu‘jizâti۞ Assalâmu ‘alaika yâ dzal-bayyinâti</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai pemilik mukjizat. Keselamatan semoga tetap tercurah untukmu, wahai pemilik bukti-bukti.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا هَــادِي الْهُـدَاةِ ۞ السَّلَامُ عَلَيْكَ يَا ذُخْرَ الْعُصَــاةِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ hâdil-hudâti۞ Assalâmu ‘alaika yâ dukhral-‘ushâti</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai pemberi petunjuk para pemberi petunjuk. Keselamatan semoga tetap tercurah untukmu, wahai simpanan (yang dibutuhkan) orang-orang maksiat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا حَسَنَ الصِّفَاتِ ۞ السَّلَامُ عَلَيْكَ يَا ذَا الْمَوْهِبَاتِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ ḫasânash-shifâti ۞ Assalâmu ‘alaika yâ dzal-mauhibâti</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai pemilik sifat-sifat yang baik. Keselamatan semoga tetap tercurah untukmu, pemilik berbagai anugerah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا رُكْنَ الصَّـلَاحِ ۞ السَّلَامُ عَلَيْكَ يَا رَبَّ السَّمَـــاحِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ ruknash-shalâḫi ۞ Assalâmu ‘alaika rabbas-samâḫi</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai pilar kesalehan. Keselamatan semoga tetap tercurah untukmu, wahai pemilik sifat toleran.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَـا زَيْنَ الْمِــــلَاحِ ۞ السَّلَامُ عَلَيْكَ دَاعِي الْفَـــلَاحِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ zainal-milâḫi ۞ Assalâmu ‘alaika dâ‘iyal-falâhi</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai sebaik-baiknya orang baik. Keselamatan semoga tetap tercurah untukmu, wahai pengajak kebahagiaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا نُوْرَ الصَّبَاحِ ۞ السَّلَامُ عَلَيْكَ يَا نَجْمَ الْفَلَاحِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ nûrash-shabâḫi ۞ Assalâmu ‘alaika yâ najmal-falâḫi</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai cahaya subuh. Keselamatan semoga tetap tercurah untukmu, wahai bintang kemenangan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا ضَوْءَ الْبَصَائِرِ ۞ السَّلَامُ عَلَيْكَ يَا عَالِيَ الْمَفَــاخِرِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ dlau’al-bashâ’iri ۞ Assalâmu ‘alaika yâ ‘aliyal-mafâkhiri</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai cahaya mata hati. Keselamatan semoga tetap tercurah untukmu, wahai yang tinggi keunggulannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَيْكَ يَا بَحْرَ الذَّخَــــائِرِ ۞ السَّلَامُ عَلَي الْمُقَدَّمِ لِلْإِمَــامَةِ</div>
+      <div class="latin">Assalâmu ‘alaika yâ baḫradz-dzakhâ’iri ۞ Assalâmu ‘alaika ‘alal-muqaddami lil-imâmati</div>
+      <div class="arti">Keselamatan semoga tetap tercurah untukmu, wahai samudera simpanan. Keselamatan semoga tercurah kepada yang dimajukan untuk memimpin.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَي الْمُشَفَّعِ فِي الْقِيَامَةِ ۞ السَّلَامُ عَلَى الْمُظَلَّلِ بِالْغَمَامَةِ</div>
+      <div class="latin">Assalâmu ‘alal-musyaffa‘i fil-qiyâmati ۞ Assalâmu ‘alal-mudhallali bil-ghamâmati</div>
+      <div class="arti">Keselamatan semoga tercurah kepada nabi sang pemilik syafa‘at pada hari Kiamat. Keselamatan semoga tercurah kepada nabi yang dinaungi awan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَى الْمُتَوَّجِ بِالْكَرَامَـــةِ ۞ السَّلَامُ عَلَى الْخُلَاصَةِ مِنْ تِهَــامَةِ</div>
+      <div class="latin">Assalâmu ‘alal-mutawwaji bil-karâmati ۞ Assalâmu ‘alal-khulâshati min tihâmi</div>
+      <div class="arti">Keselamatan semoga tercurah kepada nabi yang dimahkotai dengan kemuliaan. Keselamatan semoga tetap terlimpah kepada nabi yang merupakan inti dari negeri Tihamah (Makkah).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَى الْمُبَشِّرِ بِالسَّلَامَـةِ ۞ السَّــــلَامُ عَلَى مُحَـــمَّدٍ اࣙلرَّسُـوْلِ</div>
+      <div class="latin">Assalâmu ‘alal-mubasysyari bis-salâmati ۞ Assalâmu ‘ala muḫammadinir-rasûli</div>
+      <div class="arti">Keselamatan semoga tercurah kepada nabi yang diberi kabar keselamatan. Keselamatan semoga terlimpah kepada Nabi Muhammad sang rasul.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّـلَامُ عَلَى النَّـــبِيِّ أَبِيْ الْبَــتُوْلِ ۞ السَّلَامُ عَلَيْكَ يَا وَجْهَ الْجَمِيْلِ</div>
+      <div class="latin">Assalâmu ‘alan-nabiyyi abil-batûli ۞ Assalâmu ‘alaika yâ wajhal-jamîli</div>
+      <div class="arti">Keselamatan semoga tercurah kepada nabi ayah (Fatimah) sang gadis. Keselamatan semoga tercurah kepada nabi pemilik wajah tampan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّـلَامُ عَلَى الخَلِيْفَةِ مِنْكَ فِيْنَا ۞ أَبِيْ بَكْرٍ مُبِيْدِ الْجَـــــاحِدِيْنَـــــا</div>
+      <div class="latin">Assalâmu ‘alal-khalîfati minka fînâ ۞ Abî bakrin mubîdil-jâḫidînâ</div>
+      <div class="arti">Keselamatan semoga tetap tercurah kepada khalifahmu di antara kami, yakni Abu Bakar sang penghancur para pendusta.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَكَــذَا عُمَــــــرَ وَلِيِّ الصَّــــالِحِيْنَــــا ۞ وَذِي النُّوْرَيْنِ رَأْسِ النَّاسِكِيْنَا</div>
+      <div class="latin">Wa kadzâ ‘umara waliyyish-shâliḫînâ ۞ Wa dzin-nûraini ra’sin-nâsikînâ</div>
+      <div class="arti">Pun demikian kepada Umar pemimpin orang-orang saleh, serta kepada Utsman pemilik dua cahaya, pemimpin para ahli ibadah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَكَــذَاكَ عَلِيٍّ ࣙالسَّــــــامِيْ يَقِيْنَــــــا ۞ وَكَذَاكَ الْحَسَنَيْنِ خَيْرِ الْعَـــالَمِينَ</div>
+      <div class="latin">Wa kadzaka ‘aliyyinis-sâmî yaqînâ ۞ Wa kadzâkal-ḫasanaini khairil-‘âlamîna</div>
+      <div class="arti">Tak terkecuali kepada Ali yang luhur keyakinannya. Begitu pun kepada Hasan dan Husain, dua makhluk terbaik.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">السَّلَامُ عَلَى أَصْحَــابِكَ أَجْمَعِيْنَـا ۞ وَاٰلِكَ كُلِّهِمْ وَالتَّابِعِيْنَا وَتَابِعِهِمْ وَتَابِعِ التَّابِعِيْنَا</div>
+      <div class="latin">Assalâmu ‘ala ashḫâbika ajma‘înâ ۞ Wa âlika kullihim wat-tâbi‘înâ wa tâbi‘ihim wa tâbi‘it-tâbi‘înâ</div>
+      <div class="arti">Keselamatan semoga tetap tercurah kepada seluruh sahabatmu. Serta kepada seluruh keluarga, seluruh tabi‘in dan pengikutnya, serta pengikut dari pengikutnya.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-ash-shalatu-alan-nabiyy">
+    <h3>2. Ash-shalâtu ‘alan nabiyy …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">الصَّـلَاةُ عَلَى النَّبِي وَالسَّلَامُ عَلَى الرَّسُوْلِ ۞ الشَّفِــيْعِ الْأَبْطَحِيْ وَمُحَـمَّدْ عَرَبِيْ</div>
+      <div class="latin">Ashalâtu ‘alan-nabiyyi was-salâmu ‘alar-rasûlisy ۞ Asy-syafî‘il-abthaḫî wa muḫammad ‘arabî</div>
+      <div class="arti">Rahmat semoga tercurah kepada Nabi dan salam semoga tercurah kepada Rasul, sang pemberi syafaat yang luas arenanya, yakni Muhammad yang berbangsa Arab.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">خَيْرُ مَنْ وَطِئَ الثَّرَى الْمُشَفَّعُ فِي الْوَرَى ۞ مَنْ بِهِ حُلَّتْ عُرَى كُلِّ عَبْدٍ مُذْنِبِ</div>
+      <div class="latin">Khairu man wathi’ats-tsaral-musyaffa‘u fil-wara ۞ man bihi ḫullat ‘ura kulli ‘abdin mudznibi</div>
+      <div class="arti">Dialah sebaik-baik orang yang memijak bumi, dan sebaik-baik pemberi syafaat kepada manusia. Karenanya seluruh aib para pendosa menjadi terhiasi.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا لَهُ مِنْ مُّشْبِهِ فَازَ أُمَّتُهُ بِهِ ۞ مَنْ يَمُتْ فِيْ حُبِّهِ نَـــالَ كُلَّ الْمَطْلَبِ</div>
+      <div class="latin">Mâ lahu min musybihi fâza ummatuhu bihi ۞ man yamut fî ḫubbihi nâla kullil-mathlabi</div>
+      <div class="arti">Tiada seorang yang menyerupainya. Umat berjaya cemerlang karenanya. Siapa pun yang mati dalam kecintaan kepadanya, maka tercapailah segala yang dikehendakinya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنَــا مَفْتُوْنٌ بِهِ طَامِعٌ فِيْ قُرْبِهِ ۞ رَبِّ عَجِّلْ لِيْ بِهِ عَـــلَّ يَصْفُوْ مَشْرَبِيْ</div>
+      <div class="latin">Anâ maftûnun bihi thâmi‘un fî qurbihi ۞ rabbi ‘ajjil lî bihi ‘alla yashfû masyrabî</div>
+      <div class="arti">Aku terpesona olehnya, sangat mendambakan kedekatan bersamanya. Ya Tuhanku, segerakanlah bagiku bertemu dengannya, agar hatiku tenang karenanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كَمْ شَفَى مِنْ مُّسْقَـمٍ كَـمْ جَـــلَا مِنْ ظُلَمِ ۞ كُمْ لَهُ مِنْ أَنْعُــــــمٍ لِلْفَطِــيْنِ وَالْغَبِيْ</div>
+      <div class="latin">Kam syafa min musqamin kam jalâ min dhulami ۞ kam lahu min an‘umin lil-fathîni wal-ghabî</div>
+      <div class="arti">Betapa banyak yang sembuh dari penyakit. Betapa banyak yang lepas dari kegelapan. Betapa besarnya ia menjadi kenikmatan bagi yang cerdas dan bodoh.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كَمْ لَهُ مِنْ مُكْرَمَاتْ كَمْ عَطَايَا وَافِرَاتْ ۞ كمْ رَوَتْ عَنْهُ الثِقَاتُ كُلَّ عِلْمٍ وَاجِبِ</div>
+      <div class="latin">Kam lahu min mukramât kam ‘athâyâ wâfirât ۞ kam rawat ‘anhuts-tsiqâtu kulla ‘ilmin</div>
+      <div class="arti">Betapa banyak kemuliaan untuknya. Betapa melimpah anugerah untuknya. Betapa banyak orang terpercaya yang meriwayatkan ilmu wajib darinya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">نِعْمَ ذَاكَ الْمُصْطَفَى ذُوا الْمُرُوْءَةِ وَالْوَفَــا ۞ فَضْلُ أَحْمَدَ مَا اخْتَفَى شَرْقَهَا وَالْمَغْرِبِ</div>
+      <div class="latin">Ni‘ma dzâkal-mushthafâ dzul-murûati wal-wafâ ۞ fadllu aḫmada mâkh-tafâ syarrafahâ wal-maghribi</div>
+      <div class="arti">Sungguh ia sebaik-baiknya orang pilihan, pemilik kehormatan dan kebaikan. Keutamaan Ahmad tidak pernah samar, baik di timur maupun di barat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كَمْ بِــهِ مِنْ مُّوْلَعٍ غَـارِقٍ فِي الْأَدْمُعِي ۞ عَقْــلُهُ لَمَّــا دُعِيْ فِي مَحبَّتِــهِ سُبِيْ</div>
+      <div class="latin">Kam bihi min mûla‘in ghâriqin fil-admu‘î ۞ ‘aqluhu lammâ du‘iya fî maḫabbatihi subi</div>
+      <div class="arti">Betapa banyak orang yang mencinta tenggelam dalam derai air mata, akalnya saat dipanggil tersandera dalam cintanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا رَسُولَ اللهِ يَا خَــيْرَ كُلِّ الْأَنْبِيَــاءِ ۞ نَجِّنَا مِنْ هَاوِيَةْ يَا زَكِيَّ الْمَنْصِبِ</div>
+      <div class="latin">Yâ Rasûlallahi yâ khaira kullil-anbiyâ’i ۞ najjinâ min hâwiyat yâ zakiyal-manshibi</div>
+      <div class="arti">Wahai Rasulullah, wahai sebaik-baiknya seluruh nabi, selamatkanlah kami dari neraka Hawiyah, wahai yang indah martabatnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَعَلَى شَمْسِ الْهُدَى أَحْمَدَ مُفْنِي الْعِـــدَا ۞ جُــدْ بِتَسْــلِيْمٍ بَدَا لِلنَّبِيِّ الْيَـــثْرِبِيْ</div>
+      <div class="latin">Wa ‘ala syamsil-huda aḫmada mufnil-‘idâ ۞ jud bitaslîmin badâ lin-nabiyyil-yatsribi</div>
+      <div class="arti">Rahmat semoga tercurah kepada mentari petunjuk, yakni Ahmad sang penghapus permusuhan. Karuniakanlah, ya Allah, kesejahteraan kepada Nabi yang dari Yatsrib (Madinah).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَعَلَيْهِ فَسَلِّمَا مَاسَ غُصْنٌ فِي الْحِمَى ۞ أَوْ بَدَا بَدْرُ السَّمَا فِي بَهِيْمِ الْغَيْهَبِيْ</div>
+      <div class="latin">Wa ‘alaihi fasallimâ mâsa gushnun fil-ḫima ۞ au badâ badrus-samâ fî bahîmil-ghaihabî</div>
+      <div class="arti">Keselamatan semoga tercurah kepadanya selagi ada dahan yang melambai. Dan selama bulan purnama di langit malam yang gemerlapan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-inna-fatana">
+    <h3>3. Innâ fataḫnâ ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِيْنًا ۞ لِيَغْفِرَ لَكَ اللهُ مَا تَقَدَّمَ مِنْ ذَنْبِكَ وَمَا تَأَخَّرَ وَيُتِمَّ نِعْمَتَهٗ عَلَيْكَ وَيَهْدِيَكَ صِرَاطًا مُسْتَقِيْمًا ۞ وَيَنْصُـرَكَ اللهُ نَـصْرًا عَزِيْزًا ۞ (الفتح: ١-٣)</div>
+      <div class="latin">innâ fataḫnâ laka fat-ḫam mubînâ liyaghfira lakallâhu mâ taqaddama min dzambika wa mâ ta&#x27;akhkhara wa yutimma ni‘matahû ‘alaika wa yahdiyaka shirâtham mustaqîmâ ۞ wa yanshurakallâhu nashran ‘azîzâ ۞ (al-Fath:1-3)</div>
+      <div class="arti">Sesungguhnya Kami telah menganugerahkan kepadamu kemenangan yang nyata. agar Allah memberikan ampunan kepadamu (Nabi Muhammad) atas dosamu yang lalu dan yang akan datang, menyempurnakan nikmat-Nya atasmu, menunjukimu ke jalan yang lurus, dan agar Allah menolongmu dengan pertolongan yang besar. (Al-Fath:1-3)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَقَدْ جَآءَكُمْ رَسُوْلٌ مِنْ أَنْفُسِكُمْ عَزِيْزٌ عَلَيْهِ مَا عَنِتُّمْ حَرِيْصٌ عَلَيْكُمْ بِالْمُؤْمِنِيْنَ رَؤٗفٌ رَّحِيْمٌ ۞ فَإِنْ تَوَلَّوْا فَقُلْ حَسْبِيَ اللهُ لَآإِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيْمِ ۞ (التوبة: ١٢٨-١٢٩)</div>
+      <div class="latin">Laqad jâ&#x27;akum rasûlum min anfusikum ‘azîzun ‘alaihi mâ ‘anittum ḫarîshun ‘alaikum bil-mu&#x27;minîna ra&#x27;ûfur raḫîm ۞ fa in tawallau fa qul ḫasbiyallâhu lâ ilâha illâ huw, ‘alaihi tawakkaltu wa huwa rabbul-‘arsyil-‘adhîm ۞ (At-Taubah: 128-129)</div>
+      <div class="arti">Sungguh, benar-benar telah datang kepadamu seorang rasul dari kaummu sendiri. Berat terasa olehnya penderitaan yang kamu alami, sangat menginginkan (keimanan dan keselamatan) bagimu, dan (bersikap) penyantun dan penyayang terhadap orang-orang mukmin. Jika mereka berpaling (dari keimanan), katakanlah (Nabi Muhammad), “Cukuplah Allah bagiku. Tidak ada tuhan selain Dia. Hanya kepada-Nya aku bertawakal dan Dia adalah Tuhan pemilik ‘Arasy (singgasana) yang agung.” (At-Taubah: 128-129)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَدَقَ اللهُ الْعَظِيْمُ وَبَلَّغَ رَسُوْلُهُ النَّبِيُّ الْحَبِيْبُ الْكَرِيْمُ، وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَـــالَمِيْنَ</div>
+      <div class="latin">Shadaqallâhul-‘adhîmu wa balagha rasûluhun-nabiyyul-ḫabîbul-karîmu, wal-ḫamdulillâḫi rabbil’âlamîn(a).</div>
+      <div class="arti">Mahabenar Allah yang Mahaagung. Dan telah menyampaikan Rasul-Nya sang nabi tercinta yang sangat mulia. Segala puji bagi Allah tuhan seluruh alam.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّ اللهَ وَمَلَآئِكَتَهٗ يُصَلُّوْنَ عَلَى النَّبِيِّ ۞ يَآأَيُّهَــــا الَّذِيْنَ آمَنُوْا صَلُّوْا عَلَيْهِ وَسَلِّمُوْا تَسْلِيْمًـــا ۞ (الأحزاب: ٥٦)</div>
+      <div class="latin">innallâha wa malâ&#x27;ikatahû yushallûna ‘alan-nabiyy, yâ ayyuhalladzîna âmanû shallû ‘alaihi wa sallimû taslîmâ ۞ (Al-Aḫzâb:56)</div>
+      <div class="arti">Sesungguhnya Allah dan para malaikat-Nya berselawat untuk Nabi. Wahai orang-orang yang beriman, berselawatlah kamu untuk Nabi dan ucapkanlah salam dengan penuh penghormatan kepadanya. (Al-Aḫzab: 56)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَـــالَمِيْنَ</div>
+      <div class="latin">Wal-ḫamdulilâhi rabbil-‘alamîn(a)</div>
+      <div class="arti">Segala puji bagi Allah, Tuhan semesta alam.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-alamdulillahil-ladzi">
+    <h3>4. Alḫamdulillâhil ladzî…</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">$19</div>
+      <div class="latin">$1b</div>
+      <div class="arti">$1a</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-la-ilaha-illallah">
+    <h3>5. Lâilâha illallâh …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">لَا إِلٰهَ إِلَّا اللهُ، لَا إِلٰهَ إِلَّا اللهُ، لَا إِلٰهَ إِلَّا اللهُ، زَجَّ الْغَفَرَ</div>
+      <div class="latin">Lâ ilâha illallâhu, Lâ ilâha illallâhu, Lâ ilâha illallâhu, zakhkhal-ghafara</div>
+      <div class="arti">Tiada tuhan selain Allah, tiada tuhan selain Allah, semoga ampunan terhampar.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِشَهْـــرِ رَبِيـعِ قَـــدْ بَدَا نُورُهُ الْأَعْــلَى ۞ فَيَا حَبَّذَا بَدْرًا بِذَاكَ الْحِمَى يُجْلَى</div>
+      <div class="latin">Bisyahri rabiisyahri rabi‘ wad badâ nûruhul-a‘la ۞ fayâ habbadzâ badran bidzâkal-ḫima yujla</div>
+      <div class="arti">Di bulan musim semi, muncullah cahayanya yang luhur. Purnama menyambutnya dengan sinar yang terang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنَارَتْ بِهِ الْأَكْوَانُ شَرْقًا وَمَغْرِبًا ۞ وَأَهْلُ السَّمَا قَالُوْ لَهُ مَرْحَبًا أَهْلًا</div>
+      <div class="latin">Anârat bihil-akwânu syarqan wa maghriban ۞ wa ahlus-samâ qâlu lahu marḫaban ahlan</div>
+      <div class="arti">Dengannya semesta menyinari timur dan barat. Penduduk langit tak henti berkata kepadanya, “Selamat datang.”</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَأُلْبِسَ ثَوْبَ النُّوْرِ عِـزَّا وَرِفْعَـــــةً ۞ فَمَا مِثْلُهُ فِيْ خِلْعَةِ الْحُسْنِ يُسْتَحْلَى</div>
+      <div class="latin">Wa albisa tsauban-nûri ‘izzan wa rif‘atan ۞famâ mitsluhu fî khil‘atil-ḫusni yustaḫla</div>
+      <div class="arti">Ia dipakaikan pakaian dari cahaya kemuliaan. Pakaian terbaik dan mulia tiada tara.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَمَّـــــا رَاٰهُ الْبَدْرُ حَـــــارَ لِحُسْنِـــهِ ۞ وَشَاهَدَ مِنْهُ بَهْجَةً تَسْلُبُ العَقْلَا</div>
+      <div class="latin">Wa lammâ ra’âhul-badru ḫara liḫusnihi ۞ wa syâhada minhu bahjatan taslubul-‘aqla</div>
+      <div class="arti">Saking indahnya bulan purnama pun seketika berputar manakala melihatnya. Menyaksikan kegembiraan yang nyaris merampas akal.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وأُطْفِئَ نُوْرُ الشَّمْسِ مِنْ نُوْرِ وَجْهِهِ ۞ فَلِلّٰهِ مَـــا أَبْهَى وَلِلّٰهِ مَـــا أَجْـــلَى</div>
+      <div class="latin">Wa uthfi’a nûrusy-syamsi min nûri wajhihi ۞ fa lillâhi mâ abha wa lillâhi mâ ajla</div>
+      <div class="arti">Cahaya matahari pun seolah padam karena cahaya wajahnya. Allah-lah sang pemilik semua keelokan, Allah-lah sang pemilik segala yang terang benderang</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَيَا مَوْلِدَ الْمُخْتَارِ جَدَّدْتَ شَوْقَنَا ۞ إِلَى خَيْرِ مَبْعُوْثٍ جَلِيْلٍ حَوَى الْفَضْلَا</div>
+      <div class="latin">Ayâ maulidal-mukhtâri jaddadtu syauqanâ ۞ ila khairi mab‘utsin jalîli ḫawal-fadllâ</div>
+      <div class="arti">Sungguh kelahiran pilihan kian menguatkan kerinduan kita terhadap utusan terbaik, mulia, nan istimewa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَسَعْـــدًا مُقِيْمًـــــا بِـــافْتِخَـــــارٍ لِمَوْلِدٍ ۞ لَهُ خَـــــبَرٌ عَنْ حُسْنِهِ أَبَدًا يُتْـــــلَى</div>
+      <div class="latin">Wa sa‘dan muqîman biftikhârin limaulidin ۞ lahu khabarun ‘an ḫusnihi abadan yutla</div>
+      <div class="arti">Sungguh kebahagiaan nyata dan membanggakan dengan kelahirannya. Kabar tentang kebaikannya selalu dibacakan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَلَيْهِ صَـــلَاةُ اللَّهُ مَـا هَبَّتِ الصَّبَا ۞ وَمَا سَارَ حَــادٍ بِالنِّيَاقِ إِلَى الْمَعْلَى</div>
+      <div class="latin">‘Alaihi shalâtullahi mâ habtish-shabâ ۞ wa mâ sâra ḫadin bin-niyâqi ilal-ma‘la</div>
+      <div class="arti">Rahmat Allah semoga tetap tercurah padanya selama api cinta masih menyala. Selama gembala unta-unta masih berjalan ke Ma’la.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-qauluhu-taala">
+    <h3>6. Qauluhu ta‘âlâ …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$1c</div>
+      <div class="latin">$1e</div>
+      <div class="arti">$1d</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رُوِيَ عَنِ النَّبِيِّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ أَنَّهُ قَالَ: كُنتُ نُوْرًا بَيْنَ يَدَيِ اللهِ تَعَالَى قَبْلَ أَنْ يَخْلُقَ اٰدَمَ بِأَلْفَيْ عَامٍ، يُسَبِّحُ اللهَ تَعَالَى ذٰلِكَ النُّورُ وَتُسَبِّحُ الْمَلَائِكَةُ بِتَسْبِيْحِهِ فَلَمَّا خَلَقَ اللهُ تَعَالَى اٰدَمَ أَلْقَى ذٰلِكَ النُّورَ فِيْ طِيْنَتِهِ. فَأَهْبَطَنِيَ اللَّهُ تَعَالَى فِيْ صُلْبِ اٰدَمَ إِلَى الْأَرْضِ، وَحَمَلَنِيْ فِي السَّفِينَةِ فِي صُلْبِ نُوحٍ، وَجَعَلَنِيْ فِي صُلْبِ إِبْرَاهِيمَ الْخَلِيلِ حِيْنَ قُذِفَ بِهِ إِلَى النَّارِ. وَلَمْ يَزَلْ يُنَقِّلُنِيْ مِنَ الْأَصْلَابِ الطَّاهِرَةِ إِلَى الْأَرْحَامِ الزَّكِيَةِ الْفَاخِرَةِ حَتَّى أَخْرَجَنِيَ اللهُ مِنْ بَيْنِ أَبَوَيَّ، وَلَمْ يَلْتَقِيَا عَلَى سِفَاحٍ قَطُّ</div>
+      <div class="latin">Ruwiya ‘anin-nabiyyi shallâhu ‘alaihi wa sallama annahu qâla: kuntu nûran baina yadayillâhi ta‘ala dzâlikan-nûru wa tusabbiḫul-malâ’ikatu bi tasbîḫihi falammâ khalaqallâhu ta‘ala Âdama alqa dzâlikan-nûru fî thinatihi. Fa ahbathaniyallâhu ta‘ala fî shulbi âdama ilal-ardli. Wa ḫamalanî fis-safînati fi shulbi nûḫi, wa ja‘alanî fî shulbi ibrâhîmal-khalîli ḫîna qudzifa bihi ilan-nâri. Wa lam yazal yunaqqalunî minal-ashlâbith-thâhirati ilal-arḫâmiz-zakiyyatil-fâkhirati ḫatta akhrajaniyallâhu min baini abawayya. Wa lam yaltaqiyâ ‘ala sifâḫin qaththu.</div>
+      <div class="arti">Diriwayatkan bahwa Nabi ﷺ bersabda: “Dua ribu tahun sebelum menciptakan Adam, aku adalah cahaya di sisi Allah. Cahaya itu bertasbih kepada-Nya. Demikian pula para malaikat bertasbih dengan tasbihnya. Tatkala menciptakan Adam, Allah memasukkan cahaya itu pada tanahnya. Kemudian, Allah menjatuhkanku ke bumi dalam tulang punggung Adam. Lantas Dia membawaku kepada bahtera dalam tulang punggung Nuh. Kemudian Allah menempatkanku pada tulang punggung Nabi Ibrahim ketika ia dilemparkan ke dalam kobaran api. Demikianlah aku beralih dari tulang punggung yang suci ke rahim yang suci nan mulya, hingga Allah mengeluarkanku di antara ayah-ibuku yang tidak tidak pernah tersentuh perbuatan zina sedikit pun.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-tanaqqalta-fi">
+    <h3>7. Tanaqqalta fî ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan keberkahan padanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللهُ اللهُ اللهُ اللهُ رَبُّنَا ۞ اللهُ اللهُ اللهُ اللهُ حَسْبُنَا</div>
+      <div class="latin">Allâḫu Allâhu Allâhu Allâhu rabbunâ ۞ Allâhu Allâhu Allâhu Allâhu ḫasbunâ</div>
+      <div class="arti">Allah, Allah, Allah, Allah, tuhan kami. Allah, Allah, Allah, Allah, pelindung kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَنَقَّلْتَ فِي أَصْلَابِ أَرْبَابِ سُوْدَدٍ ۞ كَذَا الشَّمْسُ فِي أَبْرَاجِهَا تَتَنَقَّلُ</div>
+      <div class="latin">Tanaqqlta fî ashlâbi arbâbi sûdadin ۞ kadzâsy-syamsu fî abrâjihâ tatanaqqalu</div>
+      <div class="arti">Engkau berpindah-pindah dari punggung para pemilik kepemimpinan. Tak ubahnya matahari berpindah-pindah dalam kumpulan bintang-bintang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَسِرْتَ سَرِيَّــــا فِيْ بُطُوْنِ تَشَـرَّفَتْ ۞ بِحَمْـلٍ عَلَيْهِ فِي الْأُمُورِ الْمُعَوَّلِ</div>
+      <div class="latin">Wa sirta sariyyan fî buthûni tasyarrafat ۞ bi ḫamli ‘alaihi fil-umûril-mu‘awwali</div>
+      <div class="arti">Dan engkau berjalan dalam Rahim yang mendapat kemuliaan yang dipegangi dalam beberapa urusan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هَنِيئًــا لِقَوْمٍ أَنْتَ فِيْهِـمْ وَمِنْهُمُ ۞ بَدَا مِنْكَ بَدْرٌ بِالْجَمَـــالِ مُسَرْبَلُ</div>
+      <div class="latin">Hanî’an liqaumi anta fîhim wa minhumu ۞ badâ minka badrun bil-jamâli musarbalu</div>
+      <div class="arti">Datang membahagiakan suatu kaum dimana engkau berada di tengah mereka dan menjadi bagian dari mereka. Dirimu tampak bagaikan bulan purnama yang dihiasi dengan keindahan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلِلّٰهِ وَقْتٌ جِئْتَ فِيْهِ وَطَالِعٌ ۞ سَعِيدٌ عَلَى أَهْلِ الْوُجُودِ وَمُقْبِــــلُ</div>
+      <div class="latin">Wa lillâhi waqtun ji’ta fîhi wa thâli’un ۞ sa‘idun ‘ala ahlil-wujûdi wa muqbilu</div>
+      <div class="arti">Allah memiliki waktu dimana engkau saatnya datang menghadap membawa kebahagiaan kepada seluruh ahli wujud.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَلَيْهِ صَــــلَاةُ اللهِ ثُمَّ سَـلَامُهُ ۞ بِتَعْدَادِ مَا قَطْرٌ مِنَ السُّحْبِ يَنْزِلُ</div>
+      <div class="latin">‘alaihi shalatullâhi tsumma salâmuhu ۞ bita‘dâdi mâ qathrun minas-suḫbi yanzilu</div>
+      <div class="arti">Shalawat dan salam semoga terlimpah padanya sebanyak turunnya tetesan hujan dari langit.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">خِتَـــامُ جَمِيْعِ الْأَنْبِيَـاءِ مُحَـمَّدٌ ۞ وَيَوْمَ قِيَـــــامِ النَّــــاسِ يُبْعَثُ أَوَّلُ</div>
+      <div class="latin">Khitâmu jamî‘il-anbiyâ’i Muḫammadun ۞ wa yauma qiyâmin-nâsi yub‘atsu awwalu</div>
+      <div class="arti">Penutup seluruh nabi, yakni Muhammad yang dibangkitkan pertama pada hari dibangkitkannya seluruh manusia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَجُدْ يَا رَسُولَ اللهِ مِنْكَ بِرَحْمَـــةٍ ۞ لِعَبْدٍ أَسِــــيْرٍ بِالذُنُوْبِ مُثَقَّــــــلُ</div>
+      <div class="latin">Fajud yâ rasûlallâhi minka biraḫmatin ۞ li‘abdin asîru bidz-dznûbi mutsaqqalu</div>
+      <div class="arti">Wahai Rasulullah, sayangilah hamba yang tertawan dengan dosa-dosa ini, dengan sebagian rahmat yang ada pada dirimu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَــــلِّ دَوَامًا كُلَّ يَوْمٍ وَلَيْلَةٍ ۞ عَلَى أَحْمَدَ الْمُخْتَارِ مَنْ هُوَ أَفْضَلُ</div>
+      <div class="latin">Wa shalli dawâman kulla yaumin wa lailatin ۞ ‘ala Aḫmadal-mukhtâri man huwa afdlalu</div>
+      <div class="arti">Limpahkanlah rahmat selamanya setiap siang dan malam kepada Ahmad, manusia pilihan yang juga nabi paling utama.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wa-an-yazid">
+    <h3>8. Wa ‘an yazîd ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan kebahagiaan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَعَنْ يَزِيدَ بْنِ عَبْدِ اللهِ بْنِ وَهْبٍ عَنْ عَمَتِهِ قَالَتْ: كُنَّا نَسْمَعُ أَنَّ اٰمِنَةَ لَمَّا حَمَلَتْ بِرَسُوْلِ اللهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ كَانَتْ تَقُولُ مَا شَعَرْتُ أَنِّيْ حَمَلْتُ وَلَا وَجَدْتُّ لَهُ ثِقَلاً وَلَا أَلَمًا كَمَا تَجِدُ النِّسَاءُ إِلَّا أَنِّيْ أَنْكَرْتُ رَفْعَ حَيْضَتِيْ وَأَتَانِيْ آتٍ وَأَنَا بَيْنَ النَّوْمِ وَالْيَقْظَةِ. فَقَالَ لِيْ: هَلْ شَعَرْتِ أَنَّكِ حَمَلْتِ فَكَأَنِّيْ أَقُوْلُ لَا أَدْرِيْ. فَقَالَ: إِنَّكِ قَدْ حَمَلْتِ بِسَيْدِ هٰذِهِ الْأُمَّةِ وَنَبِيِّهَا نَبِيِّ الرَّحْمَةِ وَذٰلِكَ يَوْمَ الْاِثْنَيْنِ قَالَتْ فَكَانَ ذٰلِكَ مِمَّا تَيَقَّنَ عِنْدِيَ الْحَمْلُ. فَلَمَّا دَنَتْ وِلَادَتِيْ أَتَانِيْ ذٰلِكَ الْاٰتِيْ، فَقَالَ لِيْ: قُوْلِيْ أُعِيْذُهُ بِالْوَاحِدِ الصَّمَدِ مِنْ شَرِّكُلِّ ذِيْ حَسَدٍ. قَالَتْ: فَكُنْتُ أَقُوْلُ ذٰلِكَ وَأُكَرِّرُهُ مِرَارًا.</div>
+      <div class="latin">Wa ‘an yazid bin ‘abdillahib-ni wahbin ‘an ‘amatihi qâlat: kunnâ nasma‘u anna âminata lammâ ḫamalat birasûlillâhi shallallâhu ‘alaihi wa sallama kânat taqûlu mâ sya‘artu annî ḫamaltu wa lâ wajadtû lahu tsiqâlan wa lâ alaman kamâ tajidun-nisâ’u illâ anni ankartu raf‘a ḫaidlatî wa atânî âtin wa anâ bainan-naumi wal-yaqdhati. Faqâla lî: hal sya‘arti annaki ḫamalti faka’annî aqûlu lâ adrî. Faqâla: innaki qad ḫamalti bisayyidi hâdzihil-ummati wa nabiyyihâ nabiyyir-raḫmati wa dzâlika yaumal-itsnaini qâlat fakâna dzâlika mimmâ tayaqqana ‘indiyal-ḫamlu. Falammâ danat wilâdati atânî dzâlikal-âtî, faqâla lî: qûlî u‘idzu bil-wâḫidish-shamadi min syarri kulli dzî ḫasadin qâlat: fakuntu aqûlu dzâlika wa ukarrizuhu mirâran.</div>
+      <div class="arti">Yazid bin Abdillah bin Wahb meriwayatkan bahwa bibinya berkata, “Kami mendengar bahwa saat mengandung Rasulullah, Sayyidah Aminah menyampaikan, ‘Aku tidak merasa diriku hamil. Tidak merasakan susah payah. Tidak mendapati kesakitan seperti yang dirasakan para wanita. Hanya saja aku mengingkari hilangnya haidku. Suatu ketika, ada yang datang kepadaku dalam keadaan aku tidur dan terjaga. Ia berkata kepadaku, ‘Apakah engkau merasakan hamil,’ Aku pun seperti menjawab, ‘Tidak tahu.’ Ia kembali berkata, ‘Engkau sedang mengandung pemimpin dan nabi umat ini. Ia nabi pembawa rahmat.’ Itu terjadi pada hari Senin. Itu pula yang menjadi keyakinanku di saat hamil. Kemudian, di saat masa kelahiran kian dekat, sosok yang dulu datang kembali menemuiku. Ia berkata kepadaku, ‘Ucapkanlah: Aku berlindung kepada Dzat yang Maha Tunggal, serta Dzat yang Maha Melindungi, dari segala keburukan pemilik sifat hasud.’ Sayyidah Aminah menuturkan, ‘Aku pun membacakan kalimat itu dan melakukannya berkali-kali’.”</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$1f</div>
+      <div class="latin">$21</div>
+      <div class="arti">$20</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$22</div>
+      <div class="latin">$24</div>
+      <div class="arti">$23</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wulidal-abibu">
+    <h3>9. Wulidal ḫabîbu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">اللهُ لِيْ اللهُ لِيْ نِعْـــــــمَ الْوَلِيْ ۞ صَلُّوْا عَلَى هٰذَا النَّبِيِّ مُحَـمَّدٍ</div>
+      <div class="latin">Allâhu lî Allâhu lî ni‘mal-wâlî ۞shallû ‘ala hâdzan-nabiyyi muḫammadin</div>
+      <div class="arti">Bagiku Allah, bagiku Allah adalah sebaik-baiknya penolong. Bershalawatlah kalian kepada Nabi Muhammad.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وُلِدَ الحَبِيْبُ وَخَدُّهُ مُتَوَرِّدُ ۞ وَالنُّوْرُ مِنْ وَجَنَاتِهِ يَتَوَقَّدُه</div>
+      <div class="latin">Wulidal-ḫabîbu wa khadduhul-mutawarradu ۞ wan-nûru min wajanâtihi yatawaqqaduh</div>
+      <div class="arti">Sang kekasih dilahirkan dengan pipi yang kemerah-merahan dan cahaya yang menyala-nyala dari kedua pipinya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وُلِدَ الْحَبِيْبُ وَمِثْلُهُ لَا يُوْلَدُ ۞ وُلِدَ الْحَبِيْبُ وَنُوْرُهُ يَتَجَدَّدُ</div>
+      <div class="latin">Wulidal-ḫabîbu wa mitsluhu lâ yûladu ۞Wulidal-ḫabîbu wa nûruhu yatajaddadu</div>
+      <div class="arti">Sang kekasih sudah lahir. Tak ada satu pun bayi yang semisalnya dengannya. Sang kekasih telah lahir dengan cahaya yang terus menyala-nyala.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وُلِدَ الَّذِيْ لَوْلَاهُ مَا عُشِقَ النَّقَا ۞ كَلَّا وَلَا ذُكِرَ الْحِمَى وَالْمَعْهَــــدُ</div>
+      <div class="latin">Wulidal-ladî lau lâ hu mâ ‘usyiqan-naqâ ۞kallâ wa lâ dzukiral-ḫima wal-ma‘hadu</div>
+      <div class="arti">Telah lahir sosok yang seandainya tidak ada dia maka tidak ada kemurnian yang disebutkan. Sama sekali tidak. Tidak pula ada kehangatan dan tiada yang yang dijanjikan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وُلِدَ الَّذِي لَوْلَاهُ مَا ذُكِرَتْ قُبَا ۞ أَصْلًا وَّلَا كَانَ الْمُحَصَّبُ يُقْصَدُ</div>
+      <div class="latin">Wulidal-ladzî lau lâ hu mâ dzukirat qubâ ۞ashlan wa lâ kânal-muḫashshabu yuqshadu</div>
+      <div class="arti">Telah lahir bayi yang seandainya tidak ada bayi itu, maka kota Quba sama sekali tidak akan disebutkan. Tidak ada tanah berkerikil yang dituju.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰــذَا الْوَفِيُّ بِعَهْدِهِ هٰــــذَا الَّذِي ۞ مَنْ قَدُّهُ يَا صَاحِ غُصْنٌ أَمْلَدُ</div>
+      <div class="latin">Hâdzal-wafiyyu bi‘ahdihi hâdzal-ladzî ۞man qadduhu yâ shâḫi ghushnun amladu</div>
+      <div class="arti">Inilah nabi yang memenuhi janjinya. Inilah nabi, wahai Kawan, yang postur tubuhnya laksana dahan yang lentur menjuntai.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰذَا الَّذِي خُلِعَتْ عَلَيْهِ مَلَا بِسُ ۞ وَنَفَائِسٌ فَنَظِيرُهُ لَا يُوجَدُ</div>
+      <div class="latin">Hâdzal-ladzî khuli‘at ‘alaihi malâbisu ۞wa nafâ’isun fanadhîruhu lâ yûjadu</div>
+      <div class="arti">Inilah nabi, yang tanpa balutan pakaian dan perhiasan pun keindahannya tetap terpancar tiada tanding.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰــذَا الَّذِي قَالَتْ مَلَائِكَةُ السَّمَا ۞ هٰذَا مَلِيْحُ الْكَوْنِ هٰذَا أَحْمَدُ</div>
+      <div class="latin">Hâdzal-ladzî qâlat malâ’ikatus-samâ ۞Hâdzâ malîḫul-kauni hâszâ aḫmadu</div>
+      <div class="arti">Ini yang dikatakan para malaikat langit. Inilah keindahan semesta. Inilah Ahmad.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إنْ كَانَ مُعْجِـــزُ يُوْسُفَ بِقَمِيْصِهِ ۞ تَا اللهِ ذَا الْمَوْلُوْدُ مِنْهُ أَزْيَدُ</div>
+      <div class="latin">In kâna mu‘jizun yûsufa biqamîshihi ۞tallâhi dzal-maulûdi minhu azyadu</div>
+      <div class="arti">Jika mukjizat Nabi Yusuf adalah dengan baju gamisnya, maka demi Allah untuk bayi yang terlahir ini adalah lebih dari itu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَوْ كَانَ إِبْرَاهِـــــيْمُ أُعْطِيَ رُشْـدَهُ ۞ تَاللهِ ذَا الْمَوْلُوْدُ مِنْهُ أَرْشَــــدُ</div>
+      <div class="latin">Lau kâna ibrâhîmu u‘thiya rusydahu ۞tallâhi dzal-maulûdu minhu arsyadu</div>
+      <div class="arti">Jika Nabi Ibrahim telah diberi kecerdasan, maka demi Allah, bayi yang terlahir ini lebih cerdas.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا مَوْلِدَ الْمُخْتَارِكُمْ لَكَ مِنْ ثَنَا ۞ وَمَدَائِـحِ تَعْلُوْ وَذِكْرٍ يُحْمَـــدُ</div>
+      <div class="latin">Yâ mauladal-mukhtâri kum laka min tsâna ۞wamadâ’iḫi ta‘lû wa dzikrin yuḫmadu</div>
+      <div class="arti">Wahai kelahiran makhluk terpilih, engkau berhak mendapat pujian dan sanjungan. Namamu berhak disebut dan dipuji.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَــا عَاشِقِـــــيْنَ تَوَلَّهُوْا فِي حُبِّــــهِ ۞ هٰذَا هُوَ الْحَسَنُ الْجَمِيْلُ الْمُفْرَدُ</div>
+      <div class="latin">Yâ ‘âsyiqîna tawallahû fî ḫubbihi ۞hâdza huwal-ḫasanul-jamîlul-mufradu</div>
+      <div class="arti">Wahai orang-orang yang rindu, mereka selalu merindukannya. Dan ini keindahan sesungguhnya yang menyendiri.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ثُــــمَّ الصَّـــــلَاةُ عَلَى النَّبِيِّ وَاٰلِـــهِ ۞ فِيْ كُلِّ يَوْمٍ قَدْ مَضَى وَيُجَــــــدَّدُ</div>
+      <div class="latin">Tsummash-shalâtu ‘alan-nabiyyi wa âlihi ۞fî kulli yaumin qad madlâ wa yujaddadu</div>
+      <div class="arti">Semoga shalawat tetap tercurah kepada Nabi dan keluarganya, baik setiap hari yang telah lalu maupun hari yang mendatang.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wa-wadlaatil-abib">
+    <h3>10. Wa wadla‘atil ḫabîb ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">‎وَوَضَعَتِ الْحَبِيْبَ مُحَـمَّدًا صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَهُوَ مُكَحَّلُ الْعُيُونِ، مَقْطُوعُ السُّرَّةِ وَمَخْتُوْنٌ. أخَذْتُهُ الْمَلائِكَةُ الْأَبْرَارُ فَطَافُوْا بِهِ فِيْ جَمِيعِ الْأَقْطَارِ. وَعَرَّفُوْ بِهِ أَهْلَ السَّمَوَاتِ وَالْأَرْضِ وَالْبِحَارِ وَرَجَعُوْا بِالْمُفَضَّلِ عَلَى الْكَوْنَيْنِ إِلَى أَمِّهِ اٰمِنَةَ فِيْ أَسْرَعَ مِنْ طَرْفَةِ عَيْنٍ. خَفَقَتْ فِي الْأَكْوَانِ أَعْلَامُ عُلُوْمِهِ. دُقَّتِ الْبَشَائِرُ لِقُدُوْمِهِ جَاءَ الْهَنَا، زَالَ الْعَنَا، حَصَلَ الْغِنَا نِلْنَا الْمُنَى، طَابَتِ الْقُلُوْبُ غُفِرَتِ الذُنُوبُ، سُتِرَتِ الْعُيُوْبُ، كُشِّفَتِ الْكُرُوْبُ بِبَرَكَةِ سَيِّدِنَا مُـحَمَّدٍ ࣙالْحَبِيْبِ الْمَحْبُوبِ. اَلْفَ صَلُّوا عَلَى النَّبِيِّ خَاتِمِ الرُّسُلِ الْكِرَامِ</div>
+      <div class="latin">Wawadla‘atil-ḫabîba muḫammadan shallallâhu ‘alaihi wa sallama wa huwa mukaḫḫalul-‘uyûni, maqthû‘us-surrâti wa makhtûnun, akhadtuhul-malâ’ikatul-abrâru, fathâfû bihi fî jamî‘il-aqthâri, wa ‘arrafû bihi ahlas-samawâti wal-ardli wal-biḫari wa raja‘û bil-mufadldlali ‘alal-kauni ila ummihi âminata fî asra‘a min tharfata ‘aini, khafaqat fil-akwâni a‘lamu ‘ulûmihi, duqqatil-basyâ’iru liqudûmihi jâ’al-hanâ, zâlal-‘anâ ḫashalal-ghinâ nilnal-muna, thâbatil-qulûbi ghufiratidz-dzunûbu, sutiratil-‘uyūbi, kusysyifatil-karûbu bibarakati sayyidinâ muḫammadinil-ḫabîbil-maḫbûb, alfa shallû ‘ala khâtimir-rusulil-kirâmi.</div>
+      <div class="arti">Sayyidah Aminah melahirkan Muhammad tercinta dalam keadaan mata sudah dicelak, pusar sudah dipotong, dan kemaluan sudah dikhitan. Ia lantas dibawa para malaikat berkeliling ke seluruh penjuru semesta. Mereka memperkenalkannya kepada seluruh penduduk langit, bumi, dan laut. Setelah itu, mereka kembali membawa bayi yang telah diberi gelang keistimewaan di kedua tangannya itu kepada ibunya Sayyidah Aminah dalam waktu yang secepat mungkin. Panji-panji pengetahuannya berkibar di seantero alam. Kabar gembira akan kedatangannya terus tersiar. Ucapan selamat terus berdatangan. Kesulitan seketika menghilang. Kekayaan tercapai. Impian terlaksana. Hati bergembira. Dosa-dosa diampuni. Segala aib tertutupi. Kesusahan diangkat. Semuanya berkat pemimpin kita Muhammad nabi tercinta dan dicintai. Bershalawatlah kalian seribu kali kepada Nabi penutup para rasul yang mulia.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-amadu-hadi">
+    <h3>11. Aḫmadu hâdî ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَحْمَدُ هَادِيُ الَّذِيْ عَمَّ جُوْدُهُ عَلَى الْأَنَامِ ۞ حَصَلَ الْقَصْدُ وَالْمُرَادُ وَصَفَى الْوَقْتُ وَالْوِدَادُ</div>
+      <div class="latin">Aḫmadu hâdiyul-ladzî ‘amma jûduhu ‘alal-anâmi ۞ ḫashalal-qashdu wal-murâdu wa shafal-waqtu wal-widâdu</div>
+      <div class="arti">Ahmad pembawa petunjuk itu telah menyeluruh kemurahannya kepada seluruh makhluk. Maka tercapailah maksud dan tujuan, tepatlah waktu, dan jernihlah kasih sayang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَبِرُؤْيـَا مُحَـمَّدٍ فُــــرِحَتْ أَنْفُسُ الْعِبَــــادِ ۞ عَنْ غَرَامِيْ وَلَوْعَتِيْ لَا تُحَرِّكْ فِي الْمَلَامِ</div>
+      <div class="latin">Wa biru’yâ muḫammadin furiḫat anfusul-‘ibâdi ۞ ‘an gharâmî wa lau‘atî lâ tuḫarrik fil-malâmi</div>
+      <div class="arti">Dengan bermimpi melihat Nabi Muhammad, maka bergembiralah jiwa-jiwa hamba. Hingga kerugian dan kepedihan tak lagi mengundang cercaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ذَاكَ دِيْنِيْ وَمِلَّتِيْ ذَاكَ لِيْ غَايَـــةُ الْمَرَامِ ۞ مِحْنَتِيْ فِيْــهِ لَذَّتِيْ سَلْوَتِيْ لِلْهَوَى حَـــــرَام</div>
+      <div class="latin">Dzâka dînî wa millâtî dzâka lî ghayatul-marâmi ۞ miḫnatî fîhi ladzdzatî salwatî lilhawâ ḫarâmi</div>
+      <div class="arti">Inilah agama dan ajaranku. Inilah puncak harapan bagiku. Hingga ujianku di dalamnya adalah kenikmatan. Dan hiburan bagi jiwaku adalah terlarang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا فُتِنَ أَحَدٌ كَفِتْنَتِيْ فَيَسْدُوْنِيْ بِلَا كَلَامِ ۞</div>
+      <div class="latin">Mâ futina aḫadun kafitnatî wa fayasdûnî bilâ kalâmi ۞</div>
+      <div class="arti">Ujian yang dialami seseorang tak beda dengan ujianku. Maka luruskanlah aku tanpa kalam.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-hadza-kafani">
+    <h3>12. Hâdzâ kafanî ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">هَذَا كَفَنِيْ مِنْ قَدِيمِ دَهْرِي ۞ عَلَيْهِ عَامِيْ قَدْ مَضَى وَشَهْرِيْ</div>
+      <div class="latin">Hadzâ kafanî min qadîmi dahrî ۞‘alaihi ‘âmî qad madla wa syahrî</div>
+      <div class="arti">Cukuplah ini bagiku sejak dahulu, seperti tahun dan bulan yang telah lalu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَــكَّنَ اللهُ عِشْقَتِيْ ۞ فِيْ فُؤَادِيْ مَعَ الْعِظَامِ</div>
+      <div class="latin">Sakkanallâhu ‘isyqatî ۞ fî fuâdî ma‘al-‘idhâmi</div>
+      <div class="arti">Allah menenangkan kerinduanku dalam hati sanubari.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَشَفَى سُقْـــــمَ فُرْقَتِيْ ۞ بِالرَّشَاسَمْهَرِيِّ الْقَوَامِ</div>
+      <div class="latin">Wa syafa suqma furqatî ۞ bir-rasysyi samhariyyil-qawâmi</div>
+      <div class="arti">Sakitnya perpisahanku sembuh dengan lesapan tombak yang lurus.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا مُنَا قَلْبِيَ الْجَـــرِيْحِ ۞ غَيْرَ نَظْرَةِ مِنَ الْحَبِيْبِ</div>
+      <div class="latin">Mâ munâ qalbyal-jarîḫi ۞ ghaira nadhratin minal-ḫabîbi</div>
+      <div class="arti">Tidak ada impian bagi hatiku yang terluka selain memandangi sang kekasih.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَاتِصَــالٍ بِهِ صَحِيْحٍ ۞ جُدْ عَلَيَّ فَاْتِنِيْ مِنْ قَرِيْبٍ</div>
+      <div class="latin">Watishâlin bihi shaḫiḫin ۞ jud ‘alayya fa’tinî min qarîbin</div>
+      <div class="arti">Terhubung dengan benar bersamanya. Maka berilah aku kesempatan jumpa dengannya dalam waktu dekat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنَّ حَـجِّيْ وَعُمْرَتِيْ رُؤْيَتِيْ رَوْضَةَ الْمَقَامِ ۞ هُمْ جَلَا نُوْرِ مُقْلَتِيْ وَبِهِمْ يَحْصُلُ التَّمَامُ</div>
+      <div class="latin">Inna ḫajjî wa ‘umratî ru‘yatî raudlatal-maqâmi ۞ hum jalâ nûri muqlatî wa bihim yaḫshulut-tamâmu</div>
+      <div class="arti">Sesungguhnya hajiku, umrahku, dan penglihatanku pada raudhah maqamnya, semuanya adalah keindahan bola mataku. Dengan itu tercapailah kesempurnaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَــــــرَّ فُؤَادِيْ فِي الْغَــــــزَالِــــــــ الْحَـــــــرَامِ ۞ إِنْ كُنْتَ مِثْلِيْ يَــــــا نَدِيْــــمَ مُوَلَّعًــــا</div>
+      <div class="latin">Qarra fu’âdi fil-ghazâlil-ḫarâmi ۞ in kunta mitslî yâ nadîma muwalla‘a</div>
+      <div class="arti">Hatiku tenang di Ghazal al-Haram jika engkau sepertiku, wahai orang yang menyesal karena cinta.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَلْمَلِيْحُ يَفْعَلُ الْمَلِيْحَ عَاشِقَــةٌ لَا يُحِبْ ۞ يَانَدِيْمُ بِرَحْمَةٍ قِفْ بِنَا هٰذِهِ الْخِيَامَ</div>
+      <div class="latin">Al-malîḫu yaf‘alul-malîḫa ‘âsyiqatun lâ yuḫab ۞ yâ nadîmu biraḫmatin qif binâ hâdzihil-khiyâma</div>
+      <div class="arti">Orang baik akan melakukan sesuatu yang baik karena rindu tak mencinta. Wahai orang yang menyesal karena kasih, duduklah bersama kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">زَارَنِي ثُمَّ مُسْمرِيْ وَانْقَضَتْ مُدَّةُ الْأَيَّامِ ۞ بَاتَ عِنْدِيْ مَسَامِرِيْ هٰكَذَا هٰكَذَا الْوِفَاق</div>
+      <div class="latin">Zâranî tsumma musmirî wanqadlat muddatul-ayyâmi ۞ bâta ‘indî masâmirî hâkadzal-wifâqi</div>
+      <div class="arti">Ia datang pada kami dan terus datang hingga habiskan waktu berhari-hari. Ia bermalam di tempatku. Begitu seterusnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَا بِحَوْلِي وَقُوَّتِيْ مَذْهَبِيْ الْعَجْزُ وَالسَّلَامُ ۞ وَنِلْتُ مَا أَرْجُوْهُ مِنْ سُعَــــــادِيْ</div>
+      <div class="latin">Lâ biḫaulî wa quwwatî madzhabil-‘ajzu was-salâmu ۞ wa niltu mâ arjûhu min su‘âdî</div>
+      <div class="arti">Perjalananku yang lemah dan damai bukan karena daya dan upayaku, aku memperoleh kebahagiaan yang ku harapkan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِــالْفَضْـلِ وَالْإِحْسَــــانِ لَا اجْتِهَــــادِيْ ۞ يَا إِلٰهِيْ وَسَيِّدِيْ لَا تُخَيِّبْ لَنَا الْمُرَادُ</div>
+      <div class="latin">Bilfadlli wal-iḫsâni lajtihâdî ۞ yâ ilâhî wa sayyidî lâ tukhayyib lanal-murâdu</div>
+      <div class="arti">Berkat karunia dan kebaikan, bukan kesungguhanku. Wahai Tuhanku, wahai tuanku, jangan kecewakan harapan kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إِلٰهِيْ وَسَيِّدِيْ دَمِّــرِ الْبَغْيَ وَالْفَسَادَ ۞ يَا إِلٰهِيْ وَسَيِّدِيْ أَصْلِحِ الْأَمْرَ يَا جَوَادُ</div>
+      <div class="latin">Yâ ilâhî wa sayyidî dammiril-baghya wal-fasâda ۞ yâ ilâhî wa sayyidî ashliḫil-amra yâ jawâdu</div>
+      <div class="arti">Wahai Tuhanku, wahai tuanku, hancurkanlah kebohongan dan kerusakan. Wahai Tuhanku, wahai tuanku, perbaikilah urusanku, wahai yang maha pemurah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إِلٰهِيْ بِأَحْمَدَ هَبْ بِنَصْرِهِ لَنَا الْمُرَاد ۞ يَا إِلٰهِيْ بِأَحْمَدَ اسْقِنَا الْغَيْثَ فِي الْبِلَادِ</div>
+      <div class="latin">Yâ ilâhî biaḫmada hab binashrihi lanal-murâd ۞ yâ ilâhî biaḫmadas-qinâl-gha-tsa fil-bilâd</div>
+      <div class="arti">Wahai Tuhanku, berkat Nabi Ahmad, berilah apa yang kami semua harapkan. Wahai Tuhanku, berkat Nabi Ahmad, siramilah negeri kami dengan siraman hujan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إِلٰهِيْ بِأَحْمَدَ رَحْمَتَكَ تُكْرِمُ الْعِبَـــــادُ ۞</div>
+      <div class="latin">Yâ ilâhi biaḫmada raḫmataka tukrimul-‘ibâdu۞</div>
+      <div class="arti">Wahai Tuhanku, berkat Nabi Ahmad, Engkau muliakan hamba-hamba dengan rahmat-Mu.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-ramaqat-aminatu">
+    <h3>13. Ramaqat âminatu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَمَقَتْ اٰمِنَةُ مُحَـمَّدًا بِالْبَصَرِ، فَإِذَا فَرْقُهُ كَالصُّبْحِ إِذَا أَسْفَرَ، وَشَعْرُهُ كَاللَّيْلِ إِذَا سَجَى وَاعْتَكَرَ، وَوَجْهُهُ أَضْوَءُ مِنَ الشَّمْسِ وَأَنْوَرُ. أَمَا سَمِعْتَ كَيْفَ انْشَقَّ لَهُ الْقَمَرُ، أَزَجُّ الْحَاجِبَيْنَ أَكْحَلُ الْعَيْنَيْنِ أَقْنَى الْأَنْفِ دَقِيْقُ الشَّفَتَيْنِ، كَأَنَّمَا يَتَبَسَّمُ عَنْ نَضِيْدِ الدُّرَرِ، عُنْقُهُ كَأَنَّهُ إبْرِيْقُ فِضَّةٍ وَقَدْ فَاقَ عَلَى جِيْدِ الْغَزَالِ وَقَدُّهُ أَرْشَقُ مِنَ الْغُصْنِ الرَّطِيْبِ، إِذَا خَطَرَ بَيْنَ كَتِفَيْهِ خَاتَمُ النُّبُوَّةِ فَيَا فَوْزَ مَنْ عَايَنَهُ وَنَظَرَ فَهٰذِهِ قِطْعَةٌ مِنْ بَعْضِ أَوْصَافِ جَمَالِهِ. وَأَمَّا كُلُّ كَمَالِهِ فَلَا يُحَدُّ لِوَاصِفٍ وَلَا يُحْصَرُ.</div>
+      <div class="latin">Ramaqat âminatu muḫammadan bil-bashari, faidza farquhu kash-shubḫi idza asfara, wa sya‘ruhu kal-laili idzâ saja wa‘takara, wa wajhuhu adlwa’u minasy-syamsi wa anwâru, ammâ sami‘ta kaifan-syaqqa lahul-qamaru. Azajjul-ḫâjibîna akḫalul-‘ainaini aqnal-anfi daqîqusy-syafataini, ka annamâ yatabassamu ‘an nadlîdid-durari, ‘unquhu ka annahu ibrîqu fidldlatin wa qad fâqa ‘ala jîdil-ghazâli wa qadduhu arsyaqu minal-ghushnir-rathîbi, idzâ khathara baina katifaihi khâtamun-nubuwwati fayâ fauza man ‘âyanahu wa nadhara fahâdzihi qith‘atun min ba‘dli aushâfi jamaâlihi, wa ammâ kullu kamâlihi falâ yuḫaddu liwâshifin wa lâ yuhsharu</div>
+      <div class="arti">Sayyidah Aminah sekilas memandangi Muhammad. Ternyata tubuhnya laksana subuh di kala bercahaya. Rambutnya laksana malam di kala tenang dan pekat. Wajahnya lebih terang dan bersinar dari matahari. Tidakkah engkau mendengar bagaimana bulan membelah diri untuknya. Dua alisnya begitu tebal. Dua mata seperti sudah dicelak. Hidung yang mancung. Dan dua bibir yang tipis. Di kala senyum tak ubahnya ia bagaikan kilauan mutiara. Lehernya laksana kilatan perak. Tinggi melebihi fostur kijang. Perawakannya lebih bagus dari dahan basah. Dalam pada itu terbesit pula di antara dua bahunya stempel kenabian. Maka alangkah beruntungnya orang yang bisa memerhatikan dan melihatnya. Inilah sedikit cuplikan gambaran keindahannya. Adapun seluruh kesempurnaan tak cukup dan tak terbatas untuk digambarkan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fi-mitsli-usnika">
+    <h3>14. Fî mitsli ḫusnika …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِيْ مِثْلِ حُسْنِكَ تُعْدَرُ الْعُشَّاقُ ۞ وَتُمَدُّ خَاضِعَةً لَكَ الْأَعْنَاقُ</div>
+      <div class="latin">Fi mitsli ḫusnika tu‘darul-‘usysyâqu ۞ wa tumaddu khâdli‘atan lakal-a‘nâqu</div>
+      <div class="arti">Karena keindahan sepertimu, orang-orang yang rindu semakin rindu. Semua leher memanjang tunduk padamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَدْ فَـاقَ حُسْنُكَ لِلْوُجُوْدِ بِأَسْرِه ۞ حَتَّى أَضَاءَ بِنُوْرِكَ الْاٰفَاقُ</div>
+      <div class="latin">Qad fâqa ḫusnuka lil-wujûdi bi asrihi ۞ ḫatta adlâ’a binûrikal-âfâqi</div>
+      <div class="arti">Keindahanmu melebihi seluruh wujud hingga semua cakrawala pun terang karena cahayamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَرَوَى مُحَمَّدُ بْنُ سَعِيْدٍ عَنْ جَمَاعَةٍ مِنْ أَهْلِ الْعِلْمِ أَنَّ اٰمِنَةَ لَمَّا حَمَلَتْ بِرَسُولِ اللهِ صَلَّى اللهُ عَلَيْهِ وسَلَّمَ قَالَتْ: لَقَدْ عَلِقْتُ بِهِ فَمَا وَجَدْتُ لَهُ مَشَقَّةً وَلَا تَعَبًا، وَأَنَّهُ لَمَّا فُصَلَ عَنْهَا خَرَجَ مَعَهُ نُورٌ أَضَاءَتْ لَهُ قُصُوْرُ الشَّامِ وَمَا بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ وَوَقَعَ عَلَى الْأَرْضِ مُعْتَمِدًا عَلَى يَدَيْهِ، صَلَّى اللهُ عَلَيْهِ وسَلَّمَ وَزَادَهُ فَضْلاً وَشَرَفًا لَدَيْهِ.</div>
+      <div class="latin">Wa rawâ muḫâmmadub-nu sa‘idin ‘an jamâ‘atin mun ahlil-‘ilmi anna âminata lammâ ḫamalat birasûlillâhi shallallâhu ‘alaihi wa sallama qâlat: laqad ‘aliqtu bihi famâ wajadtu lahu masyaqatan wa lâ ta‘aban, wa annahu lammâ fushala ‘anhâ kharaja ma‘ahu nûrun adlâ’at lahu qashûrusy-syâmi wa maâ bainal-masyriqi wal-maghribi wa waqa‘a ‘alal-ardli mu‘tamidan ‘ala yadaihi, shallallâhu ‘alaihi wa sallama wa zâdahu fadllan wa syarafan ladaihi.</div>
+      <div class="arti">Muhammad bin Sa‘id meriwayatkan dari sekelompok ahli ilmu bahwa ketika Sayyidah Aminah mengandung Rasulullah, ia bercerita: “Di saat hamil, aku sama sekali tidak merasa keberatan dan kelelahan.” Kemudian, ketika sang bayi dilahirkan, terpancarlah cahaya bersamanya sampai menyinari istana-istana Syam dan ruang antara masyrik dan maghrib. Lalu cahaya itu jatuh di bumi tepat di hadapannya. Semoga Allah melimpahkan rahmat dan salam kepadanya. Serta menambah keutamaan dan kemuliaan baginya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَرَوَى يَزِيدُ بْنُ عَبدِ اللهِ بْنِ وَهْبٍ عَنْ عَمَّتِهِ أَنَّ اٰمِنَةَ لَمَّا وَضَعَتْ رَسُولَ اللهِ أَرْسَلَتْ إِلَى جَدِّهِ عَبْدِ الْمُطَّلِبِ، فَجَاءَهُ الْبَشِيرُ وَهُوَ جَالِسٌ فِي الْحِجْرِ فَأَخْبَرَهُ أَنَّ اٰمِنَةَ وَلَدَتْ غُلَامًا فَسَرَّ بِذٰلِكَ سُرُوْرًا كَثِيرًا. وَقَامَ هُوَ وَمَنْ مَعَهُ فَدَخَلَ عَلَيْهَا فَأَخْبَرَتْهُ بِكُلِّ مَا رَأَتْهُ وَمَا قِيْلَ لَهَا وَمَا أُمِرَتْ بِهِ فَأَخَذَهُ جَدُّهُ عَبدُ الْمُطَّلِبِ وَأَدْخَلَهُ الْكَعْبَةَ وَقَامَ عِنْدَهَا يَدْعُو اللهَ وَيَشْكُرُهُ عَزَّ وَجَلَّ عَلَى مَا أَعْطَاهُ. وَرُوِيَ أَنَّهُ قَالَ يَوْمَئِذٍ شِعْرًا:</div>
+      <div class="latin">Wa rawâ yazîdub-nu ‘abdillâhib-ni wahbin ‘an ‘ammatihi anna âminata lammâ wadla‘at rasûlallâhi arsalat ila jaddihi ‘abdil-muththalibi, fajâ’ahul-basyîru wa huwa jâlisun fil-ḫijri fa akhbarahu anna âminata waladat ghulâman fasarra bidzâlika surûran katsîran, wa qâma huwa wa man ma‘ahu fadakhala ‘alaihâ ‘abdul-muththalibi wa adkhalahul-ka‘bata wa qâma ‘indahâ yad‘ûllâha wa yasykuruhu ‘azza wa jalla ‘ala mâ a‘thâhu, wa ruwiya annahu qâla yauma’idzin syi‘ran:</div>
+      <div class="arti">Yazid bin Abdullah bin Wahb meriwayatkan dari bibinya bahwa ketika melahirkan Rasulullah ﷺ, Sayyidah Aminah mengirim utusan kepada kakeknya Abdul Muthalib. Kabar gembira datang kepadanya tepat saat ia sedang duduk di Hijir Ismail. Utusan itu menyampaikan bahwa Aminah telah melihrkan anak laki-laki. Mendengar demikian, ia pun senang luar biasa. Ia bangkit bersama sang utusan lantas menemui Aminah. Aminah pun menceritakan segala yang telah disaksikannya, apa yang disampaikan kepada dirinya, dan apa yang diperintahkan kepada dirinya. Sang kakek segera memangku bayi Muhammad dan membawanya masuk ke dalam Ka’bah. Ia berdiri di dalamnya seraya berdoa kepada Allah dan bersyukur kepada-Nya atas karunia yang diberikan kepada dirinya. Diriwayatkan pada saat itu ia bersenandung syair.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-shalla-alaikallahu">
+    <h3>15. Shalla ‘alaikallâhu …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى عَلَيْكَ اللهُ يَا عَدْنَانِيْ ۞ يَا مُصْطَفَى يَا صَفْوَةَ الرَّحْمَــــانِ</div>
+      <div class="latin">Shallâ ‘alaikallâu yâ ‘adnânî ۞ yâ mushthafa yâ shafwatar-raḫmâni</div>
+      <div class="arti">Semoga Allah melimpahkan rahmat kepadamu, wahai turunan Adnan, wahai nabi terpilih, wahai pilihan Dzat yang maha pengasih.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">الْحَمْــدُ لِلّٰهِ الَّذِيْ أَعْطَانِيْ ۞ هٰــذَا الْغُـــلَامَ الطَّيِّبَ الْأَرْدَانِ</div>
+      <div class="latin">Al-ḫamdulillâhil-ladzî a‘thânî ۞ hâdzal-ghulâmath-thayyibal-ardâni</div>
+      <div class="arti">Segala puji bagi Allah, Dzat yang telah memberiku anak laki-laki yang mulia dan bagaikan sutra merah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَدْ سَادَ فِي الْمَهْدِ عَلَى الْغِلْمَانِ ۞ أُعِيْذُهُ بِالْبَيْتِ ذِي الْأَرْكَانِ</div>
+      <div class="latin">Qad sâda fil-mahdi ‘alal-ghilmâni ۞ u‘îdzuhu bil-baiti dzil-arkâni</div>
+      <div class="arti">Ia telah menjadi pemimpin sejak dalam buaian atas anak-anak yang lain. Aku pun mempuisikannya dengan bait yang memiliki pilar-pilar.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَتَّى أَرَاهُ بَـــــالِـــغَ الْبُنْيَــــانِ ۞ أَنْتَ الَّذِيْ سُمِّيْتَ فِي الْقُــرْاٰنِ</div>
+      <div class="latin">ḫatta arâhu bâlighal-bunyâni ۞ antal-ladzî summiyata fil-qur’âni</div>
+      <div class="arti">Hingga aku melihat kisahnya sangat jelas. Sungguh engkau adalah sosok yang dinamai dalam Al-Quran</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَحْمَدَ مَكْتُوْبٌ عَلَى الْجِنَـــانِ ۞ صَلَّى عَلَيْكَ اللهُ فِي الْأَحْيَــانِ</div>
+      <div class="latin">Aḫmada maktûbun ‘alal-jinâni ۞ shalla ‘alaikallâhu fil-aḫyâni</div>
+      <div class="arti">Tertulis Nama Ahmad di surga-surga. Semoga Allah melimpahkan rahmatnya kepada-Mu di antara makhluk-makhluk hidup.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَحْمَـــدُهُ فِي السِّــرِّ وَالْإِعْلَانِ ۞ حَقًّــــا عَلَى الْإِسْلَامِ وَالْإِيمَـانِ</div>
+      <div class="latin">Aḫmaduhu fis-sirri wal-i‘lâni ۞ ḫaqqan ‘alal-islâmi wal-îmâni</div>
+      <div class="arti">Aku memujinya baik sembunyi-sembunyi maupun tarang-terangan, yang hak atas keislaman dan keimanan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا رَبَّنَا بِالْمُصْطَفَى الْعَدْنَانِ ۞ اغْفِرْ ذُنُوْبِيْ ثُمَّ أَصْلِحْ شَـأْنِيْ</div>
+      <div class="latin">Yâ rabbanâ bil-mushthafal-‘adnâni ۞ ghfir dzunûbî tsumma ashliḫ sya’nî</div>
+      <div class="arti">Wahai Tuhan kami, dengan nabi terpilih dari turunan Adnan, ampunilah dosa-dosaku, serta perbaikilah urusanku.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fa-subana-man-baraza">
+    <h3>16. Fa subḫâna man baraza ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$25</div>
+      <div class="latin">Fasubḫâna man abraza fî syahri rabî‘il-awwali thal‘ata qamaril-wujûdi, famâ ajmalahâ min thal‘atin wa abhâhâ, wa mâ aḫsanahâ min maḫâsina wa aḫlâhâ, ḫamalat bihi âminatu fajâ’âhâ âdamu wa hannâhâ, wa waqafa nûhun ‘alâ bâbihâ wa nâdahâ, wa atâhâl-khalîlu yubasysyiruhâ bimâ atâhâ, wa qashada ḫillatahâ mûsal-kalîmu wa sallama ‘alaihâ wa ḫayyâhâ, kullu dzâlika li’ajli hâdzal-maulûdil-ladzî tasyarrafat bihil-ardlu wa tsarâhâ, wa jâ’atith-thuyûru min aukârihâ wa finâhâ, wa kharajatil-ḫûrul-‘ainu wa ‘alaihinna jala‘us-surûri wa ḫulâhâ, wa hunna yunâdîna mâ hâdzan-nûrul-ladzî mala’al-biqâ‘i wa kasâhâ. Faqâla jibrîlu qad wulida man fâqal-bariyyata wa mâ ‘adâhâ, wa ḫamalahu jibrîlu ‘ala yadaihi wa huwa yuqabbilu baina ‘ainaihi, wa yaqûlu lahu anta ḫâmim, anta yâsin, anta thâhâ, anta waliyyun-nufûsil-mu’minâti anta maulahâ.</div>
+      <div class="arti">$26</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-allahu-allahu-allahu">
+    <h3>17. Allâhu Allâhu Allâhu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ يَا خَالِقَ الْبَشَرِ</div>
+      <div class="latin">Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu yâ khâliqul-basyari</div>
+      <div class="arti">Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, wahai Pencipta manusia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بَدَتْ لَنَا فِيْ رَبيْعٍ طَلْعَــــةُ الْقَمَرِ ۞ مِنْ وَجْهِ مَنْ فَاقَ كُلَّ الْبَدْرِ وَالْحَضَرِ</div>
+      <div class="latin">Badat lanâ fî rabî‘i thal‘atul-qamari ۞ min wajhi man fâqa kullal-badri wal-ḫadlari</div>
+      <div class="arti">Terbitlah pada kami di bulan Rabiil Awal cahaya rembulan, dari wajah seseorang yang mengungguli cahaya bulan purnama permata hijau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">جَلَوْهُ فِي الْكَوْنِ وَالْأَمْلَاكُ تَحْجُبُهُ ۞ فِيْ طَلْعَةِ الْحُسْنِ بَيْنَ التِّيْهِ وَالْحَفَرِ</div>
+      <div class="latin">Jalauhu fil-kauni wal-amlâku taḫjubuhu ۞ fî thal‘atil-ḫusni bainat-tîhi wal-ḫafari</div>
+      <div class="arti">Semua mengagungkannya di tengah semesta. Namun para malaikat pun terhalang melihat keindahannya di antara bukit Tih dan Hafar.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَكَانَ فِي مِثْلِ هَــذَا الشَّهْرِ مَوْلِدُهُ ۞ أَكْرِمْ بِمَوْلِدِ خَــــيْرِ الْخَلْقِ وَالْبَشَرِ</div>
+      <div class="latin">Wa kâna fî mitsli hâdzasy-syahri mauliduhu ۞ akrim bimaulidi khairil-khalqi</div>
+      <div class="arti">Pada bulan Rabiul Awal seperti ini maulidnya diadakan. Maka muliakanlah waktu kelahiran makhluk dan manusia terbaik ini.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَجَمَّعَ الْحُسْنُ فِيْهِ فَهُوَ وَاحِــــــدُهُ ۞ جَلَوْهُ فِيْ صُوْرَةٍ فَاقَتْ عَلَى الصُّوَرِ</div>
+      <div class="latin">Tajama’al-ḫusnu fîhi fahuwa wâḫiduhu ۞ jalauhu fî shûratin fâqat ‘alash-shûwari</div>
+      <div class="arti">Di bulan ini keindahannya terhimpun. Maka dialah satu-satunya yang mereka agungkan dalam rupa yang mengungguli rupa-rupa yang lain.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَتَى أَرَى رَبْعَهُ يَــــا سَعْدُ أَسْعَ لَهُ ۞ سَعْيًا عَلَى الرَّأْسِ بَلْ سَعْيًا عَلَى الْبَصَرِ</div>
+      <div class="latin">Matâ arâ rab‘ahu yâ sa‘du as‘a lahu ۞ sa‘yan ‘alar-ra’si bal sa‘yan ‘alal-bashari</div>
+      <div class="arti">Kapan pun aku bisa melihat kediamannya, maka betapa bahagianya aku. Walau aku harus menghampirinya dengan kepala, bahkan dengan mata.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنْ لَّمْ أَزُرْ قَبْرَهُ يَا سَعْدُ فِيْ عُمُرِيْ ۞ مِنْ بَعْدِ هٰذَا الْجَفَا يَا ضَيْعَةَ الْعُمُرِ</div>
+      <div class="latin">In lam azur qabrahu yâ sa‘du fî ‘umurî ۞ min ba‘di hâdzâl-jafâ yâ dla‘atal-‘umuri</div>
+      <div class="arti">Meski aku belum bisa menziarahi kuburnya, maka betapa bahagianya aku dalam umurku setelah sebelumnya kekeringan, wahai diri yang kehilangan umur.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَقَسَّـــمَ الْحُبُّ فِيْهِ كُلَّ جَارِحَــــةٍ ۞ فَالْوَجْدُ لِلْقَلْبِ وَالْأَجْفَــــانُ لِلسَّهَرِ</div>
+      <div class="latin">Taqassamal-ḫubbu fîhi kulla jâriḫâtin ۞ fal-wajdu lil-qalbi wal-ajfâni lis-sahari</div>
+      <div class="arti">Bulan ini cinta harus terbagi untuk setiap anggota badan. Perasaan untuk hati dan bulu mata untuk gadang terjaga.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى عَلَيْهِ إِلٰهُ الْعَرْشِ مَا صَدَ حَتْ ۞ حَمَائِمُ الْوُرْقِ فِي الْاٰصَالِ وَالْبُكَرِ</div>
+      <div class="latin">Shalla ‘alaihi ilâhul-‘arsyi mâ shadaḫat ۞ ḫamâ’imul-wurqi fil-âshâli wal-bukari</div>
+      <div class="arti">Semoga Allah Tuhan Arasy melimpahkan rahmat kepadanya selama burung-burung pohon masih berkicau setiap sore dan pagi.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fa-lamma-ana-awanu">
+    <h3>18. Fa lammâ âna awânu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَلَمَّا اٰنَ أَوَانُ مَوْلِدِهِ الْكَرِيمِ، وَحَانَ مَقْدَمُهُ الشَّرِيْفُ الْعَظِيْمُ، صَاحَ شَاوُوْشُ الْإِشَارَةِ بِالْبَشَارَةِ لِأَهْلِ الْأَرْضِ أَجْمَعِينَ ﴿وَمَا أَرْسَلْنَاكَ إلَّا رَحْمَةً لِلْعَالَمِيْنَ﴾. فَعِنْدَ ذٰلِكَ حَفَّتْ بِأُمِّهِ اٰمِنَةَ الْمَلَائِكَةُ الْأَبْرَارُ، تَحْجُبُهَا بِأَجْنِحَتِهَا عَنْ أَعْيُنِ الْأَغْيَارِ. فَوَقَفَ عَنْ يَمِيْنِهَا مِيْكَائِيْلُ وَبَيْنَ يَدَيْهَا جِبْرِيلُ وَلَهُمْ زَجَلٌ بِالتَّسْبِيْحِ وَالتَّقْدِيسِ وَالتَّهْلِيْلِ لِلْمَلِكِ الْجَلِيلِ. وَأَقْبَلَتِ الْحُوْرُ الْعِيْنُ إِلَى أُمِّهِ اٰمِنَةَ الْكَرِيْمَةِ تُبَشِّرُهَا بِأَنَّهَا مِنْ جَمِيْعِ الْمَخَاوِفِ اٰمِنَةٌ. وَتَنُوْبُ عَنِ الْقَوَابِلِ الْبَشَرِيَّةِ بِالسَّعَادَةِ الْأَبَدِيَّةِ وَالْغُرَّةِ الْقَمَرِيَّةِ، وَالطَّلْعَةِ الْمُحَمَّدِيَّةِ، أخَذَهَا الْمَخَاضُ وَلَمْ تُصِبْهَا اٰلَامُهُ فَوَلَدَتِ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ كَأَنَّهُ الْبَدْرُ فِيْ تَمَامِهِ.</div>
+      <div class="latin">Falammâ âna awânu maulidihil-karîmi, wa ḫâna maqdamuhusy-syarîful-adhîmu, shâḫa syâwûsyul-isyârâti bil-bisyârati liahlil-ardli ajma‘îna. (wa mâ arsalnâka illâ raḫmatal lil-‘âlamîn) Fa ‘inda dzâlika ḫaffat bi ummihi âminatal-malâ’ikatul-abrâru, taḫjabuhâ bi ajniḫatihâ ‘an a‘yunil-aghyâri, fawaqafa ‘an yamînihâ mîkâîla wa baina yadaihâ jibrîlu wa lahum zajâlun bit-tasbîḫi wat-taqdîsi wat-tahlîli lil-malikil-jalîli, wa aqbalatil-ḫûrul-‘înu ila ummihi âminatal-karîmati tubasysyiruhâ bi annahâ min jamî‘il-makhâwifi âminatun, wa tanûbu ‘anil-qawâbilil-basyariyyati bis-sa‘âdatil-abadiyyati wal-ghurratil-qamariyyati, wath-thal‘ati-muḫammadiyati, akhadzahal-makhâdlu wa lam tushibhal-âlâmuhu fawaladatin-nabiyyu shallallâhu ‘alaihi wa sallama, ka annahul-badru fî tamâmihi.</div>
+      <div class="arti">Ketika datang waktunya kelahiran bayi yang mulia, dan ketika datang saatnya kedatangan bayi yang agung, maka tersiarlah isyarat kabar gembira bagi seluruh penduduk bumi, sebagaimana dalam Al-Quran, (Tidaklah Kami mengutus engkau kecuali sebagai rahmat bagi seluruh alam). Dalam pada itu, berkelilinglah di sekitar Ibunda Aminah para malaikat yang suci. Mereka melindunginya dengan sayap-sayap mereka. Mereka tak henti-hentinya mensucikan Allah, bertasbih dan bertahlil kepada Dzat Yang Maha merajai dan Maha Agung. Tak lama berselang, satu bidadari datang menghadap Ibunda Aminah seraya memberi kabar gembira kepadanya bahwa ia aman dari segala bentuk yang menakutkan. Bidadari itu menggantikan dukun-dukun bayi dari golongan manusia dengan kebahagiaan abadi, pancaran cahaya rembulan, dan pancaran Muhammad. Rasa sakit dan penderitaan benar-benar diangkat dari Aminah. Ia pun melahirkan Nabi ﷺ seakan-akan bulan purnama yang sedang terang sempura.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-mahallul-qiyam-ya-nabi-salam">
+    <h3>19. Mahallul Qiyâm: Yâ nabî salam ….</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">مَحَلُّ الْقِيَامِ</div>
+      <div class="latin">Maḫallul-Qiyâmi</div>
+      <div class="arti">(Saatnya berdiri)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَــــانَبِيْ سَـــــلَامٌ عَلَيْكَ ۞ يَارَسُوْل سَــلَامٌ عَلَيْكَ</div>
+      <div class="latin">Yâ nabî salâm ‘alaika ۞ yâ rasûl salâm ‘alaika</div>
+      <div class="arti">Wahai Nabi ﷺ, semoga keselamatan tetap untukmu. Wahai Rasul, semoga keselamatan tetap untukmu</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَاحَبِيْب سَلَامٌ عَلَيْكَ ۞ صَـــلَوَاتُ اللهِ عَلَيْــــكَ</div>
+      <div class="latin">Yâ ḫabîb salâm ‘alaika ۞ shalawâtullâhi ‘alaika</div>
+      <div class="arti">Wahai kekasih, semoga keselamatan tetap untukmu. Juga rahmat Allah semoga tercurah untukmu</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَشْرَقَ الْبَــــدْرُ عَـلَيْنَـــا ۞ فَاخْتَــــفَــــتْ مِنْــــهُ الْبُدُوْرُ</div>
+      <div class="latin">Asyraqal badru ‘alainâ ۞ fakhtafat minhul-budûru</div>
+      <div class="arti">Bulan purnama telah terbit menyinari kami. Pudarlah purnama-purnama lainnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مِثْلَ حُسْنِكْ مَا رَاَيْنَا ۞ قَــــطُّ يَا وَجْــــهَ السُّــــرُوْرِ</div>
+      <div class="latin">Mitsla ḫusnik mâ rainâ ۞ qaththu yâ wajhas-surûri</div>
+      <div class="arti">Belum pernah aku lihat keelokan sepertimu, wahai orang yang berwajah riang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنْتَ شَمْـسٌ أَنْتَ بَدْرٌ ۞ أَنْتَ نُورٌ فَوقَ نُورٍ</div>
+      <div class="latin">Anta syamsun anta badrun ۞ anta nûrun fauqa nûrin</div>
+      <div class="arti">Engkau bagai matahari, engkau bagai bulan purnama, engkau cahaya di atas cahaya</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنْتَ إِكْسِــــيْرٌ وَغَــالِي ۞ أَنْتَ مِصْبَاحُ الصُّـدُوْرِ</div>
+      <div class="latin">Anta iksîrun wa ghâlî ۞ anta mishbâḫus-sudûri</div>
+      <div class="arti">Engkau bagaikan emas murni yang mahal harganya, engkaulah pelita hati kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَــــا حَبِيْبِيْ يَـــــا مُحَمَّــدُ ۞ يَا عَرُوْسَ الْخَـــافِقَـــيْنِ</div>
+      <div class="latin">Yâ ḫabîbî yâ muḫammadu ۞ yâ ‘arûsal-khâfiqaini</div>
+      <div class="arti">Wahai kekasihku, wahai Muhammad, wahai pengantin tanah timur dan barat (sedunia)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَـــــا مُؤَيَّــدْ يَــــا مُمَجَّـــدُ ۞ يَــــا إِمَــــامَ الْقِبْلَتَــــيْنِ</div>
+      <div class="latin">Yâ mu’ayyad yâ mumajjad ۞ yâ imâmal-qiblataini</div>
+      <div class="arti">Wahai Nabi yang dikuatkan (dengan wahyu), wahai Nabi yang diagungkan, wahai imam dua arah kiblat (semula Baitul Maqdis lalu Masjidil Haram).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَنْ رَاٰى وَجْهَـــكَ يَسْعَدُ ۞ يَاكَــــرِيْمَ الْوالِدَيْنِ</div>
+      <div class="latin">Man râ’a wajhaka yas‘adu ۞ yâ karîmal-wâlidaini</div>
+      <div class="arti">Siapa pun yang melihat wajahmu pasti berbahagia, wahai orang yang mulia kedua orang tuanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَوْضُكَ الصَّافِي الْمُبَرَّدُ ۞ وِرْدُنَا يَوْمَ النُّشُورِ</div>
+      <div class="latin">ḫaudlukash-shâfil-mubarradu ۞wirdunâ yauman-nusyûri</div>
+      <div class="arti">Telagamu jernih dan sejuk, yang akan kami datangi kelak di hari kiamat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا رَأَيْـنَـــا الْعِيْسَ حَنَّتْ ۞ بِالسُّـــرٰى إِلَّا اِلَيْـــكَ</div>
+      <div class="latin">Mâ rainal-‘îsa ḫanat ۞ bis-surâ ilâ ilaika</div>
+      <div class="arti">Belum pernah unta putih bercorak kekuning-kekuningan (jenis unta terbaik) berjalan malam hari kecuali unta yang datang kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالْغَمَــامَــــةْ قَـــدْ أَظَلَّتْ ۞ وَالْمَــلَا صَـلَّوْا عَلَيْكَ</div>
+      <div class="latin">Wal-ghamâmat qad adhallat ۞ wal-malâ shallaw ‘alaika</div>
+      <div class="arti">Awan tebal memayungimu, seluruh golongan manusia mengucapkan shalawat kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَأَتَــــــاكَ الْعُـودُ يَبْـــــكِى ۞ وَتَـــذَلَّلْ بَيْنَ يَدَيْكَ</div>
+      <div class="latin">Wa atâkal-‘ûdu yabkî ۞ wa tadzallal baina yadaika</div>
+      <div class="arti">Pohon-pohon datang kepadamu menangis bersimpuh merasa hina di hadapanmu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَاسْتَجَـــارَتْ يَاحَبِيْــبِي ۞ عِنْدَكَ الظَّــــبْيُ النُّـــفُوْرُ</div>
+      <div class="latin">Was-tajarat yâ ḫabîbî ۞ ‘indakadh-dhabyun-nufûru</div>
+      <div class="arti">Kijang gesit datang memohon keselamatan kepadamu, wahai kekasih.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عِنْدَ مَا شَدُّوْا الْمَحَامِلْ ۞ وَتَنَــــادَوْا لِلرَّحِيْــــلِ</div>
+      <div class="latin">‘inda mâ syaddûl-maḫâmil ۞ wa tanâdau lir-raḫîli</div>
+      <div class="arti">Ketika serombongan berkemas dan menyerukan untuk berangkat</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">جِئْتُهُمْ وَالدَّمْـــعُ سَائِـــلْ ۞ قُلْتُ قِفْ لِى يَا دَلِيْــــلُ</div>
+      <div class="latin">Ji’tuhum wad-dam‘u sâ’il ۞ qultu qif yâ dalîlu</div>
+      <div class="arti">Kudatangi mereka dengan berlinang air mata seraya kuucapkan tunggulah, wahai pemimpin rombongan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَتَحَمَّلْ لِيْ رَسَـــائِــــلْ ۞ اَيُّهَا الشَّوقُ الْجَـــزِيْلُ</div>
+      <div class="latin">Wa taḫammal lî rasâ’il ۞ ayyuhasy-syauqul-jazîlu</div>
+      <div class="arti">Bawakan aku surat yang berisikan kerinduan yang mendalam</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">نَحْوَ هَاتِيْـــكَ الْمَنَازِلْ ۞ بِالْعَشِي وَالْبُكُوْرِ</div>
+      <div class="latin">Naḫwa hâ tîkal-manâzil ۞ bil‘asyiyyi wal-bukûri</div>
+      <div class="arti">Membawakan ke tempat yang jauh ketika petang dan paginya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كُلُّ مَنْ فِي الْكَوْنِ هَامُوْا ۞ فِيْــــكَ يَابَاهِى الْجَبِـــيْنِ</div>
+      <div class="latin">Kullu man fil-kauni hâmû ۞ fîka yâ bâhil-jabîni</div>
+      <div class="arti">Setiap orang di jagad raya ini bingung (karena sangat rindu) kepadamu, wahai orang yang bersinar kedua keningnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَهُـــــــمْ فِيْـــكَ غَـــــرَامُ ۞ وَاشْتِيَـــــاقٌ وَحَنِـــيْنُ</div>
+      <div class="latin">Walahum fîka gharâmu ۞ wastiyâqun wa ḫanînu</div>
+      <div class="arti">Mereka terpikat, tergila-gila, dan meronta-ronta denganmu tentang sifatmu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِي مَعَـــانِيْــــكَ الْأَنَـــامُ ۞ قَدْتَبَدَّتْ حَــآئِــــرِيْنَ</div>
+      <div class="latin">Fî ma’ânîkal-anâmu ۞ qad tabat ḫâ’irîna</div>
+      <div class="arti">Para makhluk berbeda pendapat dan bingung (tidak mampu menyifati dengan sempurna)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنْتَ لِلرُّسْـــلِ خِتَـــــامُ ۞ أَنْتَ لِلْمَوْلىٰ شَكُوْرُ</div>
+      <div class="latin">Anta lir-rusli khitâmu ۞ anta lil-maulâ syakûru</div>
+      <div class="arti">Engkau adalah penutup para utusan, engkau adalah orang yang paling banyak bersyukur kepada Allah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَبْدُكَ الْمِسْكِيْنُ يَرْجُوْ ۞ فَضْلَكَ الْجَـــمَّ الْغَفِــــيْرَ</div>
+      <div class="latin">‘abdukal-miskînu yarjû ۞ fadllakal-jammal-ghafîru</div>
+      <div class="arti">Hambamu (umatmu) yang miskin mengharap anugerahmu yang melimpah ruah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِيْكَ قَدْ أَحْسَنْتُ ظَنِّي ۞ يَـــــا بَشِـــيْرُ يَــــا نَـــذِيْرُ</div>
+      <div class="latin">Fîka qad aḫsantu dhannî ۞ yâ basyîru yâ nadzîru</div>
+      <div class="arti">Aku berbaik sangka kepadamu, wahai pemberi kabar gembira dan pemberi peringatan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَــــــأَغِثْنِيْ وَأَجِـــــــرْنِي ۞ يَامُجِيْرُ مِنَ السَّعِــــيْرِ</div>
+      <div class="latin">Fa aghitsnî wa ajirnî ۞ yâ mujîru minas-sa‘îri</div>
+      <div class="arti">Maka tolonglah aku dan selamatkan aku, wahai sang penyelamat, dari neraka Sa‘ir.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَـــاغِيَـــاثِي يَامَـــلَاذِيْ ۞ فِيْ مُهِمَّاتِ الْأُمُورِ</div>
+      <div class="latin">Yâ ghiyâtsi yâ malâdzî ۞ fi muhimmâtil-umûri</div>
+      <div class="arti">Wahai penolongku, wahai tempat berlindungku dalam perkara-perkara yang menyulitkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">سَعْدَ عَبْــــدٌ قَدْ تَمَـــلَّى ۞ وَانْجَــــلىٰ عَنْـــهُ الْحَزِيْنُ</div>
+      <div class="latin">sa‘da ‘abdun qad tamalla ۞ wanjalâ ‘anhul-ḫazînu</div>
+      <div class="arti">Berbahagialah dan hilanglah kesusahan hamba yang senang kepadamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِيْـــكَ يَـــــابَدْرٌتَجَـــــلَّى ۞ فَلَكَ الْوَصْـــفُ الْحَسِينُ</div>
+      <div class="latin">Fîka badrun tajalla ۞ falakal-washful-ḫasînu</div>
+      <div class="arti">Wahai bulan purnama yang tampak terang, engkaulah pemilik sifat yang indah</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَيْسَ أَزْكىٰ مِنْكَ أَصْلاً ۞ قَــطُّ يَاجَدَّ الْحُـسَــــيْنِ</div>
+      <div class="latin">Laisa azkâ minka ashlan ۞ qaththu yâ jaddal-ḫusaini</div>
+      <div class="arti">Tiada orang yang leluhur nasabnya lebih suci darimu sama sekali, wahai kakek Hasan dan Husain.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَعَلَيْـــكَ اللهُ صَـــــلَّى ۞ دَآئِمًــــــا طُولَ الدُّهُورِ</div>
+      <div class="latin">fa‘alaikallâhu shalla ۞dâ’iman thûlad-duhûri</div>
+      <div class="arti">Bagimu shalawat Allah selamanya sepanjang masa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَــــاوَلِيَّ الْحَسَنَــــاتِ ۞ يَارَفِيْـــعَ الدَّرَجَــــاتِ</div>
+      <div class="latin">Yâ waliyyal-ḫasanâti ۞ yâ rafî‘ad-darajâti</div>
+      <div class="arti">Wahai Dzat Penguasa kebaikan, wahai Dzat Yang berpangkat Tinggi</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كَفِّــــرْ عَنِّي الذُّنُوبَ ۞ وَاغْفِرْعَنِّي سَيئَــــاتِ</div>
+      <div class="latin">Kaffir ‘anniyadz-dzunûba ۞ waghfir ‘anni sayyi’âti</div>
+      <div class="arti">Hapuslah dosa-dosa dariku dan ampunilah kesalahan kesalahanku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنْتَ غَـــفَّارُ الْخَطَايَا ۞ وَالذُّنُوْبِ الْمُوبِقَـــاتِ</div>
+      <div class="latin">Anta ghaffârul-khathâyâ ۞ wadz-dzunûbil-mûbiqâti</div>
+      <div class="arti">Engkau adalah Maha Pengampun kesalahan kesalahan dan dosa yang merusakkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَنْتَ سَـتَّارُ الْمَسَاوِيْ ۞ وَمُقِيْــــلُ الْعَـــثَرَاتِ</div>
+      <div class="latin">Anta sattârul-masâwî ۞ wa muqîlul-lul-atsarâti</div>
+      <div class="arti">Engkau adalah Yang Menutupi kejelekan dan menyelamatkan dari kesalahan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَالِـــمُ السِّــــرِّ وَأَخْفىٰ ۞ مُسْتَجِيْبُ الدَّعَوَاتِ</div>
+      <div class="latin">‘âllimus-sirri wa akhfâ ۞ mustajîbud-da‘awâti</div>
+      <div class="arti">Engkau Maha Mengetahui rahasia dan kesamaran, Engkau adalah Pengabul doa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَبِّ فَارْحَمْـنَا جَمِيْـعًا ۞ وَامْحُ عَنَّا السَّيِّئَاتِ</div>
+      <div class="latin">Rabbi farḫamnâ jamî‘an ۞ wamḫu ‘annâs-sayyi’âti</div>
+      <div class="arti">Robbi, belas kasihanilah kami semua dengan mampu menjalankan segala amal baik</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَــــلَاةُ الله تَغْشَــــا ۞ عَدَّ تَحْـــــرِيْرِ السُطُورِ</div>
+      <div class="latin">Wa shalâtullâḫi taghsyâ ۞ ‘adda taḫrîris-suthûri</div>
+      <div class="arti">Rahmat Allah semoga senantiasa tercurah, selama masih terbuka catatan amal hamba</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَحْمَــدَ الْهَادِيْ مُحَمَّـدْ ۞ صَاحِبَ الْوَجْهِ الْمُنِيرِ</div>
+      <div class="latin">Aḫmadal-hâdî muḫammad ۞ shâḫibal-wajhil-munîri</div>
+      <div class="arti">Ahmad sang petunjuk yaitu Nabi Muhammad pemilik wajah yang bersinar.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَبِّ فَارْحَمْنَاجَمِيْـعًــــا ۞ بِجَمِيْعِ الصَّالِحَــــاتِ</div>
+      <div class="latin">Rabbî farḫamnâ jamî’an ۞ bijamî‘ish-shâliḫâti</div>
+      <div class="arti">Ya Allah, rahmatilah kami semuanya dengan segala untaian kebaikan!</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fa-lamma-asyraqa">
+    <h3>20. Fa lammâ asyraqa ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَلَمَّا أَشْرَقَ نُورُهُ فِي الْوُجُوْدِ أَذْعَنَ لِلّٰهِ بِالسُّجُوْدِ وَلَمْ يُخْلَقْ مِثْلَهُ مَوْلُوْدٌ ثُمَّ أَوْمَأَ بِأَصْبُعِهِ إِلَى السَّمَاءِ فَوُلِدَ مَختُوْنًا مُكَحَّلًا مَدْهُوْنًا مُعَطَّرًا مُكَرَّمًا وَخَرَجَ مِنْ ثَغْرِهِ نُوْرًا أَضَاءَ لَهُ قُصُوْرُ بَصْرَى مِنْ أَرْضِ الشَّامِ. وَخَرَّتْ لِهَيْبَتِهِ جَمِيعُ الصُّلْبَانِ وَالْأَصْنَامِ. وَأَصْبَحَ كُلُّ جَبَّارٍ بَعْدَ عِزَّتِهِ ذَلِيلاً. وَمُنِعَتِ الشَّيَاطِيْنُ أَنْ تَسْرِقَ السَّمْعَ فَلَمْ تَجِدْ بَعْدَ ذٰلِكَ إِلَى السَّمَاءِ وُصُوْلاً. فَلَمَّا بَدَتْ أَنْوَارُ غُرَّتِهِ الْبَهِيَّةِ، وَأَشْرَقَتْ شَمْسُ طَلْعَتِهِ الْعُلْوِيَّةِ، أَضَاءَتْ بِمَوْلِدِهِ ظُلَمُ الْحَنَادِسِ، وَانْشَقَّ إِيْوَانُ كِسْرَى وَخَمِدَتْ نَارُ فَارِسَ وَكُسِرَتِ الصُّلْبَانُ تَعْظِيمًا لِقُدُوْمِهِ وَتَوْقِيْرًا. وَنَادَى الْمُنَادِيْ فِي الْأَكْوَانِ تَنْبِيْهًا لِأُمَّتِهِ عَلَى كَرَامَتِهِ وَتَذْكِيْرًا.</div>
+      <div class="latin">Falammâ asyraqa nûruhu fil wujûdi adz‘ana lillâhi bis-sujûdi wa lam yukhlaq mitslahu maulûdun tsumma auma‘a bi asbu‘ihi ilas-samâ’i fa wulida maḫtûnan mulaḫḫalan madhûnan mu‘aththaran mukarraman wa kharaja min tsaghrihi nûran adlâ’a lahu qushûrun bashrâ min ardlisy-syâm, wa kharrat lihaibatihi jamî‘ush-shulbâni wal-ashnâmi, wa ashbaḫa kullu jabbârin ba‘da ‘izzatihi dzalîlan, wa muni‘atisy-syayâthînu, an tasriqas-sam‘a falam tajid ba‘da dzâlika ilas-samâ’i wushûlan, falammâ badat anwâru ghurratihil-bahiyyati, wa ayraqat syamsu thal‘atihil-‘ulwiyyah, adla’ât bimaulidihi dhulamul-ḫanâdisi, wansyaqqa îwânu kisrâ wa khamidat nâru fârisa wa kusiratish-shulbânu ta‘dhîman liqudûmihi wa tauqîran, wa nâdal-munâdi fil-akwâni tanbîhan li ummatihi ‘ala karamâtihi wa tadzkîran.</div>
+      <div class="arti">$27</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">﴿يٰٓاَيُّهَا النَّبِيُّ اِنَّآ اَرْسَلْنٰكَ شَاهِدًا وَّمُبَشِّرًا وَّنَذِيْرًاۙ ۞ وَّدَاعِيًا اِلَى اللّٰهِ بِاِذْنِهٖ وَسِرَاجًا مُّنِيْرًا ۞ وَبَشِّرِ الْمُؤْمِنِيْنَ بِاَنَّ لَهُمْ مِّنَ اللّٰهِ فَضْلًا كَبِيْرًا ۞﴾ (الأحزاب: ٤٥-٤٧)</div>
+      <div class="latin">(yâ ayyuhan-nabiyyu innâ arsalnâka syâhidaw wa mubasysyiraw wa nadzîrâ, wa dâ‘iyan ilallâhi bi&#x27;idznihî wa sirâjam munîrâ. wa basysyiril-mu&#x27;minîna bi&#x27;anna lahum minallâhi fadllang kabîrâ) (Al-Aḫzâb: 45-47)</div>
+      <div class="arti">(Wahai Nabi (Muhammad), sesungguhnya Kami mengutus engkau untuk menjadi saksi, pemberi kabar gembira, dan pemberi peringatan. Dan untuk menjadi penyeru kepada (agama) Allah dengan izin-Nya serta sebagai pelita yang menerangi. Sampaikanlah kabar gembira kepada orang-orang mukmin bahwa sesungguhnya bagi mereka karunia yang besar dari Allah). (QS al-Ahzab: 45-47).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَلَكَمْ لَهُ مِنْ اٰيَـــةٍ مَشْهُورَةٍ ۞ نَصُّ الْكِتَابِ بِهَا غَدًا مَشْهُوْرًا</div>
+      <div class="latin">Falakum lahu min âyatin masyhûratin ۞ nashshul-kitâbi bihâ ghadan masyhûran</div>
+      <div class="arti">Betapa banyak ayat yang masyhur tentangnya. Tepatnya nash Al-Quran yang masyhur tentangnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">خَمِدَتْ لَهُ نَارُ الْمَجُوْسِ وَنُكِّسَتْ ۞ أَصْنَامُهُمْ وَدَعَوْا هُنَاكَ ثبُوْرًا</div>
+      <div class="latin">Khamidat lahu nârul-majûsi wa nukasat ۞ ashnâmuhun wa da‘au hunâka tsubûran</div>
+      <div class="arti">Api kaum Majusi padam karena Muhammad. Berhala-berhala mereka tertunduk. Mereka meninggalkan tempat itu dalam kondisi terusir.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَأتَى يُبَشِّرُ بِالْهِدَايَةِ وَالتَّقَى ۞ فَلِذَاكَ يُدْعَى هَـــادِيًا وَ بَشِــــيْرًا</div>
+      <div class="latin">Wa atâ yubasysyiru bil-hidâyati wat-taqa ۞ falidzâka yud‘a hâdiyan wa basyîran</div>
+      <div class="arti">Muhammad datang membawa kabar hidayah dan jalan ketakwaan. Karenanya, ia disebut sebagai pembawa petunjuk dan kabar gembira.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wa-lamma-wulida">
+    <h3>21. Wa lammâ wulida ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَمَّا وُلِدَ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ سَأَلَ الْوَحْشُ وَالطَّيْرُ رِضَاعَهُ. وَسَأَلَتِ الْمَلَائِكَةُ تَرْبِيَتَهُ. فَقَالَ عَزَّ وَجَلَّ: أَنَا قَادِرٌ عَلَى أَنْ أُرَبِّيَهُ مِنْ غَيْرِ رِضَاعٍ وَلَا سَبَبٍ. وَلٰكِنْ سَبَقَتْ كَلِمَتِيْ وَتَمَّتْ حِكْمَتِيْ وَكَتَبْتُ عَلَى نَفْسِيْ فِي الْأَزَلِ أَنْ لَا يُرْضِعَ هٰذِهِ الْجَوْهَرَةَ الْيَتِيْمَةَ غَيْرُ أَمَتِي حَلِيْمَةَ.</div>
+      <div class="latin">Wa lammâ wulida shallallàhu ‘alaihi wa sallama sa’alal-waḫsyu wath-thairu ridlâ‘ahu, wa sa’alatil-malâ’ikatu tarbiyatahu, fa qâla ‘azza wa jalla: anâ qâdirun ‘ala an urabbiyahu min ghairi ridlâ‘in wa lâ sababin, wa lâkin sabaqat kalimatî wa tammat ḫikmati wa katabtu ‘ala nafsî fil-azali an lâ yurdli‘a hâdzihil-jauharatal-yatîmata ghairu ‘amati ḫalîmatu.</div>
+      <div class="arti">Ketika Nabi ﷺ dilahirkan, hewan liar dan burung bertanya perihal menyusuinya. Para malaikat juga bertanya perihal mendidiknya . Allah lantas berfirman, “Sesungguhnya, Aku kuasa mendidiknya tanpa disusui dan tanpa sebab. Namun, kalimat-Ku sudah datang lebih dahulu. Hikmah-Ku sudah sempurna. Aku telah mewajibkan diri-Ku sejak azali untuk tidak menyusui mutiara yatim ini selain hambaku Halimah.”</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-shalatullahi-alal-hadi">
+    <h3>22. Shalâtullahi ‘alal hâdî ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَبِيْبِيْ يَــــا حَبِيْبِيْ يَا طَبِيْبِيْ ۞ حَبِيْبِيْ أَنْتَ قَصْدِيْ وَمُرَادِيْ</div>
+      <div class="latin">ḫabîbî yâ ḫabîbî yâ thabîbî ۞ ḫabîbî anta qashdî wa murâdî</div>
+      <div class="arti">Kekasihku, wahai kekasihku, wahai kerinduanku. Kekasihku, engkau adalah tujuanku dan keinginanku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَـــلَاةُ اللهِ عَلَى الْهَادِيْ مُحَمَّدٌ ۞ شَفِيعِ الْخَلْقِ فِيْ يَوْمِ الْقِيَــــامَةِ</div>
+      <div class="latin">Shalâtullâhi ‘alal-hâdî muḫammadun ۞ syafî’il-khalqi fî yaumil-qiyâmati</div>
+      <div class="arti">Rahmat Allah semoga terlimpah pada nabi pembawa petunjuk, Muhammad pembawa syafaat para makhluk pada hari Kiamat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَطُرْقُ الْوَصْلِ أَضْحَتْ مُسْتَقِيْمَةً ۞ وَأَسْرَارُ الْهَوَى عِنْدِيْ مُقِيْمَةٌ</div>
+      <div class="latin">Fathurqul-washli adlḫat mustaqîmatan ۞ wa asrârul-hawâ ‘indî muqîmatun</div>
+      <div class="arti">Jalan-jalan penghubung menjadi lurus dan rahasia cinta dalam diriku kian menetap. .</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَـــلَا تَخْشَى صُـــدُوْدًا مِنْ حَبِيْبٍ ۞ لَهُ نِعَمٌ بِمَا أَوْلَى عَمِيْمَةٌ</div>
+      <div class="latin">Falâ takhsya shudûdan min ḫabîbin ۞ lahu ni‘amun bimâ aulâ ‘amîmatun</div>
+      <div class="arti">Maka tiada kekhawatiran mendaki bukit sang kekasih. Baginya kenikmatan luar biasa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِذَا زَلَّاتُ عَبْــــدٍ بَــــاعَدَتْــــــهُ ۞ تُقَرِّبُهُ عَوَاطِفُهُ الرَّحِيْمَــــةُ</div>
+      <div class="latin">Idzâ zlât ‘abdin bâ‘adathu ۞ tuqarribuhu ‘awâthifuhur-raḫîmatu</div>
+      <div class="arti">Jika ada hamba yang terjerumus pada kesalahan-kesalahan, maka ia segera didekati dengan perasaan kasih sayang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَإِنْ عَثُرَ الْعَجُوْلُ بِسُوْءٍ فِعْلٍ ۞ يُلَاطِفُهُ بِأَوْصَافٍ كَرِيْمَةٍ</div>
+      <div class="latin">Wa in ‘atsural-‘ajûlu bisû’in fi‘lin ۞ yulâthifuhu bi aushâfin karîmatin</div>
+      <div class="arti">Jika ada orang yang tergesa-gesa tergelincir pada keburukan, maka ia dikasihani dengan sifat-sifat mulia dan kelembutan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَإِنْ يَشْكُ الْغَــرَامَ حَلِيْفُ شَوْقٍ ۞ يُقَرِّبُهُ وَيَجْعَلُهُ نَدِيمَةٌ</div>
+      <div class="latin">Wa in yasykul-gharâma ḫalîfu syauqin ۞ yuqarribuhu wa yaj‘aluhu nadîmatun</div>
+      <div class="arti">Jika ada yang seseorang yang mengadukan kerinduan, maka ia akan didekati dan dibuatnya menyesal.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-wa-lamma-wulida">
+    <h3>23. Qâla ahlus-siyari ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَالَ أَهْلُ السِيَرِ رَضِيَ اللهُ عَنْهُمْ وَكَانَ أَهْلُ مَكَّةَ مِنْ عَادَاتِهِمْ أَنْ يَخْرُجُوْا بِالْأَطفَالِ إِلَى الْمَرَاضِعِ . قَالَتْ حَلِيْمَةُ فَأَصَابَتْنَا فِيْ بَنِيْ سَعْدٍ سَنَةٌ مُّغْلِيَةٌ لعَدَمِ الْغَيْثِ فَجِئْنَا إِلَى مَكَّةَ نَحْوَ أَرْبَعِيْنَ امْرَةً مَعَ كُلِّ امْرَأَةٍ مِنَّا بَعْلُهَا نَلْتَمِسُ الرُّضَعَاءَ. وَخَرَج أَهْلُ مَكَّةَ بِأَطْفَالِهِمْ إِلَى الْمَرَاضِعِ، فَوَضَعُوْهُمْ حَوْلَ الْكَعْبَةِ فَسَبَقَتْنِي النِّسَاءُ إِلَى كُلِّ رَضِيْعٍ بمَكَّةَ وَتَأَخَّرْتُ أَنَا لِضَعْفِيْ وَضِعْفِ أَتَانِيْ وَقِلَّةِ سَيْرِهَا. وَجِئْتُ أَنَا فَلَمْ أَجِدُ أَحَدًا مِنَ الرُّضْعَاءِ . وَسَمِعَتْ اٰمِنَةُ بِقُدُوْمِنَا فَقَالَتْ لِعَبْدِ الْمُطَّلِبِ اُنْظُرْ لِمَوْلُوْدِكَ هٰذَا مُرْضِعَةً مِنْ بَنِيْ سَعْدٍ فَقَدْ قَدِمَتِ الْمَرَاضِعُ السَّعْدِيَّاتِ. اُنْظُرْ لِمَوْلَوْدِكَ مُرْضِعَةً مِنْ أَشْرَفِ الْبَرِيَّاتِ.</div>
+      <div class="latin">Qâla ahlus-siyari radliyallâhu ‘anhum wa kâna ahlu makkata min ‘âdâtihim an yakhrujû bil-athfâli ilal-marâdli‘i, qâlat ḫalîmatu fa ashâbatnâ fî banî sa‘din sanatun mughliyatun li‘adamil-ghaitsi faji’nâ ila makkata naḫwa arba‘înam-ratan ma‘a kullim-ra’atin minnâ ba‘luhâ naltamisur-rudla‘â’a, wa kharaja ahlu makkata bi athfâlihim ilal-marâdli‘i, fawadla‘ûhum ḫaulal-ka‘bati fasabaqatnîn-nisâ’u ilâ kulli radlî‘in bimakkata wa ta’akhkhartu anâ lidla‘fî wa dli’fi atânî wa qillati sairihâ, wa ji’tu anâ falam ajidu aḫadan minar-rudl‘â’i, wa sami‘at âminatu biqudûminâ faqâlat li‘abdil-muththalibi undhur limauludika hâdzâ murdli‘atan min banî sa‘din faqad qadimatil-marâdli‘us-sa‘diyâti, undhur limaulûdika murdli‘atan min asyrafil-bariyâti.</div>
+      <div class="arti">$28</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَخَرَجَ عَبْدُ الْمُطَّلِبِ فَبَيْنَمَا هُوَ يَمْشِيْ اِذْسَمِعَ هَاتِفًا يَقُولُ لَهُ اُنْظُرْ إِلَى حَلِيْمَةَ السَّعْدِيَّةِ تُرْضِعُ ابْنَ اٰمِنَةَ الْأَمِيْنَ مُحَمَّدًا خَيْرَ الْأنَامِ وَصَفْوَةَ الْجَبَّارِ. فَمَالَهُ إِلَّا حَلِيْمَةُ مُرْضِعَةٌ نِعْمَ النَّبِيُّ الْمُصْطَفَى الْمُخْتَارُ. لَا تُسَلَّمُوْهُ إِلَى سِوَاهَا إِنَّهُ أَمْرٌ وَحُكْمٌ جَاءَ مِنْ قَهَّارٍ.</div>
+      <div class="latin">Fakharaja ‘abdul-muththalibi fabainamâ huwa yamsyî idz sami‘a hâtifan yaqûlu lahu undhur ila ḫalimatas-sa‘diyyati turdli‘ub-na âminatal-amîna muḫammadan khairal-anâmi wa shafwatal-jabbâri, famâ lahu illâ ḫalîmatu murdli‘atun ni‘man-nabiyyul-musthafal-mukhtâru, lâ tusallamûhu ila siwâhâ innahu amrun wa ḫukmun jâ’a min qahhârin.</div>
+      <div class="arti">Kemudian Abdul Muthalib pun keluar. Di tengah perjalanan, tiba-tiba ia mendengar suara, “Perhatikanlah Halimah Sa‘diyah. Ia menyusui putra Aminah yang terpercaya bernama Muhammad yang juga makhluk terbaik dan pilihan Dzat yang maha perkasa. Sungguh tidak ada bayi yang berhak disusui Halimah selain nabi terbaik dan juga nabi pilihan. Janganlah kalian menyerahkannya kepada selain Halimah. Sebab, ini adalah urusan dan ketetapan hukum yang datang dari Dzat yang maha Perkasa.”</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَالَتْ حَلِيْمَةُ السَّعْدِيَّةِ ثَمَّ إِنِّيْ مَرَرْتُ بِعَبْدِ الْمُطَّلِبِ فَسَأَلْتُهُ عَنْ رَّضِيْعِ فَقَالَ: لِي مَا اسْمُكِ وَمَا عَرْبُكِ فَقُلْتُ اسْمِيْ حَلِيْمَةُ السَّعْدِيَّةُ. فَتَبَسَّمَ ضَاحِكًا وَتَهَلَّلَ وَجْهُهُ فَرَحًا فَقَالَ بَخٍ بَخٍ لَّكِ يَا حَلِيْمَةُ السَّعْدِيَّةُ. هَلْ لَكِ فِيْ إِرْضَاعِ غُلَامٍ يَتِيْمٍ تَسْعَدِيْنَ بِهِ إِنْ شَاءَ اللهُ تَعَالَى.</div>
+      <div class="latin">Qâlat ḫalîmatus-sa‘diyyati tsumma innî marartu bi‘abdil-muththalibi fasa’altuhu ‘an radli‘in faqâla: lî mas-muki wa mâ ‘arbuki faqultus-mî ḫalîmatus-sa‘diyyatu, fatabassama dlâḫikan wa tahallala wajhuhu farḫan faqâla bakhin bakhin laki yâ ḫalîmatus-sa‘diyyatu, hal laki fî irdlâ‘i ghulâmin yatîmin tas‘adîna bihi in syâ’allâhu ta‘ala.</div>
+      <div class="arti">Siti Halimah berkata, “Aku bertemu dengan Abdul Muthalib. Aku lantas bertanya padanya tentang bayi yang akan disusui. Ia balik bertanya, ‘Siapa namamu dan apa sukumu?’ Aku menjawab, ‘Namaku Halimah as-Sa‘diyah.’ Abdul Muthalib pun tertawa hingga roman wajahnya terlihat riang saking gembira. Ia lalu berkata, ‘Bakh bakh, rupanya engkau wahai Halimah as-Sa‘diyah. Apakah engkau bersedia menyusui anak bayi yang yatim, dimana engkau akan berbahagia dengannya insya Allah.’”</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fazat-alimatu">
+    <h3>24. Fâzat ḫalîmatu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَازَتْ حَلِيْمَةُ مِنْ رَّضَـــــاعِ مُحَمَّدٍ ۞ خَيْرِ الْوَرَى طُرًّا بِأَعْظَمِ مَقْصَدِ</div>
+      <div class="latin">Fâzat ḫalîmatu min radlâ‘i muḫammadin ۞ khairil-warâ thurran bia‘dhami</div>
+      <div class="arti">Beruntunglah Siti Halimah karena menyusui Muhammad, makhluk terbaik dengan seagung-agungnya tujuan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَرَأَتْ مِنَ الْبَرَكَاتِ حِيْنَ مَضَتْ بِهِ ۞ فَالسَّعْدُ قَارَنَهَا بِطَلْعَةِ أَحْمَدِ</div>
+      <div class="latin">Wa ra’at minal-barakâti ḫîna madlat bihi ۞ fas-sa‘du qâranahâ bithal‘ati aḫmadi</div>
+      <div class="arti">Ia melihat sejumlah keberkahan saat berlalu membawa Muhammad. Sehingga kebahagiaan selalu menyertai Siti Halimah dengan datangnya Ahmad.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَدْ دَرَّ مِنْهَا الْثَدْيُ عِنْدَ رَضَاعِهِ ۞ أَمِنَتْ بِهِ مِنْ كُلِّ جُهْـــدٍ مُجْهِـــدِ</div>
+      <div class="latin">Qad darra minhâts-tsadyu radlâ‘ihi ۞ aminat bihi min kulli juhdin mujhidi</div>
+      <div class="arti">Saat menyusui Muhammad, air susunya mendadak deras. Dengannya ia juga menjadi selamat dari segala kelelahan yang merepotkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وأَتَانُهَا لِلرَّكْبِ قَدْ سَبَقَتْ بِهَـــــا ۞ فَرَحًــــا وَتِيْهًا بِالرَّسُوْلِ الْأَمْجَدِ</div>
+      <div class="latin">Wa atânuhâ lir-rakbi qad sabaqat bihâ ۞ faraḫan watîhan bir-rasûlil-amjadi</div>
+      <div class="arti">Unta yang ditungganginya mendadak kuat mendahului unta lainnya. Itu terjadi karena kegembiraan yang luar biasa terhada Rasul yang agung.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَغْنَامُهَـــا كَانَتْ شِبَــــــاعًا كُلَّمَــــا ۞ سَرَحَتْ تَجُوْدَ لَهَــــا بِدَرٍّ مُزْبِدِ</div>
+      <div class="latin">Aghnâmuhâ kânat syibâ‘an kullamâ ۞ saraḫat tajûda lahâ bidarrin muzbidi</div>
+      <div class="arti">Kambing-kambingnya yang semula kurus mendadak gemuk dan mengeluarkan air susu yang melimpah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَرَأَتْ مِنَ الْخَيْرَاتِ وَهِيَ تَحْفُهَا ۞ وَالنَّاسُ فِي مَحْلٍ وَعَيْشٍ أَنْكَدِ</div>
+      <div class="latin">Wa ra’at minal-khairâti wa hiya taḫfuhâ ۞ wan-nâsu fî maḫli wa ‘îsyi ankadi</div>
+      <div class="arti">Sungguh ia melihat banyak kebaikan walau berjalan tanpa alas, dan di saat orang-orang berada di tempat tandus dan kesulitan hidup.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">نَالَتْ بِـــــهِ كُلَّ الْمَسَرَّةِ وَالْهَنَـــــا ۞ فَهُوَ الَّذِيْ قَدْ سَادَ كُلَّ مُسَوَّدِ</div>
+      <div class="latin">Nâat bihi kullal-masarrati walhanâ ۞ fahuwal-ladzî qad sâda kulla musawwadi</div>
+      <div class="arti">Berkat Muhammad, ia benar-benar memperoleh kemudahan dan kebahagiaan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-qalat-alimatu-fajitu">
+    <h3>25. Qâlat ḫalîmatu faji’tu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$29</div>
+      <div class="latin">$2b</div>
+      <div class="arti">$2a</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-taallama-linahul-ghushnu">
+    <h3>26. Ta‘allama lînahul ghushnu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اللهُ اللهُ اللهُ خَـــــالِقُنَــــــا ۞ اللهُ اللهُ اللهُ رَازِقُنَا</div>
+      <div class="latin">Allâḫu Allâḫu Allâḫu khâliqunâ ۞ Allâḫu Allâḫu Allâḫu râziqunâ</div>
+      <div class="arti">Allah, Allah, Allah, Pencipta kami. Allah, Allah, Allah, pemberi rezeki pada kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِلٰهِيْ يَـــا إِلٰهِيْ يَـــــا إِلٰهِيْ ۞ إِلٰهِيْ تَوْبَةً قَبْـــلَ الْمَمَـاتِ</div>
+      <div class="latin">Ilâhî ya ilâhî yâ ilâhî ۞ ilâhî taubatan qablal-mamâti</div>
+      <div class="arti">Wahai Tuhanku, wahai Tuhanku, wahai Tuhanku, wahai Tuhanku, berilah kami kesempatan taubat sebelum kematian.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَعَلَّمَ لِيْنَهُ الْغُصْنُ الْقَوِيْمُ ۞ وَمِنْ أَلْطَافِ مَعْنَاهُ النَّسِيْمُ</div>
+      <div class="latin">ta‘allama lînahul-ghushnul-qawîmu ۞ wa min althâfi ma‘nâhun-nasîmu</div>
+      <div class="arti">Cabang pohon yang keras telah mempelajari keluwesannya. Sifat kelembutannya bagaikan angin sejuk.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَلِيْحٌ لَّمْ يَجُزْ بَشَرٌ حُـلَاهُ ۞ فَدَلَّ بِـــــأَنَّهُ بَشَـــــرٌ كَرِيــــــْمٌ</div>
+      <div class="latin">Malîḫun lamyajuz basyarun ḫulâhu ۞ fadalla bi annahu basyarun karîmun</div>
+      <div class="arti">Tutur kata beliau yang indah, tidak dapat dilakukan orang lain. Sebagai isyarat bahwa beliau merupakan manusia yang mulia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَسِيْمٌ فِيْ مَلَاحَتِهِ حَشِيْمٌ ۞ وَمَا فِي الْحُسْنِ قَطُّ لَهُ قَسِيْمٌ</div>
+      <div class="latin">Wa sîmun fî malâḫatihi ḫasyîmun ۞ wa mâ fil-ḫusni qaththu lahu qasîmun</div>
+      <div class="arti">Tampan paras mukanya dan pemalu. Tidak ada satupun yang dapat menyerupai keindahannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَمَاكُلُّ الشَّقَاءِ سِوَى جَفَاهُ ۞ وَلَيْسَ سِوَى تَوَاصُلِهِ نَعِيْمُ</div>
+      <div class="latin">Famâ kullusy-syaqâ’i siwa jafâhu ۞ wa laisa siwa tawâshulihi na‘imu</div>
+      <div class="arti">Tidak ada kesulitan selain dengan menjauhinya. Dan tidak ada kenikmatan selain memiliki hubungan dengannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لَهُ فِيْ طَيْبَــــةٍ أَسْــنَى مَقَـــــامٍ ۞ لَدَيْهِ الْخَــــيْرُ أجْمَعُــــهُ مُقِيمٌ</div>
+      <div class="latin">Lahu fî thaibatin asnâ maqâmin ۞ ladaihil-khairu ajma‘uhu muqîmun</div>
+      <div class="arti">Dia memiliki kedudukan yang mulia di Thoybah (Madinah al Munawwaroh). Segala kebaikan ada dalam diri beliau.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِذَا غَنَّى بِهِ حَادِي الْمَطَايَا ۞ رَأَيْتَ النُّوْقَ مِنْ طَرَبٍ تَهِيْمُ</div>
+      <div class="latin">Idzâ ghanna bihi ḫâdîl-mathâyâ ۞ raiatan-nûqa min tharabin tahîmu</div>
+      <div class="arti">Jika penunggang unta bersenandung memuji beliau. Engkau melihat unta melamun dengan suara yang merdu.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-qalat-alimatu-fa-akhadztuhu">
+    <h3>27. Qâlat ḫalîmatu fa-akhadztuhu ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$2c</div>
+      <div class="latin">$2e</div>
+      <div class="arti">$2d</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-man-mitslu-amada">
+    <h3>28. Man mitslu aḫmada ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ عِزًّ وَإِجْلَالًا</div>
+      <div class="latin">Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu ‘izzan wa ijlâlan</div>
+      <div class="arti">Allah, Allah, Allah, Allah, Allah, Allah, (kami berharap) kemuliaan dan keagungan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَنْ مِثْلُ أَحْمَدَ فِي الْكَوْنَيْنِ نَهْوَاهُ ۞ بَدْرٌ جَمِيْعُ الْوَرَى فِي حُسْنِهِ تَاهُوْا</div>
+      <div class="latin">Man mitslu aḫmada fil-kauni nahwâhu ۞ badrun jamî‘ul-wara fi ḫusnihi tâhû</div>
+      <div class="arti">Siapa gerangan yang menyamai Ahmad (Nabi Muhammad) di tengah kalangan jin dan manusia. Ia bagaikan bulan purnama dalam keindahannya. Seluruh makhluk kebingungan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَنْ مِثْــــلُهُ وَإِلٰهُ الْعَـــرْشِ شَرَّفُــــهُ ۞ بِالْخَلْقِ وَالْخُلْقِ إِنَّ اللهَ أَعْطَاهُ</div>
+      <div class="latin">Man mitsluhu wa ilâhul-‘arsyi syarrafuhu ۞ bil-khalqi wal-khulqi innallâha a‘thâhu</div>
+      <div class="arti">Siapa yang seperti dia (Muhammad)? Tuhan Arasy telah memuliakannya dengan penciptaan dan akhlaknya. Dan Allah telah memberikannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالشَّمْسُ تَخْجَلُ مِنْ أَنْوَارِ طَلْعَتِهِ ۞ حَارَتْ عُقُوْلُ الْوَرَى فِيْ وَصْفِ مَعْنَاهُ</div>
+      <div class="latin">Wasy-syamsu takhjalu min anwâri thal‘atihi ۞ ḫârat ‘uqûlul-wara fî washfi ma‘nâhu</div>
+      <div class="arti">Mentari pun redup karena pancaran cahayanya. Akal makhluk pun bingung menggambarkan maknanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَبَــــــارَكَ اللهُ مَــــا أَحْــــلَى شَمَــــــائِلُهُ ۞ حَازَ الْجَمَالَ فَمَا أَبْهَى مُحَيَّاهُ</div>
+      <div class="latin">Tabârakallâhu mâ aḫla syamâ’iluhu ۞ ḫâzal-jamâla famâ abhâ muḫayyâhu</div>
+      <div class="arti">Maha suci Allah atas tabiat-tabiat terbaiknya, hingga menghimpun segala keindahan. Betapa indah makhluk yang dihidupkan-Nya!</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا عُرْبَ وَادِي النَّقَا يَا أَهْلَ كَاظِمَةٍ ۞ فِيْ حَيِّكُمْ قُمْرٌ فِي الْقَلْبِ مَأْوَاهُ</div>
+      <div class="latin">Yâ ‘urba wâdin-naqâyâ kâdhimatin ۞ fî ḫayyikum qumrun fil-qalbi ma’wâhu</div>
+      <div class="arti">Wahai orang Arab Lembah Naqa, wahai orang-orang tak bicara, di tengah kalian ada rembulan, yang tempatnya dalam hati.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰـــــذَا مَلِيْحٌ وَكُلُّ النَّـــــاسِ يَهْـوَاهُ ۞ وَسَائِرُ الْخَلْقِ فِيْ أَوْصَافِهِ تَاهُوْا</div>
+      <div class="latin">Hâdzâ malîḫun wa kullun-nâsi yahwâhu ۞ wa sâ’irul-khalqi fî aushâfihi tâhû</div>
+      <div class="arti">Dia adalah sosok istimewa. Semua manusia mencintainya. Seluruh makhluk bingung menggambarkan sifat-sifatnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى عَلَيْهِ إِلٰهُ الْعَرْشِ مَا طَلَعَتْ ۞ شَمْسٌ وَمَا حَثْحَثَ الْحَادِيْ مَطَايَاهُ</div>
+      <div class="latin">Shalla ‘alaihi ilâhul-‘arsyi mâ thala‘at ۞ syamsun wa mâ ḫatshatsal-ḫâdî mathâ yâhu</div>
+      <div class="arti">Semoga Allah melimpahkan rahmat kepadanya selama mentari masih terbit dan hewan-hewan tunggangan masih berjalan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-qalat-alimatu-fa-ma-zala-indi">
+    <h3>29. Qâlat ḫalîmatu fa mâ zâla ‘indî ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَالَتْ حَلِيْمَةُ فَمَا زَالَ عِنْدِي حَتَّى يَسَّرَ اللهُ عَلَيَّ الْخَيْرَاتِ وَالْبَرَكَاتِ وَالسَّعَادَةِ بِبَرَكَتِهِ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ. ثَمَّ إِنَّهُ خَرَجَ يَوْمًا مَعَ أَخِيْهِ ضَمْرَةَ يَرْعَيَانِ غَنَمًا لَنَا حَوْلَ بُيُوْتِنَا فَبَيْنَمَا أَنَا كَذٰلِكَ إِذْبِاِبْنِيْ ضَمْرَةَ يَعْدُوْ وَقَدْ عَلَتْهُ صُفْرَةٌ وَهُوَ يُنَادِي يَا أُمَّاهُ أَلْحِقِيْ أَخِيْ مُـحَمَّدًا. فَمَا أَظُنُّكِ تَجِدِيْنَهُ إِلَّا مَقْتُوْلًا أَعَاذَهُ اللهُ مِنْ ذٰلِكَ قَالَتْ حَلِيْمَةُ فَأَسْرَعْنَا فَإِذَا هُوَ شَاخِصٌ بِبَصَرِهِ إِلَى السَّمَاءِ. فَلَمَّا رَاٰنِيْ تَبَسَّمَ ضَاحِكًا فَضَمَمْتُهُ إِلَى صَدْرِيْ وَقَبَّلْتُ بَيْنَ عَيْنَيْهِ فَقُلْتُ لَهُ حَبِيْبِيْ فَدَتْكَ نَفْسِيْ مَا الَّذِيْ أَصَابَكَ يَا بُنَيَّ فَقَالَ لَهَا جَاءَنِيْ ثَلَاثَةُ نَفَرٍ فَأَخْبَرَهَا أَنَّهُمْ شَقُّوْا صَدْرِيْ وَأَخْرَجُوْا قَلْبِيْ وَغَسَلُوْهُ وَرَدُّوْهُ إِلَى مَكَانِهِ وَالْتَأَمَ صَدْرِيْ بِقُدْرَةِ اللهِ سُبْحَانَهُ وَتَعَالَى مِنْ غَيْرِ أَلَـمٍ</div>
+      <div class="latin">Qâlat ḫalîmatu famâ zâla ‘indî ḫatta yassarallâhu ‘alal-khairâti wal-barakâti was-sa‘âdati bibarkatihi shallallâhu ‘alaihi wa sallama, tsumma innahu kharaja yauman ma‘a akhîhi dlahrata yarayâni ghanaman lanâ ḫaula buyûtinâ fabainamâ anâ kadzâlika idz bib-nî dlamrata ya‘dû wa qad ‘alathu shufratun wa huwa yunâdi yâ ammâhu alḫiqî akhî muḫammadan, famâ adhunnuki tajidînahu illâ maqtûlan a‘âdzahullâhu min dzâlika qâlat ḫalîmatu fa asri‘nâ faidzâ huwa syâkhishun bibasharihi ilas-samâ’i, falammâ wa‘ânî tabassama dlâḫikan fadlamamtuhu ilâ shadrî wa qabbaltu baina ‘ainaihi faqultu lahu ḫabîbî fadatka nafsî mâl-ladzî ashâbaka yâ bunayya faqâla lahâ jâ’anî tsalatsatu nafarin fa akhbarahâ annahum syaqqû shadrî wa akhrajû qalbî wa ghasalûhu wa raddûhu ilâ makânihi wal-ta’ama shadrî biqudratillâhi subḫânahu wa ta‘âla min ghairi alamin.</div>
+      <div class="arti">$2f</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-ya-maulidan-qad-awa">
+    <h3>30. Yâ maulidan qad ḫawâ ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ اللهُ عِزًّ وَإِقْبَالًا</div>
+      <div class="latin">Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu Allâhu ‘izzan wa iqbâlan</div>
+      <div class="arti">Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, Allah, (kami berharap) kemuliaan dan penerimaan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا مَوْلِدًا قَدْ حَوَى عِــزًّا وَإِقْبَـــالًا ۞ بِوَصْلِهِ يَبْلُغُ الْمُشْتَاقُ اٰمَالًا</div>
+      <div class="latin">Yâ maulidan qad ḫawa ‘izzan wa iqbâlan ۞ biwashlihi yablughul-musytâqu âmâlan</div>
+      <div class="arti">Wahai maulid yang menyimpan kemuliaan dan penerimaan. Dengannya, orang yang rindu sampai pada cita-citanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا مُدَّعِي الْحُبِّ فِيْهِ وَهُوَ ذُوْ وَلَهِ ۞ وَفِيْ هَوَاهُ جَفَا أَهْلًا وَأَطْلَالًا</div>
+      <div class="latin">Ya mudda‘il-ḫubbi fîhi wa huwa dzû walahi ۞ wa fî hawâhu jafâ ahlan wa athlâlan</div>
+      <div class="arti">Wahai orang yang mengaku cinta nabi dan ia sedang kebingungan, dalam jiwanya ia menjauh dan mengunjungi yang dicintainya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنْ كُنْتَ تَعْشَقَهُ مُتْ فِيْ مَحَبَّتِهِ ۞ مُوَلَّهَ الْقَلْبِ مُشْتَــــاقًا وَإِلَّالًا</div>
+      <div class="latin">In kunta ta‘syaqahu mut fî maḫabbatihi ۞ muwallahal-qalbi musytâqan wa ilâlan</div>
+      <div class="arti">Jika engkau merindukannya, maka matilah dalam mencintainya, wahai yang berhati bingung dan merintih karena rindu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">النُّوْقُ تَعْشَقَــهُ وَجْـــدًا وَتَقْصِدُهُ ۞ شَوْقًا وَتَطْلُبُ مِنْ رُؤْيَاهُ إِجْلَالًا</div>
+      <div class="latin">An-nûru ta‘syaqahu wajdan wa taqshiduhu ۞ syaqan wa tathlubu min ru’yâhu ijlâlan</div>
+      <div class="arti">Keindahan yang engkau rindukan dan engkau cari dalam kerinduan hati di antaranya bermimpi melihatnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَمَا تَرَاهَا إِذَا لَاحَتْ قِبَابُ قُبَـــا ۞ تَحُطُّ عَنْهَا حُدَاةُ الْعِيْسِ أَثْقَــالًا</div>
+      <div class="latin">Amâ tarâ hâ idzâ lâḫat qibâbu qubâ ۞ tahuththu ‘anhâ ḫudâtul-‘îsi atsqâlan</div>
+      <div class="arti">Apakah engkau tidak melihat singa-singa Quba bercahaya dan menunduk keberatan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مُشْتَــــاقَةٌ عَشِقَتْ مَنْ لَّا شَبِيْـــهَ لَهُ ۞ يُقَطِّعُ الشَّوْقُ مِنْهَا فِيْهِ أَوْصَـالًا</div>
+      <div class="latin">Musytâqatun ‘asyiqat man lâ syabîha lahu ۞ yuqaththi‘usy-syaqu minhâ fîhi aushâlan</div>
+      <div class="arti">Kerinduan yang mendambakan orang yang tiada banding. Memutuskan kerinduan lain dan menyambungkan kerinduan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِيَّاكَ وَالْعَذْلَ مَنْ فِي الْكَوْنِ يُشْبِهُهُ ۞ قَدْ فَاقَ الْحُسْنِ أَشْكَالًا وَأَمْثَالًا</div>
+      <div class="latin">Iyyâka wal-‘adzla man fil-kauni yusybihuhu ۞ qad fâqal-ḫusni asykâlan wa amtsâlan</div>
+      <div class="arti">Hati-hati menghina orang yang serupa dengannya di alam semesta. Sebab, keindahannya melebihi segalanya bentuk maupun rupanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِنْ جِئْتَ بَانَ النَّقَا أَوْجِئْتَ مَرْبَعَهُ ۞ فَحُطُّ يَا حَادِيَ الْأَضْعَانِ أَحْمَالًا</div>
+      <div class="latin">In ji’ta bânan-naqâ au ji’ta marba‘ahu ۞ faḫuththu yâ ḫâdiyal-adldiyal-adl‘âni aḫmâlan</div>
+      <div class="arti">Jika engkau telah datang, maka kejernihan telah jelas. Atau engkau datang ke tempatnya, maka wahai hewan tunggangan, turunkan beban-beban.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ضَاعَ الزَّمَانُ وَلَمْ أَنْظُرْ مَنَازِلَهُ ۞ وَمَا رَأَيْتُ بِذَاكَ الشِّعْبِ أَطْلَالًا</div>
+      <div class="latin">dlâ‘az-zamânu wa lam andhur manâzilahu ۞ wa mâ raitu bidzâkasy-syu‘bi athlâlan</div>
+      <div class="arti">Waktu pun telah hilang dan aku tak melihat kedudukannya. Namun, aku tak melihat bangsa itu sia-sia.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ذَنْبِيْ يُقَيِّدُنِيْ وَالصَّـــدُّ يَقْعِدُنِيْ ۞ وَقَــدْ حَمَــلْتُ مِنَ الْأَوْزَارِ أَثْقَــــالًا</div>
+      <div class="latin">Dzanbî yuqasyyidunî wash-shaddu yaq‘idunî ۞ wa qad ḫamaltu minal-auzâri atsqâlan</div>
+      <div class="arti">Dosaku selalu membelengguku. Penghalang menahanku. Aku berat memikul dosa-dosa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">لٰكِنَّنِيْ فِي غَدٍ أَرْجُوْهُ يَشْفَعُ لِيْ ۞ وَحُسْنُ ظَنِّيْ بِخَيْرِ الْخَلْقِ مَــا زَالًا</div>
+      <div class="latin">Lâkinnanî fî ghadin arjûhu yasyfa‘u lî ۞ wa ḫusnu dhannî bikhairil-khalqi mâ zâlan</div>
+      <div class="arti">Namun aku kelak, aku berharap padanya memberi syafaat padaku. Aku berbaik sangka pada makhluk terbaik selamanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَقَدْ لَجَأْنَا إِلَى بَـــابِ الْكَرِيمِ وَمَنْ ۞ يَلْجَأُ إِلَيْـــهِ يَرَى رُحْبًا وَإِقْبَــالًا</div>
+      <div class="latin">Wa qad laja’nâ ila bâbil-karîmi wa man ۞ yalja’u ilaihi yara ruḫban wa iqbâlan</div>
+      <div class="arti">Kami berlindung pada pintu Yang Maha Mulia. Siapa saja yang berlindung pada-Nya, maka akan melihat sambutan dan penerimaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">بِحَقِّـــهِ يَــــا إِلٰهِيْ جُدْ لَنَـــــا كَرَمًــــا ۞ بِالْعَفْوِ وَالصَّفْحِ إِكْرَامًا وَإِجْلَالًا</div>
+      <div class="latin">Biḫaqqihi yâ ilâhî jud lanâ karaman ۞ bil‘afwi wash-shafḫi ikwâman wa ijlâlan</div>
+      <div class="arti">Karena hak Sang Nabi, wahai Tuhanku, berilah kami kemuliaan berupa ampunan dan maaf karena memuliakan dan mengagungkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ النَّبِيُّ الَّذِيْ طَابَ الْوُجُوْدُ بِهِ ۞ وَفِيْهِ خَالَفْتُ لُوَّامًا وَّعُذَّالًا</div>
+      <div class="latin">Huwan-nabiyyul-ladzî thâbal-wujûdu bihi ۞ wa fîhi khâlaftu luwwâman wa ‘udzdzâlan</div>
+      <div class="arti">Dialah Nabi di mana alam wujud menjadi harum karenanya. Dan pada diri Sang Nabi, aku menentang para pencela dan penghina.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى عَلَيْــــهِ إِلٰهُ الْعَرْشِ ثُـــــــمَّ عَلَى ۞ اٰلِهِ وَالصَّحْبِ اٰبَادًا واٰزَالًا</div>
+      <div class="latin">Shalla ‘alaihi ilâhul-‘arsyi tsumma ‘ala ۞ âlihi wash-shaḫbi âbâdan wa âzâlan</div>
+      <div class="arti">Semoga Tuhan pemilik Arasy melimpahkan rahmat kepadanya, kemudian kepada keluarga dan para sahabat selamanya dan seterusnya.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-sammahu-rabbul-alamin">
+    <h3>31. Sammâhu rabbul ‘âlamîn ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Limpahkan, shalawat, salam, dan keberkahan kepada Muhammad.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَسَمَّاهُ رَبُّ الْعَالَمِينَ مُحَمَّدًا، عَلَى وَصْفِهِ الْمَحْمُودِ وَهُوَ بِهِ يَدْرِي وَمَا غَسَّلَ الْأَمْلَاكُ مِنْ قَلْبِهِ أَذًا وَلٰكِنَّهُمْ زَادُوْهُ طُهْرًا عَلَى طُهْرٍ. فَهُوَ أَعْظَمُ الْأَنْبِيَاءِ قَدْرًا وَأَكْبَرُهُمْ هِمَّةً وَفَخْرًا. لَوْلَاهُ مَا خَلَقَ اللهُ مَلَكًا وَلَا أَدَارَ فَلَكًا وَلَا أَطْلَعَ بَدْرًا أَسْرَى بِهِ إِلَيْهِ فِي الظَّلَامِ لِيَخُصَّةُ بِنَيْلِ الْمَرَامِ. فَسُبْحَانَ الَّذِيْ أَسْرَى بِهِ لَيْلَةَ الْإِسْرَاءِ وَخَاطَبَهُ بِلِسَانِ أُنْسِهِ عَلَى بِسَاطِ قُدْسِهِ. فَأَوْحَى إِلَيْهِ مِنْهُ سِرًّا وَجَهْرًا صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ وَعَلَى اٰلِهِ وَأَصْحَابِهِ سَادَاتِ الدُّنْيَا وَمُلُوْكِ الْأُخْرَى.</div>
+      <div class="latin">Wa sammâhu rabbul-‘âlamîna muḫammadan, ‘ala washfihil-maḫmûdi wa huwa bihi yadrî wa mâ ghassalal-amlâku min qalbihi adzan wa lâkinnahum zâdûhu thuhran ‘ala thuhrin, fahuwa a‘dhamul-anbiyâ’i qadran wa akbaruhum himmatan wa fakhran, wa lâhu mâ khalaqallâhu malakan wa lâ adâra falakan wa lâ athla‘a badran wasra bihi ilaihi fidh-dhalâmi liyukhashshahu binailil-marâmi. Fasubḫânal-ladzî asrâ bihi lailatal-isrâ’i wa khâthabahu bilisânin ansihi ‘ala bisâthi qudsihi, fa auḫâ ilaihi minhu sirran wa jahran shallallâhu ‘alaihi wa sallama wa ‘ala âlihi wa ashḫâbihi sâdâtid-dunyâ wa mulûkil-ukhra</div>
+      <div class="arti">$30</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-maula-ya-shalli-wa-sallim">
+    <h3>32. Maulâ ya shalli wa sallim ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">مَوْلَايَ صَلِّ وَسَلَّمْ دَائِمًـا دَهْـــرًا ۞ عَلَى الْحَبِيْبِ عَلَى فَوْقِ الْعُلَى وَسَرَا</div>
+      <div class="latin">Maula yâ shalli wa sallim dâ’iman dahran ۞ ‘alal- ḫabîbi ‘ala fauqil-‘ula wa sarâ</div>
+      <div class="arti">Wahai Tuhanku, limpahkan shalawat dan salam sepanjang masa, kepada nabi tercinta sesuai dengan keluhurannya</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى الْإِلٰهُ عَلَى النُّوْرِ الَّذِيْ ظَهَرَا ۞ لَنَا بِشَهْرِ رَبِيْعِ الْأَوَّلِ اشْتَهَرَا</div>
+      <div class="latin">Shallal-ilâhu ‘alan-nûril-ladzî dhaharâ ۞ lanâ bisyahri rabî‘il-awwalisy-taharâ</div>
+      <div class="arti">Semoga Tuhan melimpahkan shalawat kepada cahaya yang tampak, dan masyhur pada kami pada bulan Rabiul Awal.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَضَاءَتِ الْأَرْضُ نُوْرًا يَوْمَ مَوْلِدِهِ ۞ وَأَصْبَحَ الْكَوْنُ مِنْ أَنْفَاسِهِ عَطِرَا</div>
+      <div class="latin">Adlâ’atil-ardlu nûran yauma maulûdihi ۞ wa ashbaḫal-kaunu min anfâsihi ‘athirâ</div>
+      <div class="arti">Bumi pun terang dengan cahaya pada hari kelahirannya. Dengan nafas-nafasnya semesta pun menjadi semerbak wangi.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ الَّذِيْ نَارَتِ الدُّنْيَا بِطَلْعَتِهِ ۞ وَسِرُّهُ فِيْ قُلُوْبِ الْعَارِفِينَ سَرَى</div>
+      <div class="latin">Huwal-ladzî nâratid-dunyâ bithal‘atihi ۞ wa sirruhu fî qulûbil-‘ârifîna sara</div>
+      <div class="arti">Dialah yang menerangi dunia dengan kelahirannya. Rahasianya mengalir dalam hati orang-orang makrifat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَنْ بَطْنِ اٰمِنَةَ لِلْعَالَـمِيْنَ بَدَا ۞ مَوْلُوْدُ حُسْنٍ سَنَاهُ يُخْجِلُ الْقَمَرَا</div>
+      <div class="latin">Min bathni âminata lil-‘âlamîna badâ ۞ maulûdu ḫusnin sanâhu yukhjilul-qamara</div>
+      <div class="arti">Dari Rahim Aminah ia lahir ke seluruh alam. Bayi indah yang keindahannya melebihi rembulan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">جَاءَتْ مَلَائِكَةُ الرَّحْمٰنِ تَشْهَدُهُ ۞ كَيْمَا تُمَتِّعَ مِنْ أَنْوَارِهِ النَّظَرَا</div>
+      <div class="latin">Jâ’at malâ’ikatur-raḫmâni tasyhaduhu ۞ kaimâ tumatti‘a min anwârihin-nadharâ</div>
+      <div class="arti">Para malaikat Allah yang Maha Pengasih pun datang menyaksikan. Mereka memandangi dan menikmati cahaya-cahayanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">طَافُوْا بِهِ الْأَرْضَ وَالْأَ كْوَانَ أَجْمَعَهَا ۞ لِيَشْهَدَ النَّاسُ سِرًّا كَانَ مُسْتَتِرَا</div>
+      <div class="latin">Thâfû bihil-ardla wal-akwâna ajma‘ahâ ۞ liyasyhadan-nâsu sirran kâna mustatirâ</div>
+      <div class="arti">Membawanya keliling bumi dan seluruh alam semesta. Agar seluruh manusia menyaksikan rahasianya yang senantiasa bercahaya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَأَخْبَرُوْا أُمَّهُ أَنَّ الَّذِيْ حَمَلَتْ ۞ بِفَخْرِهِ عَزَّ قَدْرُ الْبَيْتِ وَافْتَخَرَا</div>
+      <div class="latin">Wa akhbarû ummahu annal-ladzî ḫamalat ۞ bifakhrihi ‘azza qadrul baiti waftakharâ</div>
+      <div class="arti">Mereka mengabari ibunya bahwa bayi yang dikandungnya mulia semulia dan membanggakan Baitullah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هُوَ الَّذِيْ كُلُّ مَنْ فِي الْكَوْنِ يَعْشَقُهُ ۞ وَيُطْرِبُ الصَّبَّ مَعْنَاهُ إِذَا ذُكِرَا</div>
+      <div class="latin">Huwal-ladzî kullu man fil-kauni ya‘syaquhu ۞ wa yuthribush-shabba ma‘nâhu idzâ dzukira</div>
+      <div class="arti">Dialah sosok yang semua orang di alam semesta bisa merindukannya dan jatuh cinta ketika makna-maknanya disebutkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰذَا يَتِيْمٌ فَقِيْرٌ زَانَهُ شَرَفٌ ۞ مِنْ أَجْلِهِ تُكْرَمُ الْأَيْتَامُ وَالْفُقَرَا</div>
+      <div class="latin">Hâdzâ yatîmun faqîrun zânahu syarafun ۞ min ajlihi tukramul-aitâmu wal-fuqarâ</div>
+      <div class="arti">Hanya saja dia anak yatim nan fakir. Namun, dengannya anak-anak yatim dan orang-orang fakir dimuliakan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰذَا النَّبِيُّ الَّذِيْ لَوْلَا جَلَالَتُهُ ۞ لَمْ يُخْلَقِ الْخَلْقُ لَا جِنَّا وَلَا بَشَرَا</div>
+      <div class="latin">Hâdzan-nabiyyul-ladzî lau lâ jalâlatuhu ۞ lam yukhlaqu lâ jinnan wa lâ basyaran</div>
+      <div class="arti">Dialah Nabi yang jika bukan karena keagungannya makhluk, jin, dan manusia tidak akan diciptakan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">هٰذَا النَّبِيُّ الَّذِيْ مَنْ زَارَ حُجْرَتَهُ ۞ نَالَ الْهَنَا وَالْمُنَا وَالسُّؤْلَ وَالْوَطَرَا</div>
+      <div class="latin">Hâdzan-nabiyyul-ladzî man zâra ḫujratahu ۞ nâlal-hanâ wal-munâ was-su’la wal-watharâ</div>
+      <div class="arti">Dialah Nabi yang siapa pun mengunjungi kamarnya, maka ia akan memperoleh kebahagiaan, cita-cita, permohonan, dan keinginannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى عَلَيْهِ إِلٰهُ الْعَرْشِ مَا سَجَعَتْ ۞ حَمَامَةٌ فَوْقَ غُضْنٍ مَّائِسِ سَحَرَا</div>
+      <div class="latin">Shallallâhu ‘alaihi ilâhul-‘arsyi mâ saja‘at ۞ ḫâmatun fauqa ghudlnin mâ’isi saḫarâ</div>
+      <div class="arti">Semoga Tuhan Arasy melimpahkan rahmat kepadanya selama kawanan burung masih bersiul memukau di atas dahan kokoh.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-qala-abdul-waidi">
+    <h3>33. Qâla ‘abdul wâḫidi ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$31</div>
+      <div class="latin">$33</div>
+      <div class="arti">$32</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-la-ilaha-illallah">
+    <h3>34. Lâ ilâha illallâh ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">لَا إلٰهَ إِلَّا اللهُ ۞ مُحَـمَّدٌ رَّسُوْلُ اللهِ</div>
+      <div class="latin">Lâ ILâha illallâhu ۞ muḫammadur-rasulullâhi</div>
+      <div class="arti">Tiada tuhan sel;ain Allah, Muhammad adalah utusan Allah.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَعَــالَوْ بِنَـــا نَصْطَلِحْ ۞ فَبَـــابُ الرِّضَــــا قَدْ فُتِحْ</div>
+      <div class="latin">ta‘alau binâ nashthaliḫ ۞ fabâbur-ridlâ qad futiḫa</div>
+      <div class="arti">Marilah kita mengukir istilah, karena pintu keridaan telah terbuka.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَدَاوُوا الْفُـؤَادِ الَّذِيْ ۞ بِسَيْفِ الْهَوَى قَدْ جُرِحْ</div>
+      <div class="latin">Wa dâwul-fu’âdil-ladzî ۞ bisaifil-hawa qad juriḫ</div>
+      <div class="arti">Obatilah hati kalian yang luka karena pedang hawa nafsu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَيَـــــــا مُدَّعِيْ حُبِّنَـــــا ۞ دَعِ الرُّوحَ ثُـــــمَّ اطَّرِحْ</div>
+      <div class="latin">Ayâ mudda‘î ḫubbinâ ۞ da‘ir-rûḫa tsummath-thariḫ</div>
+      <div class="arti">Siapa pun di antara kita yang mengaku cinta, maka tinggalkan ruh lalu lemparkan</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَعَلَّقْ بِأَهْـــلِ الْهُوَى ۞ وَقُــلْ لِلْعَذُوْلِ اسْتَرِحْ</div>
+      <div class="latin">ta‘allaq bi ahlil-hawâ ۞ wa qul lil-‘adzzulis-tariḫ</div>
+      <div class="arti">Bergantunglah kepada orang-orang yang cinta. Celalah diri sendiri, niscaya kamu tenang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلِيْ قَلْبُ مِنْ حُبِّكُمْ ۞ عَلَى بَـــابِكُمْ مَّـــا بَرِحْ</div>
+      <div class="latin">Wa lî qalbu min ḫubbikum ۞ ‘ala bâbikum mâ bariḫ</div>
+      <div class="arti">Hatiku mencintaimu, hingga aku tetap di depan pintumu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَلَا يَــــــا نَبِيَّ الْهُـــدَى ۞ أَغِثْ مَنْ بِذِكْرِكَ يَصِحْ</div>
+      <div class="latin">Alâ yâ nabiyyal-hudâ ۞ aghits man bidzikrika yashiḫ</div>
+      <div class="arti">Wahai nabi petunjuk, tolonglah orang yang teriak menyebut-nyebut namamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَلَا يَــا رَسُوْلَ الْكَرِيْمِ ۞ عَلَيْكَ صَـــلَاةٌ صَحِيْحٌ</div>
+      <div class="latin">Alâ yâ rasûlal-karîmi ۞ ‘alaika shalâtun shaḫîhun</div>
+      <div class="arti">Wahai utusan Dzat Yang Mahamulia, shalawat yang melimpah semoga tetap untukmu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَشَوْقِيْ لَكُمْ مَا انْقَضَا ۞ وَحُبِّيْ لَكُمْ مَــــا بَرِحْ</div>
+      <div class="latin">Wa syauqî lakum mân-qadlâ ۞ wa ḫubbî lakum mâ bariḫ</div>
+      <div class="arti">Kerinduanku padamu tiada henti. Kecintaanku padamu selalu menyala.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَكَـمْ لَا مَنِيْ لَائِــمٌ ۞ وَمَـــا بِسُلُوِّيْ فَـــرِحْ</div>
+      <div class="latin">Wa kam lâ manî lâ’imun ۞ wa mâ bisulûwwî fariḫ</div>
+      <div class="arti">Betapa banyak orang mencelaku, namun aku selalu bahagia terhibur.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَمَا تَرْحَمُوْا بَاكِيَّا ۞ إِذَا ضَحِكَ الْمُنْشَرِحْ</div>
+      <div class="latin">Amâ tarḫamû bâkiyyâ ۞ idzâ dlaḫikal-munsyariḫ</div>
+      <div class="arti">Apakah kalian tidak menyayangi orang yang menangis, ketika orang yang riang selalu tertawa?</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَيَا سَعْدُ مَنْ حَبَّكُمْ ۞ فَفِي الْعَاقِبَة قَدْ رَبِحْ</div>
+      <div class="latin">Fayâ sa‘du man ḫabbakum ۞ fafil-‘aqibati qad rabiḫ</div>
+      <div class="arti">Alangkah bahagianya orang yang mencintaimu. Ia beruntung karena berada dalam keselamatan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">تَرَنَّـــــمْ بِذِكْــرِ النَّبِيِّ ۞ وَغَـــرِّدْ بِهِ ثُـــــمَّ صِحْ</div>
+      <div class="latin">Tarnnam bidzikrin-nabiyyi ۞ wa gharrid bihi tsumma shiḫ</div>
+      <div class="arti">Bersenandunglah dengan menyebut-nyebut nama nabi. Bersiullah dengan namanya, niscaya engkau sehat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَلَا يَــــانَبِيَّ الْهُــــدَى ۞ أَغِثْ مَنْ بِذِكْرِكَ يَلِحْ</div>
+      <div class="latin">Alâ yâ nabiyyal-hudâ ۞ aghits man bidzikrika yaliḫ</div>
+      <div class="arti">Ingatlah, wahai nabi pembawa petunjuk, tolonglah orang yang terus-menerus menyebut namamu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَلِّ عَلَى الْمُصْطَفَى ۞ خِتَامِيْ وَمَنْ بِهِ فُتِحْ</div>
+      <div class="latin">Wa shalli ‘alal-mushthafâ ۞ khitâmî wa man bihi futiḫ</div>
+      <div class="arti">Limpahkanlah shalawat kepada nabi pilihan, nabi penutupku, beserta orang-orang yang telah dimenangkan.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-faqalat-innaka-lanabiyyun">
+    <h3>35. Faqâlat innaka lanabiyyun ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkanlah shalwat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$34</div>
+      <div class="latin">Faqâlat innaka lanabiyyun karîmun, wa innaka la‘ala khuluqin ‘adhîmin, ta‘isa man khâlafa amraka wa khâba man jahila qadrakam-dud yadaka fa’anâ asyhadu an lâ ilâha illallâhu, wa annakan muḫammadun rasûlullâhi shallallâhu ‘alaihi wa sallama tsumma innahâ ‘âhadatillâha fî sirrihâ annahâ idzâ ashbaḫat tatashaddaqu bijamî‘i mâ tamlikuhu, wa tashna‘u maulidan lin-nabiyyi shallallâhu alaihi wa sallama farḫatan bi islâmihâ wa syukran lir-ru’yâl-latî ra’at fî manâmihâ, falammâ ashbaḫat ra’at zajahâ qad hayya’al-walîmata, wa huwa fî himmatin ‘adhîmatin, fata’ajjabat min amrihi wa qâlat lahu mâ lî arâka fî himmatin shâliḫatin faqâla lahâ min ajlil-ladzî aslamti ‘ala yadaihil-bâriḫata, faqâlat lahu man kasyafa laka ‘an hâdzas-sirril-mashûni, wa man athla‘aka alaihi faqâla lahâl-ladzî aslamtu ba‘daki ‘ala yadaihi shallallâhu ‘alaihi wa sallama kamâ ‘arrafa billâhi wa da‘â ilaihi fahuwal-musyaffa‘u ghadan fîman tushallî wa yusallimu ‘alaihi.</div>
+      <div class="arti">$35</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-shalatun-wa-taslimun">
+    <h3>36. Shalâtun wa taslîmun ...</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَــــلَاةٌ وَتَسْلِيْمٌ وَأَزْكَى تَحِيَّـــــةٍ ۞ عَلَى الْمُصْطَفَى الْمُخْتَارِ خَيْرِ الْبَرِيَّاتِ</div>
+      <div class="latin">Shalâtun wa taslîmun wa azkâ taḫiyyatin ۞ ‘alal-mushthafal-mukhtâri khairil-bariyyâti</div>
+      <div class="arti">Shalawat, salam, dan penghormatan yang tertinggi semoga tetap terlimpah kepada nabi pilihan, dan nabi, terpilih, serta makhluk terbaik.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَبِيْبٌ يَغَارُ الْبَدْرُ مِنْ حُسْنِ وَجْهِهِ ۞ تخَيَّرَتِ الْأَفْكَارُ فِيْ وَصْفِ مَعْنَاهُ</div>
+      <div class="latin">ḫabîbun yughârul-badru min ḫusni wajhihi ۞ takhayyaratil-afkâru fî washfi ma‘nâhu</div>
+      <div class="arti">Seorang kekasih yang membuat cemburu bulan purnama saking indah wajahnya. Akal pikiran pasti memilih gambaran maknanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَبِيْبٌ تَجَلَّى لِلْقُلُوْبِ مُخَاطِبًـــا ۞ فَطَافُوْا بِهِ شُكْرًا وَ فِيْ حُسْنِهِ تَاهُوْا</div>
+      <div class="latin">ḫabîbun tajalla lil-qulûbi mukhâtiban ۞ fathâfû bihi syukran wa fî ḫusnihi tâhû</div>
+      <div class="arti">Seorang kekasih yang jelas bicara sampai hati. Mereka membawanya keliling sebagai bentuk syukur dan kebaikannya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَلِيْحٌ حَوَى كُلَّ الْقُلُوْبِ لِحُسْنِهِ ۞ فَرُحْتُ وَرَاحَ الْقَلْبُ مِنْ بَعْضِ أَسْرَاهُ</div>
+      <div class="latin">Malîḫun ḫawa kullal-qulûbi liḫusnihi ۞ faruḫtu wa râḫal-qalbu min ba‘dli asrâhu</div>
+      <div class="arti">Sosok yang elok memenuhi hati dengan keindahannya. Hingga aku gembira dan hati seakan terlepas dari separuh penjaranya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">رَضِيْتُ بِهِ مَوْلَى عَلَى كُلِّ حَــالَةٍ ۞ فَقُلْ لِبَعِيْدِ الدَّارِ دَعْنِيْ وَإِيَّــــاهُ</div>
+      <div class="latin">Radlîtu bihi maula ‘ala kulli ḫâlatin ۞ faqul liba‘îdid-dâri da‘nî wa iyyâhu</div>
+      <div class="arti">Wahai Tuhan, aku rela kepadanya dalam segala keadaan. Sampaikan pada hamba negeri ini dan biarlah aku bersamanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يُوَاصِلُنِيْ طَوْرًا يَصُـــــدُّنِيْ ۞ وَهَـــا أَنَـــــا رَاضٍ بِـــــالَّذِيْ هُوَ يَـهْوَاهُ</div>
+      <div class="latin">Yuwâshilunî thauran yashuddunî ۞ wa hâ anâ râdlin bil-ladzî huwa yahwâhu</div>
+      <div class="arti">Sebab, ia menghubungi dan menghalangiku. Inilah aku yang ridha pada sosok yang dirindukan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَلَوْلَاهُ مَا طَابَ الْهَوَى لِمُتَــــيَّمٍ ۞ وَلَا اسْتَعْذَبَ الطَّرْفُ الْمَدَامِعُ لَوْلَاهُ</div>
+      <div class="latin">Falau lâ hu mâ thâ bal-hawâ limutayyami ۞ wa lâs-ta‘dzabath-tharful-madâmi‘u lau lâ hu</div>
+      <div class="arti">Andai tiada dia, maka jiwa ini tidak akan tenang pada sosok sempurna. Andai tiada dia, maka pandangan yang berlinang air mata ini tidak akan pernah tenang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَلَوْلَاهُ مَا حَنَّ الْحُدَاةُ لِحَاجِــرٍ ۞ وَلَا اسْتَنْشَقَ الْعُشَّاقُ يَوْمًا خُزَامَاهُ</div>
+      <div class="latin">Wa lau lâ hu mâ ḫannal-ḫudâtu liḫâjiri ۞ wa lâstajsyaqqal-‘usyyâqu yauman khuzâmâhu</div>
+      <div class="arti">Andai tidak ada dia, maka burung yang disangkar tidak pernah senang pada menyangkar. Dan orang yang rindu pada suatu hari tidak akan pernah menghirup rasa cintanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَاةٌ وَتَسْلِيْمٌ عَلَى خَيْرِ مُرْسَلٍ ۞ مُحَـمَّدٍ ࣙالدَّاعِيْ إِلَى سُــــبُلٍ أَهْــــدَاهُ</div>
+      <div class="latin">Shalâtun wa taslîmun ‘ala khairi mursali ۞ muḫammadinid-dâ‘î ila subuli ahdâhu</div>
+      <div class="arti">Shalawat dan salam semoga tetap tercurah kepada rasul terbaik, Muhammad yang menyeru kepada jalan-jalan yang ditunjukkannya.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-fi-hubbi-sayyidina-muammad">
+    <h3>37. Fî ḫubbi sayyidinâ muḫammad ….</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ صَــــلِّ عَلَى مُحَـمَّدْ ۞ يَا رَبِّ صَلِّ عَلَيْهِ وَسَلِّمْ</div>
+      <div class="latin">Allâhumma shalli ‘alâ muḫammad. Yâ Rabbi shalli ‘alaihi wa sallim</div>
+      <div class="arti">Ya Allah, limpahkanlah rahmat kepada Nabi Muhammad ﷺ. Duhai Tuhanku, limpahkanlah rahmat dan keselamatan kepada beliau ﷺ.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِيْ حـُبِّ سَيِّدِنَــــا مُحَمَّدْ ۞ نُوْرٌ لِبَدْرِ الْهـُــدَى مُتَمَّمْ</div>
+      <div class="latin">Fî ḫubbi sayyidinâ muḫammad. Nûrun libadril hudâ mutammam</div>
+      <div class="arti">Dalam cinta kepada Baginda Muhammad ﷺ ada cahaya petunjuk laksana bulan purnama yang sempurna.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">قَلْـبِيْ يَحِــــنُّ إِلَى مُحَـمَّدْ ۞ مَــــا زَالَ فِيْ وُجْدِهِ مُتَيَّمْ</div>
+      <div class="latin">Qalbî yaḫinnu ilâ muḫammad. Mâ zâla fî wujdihi mutayyam</div>
+      <div class="arti">Hatiku merindukan Nabi Muhammad ﷺ. Sedih (menahan rindu) dan tergila-gila (dalam cinta) tiada henti.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَا لِيْ حَبِيْبٌ سِوَى مُحَمَّدْ ۞ خَـيْرِ الرُّسُلِ النَّبِيِّ الْمُكَرَّمْ</div>
+      <div class="latin">Mâ lî ḫabîbun siwâ muḫammad. Khairir-rusuli nabiyy mukarram</div>
+      <div class="arti">Tiada kekasih bagiku selain Baginda Muhammad ﷺ, rasul terbaik yang dimuliakan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">شَوْقُ الْمُــحِبِّ إِلَى مُحَمَّدْ ۞ أَفْنَـــاهُ ثُمَّ بِهِ تَهَيَّمْ</div>
+      <div class="latin">Syauqul muḫibbi ilâ muḫammad. Afnâhu tsumma bihî tahayyam</div>
+      <div class="arti">Kerinduan sang pecinta kepada Nabi ﷺ sudah demikian parah hingga memicu kegilaan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فِي الْحَشْرِ شَافِعُنَـــا مُحَمَّدْ ۞ مُنْجِي الْخَلَائِقِ مِنْ جَهَنَّمْ</div>
+      <div class="latin">Fîl ḫasyri syâfi‘unâ muḫammad. Munjîl khalâ-iqi min jahannam</div>
+      <div class="arti">Di padang mahsyar, Nabi Muhammad-lah sang pemberi syafaat, penyelamat makhluk dari api Jahanam.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مِيْـــلَادُ سَيِّدِنَــــا مُحَـمَّدْ ۞ أُمُّ الْقُــــرَى بَلَدٌ مُعَظَّمْ</div>
+      <div class="latin">Mîlâdu sayyidinâ muḫammad. Ummul qurâ baladun mu‘addham</div>
+      <div class="arti">Nabi Muhammad ﷺ lahir di Ummul Qura (Makkah), negeri yang dihormati.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَحـْيَا الدُّجَى زَمَنًــا مُحَمَّدْ ۞ مَوْلَاهُ سَلَّمَـــهُ وَكَلَّمْ</div>
+      <div class="latin">Aḫyad-dujâ zamanân muḫammad. Maulâhu sallamahû wa kallam</div>
+      <div class="arti">Nabi Muhammad ﷺ menghidupkan waktu malamnya (dengan beribadah). Allah pun menganugerahinya rahmat dan menyapanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَدْعُوْكَ أَحْمَدُ يَا مُحَـمَّدْ ۞ يَا سَيِّدَ الرُّسُلِ الْمُقَدَّمْ</div>
+      <div class="latin">Ad‘ûkaka aḫmad yâ muḫammad. Yâ sayyidar rusulil muqaddam</div>
+      <div class="arti">Aku memanggilmu dengan sebutan Ahmad, wahai Muhammad ﷺ, wahai pemimpin para rasul terdahulu.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اِشْفَــعْ إِلَى اللهِ يَـــا مُحَمَّدْ ۞ يَوْمَ الْقِيَـــامَةِ كَيْ أُنَعِّمْ</div>
+      <div class="latin">Isyfa‘ ilâllâhi yâ muḫammad. Yaumal qiyâmati kai una‘‘im</div>
+      <div class="arti">Duhai Nabi Muhammad ﷺ, berilah kami syafaat karena Allah di hari Kiamat agar kami memperoleh nikmat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَرْجـُوْ الشَّفَاعَةَ مِنْ مُحَمَّدْ ۞ لَوْكُنْتُ أَرْتَكِبُ الْمُحَرَّمْ</div>
+      <div class="latin">Arjûsy syafâ‘ata min muḫammad. Lau kuntu artakibul muḫarram</div>
+      <div class="arti">Aku berharap syafaat dari Nabi Muhammad ﷺ sekiranya kami pernah melakukan perbuatan terlarang (haram).</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَنْجَا وَمَلْجَــــأُنَـــا مُحَـمَّدْ ۞ يَوْمَ الْقِيَامَةِ إِذْ يُقَدَّمَ</div>
+      <div class="latin">Manjâ wa malja-unâ muḫammad. Yaumal qiyâmati idz yuqaddam</div>
+      <div class="arti">Nabi Muhammad ﷺ adalah tempat berlindung kami saat datangnya hari kiamat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالنُّوْرُ جَـآءَ بِــهِ مُحَـمَّدْ ۞ وَالْحَقُّ بَانَ فَلَيْسَ يُكْتَمْ</div>
+      <div class="latin">Wannûru jâ-a bihî muḫammad. Wal haqqu bâna fa laisa yuktam</div>
+      <div class="arti">Nabi Muhammad ﷺ datang membawa cahaya. Kebenaran pun terang benderang, tidak ditutup-tutupi.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَعْلَى السَّمَـــاءِ سَمَا مُحَمَّدْ ۞ جـِبْرِيْلُ قَالَ لَهُ تَقَدَّمْ</div>
+      <div class="latin">A‘lâs-samâ-i samâ muḫammad. Jibrîlu qâla lahû taqaddam</div>
+      <div class="arti">Nabi Muhammad ﷺ telah sampai di langit tertinggi (Sidratul Muntaha). (Bahkan) Jibril pun mempersilakan beliau: Majulah (sendiri menghadap Allah)!</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالْجُنْدُ حـِيْنَ غَزَا مُحَمَّدْ ۞ مِنْهُمْ مَلَا ئِكَةٌ تُسَوَّمْ</div>
+      <div class="latin">Wal jundu ḫîna ghazâ muḫammad. Minhum malâ-ikatun tusawwam</div>
+      <div class="arti">Ketika berperang, Nabi Muhammad dibantu sebagian pasukan dari bangsa malaikat.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَالدِّيْنَ أَظْهَـــرَهُ مُحَـمَّدْ ۞ وَالْكُفْرَ أَبْطَلَهُ فَهَدَّمْ</div>
+      <div class="latin">Wad-dîna adh-harahû muḫammad. Wal kufra abthalahû fahaddam</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَـلَّى الْإِلٰهُ عَلَى مُحَـمَّدْ ۞ وَالْاٰلِ كُلِّهِمِ وَسَلَّمْ</div>
+      <div class="latin">Shallâl ilâhu ‘alâ muḫammad. Wal âli kullihimi wa sallam</div>
+      <div class="arti">Semoga Allah melimpahkan rahmat dan keselamatan kepada Nabi Muhammad ﷺ, serta kepada seluruh keluarganya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى اللهُ عَلَى مُحَـمَّدْ ۞ وَالصَّحْبِ كُلِّهِمِ وَسَلَّمْ</div>
+      <div class="latin">Shallâllâhu ‘alâ muḫammad. Wash shaḫbi kullihimi wa sallam</div>
+      <div class="arti">Semoga Allah melimpahkan rahmat dan keselamatan kepada Nabi Muhammad ﷺ, serta kepada seluruh sahabatnya.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-shadaqallahulaliyyul">
+    <h3>38. Shadaqallâhul’aliyyul …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar" style="text-align:center">اَللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَــــارِكْ عَلَيْهِ</div>
+      <div class="latin">Allâhumma shalli wa sallim wa bârik ‘alaih</div>
+      <div class="arti">Ya Allah, limpahkan shalawat, salam, dan keberkahan kepadanya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">$36</div>
+      <div class="latin">$38</div>
+      <div class="arti">$37</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ بِحُرْمَةِ هٰذَا النَّبِيِّ الْكَرِيمِ، وَاٰلِهِ وَأَصْحَابِهِ السَّالِكِيْنَ لِنَهْجِهِ الْقَوِيْمِ. اِجْعَلْنَا مِنْ خِيَارِ أُمَّتِهِ، وَاسْتُرْنَا بِذَيْلِ حُرْمَتِهِ، وَاحْشُرْنَا غَدًا فِيْ زُمْرَتِهِ، وَاسْتَعْمِلْ أَلْسِنَتَنَا فِيْ مَدْحِهِ وَنُصْرَتِهِ، وَأَحْيِنَا مُسْتَمْسِكِيْنَ بِطَاعَتِهِ وَمَحَبَّتِهِ، وَأَمِتْنَا عَلَى سُنَّتِهِ وَجَمَاعَتِهِ. اَللّٰهُمَّ أَدْخِلْنَا مَعَهُ الْجَنَّةَ فَإِنَّهُ أَوَّلُ مَنْ يَدْخُلُهَا. وَأَنْزِلْنَا مَعَهُ فِيْ قُصُوْرِهَا فَإِنَّهُ أَوَّلُ مَنْ يَنْزِلُهَا وَارْحَمْنَابِهِ يَوْمَ يَسْتَشْفِعُ بِهِ الْخَلَائِقُ فَتَرْحَمُهَا.</div>
+      <div class="latin">Allâhumma biḫurmati hâdzan-nabiyyil-karîmi, wa âlihi wa ashḫabihis-sâlikîna linahjihil-qawîmi, ij‘alnâ min khiyâri ummatihi, wasturnâ badzaill ḫurmatihi, waḫsyurnâ ghadan fî zumratihi, wasta‘mil alsitanâ fî madḫihi wa nushratihi, wa aḫyinâ mustamsikîna bithâ‘atihi wa maḫabbatihi, wa amitnâ ‘ala sunnatihi wa jamâ‘atihi, allâhumma adkhilnâ ma‘ahul-jannata fa innahu awwalu man yadkhuluhâ, wa anzilnâ ma‘ahu fî qushûrihâ fa innahu awwalu man yanaziluhâ warḫamnâ bihi yauma yastasyfi‘u bihil-khalâ’iqi fatarḫamuhâ.</div>
+      <div class="arti">Ya Allah, berkat kehormatan nabi yang mulia ini, serta berkat keluarga dan para sahabatnya yang menempuh jalan yang lurus, jadikanlah kami sebagai umat pilihan. Tutupilah kami karena kehormatannya. Kumpulkanlah kami kelak di tengah golongannya. Gerakkanlah lisan-lisan kami untuk memuji dan menolongnya. Hidupkanlah kami sebagai orang-orang yang taat kepadanya dan mencintainya. Matikanlah kami di atas sunah dan jamaahnya. Ya Allah, masukkanlah kami bersamanya ke dalam surga. Sesungguhnya, dia adalah orang yang pertama memasukinya. Tempatkanlah kami bersamanya di istana-istana surga. Sesungguhnya dia adalah hamba yang pertama menduduknya. Rahmatilah kami bersamanya pada hari seluruh makhluk memohon syafaat lalu Engkau merahmati mereka.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اَللّٰهُمَّ إِنَّا قَدْ حَضَرْنَا قِرَاءَةَ مَوْلِدِ نَبِيِّكَ الْكَرِيْمِ. فَأَفِضْ عَلَيْنَا بَبَرَكَتِهِ لِبَاسَ الْعِزَّ وَالتَّكْرِيمِ. وَأَسْكِنَّا بٍجَوَارِهِ فِيْ دَارِ النَّعِيْمِ. وَنَعِّمْنَا فِي الْجَنَّةِ بِالنَّعِيْمِ الْمُقِيمِْ. اَللّٰهُمَّ إِنَّا نَسْأَلُكَ بِجَاهِ هٰذَا النَّبِيِّ الْمُصْطَفَى، وَاٰلِه أَهْلِ الصِّدْقِ وَالْوَفَا، كُنْ لَّنَا مُعِيْنًا وَمُسْعِفًا، وَبَوِّءْنَا مِنَ الْجَنَّةِ غُرَفًا. وَارْزُقْنَا بِجَاهِهِ عِنْدَكَ قَبُوْلًا وَعِزًّا وَشَرَفًا. اللّٰهُمَّ إِنَّا نَتَوَسَّلُ إِلَيْكَ بِنَبِيِّكَ الْمُخْتَارِ، وَاٰلِهِ الْأَطْهَارِ، وَأَصْحَابِهِ الْأَخْيَارِ، كَفِّرْ عَنَّا الذُّنُوْبَ وَالْأَوْزَارَ .</div>
+      <div class="latin">Allâhumma innâ qad ḫadlarnâ qirâ’ata maulidi nabiyyikal-karîmi, fa afidl ‘alaina bibarakatihi libâsal-‘izza wat-takrîmi, wa askinnâ bijawârihi fî dârin-na‘îmi, wa na‘imnâ fil-jannatin-na‘imil-muqîmi, allâhumma innâ nas’aluka bijâhi hâdzan-nabiyyil-musthafa, wa âlihi ahlish-shidqi wal-wafâ, kun lanâ mu‘înân wa mus‘ifan, wa bawwi’nâ minal-jannati ghurafan, warzuqnâ bijâhihi ‘indaka qabûlan wa ‘izzan wa syarafan. Allâḫumma innâ natawassalu ilaika binabiyyikanl-mukhtâri, wa âlihil-athhâri, wa ashḫâbihil-akhyâri, kaffir ‘annâdz-dzunûba wal-auzâra.</div>
+      <div class="arti">Ya Allah, sesungguhnya kami sudah menghadirkan pembacan maulid nabi-Mu yang mulia. Limpahkanlah kepada kami dengan keberkahannya pakaian kemuliaan dan penghormatan. Tempatkanlah kami di sampingnya saat berada di negeri kenikmatan kelak. Berilah kami saat berada di surga kelak kenikmatan yang tetap. Ya Allah, sesungguhnya dengan kegungan nabi yang terpilih serta keluarganya yang juga golongan orang-orang yang benar, kami memohon keselamatan. Jadilah Engkau sebagai penolong dan pemberi pertolongan bagi kami. Sediakanlah bagi kami kamar-kamar di surga. Berkat keagungannya di sisi Engkau, limpahkanlah kepada kami perkenan, kemuliaan, dan kehormatan. Ya Allah, sesungguhnya dengan nabi pilihan-Mu dengan keluarganya yang bersih serta para sahabatnya yang terpilih, kami bertawasul kepada-Mu. Tutupilah dosa-dosa dan keburukan-keburukan kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا اَللهُ يَا اَللهُ يَا اَللهُ وَاحْرُسْنَا مِنْ جَمِيعِ الْمَخَاوِفِ وَالْأَخْطَارِ وَاجْمَعْ بَيْنَنَا وَبَيْنَهُ فِي دَارِ الْقَرَارِ. وَتَقَبَّلْ مِنَّا مَا قَدَّمْنَا مِنْ يَسِيْرِ أَعْمَالِنَا فِي الْإِعْلَانِ وَالْإِسْرَارِ. وَارْحَمْنَا بِرَحْمَتِكَ وَاغْفِرْ لَنَا إِنَّكَ أَنْتَ الْعَفْوُ الْغَفَّارُ يَا غَفَّارُ.</div>
+      <div class="latin">Yâ allâhu yâ allâhu yâ allâhu waḫrusnâ min jamî’il-makhâwifi wal-akhthâri wajma’ bainanâ wa bainahu fî dâril-qarâri, wa taqabbal minnâ mâ qaddamnâ min yasîri a‘mâlinâ fil-i’lâni wal—srâri, warḫamnâ biraḫmatika waghfir lanâ innaka antal-‘afwul-ghaffâru yâ ghaffâru.</div>
+      <div class="arti">Ya Allah, ya Allah, ya Allah, jagalah kami dari segala bentuk ketakutan dan marabahaya. Kumpulkanlah kami bersamanya di negeri ketetapan (surga). Terimalah dari kami sedikit amal yang telah kami persembahkan, baik yang terang-terangan maupun yang sembunyi-sembunyi. Rahmatilah kami dengan rahmat-Mu. Ampunilah kami sesungguhnya Engkau adalah Dzat yang maha pemaah dan maha pengampun, waha Dzat yang maha pengampun.</div>
+    </div>
+  </section>
+  <section class="langkah" id="bacaan-ilahi-tammimin-nama-i">
+    <h3>39. Ilâhî tammimin na‘mâ-i …</h3>
+    <div class="ayat">
+      <div class="arab" lang="ar">إِلٰهِيْ تَمِّــــمِ النَّعْمَـــا عَلَيْنَـــا ۞ وَوَفِّقْنَا لِشُكْرِكَ مَا بَقِيْنَا</div>
+      <div class="latin">Ilâhî tammimin-na‘mâ ‘alainâ ۞ wa waffiqnâ lisyukrika mâ baqînâ</div>
+      <div class="arti">Wahai Tuhanku, sempurnakanlah nikmat kepada kami. Berilah kami taufiq untuk bersyukur kepada-Mu atas segala karunia yang tersisa.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">أَذِقْنَا بَرْدَ عَفْوِكَ وَالْعَوَافِيْ ۞ وَهَوِّنْ كُلَّ مَطْلُوْبٍ عَلَيْنَا</div>
+      <div class="latin">Adziqnâ barda ‘afwika wal-‘awâfî ۞ wa hawwin kulla mathlûbin ‘alainâ</div>
+      <div class="arti">Rasakanlah kepada kami sejuknya ampunan dan kebahagiaan. Mudahkanlah bagi kami mencapai semua yang diinginkan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">فَـــإِنَّـــــــا لَا نُعَوِّلُ فِيْ مُهِـــــمٍّ ۞ أَلَـمَّ بِنَــــا وَلَا مَا قَدْ لَقِيْنَــــا</div>
+      <div class="latin">Fa innâ lâ nu‘awwilu fî muhimmin ۞ alammâ binâ wa lâ mâ qad laqînâ</div>
+      <div class="arti">Sesungguhnya kami tidak meminta dalam perkara-perkara penting dan perkara yang lebih memberatkan bagi kami, tidak pula atas perkara yang kami temui,</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَلَى أَحَدٍ وَّلَا سَبَبٍ وَلٰكِنْ ۞ إِذَا ضَــاقَتْ وَكُنْتَ لَهَا قَمِيْنَـــا</div>
+      <div class="latin">‘ala aḫadin wa lâ sababin wa lâkin ۞ idzâ dlâqat wa kunta lahâ qamînâ</div>
+      <div class="arti">pada seseorang dan tanpa sebab, namun tatkala terdesak dan aku bagi perkara-perkara itu laksana dapur api.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَلِّ عَلَى رَسُوْلِكَ كُلَّ حِيْنٍ ۞ مُحَـمَّدٍ ࣙالنَّبِيِّ الزَّاكِيْ الْأَمِيْنَا</div>
+      <div class="latin">Wa shalla ‘ala rasûlika kulla ḫînin ۞ muḫammadinin-nabiyyiz-zâkil-amînâ</div>
+      <div class="arti">Limpahkanlah rahmat setiap saat kepada rasul-Mu, yakni Muhammad nabi yang bersih dan terpercaya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">كَذَا اٰلٍ وَأَصْحَــــابٍ كِــــرَامٍ ۞ وَمَنْ وَالَاهُمْ وَالتَّـــابِعِيْنَــا</div>
+      <div class="latin">Kadzâ âlin wa ashḫâbin kirâmin ۞ wa man wâlâhum wat-tâbi‘înâ</div>
+      <div class="arti">Demikian pula kepada keluarga dan para sahabatnya yang mulia. Serta kepada orang-orang yang mengikuti mereka dan para tabiin.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إلٰهِيْ بِحَقِّهِ ۞ دَمِّرِ الْبَغْيَ وَالْفَسَـــادَ</div>
+      <div class="latin">Yâ ilâhî biḫaqqihi ۞ dammiril-baghya wal-fasâda</div>
+      <div class="arti">Wahai Tuhanku, berkat kebenarannya (Muhammad), hancurkan kebohongan dan kerusakan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إلٰهِيْ بِحَقِّهِ ۞ جُدْ بِلُطْفِكَ يَا جَوَادُ</div>
+      <div class="latin">Yâ ilâhî biḫaqqihi ۞ jud biluthfika yâ jawâdu</div>
+      <div class="arti">Wahai Tuhanku, berkat kebenarannya (Muhammad), berilah kami kelembutan-Mu, wahai Dzat yang Maha Memberi.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">يَا إلٰهِيْ بِحَقِّهِ ۞ اٰتِنَا السُّؤْلَ وَالْمُـرَادَ</div>
+      <div class="latin">Yâ ilâhî biḫaqqih ۞ âtinâs-su’âla wal-murâda</div>
+      <div class="arti">Wahai Tuhanku, berkat kebenarannya (Muhammad), kabulkanlah segala permohonan dan keinginan kami.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">حَصَلَ الْقَصْدُ وَالْمُرَادُ ۞ وَصَفَا الْوَقْتُ وَالْوِدَادُ</div>
+      <div class="latin">ḫashalal-qashu wal-murâdu ۞ wa shafal-waqtu wal-widâdu</div>
+      <div class="arti">Semoga maksud dan tujuan tercapai dalam waktu yang tepat dan kasih sayang yang murni.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَبِرُؤْيَا مُحَـمَّدٍ ۞ فَرِحَتْ أَنْفُسُ الْعِبَادِ</div>
+      <div class="latin">Wa biru’yâ muḫammadin ۞ fariḫat anfusul-‘ibâdi</div>
+      <div class="arti">Dengan bermimpi melihat Nabi Muhammad, maka bergembiralah jiwa-jiwa hamba.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">عَنْ غَرَامِيْ وَلَوْعَتِيْ ۞ لَا يُحَرِّكْنِيْ الْمَلَام</div>
+      <div class="latin">‘an gharâmî wa lau‘atî۞ lâ yuḫarriknil-malâm</div>
+      <div class="arti">Hingga kerugian dan kepedihan tak lagi mendorong cercaan bagiku.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">ذَاكَ دِيْنِيْ وَمِلَّتِيْ ۞ ذَاكَ لِيْ غَايَةُ الْمَرَامِ</div>
+      <div class="latin">Dzâka dîni wa millatî ۞ dzâka lî ghâyatul-marâmi</div>
+      <div class="arti">Inilah agama dan ajaranku. Inilah puncak harapan bagiku. Hingga ujianku di dalamnya adalah kenikmatan.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مِحْنَتِيْ فِيْـــــهِ لَذَّتِيْ ۞ سَلْوَتِيْ فِي الْهَوَى حَرَامُ</div>
+      <div class="latin">Miḫnatî fîhi ladzdzatî ۞ salwatî fil-hawa ḫarâmu</div>
+      <div class="arti">Ujianku di dalamnya adalah kenikmatanku. Hiburanku dalam jiwaku adalah terlarang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">مَــا فُتِنْتُمْ كَفِتْنَتِيْ ۞ اُتْرُكُوْنِيْ بِلَا كَلَامِ</div>
+      <div class="latin">Mâ futintum kafitnatî ۞ utrukûnî bilâ kalâmi</div>
+      <div class="arti">Ujian yang kalian alami tak beda dengan ujianku. Maka biarkanlah aku tanpa kata-kata.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">وَصَلَّى اللهُ عَلَى خَيْرِ خَلْقِهِ مُحَمَّدٍ وَاٰلِهِ وَأَصْحَابِهِ أَجْمَعِيْنَ، وَسَلَّمَ تَسْلِيْمًا كَثِيرًا، وَاخْتِمْ لَنَا مِنْكَ بِخَيْرٍ بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ</div>
+      <div class="latin">Wa shallallâhu ‘ala khairi khalqihi muḫammadin wa âlihi wa ashḫâbihi ajma‘îna, wa sallama taslîman katsîran, wakhtim lanâ minka bikhairi biraḫmatika yâ arḫamar-râḫimîna.</div>
+      <div class="arti">Semoga Allah melimpahkan rahmat kepada makhluk terbaik, yakni Muhammad, juga kepada seluruh keluarga dan sahabatnya. Limpahkan pula salam yang melimpah kepadanya. Akhirilah kami dengan kebaikan dari-Mu, wahai Dzat yang Maha Penyayang di antara para penyayang.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">صَلَّى اللهُ رَبُّنَا عَلَى النُّوْرِ الْمُبِيْنِ، أَحْمَدَ الْمُصْطَفَى سَيِّدِ الْمُرْسَلِيْنَ، وَعَلَى اٰلِهِ وَصَحْبِهِ أَجْمَعِيْنَ ×٣</div>
+      <div class="latin">Shallallâhu rabbunâ ‘alan-nûril-mubîni, aḫmadal-mushthafa sayyidil-mursalîna, wa ‘ala âlihi wa shaḫbihi ajma‘îna. 3x</div>
+      <div class="arti">Semoga Allah Tuhan kami melimpahkan rahmat kepada cahaya yang terang, yakni Ahmad yang terpilih, pemimpin para rasul, juga kepada keluarga dan para sahabatnya.</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">﴿سُبْحٰنَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُوْنَۚ. وَسَلٰمٌ عَلَى الْمُرْسَلِيْنَۚ. وَالْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ﴾ (الصافّات: ١٨٠-١٨٢)</div>
+      <div class="latin">(sub-ḫâna rabbika rabbil-‘izzati ‘ammâ yashifûn. wa salâmun ‘alal-mursalîn. wal-ḫamdu lillâhi rabbil-‘âlamîn). (Ash-Shâffât: 180-182)</div>
+      <div class="arti">Mahasuci Tuhanmu, Tuhan pemilik kemuliaan dari apa yang mereka sifatkan. Selamat sejahtera bagi para rasul. Segala puji bagi Allah Tuhan semesta alam. (Ash-Shâffât: 180-182)</div>
+    </div>
+    <div class="ayat">
+      <div class="arab" lang="ar">اٰمِــــــيْنَ</div>
+      <div class="latin">Âmîn</div>
+      <div class="arti">Semoga Allah mengabulkan.</div>
+    </div>
+  </section>
+  <p class="ket-kecil" style="text-align:center">Teks bacaan bersumber dari NU Online (quran.nu.or.id), ditanam di situs HISANIYAH.</p>
+
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+})();
+</script>
+</body>
+</html>
