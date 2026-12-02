@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tahlil & Yasin — Aplikasi HISANIYAH</title>
+<meta name="description" content="Panduan rangkaian tahlil dan Surah Yasin di aplikasi HISANIYAH: istighfar, shalawat, hadiah Fatihah, Yasin, Ayat Kursi, dzikir, dan doa.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.arab { font-family:'Amiri', serif; font-size:26px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; }
+.arab.besar { font-size:29px; text-align:center; }
+.basmalah { font-family:'Amiri', serif; font-size:27px; line-height:2; direction:rtl; text-align:center; color:#016767; margin:4px 0 12px; }
+.ayat { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:14px 16px; margin-bottom:10px; }
+.ayat .no { display:inline-block; min-width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#e6f2f2; color:#016767; font-size:12.5px; font-weight:800; margin-bottom:6px; }
+.ayat .latin { font-size:13.5px; color:#33655f; font-style:italic; margin-top:8px; line-height:1.6; }
+.ayat .arti { font-size:13.5px; color:#5a6b68; margin-top:4px; line-height:1.65; }
+body.sembunyi-latin .latin { display:none; }
+body.sembunyi-arti .arti { display:none; }
+.saklar-baris { display:flex; gap:8px; margin:0 0 14px; }
+.saklar-baris button { flex:1; padding:9px 6px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.saklar-baris button.aktif { background:#016767; color:#fff; }
+.langkah { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:16px; margin-bottom:12px; }
+.langkah h3 { color:#016767; font-size:15px; margin:0 0 4px; }
+.langkah .ket { font-size:12.5px; color:#7a8a8a; margin:0 0 10px; line-height:1.55; }
+.langkah .ayat { border:none; padding:0; margin-bottom:12px; border-radius:0; }
+.langkah .ayat:last-child { margin-bottom:0; }
+.dzikir-besar { text-align:center; padding:6px 0 2px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Tahlil &amp; Yasin</div>
+      <div class="s">Panduan rangkaian tahlil</div>
+    </div>
+  </div>
+  <p class="ket-kecil" style="margin-bottom:14px">Ikuti rangkaian berikut secara berurutan. Bacaan Al-Quran tampil lengkap dengan latin dan terjemahan — gunakan tombol di bawah untuk menyembunyikannya bila tidak diperlukan.</p>
+  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
+    <button id="saklar-latin" class="aktif" type="button">Latin</button>
+    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
+  </div>
+  <section class="langkah">
+    <h3>1. Istighfar (3×)</h3>
+    <p class="ket">Memohon ampun kepada Allah sebelum memulai rangkaian tahlil.</p>
+    <div class="dzikir-besar"><div class="arab besar" lang="ar">أَسْتَغْفِرُ اللهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ</div><div class="latin" style="font-size:13.5px;color:#33655f;font-style:italic;margin-top:8px;line-height:1.6">Astaghfirullāhal-‘azhīm, alladzī lā ilāha illā Huwal-Ḥayyul-Qayyūm, wa atūbu ilaih.</div><div class="arti" style="font-size:13.5px;color:#5a6b68;margin-top:4px;line-height:1.65">Aku memohon ampun kepada Allah Yang Maha Agung, yang tiada Tuhan selain Dia, Yang Maha Hidup lagi Maha Berdiri Sendiri, dan aku bertobat kepada-Nya.</div></div>
+  </section>
+  <section class="langkah">
+    <h3>2. Shalawat</h3>
+    <p class="ket">Bershalawat kepada Nabi Muhammad ﷺ dan keluarganya.</p>
+    <div class="dzikir-besar"><div class="arab besar" lang="ar">اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ</div><div class="latin" style="font-size:13.5px;color:#33655f;font-style:italic;margin-top:8px;line-height:1.6">Allāhumma shalli ‘alā sayyidinā Muḥammad, wa ‘alā āli sayyidinā Muḥammad.</div><div class="arti" style="font-size:13.5px;color:#5a6b68;margin-top:4px;line-height:1.65">Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad dan kepada keluarga junjungan kami Nabi Muhammad.</div></div>
+  </section>
+  <section class="langkah">
+    <h3>3. Hadiah Al-Fatihah</h3>
+    <p class="ket">Dihadiahkan untuk Rasulullah ﷺ, para masyayikh, guru, orang tua, dan ahli kubur yang didoakan.</p>
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="latin">Bismillāhir-raḥmānir-raḥīm(i). </div>
+      <div class="arti">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</div>
+      <div class="latin">Al-ḥamdu lillāhi rabbil-‘ālamīn(a). </div>
+      <div class="arti">Segala puji bagi Allah, Tuhan semesta alam</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">الرَّحْمٰنِ الرَّحِيْمِۙ</div>
+      <div class="latin">Ar-raḥmānir-raḥīm(i). </div>
+      <div class="arti">Yang Maha Pengasih lagi Maha Penyayang,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">مٰلِكِ يَوْمِ الدِّيْنِۗ</div>
+      <div class="latin">Māliki yaumid-dīn(i). </div>
+      <div class="arti">Pemilik hari Pembalasan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">5</span>
+      <div class="arab" lang="ar">اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ</div>
+      <div class="latin">Iyyāka na‘budu wa iyyāka nasta‘īn(u), </div>
+      <div class="arti">Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">6</span>
+      <div class="arab" lang="ar">اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ</div>
+      <div class="latin">Ihdinaṣ-ṣirāṭal-mustaqīm(a). </div>
+      <div class="arti">Bimbinglah kami ke jalan yang lurus,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">7</span>
+      <div class="arab" lang="ar">صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ࣖ</div>
+      <div class="latin">Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a). </div>
+      <div class="arti">(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>4. Surah Yasin</h3>
+    <p class="ket">Dalam rangkaian tahlil, Surah Yasin dibaca pada tahap ini. Ketuk tombol berikut untuk membaca Surah Yasin lengkap (83 ayat).</p>
+    <a class="tombol" href="/aplikasi/yasin/" style="text-align:center">Baca Surah Yasin</a>
+  </section>
+  <section class="langkah">
+    <h3>5. Al-Ikhlas (3×)</h3>
+    <p class="ket">Teks tampil sekali, dibaca tiga kali.</p>
+    <div class="basmalah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">قُلْ هُوَ اللّٰهُ اَحَدٌۚ</div>
+      <div class="latin">Qul huwallāhu aḥad(un).</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), “Dialah Allah Yang Maha Esa.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">اَللّٰهُ الصَّمَدُۚ</div>
+      <div class="latin">Allāhuṣ-ṣamad(u).</div>
+      <div class="arti">Allah tempat meminta segala sesuatu.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">لَمْ يَلِدْ وَلَمْ يُوْلَدْۙ</div>
+      <div class="latin">Lam yalid wa lam yūlad.</div>
+      <div class="arti">Dia tidak beranak dan tidak pula diperanakkan</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ ࣖ</div>
+      <div class="latin">Wa lam yakul lahū kufuwan aḥad(un).</div>
+      <div class="arti">serta tidak ada sesuatu pun yang setara dengan-Nya.”</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>6. Al-Falaq (1×)</h3>
+    
+    <div class="basmalah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">قُلْ اَعُوْذُ بِرَبِّ الْفَلَقِۙ</div>
+      <div class="latin">Qul a‘ūżu birabbil-falaq(i).</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), “Aku berlindung kepada Tuhan yang (menjaga) fajar (subuh)</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">مِنْ شَرِّ مَا خَلَقَۙ</div>
+      <div class="latin">Min syarri mā khalaq(a).</div>
+      <div class="arti">dari kejahatan (makhluk yang) Dia ciptakan,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">وَمِنْ شَرِّ غَاسِقٍ اِذَا وَقَبَۙ</div>
+      <div class="latin">Wa min syarri gāsiqin iżā waqab(a).</div>
+      <div class="arti">dari kejahatan malam apabila telah gelap gulita,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">وَمِنْ شَرِّ النَّفّٰثٰتِ فِى الْعُقَدِۙ</div>
+      <div class="latin">Wa min syarrin-naffāṡāti fil-‘uqad(i).</div>
+      <div class="arti">dari kejahatan perempuan-perempuan (penyihir) yang meniup pada buhul-buhul (talinya),</div>
+    </div>
+    <div class="ayat">
+      <span class="no">5</span>
+      <div class="arab" lang="ar">وَمِنْ شَرِّ حَاسِدٍ اِذَا حَسَدَ ࣖ</div>
+      <div class="latin">Wa min syarri ḥāsidin iżā ḥasad(a).</div>
+      <div class="arti">dan dari kejahatan orang yang dengki apabila dia dengki.”</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>7. An-Nas (1×)</h3>
+    
+    <div class="basmalah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">قُلْ اَعُوْذُ بِرَبِّ النَّاسِۙ</div>
+      <div class="latin">Qul a‘ūżu birabbin-nās(i).</div>
+      <div class="arti">Katakanlah (Nabi Muhammad), “Aku berlindung kepada Tuhan manusia,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">مَلِكِ النَّاسِۙ</div>
+      <div class="latin">Malikin-nās(i).</div>
+      <div class="arti">raja manusia,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">اِلٰهِ النَّاسِۙ</div>
+      <div class="latin">Ilāhin-nās(i).</div>
+      <div class="arti">sembahan manusia</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">مِنْ شَرِّ الْوَسْوَاسِ ەۙ الْخَنَّاسِۖ</div>
+      <div class="latin">Min syarril-waswāsil-khannās(i).</div>
+      <div class="arti">dari kejahatan (setan) pembisik yang bersembunyi</div>
+    </div>
+    <div class="ayat">
+      <span class="no">5</span>
+      <div class="arab" lang="ar">الَّذِيْ يُوَسْوِسُ فِيْ صُدُوْرِ النَّاسِۙ</div>
+      <div class="latin">Allażī yuwaswisu fī ṣudūrin-nās(i).</div>
+      <div class="arti">yang membisikkan (kejahatan) ke dalam dada manusia,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">6</span>
+      <div class="arab" lang="ar">مِنَ الْجِنَّةِ وَالنَّاسِ ࣖ </div>
+      <div class="latin">Minal jinnati wan-nās(i).</div>
+      <div class="arti">dari (golongan) jin dan manusia.”</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>8. Al-Fatihah Kembali</h3>
+    <p class="ket">Menutup bacaan surat-surat pendek dengan Al-Fatihah sekali lagi.</p>
+    <div class="ayat">
+      <span class="no">1</span>
+      <div class="arab" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="latin">Bismillāhir-raḥmānir-raḥīm(i). </div>
+      <div class="arti">Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">2</span>
+      <div class="arab" lang="ar">اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</div>
+      <div class="latin">Al-ḥamdu lillāhi rabbil-‘ālamīn(a). </div>
+      <div class="arti">Segala puji bagi Allah, Tuhan semesta alam</div>
+    </div>
+    <div class="ayat">
+      <span class="no">3</span>
+      <div class="arab" lang="ar">الرَّحْمٰنِ الرَّحِيْمِۙ</div>
+      <div class="latin">Ar-raḥmānir-raḥīm(i). </div>
+      <div class="arti">Yang Maha Pengasih lagi Maha Penyayang,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">4</span>
+      <div class="arab" lang="ar">مٰلِكِ يَوْمِ الدِّيْنِۗ</div>
+      <div class="latin">Māliki yaumid-dīn(i). </div>
+      <div class="arti">Pemilik hari Pembalasan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">5</span>
+      <div class="arab" lang="ar">اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُۗ</div>
+      <div class="latin">Iyyāka na‘budu wa iyyāka nasta‘īn(u), </div>
+      <div class="arti">Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami memohon pertolongan.</div>
+    </div>
+    <div class="ayat">
+      <span class="no">6</span>
+      <div class="arab" lang="ar">اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَۙ</div>
+      <div class="latin">Ihdinaṣ-ṣirāṭal-mustaqīm(a). </div>
+      <div class="arti">Bimbinglah kami ke jalan yang lurus,</div>
+    </div>
+    <div class="ayat">
+      <span class="no">7</span>
+      <div class="arab" lang="ar">صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ ەۙ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ ࣖ</div>
+      <div class="latin">Ṣirāṭal-lażīna an‘amta ‘alaihim, gairil-magḍūbi ‘alaihim wa laḍ-ḍāllīn(a). </div>
+      <div class="arti">(yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) orang-orang yang sesat.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>9. Ayat Kursi</h3>
+    <p class="ket">Al-Baqarah ayat 255.</p>
+    <div class="ayat">
+      <span class="no">255</span>
+      <div class="arab" lang="ar">اَللّٰهُ لَآ اِلٰهَ اِلَّا هُوَۚ اَلْحَيُّ الْقَيُّوْمُ ەۚ لَا تَأْخُذُهٗ سِنَةٌ وَّلَا نَوْمٌۗ  لَهٗ مَا فِى السَّمٰوٰتِ وَمَا فِى الْاَرْضِۗ مَنْ ذَا الَّذِيْ يَشْفَعُ عِنْدَهٗٓ اِلَّا بِاِذْنِهٖۗ يَعْلَمُ مَا بَيْنَ اَيْدِيْهِمْ وَمَا خَلْفَهُمْۚ وَلَا يُحِيْطُوْنَ بِشَيْءٍ مِّنْ عِلْمِهٖٓ اِلَّا بِمَا شَاۤءَۚ وَسِعَ كُرْسِيُّهُ السَّمٰوٰتِ وَالْاَرْضَۚ وَلَا يَـُٔوْدُهٗ حِفْظُهُمَاۚ وَهُوَ الْعَلِيُّ الْعَظِيْمُ</div>
+      <div class="latin">Allāhu lā ilāha illā huw(a), al-ḥayyul-qayyūm(u), lā ta&#x27;khużuhū sinatuw wa lā naum(un), lahū mā fis-samāwāti wa mā fil-arḍ(i), man żal-lażī yasyfa‘u ‘indahū illā bi&#x27;iżnih(ī), ya‘lamu mā baina aidīhim wa mā khalfahum, wa lā yuḥīṭūna bisyai&#x27;im min ‘ilmihī illā bimā syā&#x27;(a), wasi‘a kursiyyuhus-samāwāti wal-arḍ(a), wa lā ya&#x27;ūduhū ḥifẓuhumā, wa huwal-‘aliyyul-‘aẓīm(u).  </div>
+      <div class="arti">Allah, tidak ada tuhan selain Dia, Yang Maha Hidup lagi terus-menerus mengurus (makhluk-Nya). Dia tidak dilanda oleh kantuk dan tidak (pula) oleh tidur. Milik-Nyalah apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang ada di hadapan mereka dan apa yang ada di belakang mereka. Mereka tidak mengetahui sesuatu apa pun dari ilmu-Nya, kecuali apa yang Dia kehendaki. Kursi-Nya (ilmu dan kekuasaan-Nya) meliputi langit dan bumi. Dia tidak merasa berat memelihara keduanya. Dialah yang Maha Tinggi lagi Maha Agung.</div>
+    </div>
+  </section>
+  <section class="langkah">
+    <h3>10. Dzikir &amp; Tahlil</h3>
+    <p class="ket">Kalimat tahlil dibaca berulang-ulang (misalnya 33 atau 100 kali), dilanjutkan tasbih, tahmid, dan takbir.</p>
+    <div class="dzikir-besar"><div class="arab besar" lang="ar">لَا إِلَهَ إِلَّا اللهُ</div><div class="latin" style="font-size:13.5px;color:#33655f;font-style:italic;margin-top:8px;line-height:1.6">Lā ilāha illallāh.</div><div class="arti" style="font-size:13.5px;color:#5a6b68;margin-top:4px;line-height:1.65">Tiada Tuhan selain Allah.</div></div>    <div class="dzikir-besar"><div class="arab besar" lang="ar">سُبْحَانَ اللهِ، الْحَمْدُ لِلَّهِ، اللهُ أَكْبَرُ</div><div class="latin" style="font-size:13.5px;color:#33655f;font-style:italic;margin-top:8px;line-height:1.6">Subḥānallāh, alḥamdu lillāh, Allāhu akbar.</div><div class="arti" style="font-size:13.5px;color:#5a6b68;margin-top:4px;line-height:1.65">Mahasuci Allah, segala puji bagi Allah, Allah Mahabesar.</div></div>
+  </section>
+  <section class="langkah">
+    <h3>11. Doa Penutup</h3>
+    <p class="ket">Memohon ampun bagi diri, orang tua, dan seluruh kaum muslimin, serta kebaikan dunia dan akhirat.</p>
+    <div class="dzikir-besar"><div class="arab besar" lang="ar">اللَّهُمَّ اغْفِرْ لَنَا وَلِوَالِدَيْنَا وَلِجَمِيعِ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ<br>رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ<br>وَصَلَّى اللهُ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِ وَصَحْبِهِ وَسَلَّمَ وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ</div></div>
+  </section>
+  <p class="ket-kecil" style="text-align:center">Teks Al-Quran &amp; terjemahan: data Kementerian Agama RI via equran.id, ditanam di situs HISANIYAH.<br>Susunan mengikuti rangkaian tahlil yang umum diamalkan; silakan sesuaikan dengan kebiasaan majelis masing-masing.</p>
+
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a class="aktif" href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="#016767"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda<span class="garis" style="display:block"></span></a>
+  <a href="/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/tv/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M10 10l5 3-5 3z"/></svg>HISANIYAH TV</a>
+  <a href="/pendataan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>Portal Alumni</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  function saklar(id, kelas) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () {
+      document.body.classList.toggle(kelas);
+      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
+    });
+  }
+  saklar('saklar-latin', 'sembunyi-latin');
+  saklar('saklar-arti', 'sembunyi-arti');
+})();
+</script>
+</body>
+</html>
