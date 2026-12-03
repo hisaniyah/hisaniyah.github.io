@@ -136,15 +136,14 @@
       <button type="button" class="panah" id="bulan-kurang" aria-label="Bulan sebelumnya">‹</button>
       <div class="bulan" id="label-bulan">—</div>
       <button type="button" class="panah" id="bulan-tambah" aria-label="Bulan berikutnya">›</button>
-      <button type="button" class="unduh" id="btn-pdf">⬇ PDF</button>
-      <button type="button" class="unduh" id="btn-wa" style="background:#FE880D">Bagikan ke WA</button>
+      <button type="button" class="unduh" id="btn-wa" style="background:#FE880D">⬇ PDF</button>
     </div>
     <p class="lok" id="lok-bulanan"></p>
     <div class="js-gulir"><table class="js-tabel" id="tabel-bulanan"></table></div>
-    <p class="ket-kecil">Tombol PDF membuka tampilan cetak jadwal sebulan — pilih "Simpan sebagai PDF" pada menu cetak untuk menyimpannya sebagai berkas PDF.</p>
+    <p class="ket-kecil">Tombol PDF membuat berkas PDF jadwal sebulan, lalu membukanya ke WhatsApp untuk langsung dikirim.</p>
   </section>
 
-  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk mengatur bunyi: 🔊 adzan, 🔔 notifikasi, 🚫 senyap. Bunyi adzan berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
+  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk memilih bunyi pengingatnya: adzan, tarhim, bedug, kentongan, notifikasi bawaan, atau senyap — bunyinya bisa dicoba dulu sebelum dipilih. Bunyi berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
 </div>
 
 <div class="js-lapis" id="lapis-bagikan">
@@ -195,19 +194,21 @@
     ['dzuhur', 'Zuhur', '☀'], ['ashar', 'Ashar', '⛅'], ['maghrib', 'Maghrib', '🌇'], ['isya', 'Isya', '☾']
   ];
   /* ---------- Mode notifikasi per waktu (localStorage hisa_notif_sholat) ----------
-     Format baru: objek kunci -> 'adzan' | 'notif' | 'senyap'.
-     Format lama dari Pengaturan berupa boolean dibaca juga: true = mode bawaan, false = 'senyap'. */
-  const MODE_IKON = { adzan: '🔊', notif: '🔔', senyap: '🚫' };
-  const MODE_LABEL = { adzan: 'Adzan', notif: 'Notifikasi', senyap: 'Senyap' };
-  const MODE_BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'notif', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
-  const URUTAN_MODE = ['adzan', 'notif', 'senyap'];
+     Objek kunci -> 'senyap' | 'bawaan' | 'adzan' | 'tarhim' | 'bedug' | 'kentongan'.
+     Pilihan diatur di halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/).
+     Format lama dibaca juga: 'notif' -> 'bawaan', boolean false -> 'senyap'. */
+  const MODE_IKON = { adzan: '🔊', tarhim: '🔊', bedug: '🔊', kentongan: '🔊', bawaan: '🔔', senyap: '🚫' };
+  const MODE_LABEL = { adzan: 'Adzan', tarhim: 'Tarhim', bedug: 'Bedug', kentongan: 'Kentongan', bawaan: 'Bawaan', senyap: 'Senyap' };
+  const MODE_BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'bawaan', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
+  const MODE_SUARA = { adzan: ADZAN_URL, tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3' };
   function bacaMode() {
     let o = {};
     try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) {}
     const hasil = {};
     DELAPAN.forEach(([k]) => {
       const v = o[k];
-      if (v === 'adzan' || v === 'notif' || v === 'senyap') hasil[k] = v;
+      if (v === 'adzan' || v === 'tarhim' || v === 'bedug' || v === 'kentongan' || v === 'bawaan' || v === 'senyap') hasil[k] = v;
+      else if (v === 'notif') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
     });
@@ -257,7 +258,7 @@
         '<span class="ikon" aria-hidden="true">' + ikon + '</span>' +
         '<span class="nama">' + n + '</span>' +
         '<span class="jam">' + (j[k] || '--:--') + '</span>' +
-        '<button type="button" class="notif" data-notif="' + k + '" title="Mode bunyi: ' + MODE_LABEL[modeNotif[k]] + ' — ketuk untuk mengganti" aria-label="Mode bunyi ' + n + ': ' + MODE_LABEL[modeNotif[k]] + '. Ketuk untuk mengganti.">' + MODE_IKON[modeNotif[k]] + '<small>' + MODE_LABEL[modeNotif[k]] + '</small></button>' +
+        '<button type="button" class="notif" data-notif="' + k + '" title="Mode bunyi: ' + MODE_LABEL[modeNotif[k]] + ' — ketuk untuk memilih bunyi" aria-label="Mode bunyi ' + n + ': ' + MODE_LABEL[modeNotif[k]] + '. Ketuk untuk memilih bunyi.">' + MODE_IKON[modeNotif[k]] + '<small>' + MODE_LABEL[modeNotif[k]] + '</small></button>' +
       '</div>'
     ).join('');
   }
@@ -294,16 +295,8 @@
   el('daftar-jadwal').addEventListener('click', e => {
     const b = e.target.closest('button[data-notif]');
     if (!b) return;
-    const k = b.getAttribute('data-notif');
-    const berikut = URUTAN_MODE[(URUTAN_MODE.indexOf(modeNotif[k]) + 1) % URUTAN_MODE.length];
-    modeNotif[k] = berikut;
-    simpanMode();
-    if ((berikut === 'adzan' || berikut === 'notif') && 'Notification' in window && Notification.permission === 'default') {
-      try { Notification.requestPermission(); } catch (err) {}
-    }
-    const nama = (DELAPAN.find(d => d[0] === k) || [])[1] || k;
-    toast('Bunyi ' + nama + ': ' + MODE_LABEL[berikut]);
-    if (jadwalTampil) gambarDaftar(jadwalTampil, geserHari === 0);
+    /* Ketuk ikon bunyi membuka halaman pilihan bunyi untuk waktu itu. */
+    location.href = '/aplikasi/jadwal-sholat/bunyi/?waktu=' + encodeURIComponent(b.getAttribute('data-notif'));
   });
 
   /* ================= HERO: berikutnya + hitung mundur ================= */
@@ -336,14 +329,19 @@
       setTimeout(() => { try { ctx.close(); } catch (e) {} }, 2200);
     } catch (e) {}
   }
-  function putarAdzan() {
+  let audioBunyi = null;
+  function putarBunyi(mode) {
+    const src = MODE_SUARA[mode];
+    if (!src) { bipLembut(); return; }
     try {
-      if (!audioAdzan) audioAdzan = new Audio(ADZAN_URL);
-      audioAdzan.currentTime = 0;
-      const janji = audioAdzan.play();
+      if (!audioBunyi) audioBunyi = new Audio();
+      if (audioBunyi.getAttribute('data-src') !== src) { audioBunyi.src = src; audioBunyi.setAttribute('data-src', src); }
+      audioBunyi.currentTime = 0;
+      const janji = audioBunyi.play();
       if (janji && janji.catch) janji.catch(() => bipLembut());
     } catch (e) { bipLembut(); }
   }
+  function putarAdzan() { putarBunyi('adzan'); }
   function tampilBanner(teks) {
     el('banner-teks').textContent = teks;
     el('banner-tiba').classList.add('tampil');
@@ -353,7 +351,12 @@
   el('banner-tutup').addEventListener('click', () => {
     el('banner-tiba').classList.remove('tampil');
     if (audioAdzan) { try { audioAdzan.pause(); } catch (e) {} }
+    if (audioBunyi) { try { audioBunyi.pause(); } catch (e) {} }
   });
+  function imsakHanyaRamadhan() { try { return localStorage.getItem('hisa_notif_imsak_ramadhan') !== '0'; } catch (e) { return true; } }
+  function bulanRamadhan() {
+    try { return new Intl.DateTimeFormat('en-u-ca-islamic', { month: 'numeric' }).format(new Date()) === '9'; } catch (e) { return false; }
+  }
   function periksaWaktuTiba() {
     if (!jadwalHariIni) return;
     const sekarang = new Date();
@@ -369,11 +372,12 @@
         sudahBunyi[kunci] = true;
         const mode = modeNotif[k];
         if (mode === 'senyap') continue;
+        if (k === 'imsak' && imsakHanyaRamadhan() && !bulanRamadhan()) continue;
         tampilBanner('🕌 Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
         if ('Notification' in window && Notification.permission === 'granted') {
           try { new Notification('Waktu ' + nama + ' telah tiba', { body: 'Pukul ' + jam + ' WIB · ' + ShJadwal.labelKota(kota), tag: 'hisa-sholat-' + k }); } catch (e) {}
         }
-        if (mode === 'adzan') putarAdzan();
+        if (MODE_SUARA[mode]) putarBunyi(mode);
       }
     }
   }
@@ -594,12 +598,6 @@
   }
   el('bulan-kurang').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() - 1, 1); muatBulanan(); });
   el('bulan-tambah').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() + 1, 1); muatBulanan(); });
-  el('btn-pdf').addEventListener('click', async () => {
-    if (!dataBulanan) { await muatBulanan(); }
-    if (dataBulanan) window.print();
-    else toast('Jadwal sebulan belum termuat — PDF belum dapat dibuat.');
-  });
-
   /* ================= PDF ASLI + BAGIKAN KE WA =================
      Generator PDF teks mentah tanpa pustaka luar: halaman A4, kop judul +
      lokasi + koordinat DMS, tabel monospace 8 waktu, catatan kaki mengikuti
