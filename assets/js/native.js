@@ -373,6 +373,14 @@
     const PN = Plugins.PushNotifications;
     PN.addListener('registration', t => daftarkanToken(t.value));
     PN.addListener('registrationError', () => {});
+    PN.addListener('pushNotificationActionPerformed', ev => {
+      try {
+        const url = ev && ev.notification && ev.notification.data ? ev.notification.data.url : '';
+        if (url && typeof url === 'string' && (url.startsWith('/') || url.startsWith('https://hisaniyah.or.id'))) {
+          location.href = url;
+        }
+      } catch(e){}
+    });
     PN.requestPermissions().then(r => { if (r.receive === 'granted') PN.register(); }).catch(() => {});
     // sesi mungkin baru ada setelah masuk: coba lagi saat halaman akun/admin dibuka
     setTimeout(() => { const t = localStorage.getItem('hisa_fcm_token'); if (t) daftarkanToken(t); }, 4000);
