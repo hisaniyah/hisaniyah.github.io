@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pencarian — HISANIYAH</title>
+<meta name="description" content="Cari doa, wirid, tutorial ibadah, dan artikel di aplikasi HISANIYAH.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+  .cari-kop { position: sticky; top: 0; z-index: 30; background: #fff; margin: -14px -14px 0; padding: 10px 12px 0; border-bottom: 1px solid #e6eeee; }
+  .cari-baris { display: flex; align-items: center; gap: 8px; }
+  .cari-baris .kembali { color: #016767; font-size: 21px; text-decoration: none; padding: 6px 8px; line-height: 1; }
+  .kotak-cari { flex: 1; display: flex; align-items: center; gap: 8px; background: #eef3f3; border-radius: 99px; padding: 10px 14px; }
+  .kotak-cari input { flex: 1; border: none; background: none; outline: none; font-family: inherit; font-size: 14.5px; color: #173a3a; min-width: 0; }
+  .kotak-cari .hapus { display: none; background: #c9d8d8; color: #24403e; border: none; width: 21px; height: 21px; border-radius: 50%; font-size: 12px; cursor: pointer; line-height: 1; flex: none; }
+  .kotak-cari .hapus.tampil { display: block; }
+  .cari-tab { display: flex; gap: 4px; margin-top: 8px; overflow-x: auto; }
+  .cari-tab button { background: none; border: none; border-bottom: 3px solid transparent; padding: 9px 10px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: #7a8a8a; cursor: pointer; white-space: nowrap; }
+  .cari-tab button.aktif { color: #016767; border-bottom-color: #016767; }
+  .hasil-info { font-size: 12.5px; color: #7a8a8a; margin: 14px 2px 4px; }
+  .hasil-baris { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e6eeee; border-radius: 13px; padding: 12px 13px; margin-top: 8px; text-decoration: none; }
+  .hasil-baris .hj { flex: 1; font-size: 14px; font-weight: 600; color: #24403e; line-height: 1.45; }
+  .hasil-baris .hk { display: block; font-size: 11px; font-weight: 700; color: #FE880D; margin-top: 2px; }
+  .hasil-baris .panah { color: #9db8b5; font-size: 17px; }
+  mark { background: #ffedb8; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .seksi-judul { display: flex; align-items: center; margin: 18px 2px 4px; }
+  .seksi-judul h2 { flex: 1; font-size: 15px; font-weight: 800; color: #173a3a; margin: 0; }
+  .seksi-judul button { background: none; border: none; color: #016767; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .riwayat-baris { display: flex; align-items: center; gap: 10px; padding: 11px 4px; border-bottom: 1px solid #eef3f3; cursor: pointer; }
+  .riwayat-baris .rt { flex: 1; font-size: 14px; color: #24403e; }
+  .riwayat-baris .rx { background: none; border: none; color: #9db8b5; font-size: 15px; cursor: pointer; padding: 4px 6px; }
+  .rekom { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
+  .rekom a { background: #eef7f6; border: 1px solid #d9ebe9; border-radius: 13px; padding: 13px 12px; text-decoration: none; color: #016767; font-size: 13.5px; font-weight: 700; }
+  .kosong { text-align: center; color: #7a8a8a; font-size: 13.5px; padding: 30px 20px; line-height: 1.6; }
+  html.tema-gelap .cari-kop { background: #12282b; border-bottom-color: #23484c; }
+  html.tema-gelap .kotak-cari { background: #173034; }
+  html.tema-gelap .kotak-cari input { color: #e6f0ef; }
+  html.tema-gelap .hasil-baris { background: #173034; border-color: #23484c; }
+  html.tema-gelap .hasil-baris .hj, html.tema-gelap .seksi-judul h2, html.tema-gelap .riwayat-baris .rt { color: #e6f0ef; }
+  html.tema-gelap .rekom a { background: #173034; border-color: #23484c; color: #35c4bb; }
+  html.tema-gelap mark { background: #6b5510; color: #ffe9a8; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="cari-kop">
+    <div class="cari-baris">
+      <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
+      <div class="kotak-cari">
+        <span aria-hidden="true">🔍</span>
+        <input id="input-cari" type="search" placeholder="Cari doa, wirid, tutorial, artikel" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="hapus" id="btn-hapus-teks" aria-label="Hapus kata pencarian">✕</button>
+      </div>
+    </div>
+    <div class="cari-tab" role="tablist" aria-label="Kategori pencarian">
+      <button type="button" class="aktif" data-tab="semua">Semua</button>
+      <button type="button" data-tab="wirid">Wirid &amp; Doa</button>
+      <button type="button" data-tab="tutorial">Tutorial Ibadah</button>
+      <button type="button" data-tab="artikel">Artikel</button>
+    </div>
+  </div>
+
+  <div id="wadah"></div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/cari/indeks.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const input = el('input-cari'), wadah = el('wadah'), btnHapus = el('btn-hapus-teks');
+  const LABEL = { wirid: 'Wirid & Doa', tutorial: 'Tutorial Ibadah', artikel: 'Artikel' };
+  const INDEKS = (window.HISA_INDEKS || []).map(e => ({ j: e.j, k: e.k, u: e.u, n: e.j.toLowerCase() }));
+  let tab = 'semua';
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function bacaRiwayat() { try { return JSON.parse(localStorage.getItem('hisa_cari_riwayat') || '[]') || []; } catch (e) { return []; } }
+  function simpanRiwayat(q) {
+    q = (q || '').trim(); if (!q) return;
+    let r = bacaRiwayat().filter(x => x.toLowerCase() !== q.toLowerCase());
+    r.unshift(q); r = r.slice(0, 10);
+    try { localStorage.setItem('hisa_cari_riwayat', JSON.stringify(r)); } catch (e) {}
+  }
+  function sorot(judul, kata) {
+    let out = esc(judul);
+    kata.forEach(k => {
+      if (!k) return;
+      const pola = new RegExp('(' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      out = out.replace(pola, '<mark>$1</mark>');
+    });
+    return out;
+  }
+  function gambarAwal() {
+    const r = bacaRiwayat();
+    let h = '';
+    if (r.length) {
+      h += '<div class="seksi-judul"><h2>Riwayat Pencarian</h2><button type="button" id="riwayat-hapus-semua">Hapus Semua</button></div>';
+      h += r.map((x, i) => '<div class="riwayat-baris" data-riwayat="' + i + '"><span aria-hidden="true">🕘</span><span class="rt">' + esc(x) + '</span><button type="button" class="rx" data-hapus-riwayat="' + i + '" aria-label="Hapus riwayat ini">✕</button></div>').join('');
+    }
+    h += '<div class="seksi-judul"><h2>Rekomendasi</h2></div><div class="rekom">' +
+      '<a href="/aplikasi/kalkulator-zakat/">🧮 Kalkulator Zakat</a>' +
+      '<a href="/aplikasi/khutbah/">🕌 Khutbah Jumat</a>' +
+      '<a href="/aplikasi/jadwal-sholat/">🕐 Jadwal Sholat</a>' +
+      '<a href="/aplikasi/tasbih/">📿 Tasbih Digital</a>' +
+      '<a href="/aplikasi/tahlil/">🤲 Tahlil &amp; Yasin</a>' +
+      '<a href="/aplikasi/haji/">🕋 Haji &amp; Umrah</a>' +
+      '</div>';
+    wadah.innerHTML = h;
+    const hs = el('riwayat-hapus-semua');
+    if (hs) hs.addEventListener('click', () => { try { localStorage.removeItem('hisa_cari_riwayat'); } catch (e) {} gambarAwal(); });
+  }
+  function cari(q) {
+    const kata = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!kata.length) { gambarAwal(); return; }
+    const qPenuh = kata.join(' ');
+    let hasil = INDEKS.filter(e => (tab === 'semua' || e.k === tab) && kata.every(k => e.n.includes(k)));
+    hasil.sort((a, b) => {
+      const skor = e => e.n.startsWith(qPenuh) ? 0 : (e.n.includes(qPenuh) ? 1 : 2);
+      return skor(a) - skor(b) || a.j.localeCompare(b.j);
+    });
+    hasil = hasil.slice(0, 60);
+    if (!hasil.length) {
+      wadah.innerHTML = '<div class="kosong">Tidak ditemukan hasil untuk “' + esc(q) + '”.<br>Coba kata kunci lain, misalnya “tarawih”, “zakat”, atau “wudhu”.</div>';
+      return;
+    }
+    wadah.innerHTML = '<p class="hasil-info">Ditemukan ' + hasil.length + ' hasil untuk “' + esc(q) + '”</p>' +
+      hasil.map(e => '<a class="hasil-baris" href="' + e.u + '" data-hasil="1"><span class="hj">' + sorot(e.j, kata) + '<span class="hk">' + LABEL[e.k] + '</span></span><span class="panah">›</span></a>').join('');
+  }
+  function segarkan() {
+    const q = input.value;
+    btnHapus.classList.toggle('tampil', !!q);
+    cari(q);
+  }
+  input.addEventListener('input', segarkan);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); simpanRiwayat(input.value); } });
+  btnHapus.addEventListener('click', () => { input.value = ''; segarkan(); input.focus(); });
+  document.querySelectorAll('.cari-tab button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.cari-tab button').forEach(x => x.classList.remove('aktif'));
+      b.classList.add('aktif');
+      tab = b.getAttribute('data-tab');
+      segarkan();
+    });
+  });
+  wadah.addEventListener('click', e => {
+    const hx = e.target.closest('[data-hapus-riwayat]');
+    if (hx) {
+      e.stopPropagation();
+      const r = bacaRiwayat(); r.splice(Number(hx.getAttribute('data-hapus-riwayat')), 1);
+      try { localStorage.setItem('hisa_cari_riwayat', JSON.stringify(r)); } catch (err) {}
+      gambarAwal(); return;
+    }
+    const rb = e.target.closest('[data-riwayat]');
+    if (rb) {
+      const r = bacaRiwayat(); const q = r[Number(rb.getAttribute('data-riwayat'))];
+      if (q) { input.value = q; segarkan(); }
+      return;
+    }
+    if (e.target.closest('[data-hasil]')) simpanRiwayat(input.value);
+  });
+  gambarAwal();
+  setTimeout(() => { try { input.focus(); } catch (e) {} }, 250);
+})();
+</script>
+</body>
+</html>
