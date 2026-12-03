@@ -381,10 +381,53 @@
         }
       } catch(e){}
     });
-    PN.requestPermissions().then(r => { if (r.receive === 'granted') PN.register(); }).catch(() => {});
     // sesi mungkin baru ada setelah masuk: coba lagi saat halaman akun/admin dibuka
     setTimeout(() => { const t = localStorage.getItem('hisa_fcm_token'); if (t) daftarkanToken(t); }, 4000);
   }
+
+  /* ---------- Izin pertama setelah masuk ----------
+     Sekali saja, sesudah pengguna pertama kali berhasil masuk di aplikasi:
+     tampilkan dialog izin notifikasi, lalu dialog izin lokasi, berurutan
+     (pola yang sama seperti aplikasi rujukan tuan besar). Bila ditolak,
+     tidak ditanya lagi — notifikasi tetap bisa diatur di Pengaturan dan
+     lokasi tetap bisa diminta lagi dari halaman Jadwal Sholat. Plugin
+     lokasi hanya ada di build 1.2+; di build lama langkahnya terlewati. */
+  function sudahMasuk(){
+    try {
+      if (typeof HisaData !== 'undefined' && HisaData.getSession && HisaData.getSession()) return true;
+      return !!localStorage.getItem('hisa_session');
+    } catch(e){ return false; }
+  }
+  let izinBerjalan = false;
+  async function mintaIzinPertama(){
+    if (izinBerjalan) return;
+    let sudah = '1';
+    try { sudah = localStorage.getItem('hisa_izin_diminta') || ''; } catch(e){}
+    if (sudah || !sudahMasuk()) return;
+    izinBerjalan = true;
+    try { localStorage.setItem('hisa_izin_diminta', '1'); } catch(e){}
+    try {
+      if (Plugins.PushNotifications) {
+        const r = await Plugins.PushNotifications.requestPermissions();
+        if (r && r.receive === 'granted') { try { await Plugins.PushNotifications.register(); } catch(e){} }
+      }
+    } catch(e){}
+    try {
+      if (Plugins.Geolocation && Plugins.Geolocation.requestPermissions) {
+        await Plugins.Geolocation.requestPermissions();
+      }
+    } catch(e){}
+    izinBerjalan = false;
+  }
+  mintaIzinPertama();
+  let cekIzin = 0;
+  const jedaIzin = setInterval(() => {
+    cekIzin++;
+    mintaIzinPertama();
+    let sudah = '1';
+    try { sudah = localStorage.getItem('hisa_izin_diminta') || ''; } catch(e){}
+    if (sudah || cekIzin > 24) clearInterval(jedaIzin);
+  }, 2500);
 
   if (Plugins.Browser) {
     // Tautan luar (domain lain) bertanda _blank dibuka lewat browser dalam
