@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirim Notifikasi — Admin HISANIYAH</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/variables.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/pages/admin.css">
+</head>
+<body>
+<header class="admin-top" id="admin-top"></header>
+<div class="admin-wrap">
+  <nav class="admin-side" id="admin-side" aria-label="Menu admin"></nav>
+  <main class="admin-main"><h1>Kirim Notifikasi</h1>
+<p class="admin-sub">Kirim pemberitahuan ke HP alumni yang memasang aplikasi HISANIYAH dan mengizinkan notifikasi.</p>
+
+<div id="blok-pusat" style="display:none">
+  <div class="panel"><h2>Notifikasi Baru</h2>
+  <p style="color:var(--ink-soft);margin-bottom:12px">Notifikasi muncul di layar HP penerima seperti pesan aplikasi lain. Bila diketuk, penerima diarahkan ke tautan tujuan (bawaan: Pusat Notifikasi di aplikasi).</p>
+  <form id="form-kirim" class="form-grid">
+    <div class="field full"><label for="n-judul">Judul *</label><input id="n-judul" required maxlength="80" placeholder="mis. Pengumuman: Haul Akbar ke-40"></div>
+    <div class="field full"><label for="n-pesan">Isi pesan *</label><textarea id="n-pesan" required rows="3" maxlength="240" placeholder="mis. Pendaftaran peserta Haul Akbar telah dibuka. Ketuk untuk membaca pengumuman lengkapnya."></textarea></div>
+    <div class="field full"><label for="n-url">Tautan tujuan saat diketuk (boleh kosong)</label><input id="n-url" maxlength="300" placeholder="/aplikasi/notifikasi/"></div>
+    <div class="field full"><button class="btn btn-teal" type="submit" id="btn-kirim" style="padding:11px 22px">Kirim ke Semua Perangkat</button></div>
+  </form>
+  <p id="hasil-kirim" style="font-weight:600;margin-top:10px"></p></div>
+</div>
+<p class="admin-sub" id="ket-bukan-pusat" style="display:none">Pengiriman notifikasi hanya untuk Pengurus Pusat.</p>
+
+<div class="panel"><h2>Riwayat Pengiriman</h2>
+<div id="list-riwayat"><p>Memuat…</p></div></div>
+</main>
+</div>
+<script src="/assets/js/components.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/assets/js/pages/admin.js"></script>
+<script>renderAdminShell('/pendataan/admin/kirim-notifikasi/');</script>
+<script>
+(async () => {
+  const { esc, fmtDate } = HisaData;
+  const ses = HisaData.getSession();
+  const role = ses && ses.user ? ses.user.Role : '';
+  const pusat = ['super_admin', 'pengurus_pusat'].includes(role);
+  if (pusat) document.getElementById('blok-pusat').style.display = '';
+  else document.getElementById('ket-bukan-pusat').style.display = '';
+
+  const box = document.getElementById('list-riwayat');
+  async function muatRiwayat() {
+    if (!pusat) { box.innerHTML = '<p style="color:var(--ink-soft)">Riwayat hanya tampil untuk Pengurus Pusat.</p>'; return; }
+    box.innerHTML = '<p>Memuat…</p>';
+    try {
+      const r = await HisaData.apiCall('notif.riwayat', {});
+      const list = (r && r.daftar) || [];
+      if (!list.length) { box.innerHTML = '<p>Belum ada notifikasi yang pernah dikirim.</p>'; return; }
+      box.innerHTML = '<div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Waktu</th><th>Judul</th><th>Isi</th><th>Target</th><th>Terkirim</th></tr></thead><tbody>' +
+        list.map(n => '<tr>' +
+          '<td style="white-space:nowrap">' + esc(n.created_at ? fmtDate(String(n.created_at).slice(0, 10)) : '') + '</td>' +
+          '<td><strong>' + esc(n.judul || '-') + '</strong></td>' +
+          '<td>' + esc(n.pesan || '') + '</td>' +
+          '<td>' + (n.jumlah_target ?? 0) + '</td>' +
+          '<td>' + (n.jumlah_sukses ?? 0) + '</td>' +
+        '</tr>').join('') + '</tbody></table></div>';
+    } catch (e) {
+      box.innerHTML = '<p style="color:var(--ink-soft)">Belum dapat dimuat: ' + esc(e.message || 'server belum merespons') + '</p>';
+    }
+  }
+  muatRiwayat();
+
+  const form = document.getElementById('form-kirim');
+  if (form) form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const judul = document.getElementById('n-judul').value.trim();
+    const pesan = document.getElementById('n-pesan').value.trim();
+    const url = document.getElementById('n-url').value.trim();
+    if (!judul || !pesan) return;
+    if (!confirm('Kirim notifikasi ini ke semua perangkat aplikasi HISANIYAH?\n\n' + judul + '\n' + pesan)) return;
+    const btn = document.getElementById('btn-kirim');
+    const hasil = document.getElementById('hasil-kirim');
+    btn.disabled = true; btn.textContent = 'Mengirim…'; hasil.textContent = '';
+    try {
+      const r = await HisaData.apiCall('notif.kirim', { judul, pesan, url });
+      hasil.textContent = 'Selesai — terkirim ke ' + (r.terkirim ?? 0) + ' dari ' + (r.target ?? 0) + ' perangkat.';
+      form.reset();
+      muatRiwayat();
+    } catch (e) {
+      hasil.textContent = 'Gagal mengirim: ' + (e.message || 'server belum merespons');
+    }
+    btn.disabled = false; btn.textContent = 'Kirim ke Semua Perangkat';
+  });
+})();
+</script>
+</body>
+</html>
