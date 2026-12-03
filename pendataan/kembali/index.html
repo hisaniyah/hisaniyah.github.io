@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masuk ke Aplikasi — HISANIYAH</title>
+<meta name="description" content="Proses masuk Portal Alumni HISANIYAH untuk aplikasi Android.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/variables.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/portal.css">
+</head>
+<body class="portal-page">
+<main class="portal-login-wrap">
+  <img class="portal-logo" src="/assets/img/logo-hisaniyah-trans-256.webp" alt="Logo HISANIYAH">
+  <p class="portal-org">HIMPUNAN SANTRI-ALUMNI<br>K.H. YAHYA SYABRAWI</p>
+  <h1 class="portal-title">Masuk ke Aplikasi</h1>
+  <section class="portal-card" style="max-width:560px;padding:34px 38px" aria-label="Proses masuk aplikasi">
+    <p id="k-status" style="font-weight:600;color:var(--ink-soft);text-align:center">Menyiapkan proses masuk…</p>
+    <p class="portal-note">Halaman ini adalah jembatan masuk aplikasi HISANIYAH di HP Anda. Selesaikan pilihan akun Google, lalu kembali ke aplikasi.</p>
+  </section>
+</main>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script>
+(async () => {
+  const st = document.getElementById('k-status');
+  const q = new URLSearchParams(location.search);
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const galat = q.get('error') || hash.get('error');
+  if (galat) {
+    st.textContent = 'Google membatalkan proses masuk (' + galat + '). Silakan kembali ke aplikasi dan coba lagi.';
+    return;
+  }
+  const idToken = hash.get('id_token');
+  const kode = hash.get('state') || q.get('state') || q.get('kode') || '';
+  if (idToken) {
+    try {
+      const bagian = idToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      const klaim = JSON.parse(decodeURIComponent(escape(atob(bagian))));
+      const nonceTersimpan = sessionStorage.getItem('hisa_login_nonce') || '';
+      if (!nonceTersimpan || klaim.nonce !== nonceTersimpan) throw new Error('penanda keamanan tidak cocok');
+      if (!kode) throw new Error('kode masuk tidak ditemukan');
+      st.textContent = 'Memeriksa akun Google Anda…';
+      await HisaData.apiCall('auth.kode.tukar', { kode: kode, id_token: idToken });
+      sessionStorage.removeItem('hisa_login_nonce');
+      history.replaceState(null, '', location.pathname);
+      st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
+    } catch (e) {
+      st.textContent = 'Gagal masuk: ' + e.message + '. Silakan kembali ke aplikasi dan coba lagi.';
+    }
+    return;
+  }
+  if (!kode) {
+    st.textContent = 'Halaman ini hanya bekerja bila dibuka dari aplikasi HISANIYAH. Silakan buka aplikasi untuk masuk.';
+    return;
+  }
+  const cid = window.HISA_GIS_CLIENT_ID || '';
+  if (!cid) { st.textContent = 'Login Google belum diaktifkan pengurus.'; return; }
+  const bait = new Uint8Array(16);
+  crypto.getRandomValues(bait);
+  const nonce = Array.from(bait).map((b) => b.toString(16).padStart(2, '0')).join('');
+  try { sessionStorage.setItem('hisa_login_nonce', nonce); } catch (e) {}
+  const url = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + encodeURIComponent(cid)
+    + '&redirect_uri=' + encodeURIComponent('https://hisaniyah.or.id/pendataan/kembali/')
+    + '&response_type=id_token&scope=' + encodeURIComponent('openid email profile')
+    + '&nonce=' + encodeURIComponent(nonce)
+    + '&state=' + encodeURIComponent(kode)
+    + '&prompt=select_account';
+  st.textContent = 'Membuka halaman Google…';
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
