@@ -2,11 +2,12 @@
    Satu-satunya sumber audio untuk halaman Al-Quran. Status pemutaran disimpan
    di sessionStorage 'hisa_player' sehingga bilah mini tetap muncul dan posisi
    terakhir tersimpan saat pengguna berpindah halaman aplikasi.
-   Catatan batas web: suara berhenti sesaat ketika halaman berganti (elemen
-   audio halaman lama dilepas), lalu halaman baru mencoba melanjutkan dari
-   posisi tersimpan. Bila peramban memblokir putar-otomatis, bilah tampil
-   dalam keadaan jeda siap-putar. Kelangsungan penuh saat aplikasi ditutup /
-   layar terkunci adalah tahap aplikasi Android (audio latar Capacitor). */
+   Di aplikasi Android (AAB v3+): pemutaran dijalankan layanan native
+   (plugin AudioPlayer, Media3) — suara TIDAK putus saat pindah halaman,
+   tetap bunyi saat layar mati, dan ada kontrol di notifikasi/layar kunci.
+   Di web biasa: elemen <audio> halaman dipakai; suara berhenti sesaat ketika
+   halaman berganti (elemen audio halaman lama dilepas), lalu halaman baru
+   melanjutkan dari posisi tersimpan. */
 (function () {
   'use strict';
   if (window.HisaPlayer) return; /* singleton: jangan dimuat dua kali */
@@ -23,6 +24,20 @@
 
   var audio = new Audio();
   audio.preload = 'auto';
+
+  /* ===== Lapisan native (aplikasi Android, plugin AudioPlayer) ===== */
+  var AP = null;
+  try {
+    if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.AudioPlayer) AP = Capacitor.Plugins.AudioPlayer;
+  } catch (e) {}
+  var IDA = 'murottal';
+  var nAda = false;         /* sumber native sudah dibuat di halaman ini */
+  var nUrl = '';            /* URL yang sedang dimuat layanan native */
+  var nMain = false;        /* status main menurut layanan native */
+  var nPos = 0, nDur = 0;   /* posisi & durasi terakhir dari layanan native */
+  var nDengarPasang = false;
+  var nSeekTertunda = -1;
+  var nPollId = null;
 
   var st = null;        /* status tersimpan; null = tidak ada pemutaran */
   var galatBeruntun = 0;
@@ -44,7 +59,7 @@
   function simpan() {
     try {
       if (st) {
-        st.posisiDetik = audio.currentTime || st.posisiDetik || 0;
+        st.posisiDetik = AP ? (nPos || st.posisiDetik || 0) : (audio.currentTime || st.posisiDetik || 0);
         sessionStorage.setItem(KUNCI, JSON.stringify(st));
       }
     } catch (e) {}
@@ -102,9 +117,9 @@
       qariNama: (QARI[st.qari] || QARI['05'])[1],
       label: labelKini(),
       statusTeks: statusTeks(),
-      sedangMain: !audio.paused && !audio.ended,
-      posisi: audio.currentTime || 0,
-      durasi: audio.duration || 0
+      sedangMain: AP ? nMain : (!audio.paused && !audio.ended),
+      posisi: AP ? (nPos || 0) : (audio.currentTime || 0),
+      durasi: AP ? (nDur || 0) : (audio.duration || 0)
     };
   }
 
@@ -163,6 +178,7 @@
 
   /* ===== Media Session (kontrol layar kunci / headset selama sesi web hidup) ===== */
   function segarkanMedia() {
+    if (AP) return; /* di aplikasi, notifikasi & sesi media diurus layanan native */
     if (!('mediaSession' in navigator)) return;
     try {
       if (!st) { navigator.mediaSession.metadata = null; return; }
@@ -176,6 +192,7 @@
     } catch (e) {}
   }
   function pasangMedia() {
+    if (AP) return;
     if (!('mediaSession' in navigator)) return;
     try {
       navigator.mediaSession.setActionHandler('play', function () { HisaPlayer.toggle(); });
@@ -206,8 +223,9 @@
   }
 
   function segarkanKemajuan() {
-    var d = audio.duration || 0;
-    var p = d > 0 ? Math.min(100, (audio.currentTime / d) * 100) : 0;
+    var d = AP ? (nDur || 0) : (audio.duration || 0);
+    var c = AP ? (nPos || 0) : (audio.currentTime || 0);
+    var p = d > 0 ? Math.min(100, (c / d) * 100) : 0;
     if (elMiniIsi) elMiniIsi.style.width = p + '%';
     var snap = snapshot();
     snap.kemajuan = p;
@@ -216,6 +234,19 @@
 
   /* ===== Mesin putar ===== */
   function mainkan() {
+    if (AP) {
+      if (!nAda) { if (st) muatAyat(st.posisiDetik || 0, true); return; }
+      AP.play({ audioId: IDA }).then(function () {
+        nMain = true;
+        if (st) { st.sedangMain = true; simpan(); }
+        mulaiPoll();
+        segarkan();
+      }).catch(function () {
+        if (st) { st.sedangMain = false; simpan(); }
+        segarkan();
+      });
+      return;
+    }
     var janji = audio.play();
     if (janji && janji.catch) {
       janji.catch(function () {
@@ -226,8 +257,119 @@
     }
   }
 
+  /* ===== Mesin putar native (layanan AudioPlayer Android) ===== */
+  function judulNative() {
+    var a = ayatKini();
+    return labelKini() + (a ? ' — Ayat ' + a.n : '');
+  }
+  function mulaiPoll() {
+    if (nPollId || !AP) return;
+    nPollId = setInterval(function () {
+      if (!st || !AP) { hentiPoll(); return; }
+      AP.getCurrentTime({ audioId: IDA }).then(function (r) {
+        if (r && typeof r.currentTime === 'number') {
+          nPos = r.currentTime;
+          segarkanKemajuan();
+          var kini = Date.now();
+          if (kini - simpanTerakhir > 4000) { simpanTerakhir = kini; simpan(); }
+        }
+      }).catch(function () {});
+    }, 1000);
+  }
+  function hentiPoll() { if (nPollId) { clearInterval(nPollId); nPollId = null; } }
+  function tanganiGalatNative() {
+    if (!st) return;
+    galatBeruntun++;
+    if (st.mode !== 'ayat' && galatBeruntun <= 3 && maju()) return;
+    if (st) { st.sedangMain = false; simpan(); }
+    nMain = false;
+    segarkan();
+    var snap = snapshot();
+    snap.galat = 'Audio gagal dimuat — periksa koneksi internet.';
+    try { document.dispatchEvent(new CustomEvent('hisa-player', { detail: snap })); } catch (e) {}
+    if (elMiniStatus && st) elMiniStatus.textContent = snap.galat;
+  }
+  function pasangDengarNative() {
+    if (nDengarPasang || !AP) return;
+    nDengarPasang = true;
+    try {
+      AP.onAudioEnd({ audioId: IDA }, function () {
+        if (!st) return;
+        if (st.mode === 'ayat') { berhenti(); return; }
+        if (!maju()) berhenti();
+      });
+      AP.onPlaybackStatusChange({ audioId: IDA }, function (r) {
+        if (!r) return;
+        nMain = (r.status === 'playing');
+        if (st) { st.sedangMain = nMain; simpan(); }
+        if (nMain) mulaiPoll();
+        segarkan();
+      });
+      AP.onAudioReady({ audioId: IDA }, function () {
+        AP.getDuration({ audioId: IDA }).then(function (d) { if (d && d.duration) { nDur = d.duration; segarkanKemajuan(); } }).catch(function () {});
+        if (nSeekTertunda > 0.5) {
+          var t = nSeekTertunda;
+          nSeekTertunda = -1;
+          try { AP.seek({ audioId: IDA, timeInSeconds: t }); } catch (e) {}
+          nPos = t;
+        }
+      });
+    } catch (e) {}
+  }
+  function muatAyatNative(posisi, otomatis) {
+    var url = urlKini();
+    if (!url) return;
+    nSeekTertunda = posisi || 0;
+    pasangDengarNative();
+    var meta = { albumTitle: 'Murottal Al-Qur\'an', artistName: (QARI[st.qari] || QARI['05'])[1], friendlyTitle: judulNative() };
+    function putarBilaPerlu() { if (otomatis) mainkan(); }
+    function buatBaru() {
+      var p = { audioId: IDA, audioSource: url, useForNotification: true };
+      for (var k in meta) p[k] = meta[k];
+      AP.create(p).then(function () {
+        nAda = true; nUrl = url;
+        return AP.initialize({ audioId: IDA });
+      }).then(putarBilaPerlu).catch(function () { tanganiGalatNative(); });
+    }
+    if (!nAda) { buatBaru(); return; }
+    if (nUrl !== url) {
+      AP.changeAudioSource({ audioId: IDA, source: url }).then(function () {
+        nUrl = url; nDur = 0;
+        var m = { audioId: IDA };
+        for (var k2 in meta) m[k2] = meta[k2];
+        AP.changeMetadata(m).catch(function () {});
+        putarBilaPerlu();
+      }).catch(function () { buatBaru(); });
+      return;
+    }
+    /* Sumber sama (mis. kembali ke halaman ini saat native masih memutar):
+       jangan mulai ulang — cukup samakan posisi bila diminta. */
+    if (nSeekTertunda > 0.5 && Math.abs((nPos || 0) - nSeekTertunda) > 2) {
+      try { AP.seek({ audioId: IDA, timeInSeconds: nSeekTertunda }); nPos = nSeekTertunda; } catch (e) {}
+    }
+    nSeekTertunda = -1;
+    putarBilaPerlu();
+  }
+  function pulihkanNative(s) {
+    pasangDengarNative();
+    AP.isPlaying({ audioId: IDA }).then(function (r) {
+      /* Layanan native masih memegang sumber yang sama (aplikasi tidak mati):
+         halaman ini cukup menyambung tampilan — suara tidak terputus. */
+      nAda = true; nUrl = urlKini();
+      nMain = !!(r && r.isPlaying);
+      AP.getDuration({ audioId: IDA }).then(function (d) { if (d && d.duration) nDur = d.duration; }).catch(function () {});
+      AP.getCurrentTime({ audioId: IDA }).then(function (c) { if (c && typeof c.currentTime === 'number') nPos = c.currentTime; segarkan(); }).catch(function () {});
+      if (nMain) mulaiPoll();
+      segarkan();
+    }).catch(function () {
+      /* Layanan native kosong (aplikasi baru dibuka): bangun dari status tersimpan. */
+      muatAyat(s.posisiDetik || 0, !!s.sedangMain);
+    });
+  }
+
   function muatAyat(posisi, otomatis) {
     if (!st) return;
+    if (AP) { muatAyatNative(posisi || 0, !!otomatis); segarkan(); return; }
     audio.src = urlKini();
     var target = posisi || 0;
     if (target > 0.5) {
@@ -261,8 +403,15 @@
   }
 
   function berhenti() {
-    audio.pause();
-    try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
+    if (AP) {
+      try { AP.stop({ audioId: IDA }); } catch (e) {}
+      try { AP.destroy({ audioId: IDA }); } catch (e) {}
+      nAda = false; nUrl = ''; nMain = false; nPos = 0; nDur = 0;
+      hentiPoll();
+    } else {
+      audio.pause();
+      try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
+    }
     st = null;
     galatBeruntun = 0;
     hapusStatus();
@@ -328,6 +477,17 @@
     },
     toggle: function () {
       if (!st) return;
+      if (AP) {
+        if (nMain) {
+          AP.pause({ audioId: IDA }).catch(function () {});
+          nMain = false;
+          st.sedangMain = false; simpan();
+          segarkan();
+        } else {
+          mainkan();
+        }
+        return;
+      }
       if (audio.paused) {
         if (!audio.src) muatAyat(st.posisiDetik || 0, true);
         else mainkan();
@@ -335,8 +495,17 @@
         audio.pause();
       }
     },
-    jeda: function () { if (!audio.paused) audio.pause(); },
-    lanjut: function () { if (st && audio.paused) mainkan(); },
+    jeda: function () {
+      if (AP) {
+        if (nMain) {
+          AP.pause({ audioId: IDA }).catch(function () {});
+          nMain = false;
+          if (st) { st.sedangMain = false; simpan(); }
+          segarkan();
+        }
+      } else if (!audio.paused) audio.pause();
+    },
+    lanjut: function () { if (st && (AP ? !nMain : audio.paused)) mainkan(); },
     berhenti: berhenti,
     berikutnya: function () {
       if (!st) return;
@@ -353,7 +522,7 @@
       try { localStorage.setItem('hisa_qari', kode); } catch (e) {}
       if (!st) return;
       st.qari = kode;
-      var sedang = !audio.paused || st.sedangMain;
+      var sedang = (AP ? nMain : !audio.paused) || st.sedangMain;
       muatAyat(0, sedang); /* pola lama: ganti qari = putar ulang ayat ini */
       simpan();
     },
@@ -367,8 +536,12 @@
     var s = bacaStatus();
     if (s) {
       st = s;
-      muatAyat(st.posisiDetik || 0, false);
-      if (st.sedangMain) mainkan(); /* dicoba; bila diblokir, jeda siap-putar */
+      if (AP) {
+        pulihkanNative(s);
+      } else {
+        muatAyat(st.posisiDetik || 0, false);
+        if (st.sedangMain) mainkan(); /* dicoba; bila diblokir, jeda siap-putar */
+      }
     }
     segarkan();
   }
