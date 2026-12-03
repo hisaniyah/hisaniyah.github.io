@@ -45,6 +45,44 @@
   if (!HisaData.apiMode()) { st.textContent = 'Layanan akun belum terhubung ke server.'; return; }
   let gisSiap = false;
   const btnGoogle = document.getElementById('btn-google');
+  /* Di aplikasi Android: Google memblokir login di dalam WebView, jadi
+     masuk dilakukan lewat browser HP dengan kode sekali pakai (lihat
+     /pendataan/kembali/). Satu tombol saja — tombol GIS tidak dipakai. */
+  const CAPN = window.Capacitor;
+  const pluginBrowser = (CAPN && CAPN.isNativePlatform && CAPN.isNativePlatform() && CAPN.Plugins) ? CAPN.Plugins.Browser : null;
+  if (pluginBrowser) {
+    const gisBtn = document.getElementById('gis-btn');
+    if (gisBtn) gisBtn.remove();
+    let sibuk = false, batal = false;
+    btnGoogle.addEventListener('click', async () => {
+      if (sibuk) { batal = true; return; }
+      sibuk = true; batal = false;
+      try {
+        st.textContent = 'Menyiapkan proses masuk…';
+        const dibuat = await HisaData.apiCall('auth.kode.buat', {});
+        st.textContent = 'Selesaikan masuk di browser HP Anda, lalu kembali ke aplikasi ini — halaman ini menunggu otomatis.';
+        await pluginBrowser.open({ url: 'https://hisaniyah.or.id/pendataan/kembali/?kode=' + encodeURIComponent(dibuat.kode) });
+        const batas = Date.now() + 10 * 60 * 1000;
+        let hasil = null;
+        while (Date.now() < batas) {
+          if (batal) throw new Error('dibatalkan');
+          await new Promise((r) => setTimeout(r, 2500));
+          const cek = await HisaData.apiCall('auth.kode.cek', { kode: dibuat.kode }).catch(() => null);
+          if (cek && cek.siap) { hasil = cek; break; }
+          if (cek && cek.mati) throw new Error('kode kedaluwarsa');
+        }
+        if (!hasil) throw new Error('waktu menunggu habis');
+        HisaData.setSession({ token: hasil.token, user: hasil.user });
+        st.textContent = 'Berhasil masuk. Mengalihkan…';
+        location.href = '/pendataan/akun/';
+      } catch (e) {
+        st.textContent = 'Proses masuk berhenti (' + e.message + '). Ketuk tombol untuk mencoba lagi.';
+      }
+      sibuk = false;
+    });
+    st.textContent = 'Ketuk tombol di atas untuk masuk dengan Google.';
+    return;
+  }
   btnGoogle.addEventListener('click', () => {
     if (!gisSiap) { st.textContent = 'Tunggu sebentar, menyiapkan masuk dengan Google…'; return; }
     st.textContent = 'Membuka pilihan akun Google…';
