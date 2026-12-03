@@ -37,9 +37,10 @@
   }
   /* Kota tersimpan kini membawa 'sumber': 'manual' (dipilih lewat pencarian —
      bawaan bila setKota dipanggil tanpa sumber), 'gps' (deteksi akurat
-     <= 1000 m), 'jaringan' (1000–5000 m), atau 'kasar' (perkiraan jaringan
-     > 5000 m). Sumber dipakai deteksiLokasi untuk melindungi pilihan
-     pengguna dari tebakan kasar. */
+     <= 100 m), atau 'jaringan' (deteksi 100–1000 m). Nilai 'kasar' hanya
+     mungkin ada pada simpanan lama di perangkat pengguna dari versi
+     sebelum gerbang akurasi 1 km diterapkan; deteksi kini tidak pernah
+     menyimpannya lagi. */
   function setKota(k) {
     const simpan = { id: String(k.id), lokasi: k.lokasi || '' };
     if (k.label) simpan.label = k.label;
@@ -63,30 +64,48 @@
     try { const k = JSON.parse(localStorage.getItem(KOORD_KEY) || 'null'); if (k && typeof k.lat === 'number' && typeof k.lng === 'number') return k; } catch (e) {}
     return null;
   }
+  /* Pengambilan posisi: di aplikasi native memakai plugin Geolocation
+     Capacitor (Fused Location Provider di Android — menggabungkan GPS,
+     Wi-Fi, dan menara dengan cermat) bila plugin itu ada; di web memakai
+     geolocation peramban seperti biasa. Bentuk hasil disamakan. */
+  function ambilPosisi(opsi) {
+    const plug = (typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation) || null;
+    const native = plug && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform();
+    if (native) {
+      return plug.getCurrentPosition({ enableHighAccuracy: true, timeout: opsi.timeout, maximumAge: opsi.maximumAge })
+        .then(p => ({ coords: { latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy }, timestamp: p.timestamp }));
+    }
+    return new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, opsi));
+  }
   /* Deteksi lokasi perangkat -> kabupaten/kota terdekat -> jadwal Kemenag (MyQuran).
      Nama wilayah dari OpenStreetMap Nominatim (tanpa kunci API); label tampilan
      memakai nama kecamatan/kota setempat + nama kabupaten/kota versi Kemenag.
-     Lokasi mengikuti pemegang HP: geolocation berakurasi tinggi (GPS) dan
-     koordinat terakhir selalu disimpan (lihat koordinat()).
-     Klasifikasi hasil menurut akurasi:
-       <= 1000 m  -> 'gps'     : boleh mengganti kota apa pun.
-       1000–5000  -> 'jaringan': diterapkan seperti biasa.
-       > 5000 m   -> 'kasar'   : perkiraan jaringan (khas laptop/PC) —
-                     TIDAK menimpa kota yang dipilih manual / bersumber gps /
-                     jaringan; bila belum ada kota tersimpan, hasilnya boleh
-                     dipakai tetapi ditandai 'kasar' agar kunjungan berikut
-                     mencoba deteksi ulang.
-     Hasil yang tidak diterapkan dikembalikan dengan diterapkan: false dan
-     kota yang berlaku tetap kota tersimpan, agar pemanggil tidak beralih.
+     Koordinat yang diterapkan selalu disimpan (lihat koordinat()) agar fitur
+     lain (kiblat, jarak makam) bisa memakainya walau pencocokan kota gagal.
+
+     ATURAN AKURASI (diperketat 3 Des 2026 — pelajaran kasus posisi melompat
+     ke kabupaten lain): jadwal sholat cukup presisi dengan akurasi 1 km,
+     sedangkan perkiraan jaringan yang lebih kasar dari itu bisa meleset
+     sangat jauh (beda kabupaten/provinsi) sehingga TIDAK PERNAH dipercaya:
+       akurasi <= 1000 m -> diterapkan (sumber 'gps' bila <= 100 m, selain
+                            itu 'jaringan'); koordinat disimpan.
+       akurasi  > 1000 m -> 'kasar': kota & koordinat TIDAK diubah sama
+                            sekali; pemanggil menerima kota yang berlaku
+                            dengan diterapkan: false. Bukan keadaan error —
+                            halaman tetap bekerja dengan kota lama/bawaan,
+                            dan deteksi dicoba lagi pada kunjungan berikut.
+     Pilihan manual hanya ditimpa oleh tangkapan yang lolos gerbang ini.
      Parameter paksa dipertahankan untuk kesesuaian pemanggil lama. */
   async function deteksiLokasi(paksa) {
-    if (!('geolocation' in navigator)) throw new Error('Perangkat tidak mendukung penentuan lokasi');
-    const pos = await new Promise((res, rej) =>
-      navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 15000, maximumAge: 600000 }));
+    if (!('geolocation' in navigator) && !(typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation)) throw new Error('Perangkat tidak mendukung penentuan lokasi');
+    const pos = await ambilPosisi({ enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
     const akurasi = (pos.coords && pos.coords.accuracy) || 999999;
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
+    if (akurasi > 1000) {
+      return { ...getKota(), akurasi, sumber: 'kasar', diterapkan: false };
+    }
     simpanKoordinat(lat, lon, akurasi);
-    const sumber = akurasi <= 1000 ? 'gps' : (akurasi > 5000 ? 'kasar' : 'jaringan');
+    const sumber = akurasi <= 100 ? 'gps' : 'jaringan';
     const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
     if (!r.ok) throw new Error('Layanan lokasi tidak menjawab');
     const a = ((await r.json()) || {}).address || {};
@@ -102,17 +121,6 @@
     const tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
     const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
     const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
-    if (sumber === 'kasar') {
-      const tersimpan = bacaKotaTersimpan();
-      if (tersimpan && tersimpan.sumber !== 'kasar') {
-        /* Lindungi pilihan manual / hasil gps / jaringan (termasuk simpanan
-           lama tanpa penanda sumber) dari tebakan kasar. */
-        return { ...getKota(), akurasi, sumber, diterapkan: false };
-      }
-      /* Belum ada kota tersimpan (atau yang tersimpan pun kasar): pakai
-         hasil ini, tetap ditandai 'kasar'. */
-      return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };
-    }
     return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };
   }
   function labelKota(k) { return k.label || judulKota(k.lokasi); }
