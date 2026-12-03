@@ -13,6 +13,11 @@
 <style>
 .lonceng .lencana { position: absolute; top: 6px; right: 7px; width: 10px; height: 10px; border-radius: 50%; background: #e53935; border: 2px solid #fff; display: none; }
 .lonceng .lencana.tampil { display: block; }
+.kartu-sholat { cursor: pointer; }
+.kolom-cari { display: flex; align-items: center; gap: 9px; background: #fff; border: 1px solid #e2ebeb; border-radius: 99px; padding: 12px 16px; margin-top: 14px; color: #7a8a8a; font-size: 13.5px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 14px rgba(1,80,80,.05); }
+.banner-sholat { position: fixed; top: 0; left: 50%; transform: translate(-50%, -110%); width: 100%; max-width: 430px; box-sizing: border-box; background: #016767; color: #fff; z-index: 80; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px; font-size: 13.5px; font-weight: 800; text-decoration: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: transform .25s ease; box-shadow: 0 6px 18px rgba(1,60,60,.25); }
+.banner-sholat.tampil { transform: translate(-50%, 0); }
+.banner-sholat .bs-sisa { font-variant-numeric: tabular-nums; opacity: .92; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -34,10 +39,12 @@
     </div>
   </div>
 
+  <a class="banner-sholat" id="banner-sholat" href="/aplikasi/jadwal-sholat/" aria-label="Buka jadwal sholat"><span id="bs-nama">Jadwal Sholat</span><span class="bs-sisa" id="bs-sisa"></span></a>
+
   <section class="kartu-sholat" aria-label="Jadwal sholat">
     <svg class="siluet" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 6c5 6 5 10 0 15-5-5-5-9 0-15zM20 58V38a14 14 0 0112-13.8V58M100 58V38a14 14 0 00-12-13.8V58M38 58V30a22 22 0 0144 0v28" fill="#fff"/></svg>
     <div class="ks-atas">
-      <span class="ks-lokasi-baris"><a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/jadwal-sholat/">Ganjaran, Gondanglegi &nbsp;›</a><button type="button" class="ks-deteksi" id="ks-deteksi" aria-label="Perbarui lokasi saya" title="Perbarui lokasi saya">📍</button></span>
+      <span class="ks-lokasi-baris"><a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/pengaturan/" aria-label="Pengaturan lokasi">Ganjaran, Gondanglegi &nbsp;›</a><button type="button" class="ks-deteksi" id="ks-deteksi" aria-label="Perbarui lokasi saya" title="Perbarui lokasi saya">📍</button></span>
       <span class="ks-hijri" id="ks-hijri">Memuat tanggal Hijriah…</span>
     </div>
     <div class="ks-count" id="ks-count">--:--:--</div>
@@ -62,6 +69,8 @@
     <a href="/aplikasi/berita/?kategori=Pengumuman"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pengumuman</a>
     <a href="/aplikasi/lainnya/"><svg width="44" height="44" viewBox="0 0 48 48"><rect x="8" y="8" width="14" height="14" rx="4" fill="#016767"/><rect x="26" y="8" width="14" height="14" rx="4" fill="#FE880D"/><rect x="8" y="26" width="14" height="14" rx="4" fill="#f4c542"/><rect x="26" y="26" width="14" height="14" rx="4" fill="#5aa7a7"/></svg>Lainnya</a>
   </nav>
+
+  <a class="kolom-cari" href="/aplikasi/cari/" aria-label="Cari konten aplikasi"><span aria-hidden="true">🔍</span> Cari doa, wirid, tutorial, artikel</a>
 
   <section class="kartu-hikmah" aria-label="Hikmah hari ini">
     <div class="label">HIKMAH HARI INI</div>
@@ -187,7 +196,7 @@
       deteksiDanTerapkan(true);
     }
   } catch (e) {}
-  let targetBerikut = null, namaBerikut = '', intervalId = null;
+  let targetBerikut = null, namaBerikut = '', waktuBerikut = '', intervalId = null;
 
   function gambarStrip(jadwal, kunciAktif) {
     el('ks-strip').innerHTML = ShJadwal.WAKTU.map(([k, n]) =>
@@ -205,6 +214,9 @@
       const sisa = targetBerikut - new Date();
       if (sisa <= 0) { muatJadwal(); return; }
       el('ks-count').textContent = ShJadwal.formatSisa(sisa);
+      const bsNama = el('bs-nama'), bsSisa = el('bs-sisa');
+      if (bsNama && namaBerikut) bsNama.textContent = namaBerikut + ' · ' + waktuBerikut.replace(':', '.') + ' WIB';
+      if (bsSisa) bsSisa.textContent = '- ' + ShJadwal.formatSisa(sisa);
     };
     tik();
     intervalId = setInterval(tik, 1000);
@@ -223,7 +235,7 @@
         }
       }
       const br = ShJadwal.berikutnya(hasil.jadwal, besok, hariIni);
-      targetBerikut = br.target; namaBerikut = br.nama;
+      targetBerikut = br.target; namaBerikut = br.nama; waktuBerikut = br.waktu;
       gambarStrip(hasil.jadwal, kunciDariNama(br.nama));
       el('ks-menuju').innerHTML = 'Menuju waktu <b>' + br.nama + '</b> · ' + br.waktu.replace(':', '.') + ' WIB';
       if (hasil.dariCache) {
@@ -245,6 +257,23 @@
     } catch (e) { el('ks-hijri').textContent = ''; }
   }
   muatJadwal();
+
+  /* ---------- Banner sholat melayang (muncul setelah kartu sholat terlewati) ---------- */
+  const kartuSholat = document.querySelector('.kartu-sholat');
+  const bannerSholat = el('banner-sholat');
+  if (kartuSholat && bannerSholat && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entri => {
+      entri.forEach(e => bannerSholat.classList.toggle('tampil', !e.isIntersecting));
+    }, { threshold: 0 }).observe(kartuSholat);
+  }
+  /* Ketuk badan kartu -> Jadwal Sholat. Pengecualian sesuai ketetapan:
+     label/panah lokasi dan tombol deteksi mempertahankan perilakunya. */
+  if (kartuSholat) {
+    kartuSholat.addEventListener('click', e => {
+      if (e.target.closest('#ks-lokasi, #ks-deteksi, #ks-pesan')) return;
+      location.href = '/aplikasi/jadwal-sholat/';
+    });
+  }
 })();
 </script>
 <script>
