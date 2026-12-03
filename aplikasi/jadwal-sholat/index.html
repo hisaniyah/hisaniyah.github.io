@@ -400,7 +400,7 @@
       bulanTampil = null; dataBulanan = null;
       toast('Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + (kota.akurasi > 5000 ? ' (perkiraan jaringan — bila meleset, pakai (Ganti) untuk memilih kota manual)' : ''));
     } catch (e) {
-      toast('Lokasi belum dapat dideteksi (' + (e && e.message ? e.message : 'izin lokasi tidak diberikan') + '). Izinkan akses lokasi atau pilih kota lewat (Ganti).', 5200);
+      toast('Lokasi belum dapat dideteksi — izin lokasi belum diberikan. Silakan izinkan akses lokasi, atau pilih kota lewat tombol Ganti.', 5200);
     } finally {
       btn.disabled = false;
       btn.textContent = teksAsli;
