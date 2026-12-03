@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifikasi Waktu Sholat — Aplikasi HISANIYAH</title>
+<meta name="description" content="Pilih bunyi notifikasi waktu sholat HISANIYAH: adzan, tarhim, bedug, kentongan, notifikasi bawaan, atau senyap — coba dulu bunyinya sebelum memilih.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+  .bn-kop { position: sticky; top: 0; z-index: 30; background: #016767; color: #fff; display: flex; align-items: center; gap: 6px; padding: 10px 12px; margin: -14px -14px 0; }
+  .bn-kop .judul { font-size: 17px; font-weight: 800; flex: 1; }
+  .bn-kop a { color: #fff; font-size: 19px; padding: 6px; line-height: 1; text-decoration: none; }
+  .bn-label { font-size: 13px; font-weight: 700; color: #7a8a8a; margin: 20px 2px 8px; }
+  .bn-kartu { background: #fff; border: 1px solid #e6eeee; border-radius: 14px; overflow: hidden; }
+  .bn-baris { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; background: none; border: none; border-bottom: 1px solid #eef3f3; padding: 14px 14px; font-family: inherit; font-size: 14.5px; font-weight: 600; color: #24403e; cursor: pointer; text-align: left; }
+  .bn-baris:last-child { border-bottom: none; }
+  .bn-baris .radio { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #b9cfcc; display: grid; place-items: center; }
+  .bn-baris.terpilih .radio { border-color: #016767; }
+  .bn-baris.terpilih .radio::after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #016767; }
+  .bn-baris .nama { flex: 1; }
+  .bn-baris .putar { flex: none; width: 34px; height: 34px; border-radius: 50%; border: none; background: #eef5f4; color: #016767; font-size: 13px; cursor: pointer; display: grid; place-items: center; }
+  .bn-baris .putar.memutar { background: #FE880D; color: #fff; }
+  .bn-nilai { font-size: 13px; color: #7a8a8a; font-weight: 600; }
+  .bn-bantuan { display: flex; align-items: center; gap: 10px; margin-top: 22px; background: #fff; border: 1px solid #e6eeee; border-radius: 14px; padding: 13px 14px; text-decoration: none; color: #24403e; font-size: 13.5px; font-weight: 600; }
+  .bn-bantuan .panah { margin-left: auto; color: #9db8b5; font-size: 17px; }
+  .bn-toast { display: none; position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #173a3a; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 15px; border-radius: 99px; z-index: 70; max-width: calc(100% - 40px); text-align: center; }
+  .bn-toast.tampil { display: block; }
+  html.tema-gelap .bn-kartu, html.tema-gelap .bn-bantuan { background: #173034; border-color: #23484c; color: #e6f0ef; }
+  html.tema-gelap .bn-baris { color: #e6f0ef; border-bottom-color: #23484c; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bn-kop">
+    <a href="/aplikasi/jadwal-sholat/" aria-label="Kembali ke Jadwal Shalat">←</a>
+    <div class="judul" id="bn-judul">Notifikasi Waktu Sholat</div>
+  </div>
+
+  <div id="bn-imsak" style="display:none">
+    <p class="bn-label" id="bn-label-muncul">Munculkan Notifikasi Imsak</p>
+    <div class="bn-kartu" id="bn-pilihan-muncul"></div>
+  </div>
+
+  <p class="bn-label" id="bn-label-pilih">Pilih Notifikasi</p>
+  <div class="bn-kartu" id="bn-pilihan"></div>
+
+  <a class="bn-bantuan" href="/aplikasi/pengaturan/">
+    <span aria-hidden="true">❓</span> Suara notifikasi tidak muncul?
+    <span class="panah">›</span>
+  </a>
+
+  <p class="ket-kecil">Ketuk tombol ▶ untuk mencoba bunyi sebelum memilih. Bunyi berbunyi saat aplikasi terbuka; bunyi dari latar atau saat layar terkunci adalah fitur aplikasi Android.</p>
+</div>
+
+<div class="bn-toast" id="bn-toast"></div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  const el = id => document.getElementById(id);
+  const NAMA = { imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
+  const BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'bawaan', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
+  const SUMBER = { adzan: 'https://www.islamcan.com/audio/adhan/azan2.mp3', tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3' };
+  const PILIHAN = [
+    ['senyap', 'Senyap', false],
+    ['bawaan', 'Notifikasi Bawaan', true],
+    ['adzan', 'Adzan', true],
+    ['tarhim', 'Tarhim', true],
+    ['bedug', 'Bedug', true],
+    ['kentongan', 'Kentongan', true]
+  ];
+  const waktu = (new URLSearchParams(location.search).get('waktu') || 'subuh').toLowerCase();
+  const kunci = NAMA[waktu] ? waktu : 'subuh';
+  el('bn-judul').textContent = 'Notifikasi Waktu ' + NAMA[kunci];
+  el('bn-label-pilih').textContent = 'Pilih Notifikasi Waktu ' + NAMA[kunci];
+
+  function toast(teks, lama) {
+    const t = el('bn-toast');
+    t.textContent = teks;
+    t.classList.add('tampil');
+    clearTimeout(toast._j);
+    toast._j = setTimeout(() => t.classList.remove('tampil'), lama || 3400);
+  }
+  function bacaSemua() { try { return JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) { return {}; } }
+  function modeKini() {
+    const v = bacaSemua()[kunci];
+    if (v === 'adzan' || v === 'tarhim' || v === 'bedug' || v === 'kentongan' || v === 'bawaan' || v === 'senyap') return v;
+    if (v === 'notif') return 'bawaan';
+    if (v === false) return 'senyap';
+    return BAWAAN[kunci];
+  }
+  function simpan(mode) {
+    const o = bacaSemua();
+    o[kunci] = mode;
+    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(o)); } catch (e) {}
+    if (mode !== 'senyap' && 'Notification' in window && Notification.permission === 'default') {
+      try { Notification.requestPermission(); } catch (e) {}
+    }
+  }
+
+  /* ---------- Pratinjau bunyi ---------- */
+  let audio = null, tombolAktif = null;
+  function hentikan() {
+    if (audio) { try { audio.pause(); } catch (e) {} }
+    if (tombolAktif) { tombolAktif.classList.remove('memutar'); tombolAktif.textContent = '▶'; tombolAktif = null; }
+  }
+  function bipLembut() {
+    try {
+      const Konteks = window.AudioContext || window.webkitAudioContext;
+      if (!Konteks) return;
+      const ctx = new Konteks();
+      [0, 0.45, 0.9].forEach((jeda, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = i === 2 ? 660 : 880;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + jeda);
+        g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + jeda + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + jeda + 0.38);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + jeda); o.stop(ctx.currentTime + jeda + 0.42);
+      });
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 2200);
+    } catch (e) {}
+  }
+  function putar(mode, tombol) {
+    if (tombolAktif === tombol) { hentikan(); return; }
+    hentikan();
+    if (mode === 'bawaan') { bipLembut(); return; }
+    const src = SUMBER[mode];
+    if (!src) return;
+    tombolAktif = tombol;
+    tombol.classList.add('memutar'); tombol.textContent = '⏸';
+    if (!audio) audio = new Audio();
+    audio.src = src;
+    audio.currentTime = 0;
+    audio.onended = hentikan;
+    const janji = audio.play();
+    if (janji && janji.catch) janji.catch(() => {
+      hentikan();
+      toast(mode === 'tarhim' ? 'Berkas suara Tarhim belum tersedia di aplikasi.' : 'Bunyi belum dapat diputar — periksa koneksi internet.');
+    });
+  }
+
+  /* ---------- Daftar pilihan bunyi ---------- */
+  function gambarPilihan() {
+    const kini = modeKini();
+    el('bn-pilihan').innerHTML = PILIHAN.map(([m, label, bisaPutar]) =>
+      '<button type="button" class="bn-baris' + (m === kini ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + (m === kini) + '">' +
+        '<span class="radio" aria-hidden="true"></span>' +
+        '<span class="nama">' + label + '</span>' +
+        (bisaPutar ? '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + label + '">▶</span>' : '') +
+      '</button>'
+    ).join('');
+  }
+  el('bn-pilihan').addEventListener('click', e => {
+    const tp = e.target.closest('[data-putar]');
+    if (tp) { e.stopPropagation(); putar(tp.getAttribute('data-putar'), tp); return; }
+    const baris = e.target.closest('[data-mode]');
+    if (!baris) return;
+    hentikan();
+    const m = baris.getAttribute('data-mode');
+    simpan(m);
+    gambarPilihan();
+    const label = (PILIHAN.find(p => p[0] === m) || [])[1] || m;
+    toast('Bunyi ' + NAMA[kunci] + ': ' + label);
+  });
+
+  /* ---------- Khusus Imsak: hanya Ramadhan / setiap hari ---------- */
+  if (kunci === 'imsak') {
+    el('bn-imsak').style.display = 'block';
+    const gambarMuncul = () => {
+      let hanya;
+      try { hanya = localStorage.getItem('hisa_notif_imsak_ramadhan') !== '0'; } catch (e) { hanya = true; }
+      el('bn-pilihan-muncul').innerHTML =
+        '<button type="button" class="bn-baris' + (hanya ? ' terpilih' : '') + '" data-muncul="1"><span class="radio" aria-hidden="true"></span><span class="nama">Hanya Bulan Ramadhan</span></button>' +
+        '<button type="button" class="bn-baris' + (!hanya ? ' terpilih' : '') + '" data-muncul="0"><span class="radio" aria-hidden="true"></span><span class="nama">Setiap Hari</span></button>';
+    };
+    el('bn-pilihan-muncul').addEventListener('click', e => {
+      const b = e.target.closest('[data-muncul]');
+      if (!b) return;
+      try { localStorage.setItem('hisa_notif_imsak_ramadhan', b.getAttribute('data-muncul')); } catch (err) {}
+      gambarMuncul();
+    });
+    gambarMuncul();
+  }
+
+  gambarPilihan();
+})();
+</script>
+</body>
+</html>
