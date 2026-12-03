@@ -394,11 +394,16 @@
     try {
       kota = await ShJadwal.deteksiLokasi(true);
       try { localStorage.setItem('hisa_lokasi_dicoba', '1'); } catch (e) {}
+      if (kota.diterapkan === false) {
+        labelLokasi();
+        toast('Posisi hanya perkiraan jaringan (kurang akurat) — kota tidak diganti. Pilih kota lewat tombol Ganti, atau coba lagi di tempat terbuka.', 5200);
+        return;
+      }
       labelLokasi();
       geserHari = 0;
       await muatHariIniSenyap(); await muatHarian();
       bulanTampil = null; dataBulanan = null;
-      toast('Lokasi terdeteksi: ' + ShJadwal.labelKota(kota) + (kota.akurasi > 5000 ? ' (perkiraan jaringan — bila meleset, pakai (Ganti) untuk memilih kota manual)' : ''));
+      toast('Lokasi terdeteksi: ' + ShJadwal.labelKota(kota));
     } catch (e) {
       toast('Lokasi belum dapat dideteksi — izin lokasi belum diberikan. Silakan izinkan akses lokasi, atau pilih kota lewat tombol Ganti.', 5200);
     } finally {
