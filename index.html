@@ -20,6 +20,18 @@
 <link rel="stylesheet" href="/assets/css/components.css">
 <link rel="stylesheet" href="/assets/css/pages/home.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5129282330522587" crossorigin="anonymous"></script>
+<script>
+/* Aplikasi native selalu mulai dari Beranda aplikasi (/aplikasi/),
+   bukan beranda web publik. Pemeriksaan sedini mungkin di <head> agar
+   beranda web tidak sempat tampil; native.js di akhir body menjadi
+   cadangan bila jembatan native belum siap di titik ini. */
+try {
+  if (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) {
+    var pth = location.pathname;
+    if (pth === '/' || pth === '/index.html') location.replace('/aplikasi/');
+  }
+} catch (e) {}
+</script>
 </head>
 <body>
 <div id="site-header"></div>
@@ -64,7 +76,7 @@
   </section>
 
   <div class="hero-actions">
-    <a class="btn btn-teal" href="/pendataan/masuk/"><span data-ic="users"></span>Pendataan Alumni <span data-ic="arrowR"></span></a>
+    <a class="btn btn-teal" href="/pendataan/masuk/"><span data-ic="users"></span>Pendataan Alumni <span data-ic="arrowR"></a>
     <a class="btn btn-outline" href="https://youtube.com/@hisaniyahtv"><span data-ic="play"></span>HISANIYAH TV</a>
   </div>
 
