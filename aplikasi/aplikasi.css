@@ -67,10 +67,10 @@ a { text-decoration: none; color: inherit; }
 .status-anggota .panah { color: var(--teal); font-weight: 800; }
 
 /* Grid menu */
-.grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; text-align: center; font-size: 10.5px; font-weight: 700; color: #33454a; }
+.grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; text-align: center; font-size: 10.5px; font-weight: 500; color: #33454a; }
 .grid-menu a, .grid-menu .sel { background: #fff; border: 1px solid #e6eeee; border-radius: 16px; padding: 9px 2px 8px; display: block; }
 .grid-menu svg, .grid-menu img { display: block; margin: 0 auto 3px; }
-.kelompok { font-size: 11px; font-weight: 900; color: var(--teal); letter-spacing: 1.2px; margin: 16px 2px 0; }
+.kelompok { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1.2px; margin: 16px 2px 0; }
 .kelompok-pertama { margin-top: 13px; }
 
 /* Kartu umum & hikmah */
