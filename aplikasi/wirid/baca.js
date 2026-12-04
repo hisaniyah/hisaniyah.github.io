@@ -27,8 +27,8 @@
       simpan(KUNCI_TERJEMAH, ls(KUNCI_TERJEMAH) === '1' ? '0' : '1');
       terapkanTerjemah();
     });
+    terapkanTerjemah();
   }
-  terapkanTerjemah();
 
   /* --- Ukuran huruf Arab (aA) --- */
   function terapkanUkuran() {
@@ -44,8 +44,8 @@
       simpan(KUNCI_UKURAN, String(UKURAN[(i + 1) % UKURAN.length]));
       terapkanUkuran();
     });
+    terapkanUkuran();
   }
-  terapkanUkuran();
 
   /* --- Bookmark halaman ini --- */
   function daftarBookmark() {
@@ -80,9 +80,55 @@
     });
   }
 
-  /* --- Penanda posisi bacaan X/N --- */
+  /* --- Mode per point: daftar isi <-> satu bacaan ---
+     Halaman kategori yang punya .daftar-isi dan beberapa .langkah[id]:
+     tanpa hash tampil daftar isi saja; hash #bacaan-<slug> membuka satu
+     bacaan itu saja, bacaan lain dan daftar isi sembunyi. Tombol
+     "← Daftar Bacaan" mengembalikan ke daftar. Tanpa JS, halaman tampil
+     seperti semula (semua bacaan bertumpuk). */
+  var pointAktif = false;
+  var daftarIsi = document.querySelector('.daftar-isi');
+  var langkahList = document.querySelectorAll('.langkah[id]');
+  if (daftarIsi && langkahList.length > 1) {
+    pointAktif = true;
+    var penandaPoint = document.getElementById('penanda-posisi');
+    var btnKembali = document.createElement('button');
+    btnKembali.type = 'button';
+    btnKembali.className = 'point-kembali';
+    btnKembali.textContent = '← Daftar Bacaan';
+    btnKembali.setAttribute('aria-label', 'Kembali ke daftar bacaan');
+    langkahList[0].parentNode.insertBefore(btnKembali, langkahList[0]);
+    btnKembali.addEventListener('click', function () {
+      history.pushState(null, '', location.pathname + location.search);
+      terapkanPoint();
+      window.scrollTo(0, 0);
+    });
+    function terapkanPoint() {
+      var id = location.hash ? location.hash.slice(1) : '';
+      var target = null, idx = -1, i;
+      for (i = 0; i < langkahList.length; i++) {
+        if (id && langkahList[i].id === id) { target = langkahList[i]; idx = i; }
+      }
+      for (i = 0; i < langkahList.length; i++) {
+        langkahList[i].classList.toggle('point-terbuka', langkahList[i] === target);
+      }
+      document.body.classList.toggle('point-baca', !!target);
+      document.body.classList.toggle('point-daftar', !target);
+      if (penandaPoint) {
+        penandaPoint.textContent = target ? ('Bacaan ' + (idx + 1) + '/' + langkahList.length) : '';
+      }
+    }
+    window.addEventListener('hashchange', function () {
+      terapkanPoint();
+      window.scrollTo(0, 0);
+    });
+    terapkanPoint();
+    if (location.hash) window.scrollTo(0, 0);
+  }
+
+  /* --- Penanda posisi bacaan X/N (halaman tanpa mode per point) --- */
   var penanda = document.getElementById('penanda-posisi');
-  if (penanda) {
+  if (penanda && !pointAktif) {
     var unit = document.querySelectorAll('.langkah');
     if (unit.length < 2) unit = document.querySelectorAll('.app .ayat');
     if (unit.length > 1) {

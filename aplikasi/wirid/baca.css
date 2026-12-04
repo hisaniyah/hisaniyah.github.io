@@ -17,6 +17,14 @@ body.sembunyi-arti .arti { display:none; }
 .langkah .ayat { border:none; padding:0; margin-bottom:12px; border-radius:0; }
 .langkah .ayat:last-child { margin-bottom:0; }
 .dzikir-besar { text-align:center; padding:6px 0 2px; }
+/* Mode per point (diaktifkan baca.js): daftar isi <-> satu bacaan */
+body.point-daftar .langkah { display:none; }
+body.point-baca .daftar-isi { display:none; }
+body.point-baca .app > .ket-kecil { display:none; }
+body.point-baca .langkah { display:none; }
+body.point-baca .langkah.point-terbuka { display:block; }
+.point-kembali { display:none; align-items:center; gap:6px; padding:9px 14px; margin:0 0 12px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+body.point-baca .point-kembali { display:inline-flex; }
 /* Daftar isi bacaan pada halaman kategori panjang */
 .daftar-isi { background:#fff; border:1px solid #e2ebeb; border-radius:14px; padding:10px 16px; margin-bottom:12px; }
 .daftar-isi a { display:block; padding:8px 0; border-bottom:1px solid #eef4f4; color:#016767; font-size:13.5px; font-weight:700; text-decoration:none; }
