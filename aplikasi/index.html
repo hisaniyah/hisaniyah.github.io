@@ -18,6 +18,8 @@
 .banner-sholat { position: fixed; top: 0; left: 50%; transform: translate(-50%, -110%); width: 100%; max-width: 430px; box-sizing: border-box; background: #016767; color: #fff; z-index: 80; padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px; font-size: 13.5px; font-weight: 800; text-decoration: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; transition: transform .25s ease; box-shadow: 0 6px 18px rgba(1,60,60,.25); }
 .banner-sholat.tampil { transform: translate(-50%, 0); }
 .banner-sholat .bs-sisa { font-variant-numeric: tabular-nums; opacity: .92; font-weight: 700; }
+.banner-sholat .bs-kiri { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.banner-sholat .bs-tanggal { font-size: 11px; font-weight: 600; opacity: .85; }
 </style>
 </head>
 <body>
@@ -39,7 +41,7 @@
     </div>
   </div>
 
-  <a class="banner-sholat" id="banner-sholat" href="/aplikasi/jadwal-sholat/" aria-label="Buka jadwal sholat"><span id="bs-nama">Jadwal Sholat</span><span class="bs-sisa" id="bs-sisa"></span></a>
+  <a class="banner-sholat" id="banner-sholat" href="/aplikasi/jadwal-sholat/" aria-label="Buka jadwal sholat"><span class="bs-kiri"><span id="bs-nama">Jadwal Sholat</span><span class="bs-tanggal" id="bs-tanggal"></span></span><span class="bs-sisa" id="bs-sisa"></span></a>
 
   <section class="kartu-sholat" aria-label="Jadwal sholat">
     <svg class="siluet" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 6c5 6 5 10 0 15-5-5-5-9 0-15zM20 58V38a14 14 0 0112-13.8V58M100 58V38a14 14 0 00-12-13.8V58M38 58V30a22 22 0 0144 0v28" fill="#fff"/></svg>
@@ -214,9 +216,16 @@
       const sisa = targetBerikut - new Date();
       if (sisa <= 0) { muatJadwal(); return; }
       el('ks-count').textContent = ShJadwal.formatSisa(sisa);
-      const bsNama = el('bs-nama'), bsSisa = el('bs-sisa');
+      const bsNama = el('bs-nama'), bsSisa = el('bs-sisa'), bsTanggal = el('bs-tanggal');
       if (bsNama && namaBerikut) bsNama.textContent = namaBerikut + ' · ' + waktuBerikut.replace(':', '.') + ' WIB';
       if (bsSisa) bsSisa.textContent = '- ' + ShJadwal.formatSisa(sisa);
+      /* Banner hanya menampilkan tanggal Masehi (titah tuan besar 5 Des 2026). */
+      if (bsTanggal) {
+        const NAMA_HARI_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        const NAMA_BULAN_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const kini = new Date();
+        bsTanggal.textContent = NAMA_HARI_ID[kini.getDay()] + ', ' + kini.getDate() + ' ' + NAMA_BULAN_ID[kini.getMonth()] + ' ' + kini.getFullYear();
+      }
     };
     tik();
     intervalId = setInterval(tik, 1000);
