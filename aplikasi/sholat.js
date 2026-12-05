@@ -123,6 +123,48 @@
     const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
     return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };
   }
+  /* Pantau lokasi otomatis (5 Des 2026): periksa posisi ulang saat halaman
+     kembali terlihat (visibilitychange / pageshow) dan berkala selama
+     halaman terbuka (bawaan tiap 5 menit), agar lokasi — dan jadwal sholat —
+     berpindah sendiri mengikuti perangkat. Setiap pemeriksaan memakai
+     deteksiLokasi() apa adanya: kota hanya berganti bila tangkapan lolos
+     gerbang akurasi 1 km DAN kota/labelnya memang berbeda dari yang berlaku;
+     tangkapan kasar dan kegagalan apa pun diabaikan diam-diam (halaman tidak
+     pernah diganggu). Pemeriksaan digabung (maks. satu pada satu waktu) dan
+     diberi jeda minimum 60 detik agar perpindahan tab yang cepat tidak
+     memicu deteksi beruntun. onBerubah(kotaBaru) dipanggil hanya saat kota
+     yang diterapkan benar-benar berubah. Mengembalikan fungsi berhenti. */
+  function pantauLokasi(onBerubah, opsi) {
+    const intervalMs = (opsi && opsi.intervalMs) || 5 * 60 * 1000;
+    const jedaMinMs = (opsi && opsi.jedaMinMs) || 60 * 1000;
+    let berhenti = false, sedang = false, cekTerakhir = Date.now();
+    async function periksa() {
+      if (berhenti || sedang) return;
+      const kini = Date.now();
+      if (kini - cekTerakhir < jedaMinMs) return;
+      cekTerakhir = kini;
+      sedang = true;
+      try {
+        const sebelum = getKota();
+        const hasil = await deteksiLokasi();
+        if (berhenti) return;
+        if (hasil && hasil.diterapkan && (hasil.id !== sebelum.id || labelKota(hasil) !== labelKota(sebelum))) {
+          if (typeof onBerubah === 'function') onBerubah(hasil);
+        }
+      } catch (e) { /* pemeriksaan berkala tidak pernah mengganggu halaman */ }
+      finally { sedang = false; }
+    }
+    const padaTampak = () => { if (typeof document === 'undefined' || !document.hidden) periksa(); };
+    if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', padaTampak);
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pageshow', padaTampak);
+    const timer = setInterval(periksa, intervalMs);
+    return function hentikanPantau() {
+      berhenti = true;
+      clearInterval(timer);
+      if (typeof document !== 'undefined' && document.removeEventListener) document.removeEventListener('visibilitychange', padaTampak);
+      if (typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('pageshow', padaTampak);
+    };
+  }
   function labelKota(k) { return k.label || judulKota(k.lokasi); }
 
   async function ambilJSON(url) {
@@ -192,5 +234,5 @@
     return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
   }
 
-  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, koordinat, jadwalHari, hijriHari, berikutnya, formatSisa, kunciTanggal, pad };
+  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, pantauLokasi, koordinat, jadwalHari, hijriHari, berikutnya, formatSisa, kunciTanggal, pad };
 })();
