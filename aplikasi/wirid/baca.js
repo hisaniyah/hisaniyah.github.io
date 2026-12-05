@@ -98,11 +98,8 @@
     btnKembali.textContent = '← Daftar Bacaan';
     btnKembali.setAttribute('aria-label', 'Kembali ke daftar bacaan');
     langkahList[0].parentNode.insertBefore(btnKembali, langkahList[0]);
-    btnKembali.addEventListener('click', function () {
-      history.pushState(null, '', location.pathname + location.search);
-      terapkanPoint();
-      window.scrollTo(0, 0);
-    });
+    var dibukaDiTempat = false;
+    var hashTerakhir = location.hash || '';
     function terapkanPoint() {
       var id = location.hash ? location.hash.slice(1) : '';
       var target = null, idx = -1, i;
@@ -117,13 +114,33 @@
       if (penandaPoint) {
         penandaPoint.textContent = target ? ('Bacaan ' + (idx + 1) + '/' + langkahList.length) : '';
       }
+      return target;
     }
-    window.addEventListener('hashchange', function () {
-      terapkanPoint();
-      window.scrollTo(0, 0);
+    function gulirKe(target) {
+      requestAnimationFrame(function () {
+        if (target) target.scrollIntoView({ block: 'start' });
+        else window.scrollTo(0, 0);
+      });
+    }
+    btnKembali.addEventListener('click', function () {
+      if (dibukaDiTempat) { history.back(); }
+      else {
+        history.replaceState(null, '', location.pathname + location.search);
+        hashTerakhir = '';
+        terapkanPoint();
+        window.scrollTo(0, 0);
+      }
     });
-    terapkanPoint();
-    if (location.hash) window.scrollTo(0, 0);
+    window.addEventListener('hashchange', function () {
+      var h = location.hash || '';
+      if (!hashTerakhir && h) dibukaDiTempat = true;
+      if (!h) dibukaDiTempat = false;
+      hashTerakhir = h;
+      gulirKe(terapkanPoint());
+    });
+    window.addEventListener('pageshow', function () { terapkanPoint(); });
+    var targetAwal = terapkanPoint();
+    if (targetAwal) gulirKe(targetAwal);
   }
 
   /* --- Penanda posisi bacaan X/N (halaman tanpa mode per point) --- */
