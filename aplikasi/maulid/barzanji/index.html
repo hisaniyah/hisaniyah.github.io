@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Maulid Barzanji — Maulid &amp; Qasidah HISANIYAH — Aplikasi HISANIYAH</title>
 <meta name="description" content="Bacaan Maulid Barzanji lengkap di aplikasi HISANIYAH: teks Arab, latin, dan terjemahan.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 </head>
 <body>
 <script>document.body.classList.add(location.hash?'point-baca':'point-daftar');</script>
@@ -24,10 +25,6 @@
     </div>
   </div>
   <p class="ket-kecil" style="margin-bottom:14px">Maulid al-Barzanji disusun oleh ulama kelahiran Madinah, Sayyid Zainal ‘Abidin Ja’far bin Hasan bin ‘Abdul Karim al-Husaini asy-Syahzuri al-Barzanji (w. 1763 M). Naskah dalam aplikasi ini sudah diselaraskan dengan naskah “Maulidul Barzanji” yang dicetak bersama “Majmû’atul Maulid” (Semarang, CV Al-Fikri), halaman 39-74. Sebagai catatan, bacaan &quot;Mahallul Qiyâm: Yâ nabî salâm… dst&quot; adalah teks tambahan yang bukan bagian dari Maulid al-Barzanji (Natsar). Teks ini disisipkan sekadar untuk memudahkan umat Islam, khususnya di Indonesia, yang biasa melantunkannya di sela-sela pembacaan maulid.</p>
-  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
-  </div>
   <nav class="daftar-isi" aria-label="Daftar bacaan">
     <a href="#bacaan-bab-i-abtadiul-imla-a">1. Bab I: Abtadiul imlâ-a…</a>
     <a href="#bacaan-bab-ii-wabadu-fa-aqulu">2. Bab II: Waba‘du fa-aqûlu…</a>
@@ -589,20 +586,7 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/pref-baca.js"></script>
 <script src="/aplikasi/wirid/baca.js"></script>
-<script>
-(function () {
-  function saklar(id, kelas) {
-    var b = document.getElementById(id);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      document.body.classList.toggle(kelas);
-      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
-    });
-  }
-  saklar('saklar-latin', 'sembunyi-latin');
-  saklar('saklar-arti', 'sembunyi-arti');
-})();
-</script>
 </body>
 </html>
