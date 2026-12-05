@@ -1,1 +1,95 @@
-placeholder
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hujjah Aswaja — Aplikasi HISANIYAH</title>
+<meta name="description" content="Baca Hujjah Aswaja karya KH. Ma'ruf Khozin di aplikasi HISANIYAH.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.isi-bab { background:#fff; border:1px solid var(--garis); border-radius:14px; padding:16px; margin-top:12px; }
+.isi-bab .kel { font-size:11px; font-weight:800; letter-spacing:.4px; color:var(--oranye,#FE880D); text-transform:uppercase; }
+.isi-bab h1 { font-size:20px; line-height:1.35; color:#14332f; margin:6px 0 12px; }
+.kartu-tanya { background:#fdf3e3; border:1px solid #f5ddba; border-radius:12px; padding:12px 13px; margin-bottom:14px; }
+.kartu-tanya .lbl { font-size:11px; font-weight:800; color:#b06f00; letter-spacing:.4px; margin-bottom:5px; }
+.kartu-tanya p { margin:0; font-size:14px; line-height:1.65; color:#4a3a17; }
+.lbl-jawab { font-size:11px; font-weight:800; color:var(--teal); letter-spacing:.4px; margin-bottom:6px; }
+.isi-bab .teks p { font-size:15px; line-height:1.75; color:#22332f; margin:0 0 12px; }
+.isi-bab .teks p.arab { font-family:'Amiri',serif; font-size:22px; line-height:2.1; direction:rtl; text-align:right; color:#14332f; background:#f6faf9; border-radius:10px; padding:10px 12px; }
+.navigasi-bab { display:flex; gap:9px; margin-top:14px; }
+.navigasi-bab a { flex:1; text-align:center; text-decoration:none; font-size:13px; font-weight:700; padding:12px 8px; border-radius:12px; border:1px solid var(--garis); background:#fff; color:var(--teal); line-height:1.45; }
+.navigasi-bab a.mati { opacity:.35; pointer-events:none; }
+.navigasi-bab a small { display:block; font-size:11px; font-weight:600; color:#5c7370; margin-top:2px; }
+.btn-daftar { display:block; text-align:center; margin-top:10px; background:var(--teal); color:#fff; text-decoration:none; font-weight:800; font-size:14px; padding:13px; border-radius:12px; }
+.pesan-gagal { background:#fff; border:1px solid var(--garis); border-radius:14px; padding:22px 16px; margin-top:12px; text-align:center; color:#5c7370; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/hujjah/" id="btn-kembali" aria-label="Kembali ke daftar Hujjah Aswaja">←</a>
+    <img src="/assets/img/ikon-hujjah.png" alt="" style="border-radius:50%;object-fit:cover">
+    <div>
+      <div class="t">Hujjah Aswaja</div>
+      <div class="s">Karya KH. Ma'ruf Khozin</div>
+    </div>
+  </div>
+
+  <main id="wadah"><div class="pesan-gagal">Memuat…</div></main>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/aplikasi/hujjah/data.js"></script>
+<script>
+(function () {
+  var wadah = document.getElementById('wadah');
+  var slug = new URLSearchParams(location.search).get('bab') || '';
+  var data = window.HUJJAH_DATA || [];
+  var idx = -1;
+  for (var i = 0; i < data.length; i++) { if (data[i].slug === slug) { idx = i; break; } }
+  if (idx < 0) {
+    wadah.innerHTML = '<div class="pesan-gagal">Bab tidak ditemukan.<br><br><a href="/aplikasi/hujjah/" style="color:var(--teal);font-weight:800">← Kembali ke Daftar Judul</a></div>';
+    return;
+  }
+  var b = data[idx];
+  document.title = b.judul + ' — Hujjah Aswaja';
+  var html = '<article class="isi-bab">';
+  html += '<div class="kel">' + b.kelompok + ' · Bab ' + b.no + ' dari 78</div>';
+  html += '<h1>' + b.judul + '</h1>';
+  if (b.tanya) {
+    html += '<div class="kartu-tanya"><div class="lbl">PERTANYAAN</div><p>' + b.tanya + '</p></div>';
+  }
+  html += '<div class="lbl-jawab">JAWABAN</div><div class="teks">' + b.jawab + '</div>';
+  html += '</article>';
+  var prev = data[idx - 1], next = data[idx + 1];
+  html += '<div class="navigasi-bab">';
+  if (prev) { html += '<a href="?bab=' + prev.slug + '">‹ Bab Sebelumnya<small>' + prev.judul + '</small></a>'; }
+  else { html += '<a class="mati">‹ Bab Sebelumnya</a>'; }
+  if (next) { html += '<a href="?bab=' + next.slug + '">Bab Berikutnya ›<small>' + next.judul + '</small></a>'; }
+  else { html += '<a class="mati">Bab Berikutnya ›</a>'; }
+  html += '</div>';
+  html += '<a class="btn-daftar" href="/aplikasi/hujjah/">← Daftar Judul</a>';
+  wadah.innerHTML = html;
+  window.scrollTo(0, 0);
+  var btn = document.getElementById('btn-kembali');
+  btn.addEventListener('click', function (e) {
+    if (window.history.length > 1) { e.preventDefault(); window.history.back(); }
+  });
+})();
+</script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+</body>
+</html>
