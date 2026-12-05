@@ -200,6 +200,8 @@
 <script>
 (function () {
   var tab = 'wirid';
+  try { tab = sessionStorage.getItem('hisa_wirid_tab') || 'wirid'; } catch (e) {}
+  if (tab !== 'doa' && tab !== 'wirid') tab = 'wirid';
   var hanyaBookmark = false;
   var kartu = Array.prototype.slice.call(document.querySelectorAll('.kat-baris'));
   var cari = document.getElementById('cari');
@@ -227,6 +229,7 @@
   }
   function pilihTab(t) {
     tab = t;
+    try { sessionStorage.setItem('hisa_wirid_tab', t); } catch (e) {}
     document.getElementById('tab-wirid').classList.toggle('aktif', t === 'wirid');
     document.getElementById('tab-doa').classList.toggle('aktif', t === 'doa');
     document.getElementById('tab-wirid').setAttribute('aria-selected', t === 'wirid' ? 'true' : 'false');
@@ -243,7 +246,7 @@
     segarkan();
   });
   cari.addEventListener('input', segarkan);
-  segarkan();
+  pilihTab(tab);
 })();
 </script>
 </body>
