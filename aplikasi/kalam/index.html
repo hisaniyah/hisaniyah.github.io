@@ -3,64 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Kalam — Aplikasi HISANIYAH</title>
-<meta name="description" content="Kumpulan kalam (dawuh) para Pengasuh Pondok Pesantren Raudlatul Ulum 1 (PPRU 1) di aplikasi HISANIYAH.">
+<title>Dawuh Guru — Aplikasi HISANIYAH</title>
+<meta name="description" content="Menu Kalam kini menjadi Dawuh Guru di aplikasi HISANIYAH.">
+<meta http-equiv="refresh" content="0; url=/aplikasi/dawuh-guru/">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/aplikasi/aplikasi.css">
-<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
-<style>
-.kutipan { font-size:15.5px; line-height:1.85; color:#14332f; font-weight:600; margin:0 0 10px; }
-.tokoh { font-size:13px; color:#016767; font-weight:800; margin:0; }
-.peran { font-size:12px; color:#7a8a8a; font-weight:600; }
-.grup-tokoh { margin-bottom:20px; }
-.kepala-tokoh { margin:0 0 10px; }
-.kepala-tokoh .tokoh { font-size:15.5px; }
-.arti-kalam { font-size:13.5px; line-height:1.7; color:#5a6b68; margin:0; }
-.arti-kalam b { color:#016767; }
-</style>
+<script>location.replace('/aplikasi/dawuh-guru/');</script>
 </head>
 <body>
-<div class="app">
-  <div class="judul-halaman">
-    <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
-    <div>
-      <div class="t">Kalam</div>
-      <div class="s">Dawuh para Pengasuh PPRU 1</div>
-    </div>
-  </div>
-  <p class="ket-kecil" style="margin-bottom:14px">Kumpulan kalam (dawuh) para Pengasuh Pondok Pesantren Raudlatul Ulum 1 (PPRU 1), Ganjaran, Gondanglegi — menjadi pengingat bagi para santri dan alumni dalam berkhidmah dan bermasyarakat.</p>
-
-  <!-- Kelompok per pengasuh: tambahkan section.langkah baru di dalam
-       grupnya bila ada kalam berikutnya dari pengasuh yang sama, atau
-       grup-tokoh baru untuk pengasuh lain. -->
-  <div class="grup-tokoh">
-    <div class="kepala-tokoh">
-      <p class="tokoh">KH. Yahya Syabrawi</p>
-      <p class="peran">Pengasuh Pondok Pesantren Raudlatul Ulum 1</p>
-    </div>
-
-    <section class="langkah">
-      <p class="kutipan">“Ketembeng Tak Abeseh Ke oreng Tuanah, angok tak abesah ka sengkok”</p>
-      <p class="arti-kalam"><b>Artinya:</b> “Daripada tidak berbahasa halus kepada orangtuamu, lebih baik tidak perlu berbahasa halus kepada saya.”</p>
-    </section>
-  </div>
-
-</div>
-
-<nav class="nav-bawah" aria-label="Navigasi aplikasi">
-  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
-  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
-  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
-  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
-  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
-</nav>
-
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/api.js"></script>
-<script src="/assets/js/native.js"></script>
+<p>Menu Kalam telah menjadi <a href="/aplikasi/dawuh-guru/">Dawuh Guru</a>. Anda sedang dialihkan&hellip;</p>
 </body>
 </html>
