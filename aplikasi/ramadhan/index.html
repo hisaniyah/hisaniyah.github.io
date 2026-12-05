@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ramadhan — Aplikasi HISANIYAH</title>
 <meta name="description" content="Panduan Ramadhan di aplikasi HISANIYAH: niat puasa, doa sahur dan berbuka, tarawih dan witir, doa lailatul qadar, dan ketentuan zakat fitrah ">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 <style>
 .teks { font-size:14.5px; line-height:1.8; color:#2c3e3a; margin:0 0 10px; }
 .teks:last-child { margin-bottom:0; }
@@ -27,10 +28,6 @@ ol.list li, ul.list li { margin-bottom:5px; }
       <div class="t">Ramadhan</div>
       <div class="s">Panduan puasa &amp; ibadah Ramadhan</div>
     </div>
-  </div>
-  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
   </div>
 
   <section class="langkah">
@@ -130,19 +127,6 @@ ol.list li, ul.list li { margin-bottom:5px; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script>
-(function () {
-  function saklar(id, kelas) {
-    var b = document.getElementById(id);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      document.body.classList.toggle(kelas);
-      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
-    });
-  }
-  saklar('saklar-latin', 'sembunyi-latin');
-  saklar('saklar-arti', 'sembunyi-arti');
-})();
-</script>
+<script src="/aplikasi/pref-baca.js"></script>
 </body>
 </html>
