@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Asmaul Husna — Wirid &amp; Doa HISANIYAH — Aplikasi HISANIYAH</title>
 <meta name="description" content="Daftar 99 Asmaul Husna lengkap: tulisan Arab, latin, dan artinya, di aplikasi HISANIYAH.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,9 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 </head>
 <body>
-<script>if(localStorage.getItem('hisa_wirid_terjemah')!=='1'){document.body.className+=' sembunyi-latin sembunyi-arti';}</script>
+<script>(function(){var p=null;try{p=JSON.parse(localStorage.getItem('hisa_pref_baca')||'null');}catch(e){}var l,t;if(p){l=!!p.teksLatin;t=!!p.terjemahan;}else{l=localStorage.getItem('hisa_wirid_terjemah')==='1';t=l;}if(!l)document.body.className+=' sembunyi-latin';if(!t)document.body.className+=' sembunyi-arti';})();</script>
 
 <div class="app">
   <div class="judul-halaman">
@@ -27,13 +28,8 @@
 
   <p class="ket-kecil" style="margin-bottom:14px">Allah memiliki 99 nama indah (Asmaul Husna). Rasulullah ﷺ bersabda, siapa yang menghafal dan menjaganya akan masuk surga (HR Bukhari &amp; Muslim). Berikut daftar lengkapnya beserta artinya.</p>
   <div class="alat-baca" aria-label="Pengaturan bacaan">
-    <button id="saklar-terjemah" class="tombol" type="button" aria-pressed="false">Terjemah</button>
     <span class="penanda-posisi" id="penanda-posisi"></span>
-    <button id="tombol-aa" class="tombol tombol-ikon" type="button" aria-label="Ubah ukuran huruf Arab">aA</button>
-    <button id="tombol-bookmark" class="tombol tombol-ikon" type="button" aria-label="Tandai halaman ini" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
-    <button id="tombol-info" class="tombol tombol-ikon" type="button" aria-label="Info halaman ini"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.4"/><circle cx="12" cy="7.8" r="1.15" fill="currentColor" stroke="none"/></svg></button>
   </div>
-  <div class="panel-info" id="panel-info" hidden>Tampilan awal hanya teks Arab &mdash; aktifkan tombol <b>Terjemah</b> untuk menampilkan latin dan terjemahannya. Tombol <b>aA</b> mengubah ukuran huruf Arab; ikon penanda menyimpan halaman ini sebagai bookmark.</div>
     <div class="ayat asma">
       <span class="no">1</span>
       <div class="arab" lang="ar">الرَّحْمـٰنُ</div>
@@ -642,6 +638,7 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/pref-baca.js"></script>
 <script src="/aplikasi/wirid/baca.js"></script>
 
 </body>
