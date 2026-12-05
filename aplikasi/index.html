@@ -46,7 +46,7 @@
   <section class="kartu-sholat" aria-label="Jadwal sholat">
     <svg class="siluet" width="120" height="60" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 6c5 6 5 10 0 15-5-5-5-9 0-15zM20 58V38a14 14 0 0112-13.8V58M100 58V38a14 14 0 00-12-13.8V58M38 58V30a22 22 0 0144 0v28" fill="#fff"/></svg>
     <div class="ks-atas">
-      <span class="ks-lokasi-baris"><a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/pengaturan/" aria-label="Pengaturan lokasi">Ganjaran, Gondanglegi &nbsp;›</a><button type="button" class="ks-deteksi" id="ks-deteksi" aria-label="Perbarui lokasi saya" title="Perbarui lokasi saya">📍</button></span>
+      <span class="ks-lokasi-baris"><a class="ks-lokasi" id="ks-lokasi" href="/aplikasi/pengaturan/" aria-label="Pengaturan lokasi">Ganjaran, Gondanglegi &nbsp;›</a></span>
       <span class="ks-hijri" id="ks-hijri">Memuat tanggal Hijriah…</span>
     </div>
     <div class="ks-count" id="ks-count">--:--:--</div>
@@ -66,7 +66,7 @@
     <a href="/pendataan/akun/"><img src="/assets/img/ikon-kta.png" width="44" height="44" alt="" style="object-fit:contain">KTA Saya</a>
     <a href="/aplikasi/ziarah/"><img src="/assets/img/ikon-ziarah.png" width="44" height="44" alt="" style="object-fit:contain">Ziarah</a>
     <a href="/tv/"><img src="/assets/img/ikon-tv.png" width="44" height="44" alt="" style="object-fit:contain">HISANIYAH TV</a>
-    <a href="/pendataan/"><svg width="44" height="44" viewBox="0 0 48 48"><circle cx="13" cy="19" r="5" fill="#f2c79b"/><path d="M8 15a5 5 0 0110 0z" fill="#222"/><path d="M5 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#5aa7a7"/><circle cx="26" cy="16" r="6" fill="#f7d3ab"/><path d="M20 12a6 6 0 0112 0z" fill="#111"/><path d="M17 38c0-6 4-9 9-9s9 3 9 9z" fill="#016767"/><path d="M25 29h2l-1 6z" fill="#FE880D"/><circle cx="39" cy="19" r="5" fill="#f2c79b"/><path d="M34 15a5 5 0 0110 0z" fill="#222"/><path d="M31 38c0-5 3.6-8 8-8s8 3 8 8z" fill="#FE880D"/></svg>Portal Alumni</a>
+    <a href="/pendataan/"><img src="/assets/img/ikon-portal-alumni.png" width="44" height="44" alt="" style="object-fit:contain">Portal Alumni</a>
     <a href="/aplikasi/hisaniyahku/"><img src="/assets/img/ikon-hisaniyahku.png" width="44" height="44" alt="" style="object-fit:contain">Hisaniyahku</a>
     <a href="/aplikasi/berita/?kategori=Pengumuman"><svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 20v8h6l16 9V11L14 20z" fill="#FE880D"/><path d="M14 28v8a3 3 0 006 0v-4.5" fill="#016767"/><path d="M35 17a8 8 0 010 14M39 13a13 13 0 010 22" stroke="#016767" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>Pengumuman</a>
     <a href="/aplikasi/lainnya/"><img src="/assets/img/ikon-lainnya.png" width="44" height="44" alt="" style="object-fit:contain">Lainnya</a>
@@ -159,10 +159,11 @@
   segarkanLabel();
 
   /* Lokasi mengikuti perangkat: deteksi otomatis sekali pada kunjungan pertama
-     (bila belum ada kota tersimpan), dan kapan pun lewat tombol 📍. */
+     (bila belum ada kota tersimpan); sesudah itu lokasi diperiksa ulang
+     berkala oleh pantauLokasi (sholat.js) agar berpindah sendiri mengikuti
+     perangkat — tombol pin 📍 sudah dihapus atas permintaan tuan besar
+     (5 Des 2026), label lokasi + tanda › ke Pengaturan tetap. */
   async function deteksiDanTerapkan(senyap) {
-    const btn = el('ks-deteksi');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳'; }
     try {
       const k = await ShJadwal.deteksiLokasi(!senyap);
       if (!k.diterapkan) return; /* perkiraan jaringan terlalu kasar — jangan ganti jadwal diam-diam */
@@ -184,12 +185,8 @@
         psn.style.cursor = 'pointer';
         psn.onclick = () => { location.href = '/aplikasi/jadwal-sholat/'; };
       }
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '📍'; }
     }
   }
-  const btnDeteksi = el('ks-deteksi');
-  if (btnDeteksi) btnDeteksi.addEventListener('click', () => deteksiDanTerapkan(false));
   try {
     const sudahAda = !!localStorage.getItem('hisa_aplikasi_kota');
     const sudahDicoba = !!localStorage.getItem('hisa_lokasi_dicoba');
@@ -198,6 +195,12 @@
       deteksiDanTerapkan(true);
     }
   } catch (e) {}
+  /* Lokasi otomatis berpindah: pantau berkala — bila kota yang diterapkan
+     berubah (lolos gerbang akurasi & memang berbeda), label + jadwal
+     disegarkan tanpa pesan apa pun. */
+  if (typeof ShJadwal.pantauLokasi === 'function') {
+    ShJadwal.pantauLokasi(k => { kota = k; segarkanLabel(); muatJadwal(); });
+  }
   let targetBerikut = null, namaBerikut = '', waktuBerikut = '', intervalId = null;
 
   function gambarStrip(jadwal, kunciAktif) {
@@ -276,10 +279,10 @@
     }, { threshold: 0 }).observe(kartuSholat);
   }
   /* Ketuk badan kartu -> Jadwal Sholat. Pengecualian sesuai ketetapan:
-     label/panah lokasi dan tombol deteksi mempertahankan perilakunya. */
+     label/panah lokasi dan pesan mempertahankan perilakunya. */
   if (kartuSholat) {
     kartuSholat.addEventListener('click', e => {
-      if (e.target.closest('#ks-lokasi, #ks-deteksi, #ks-pesan')) return;
+      if (e.target.closest('#ks-lokasi, #ks-pesan')) return;
       location.href = '/aplikasi/jadwal-sholat/';
     });
   }
