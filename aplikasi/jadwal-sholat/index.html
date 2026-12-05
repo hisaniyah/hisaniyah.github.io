@@ -700,6 +700,33 @@
     const namaBerkas = 'jadwal-sholat-' + NAMA_BULAN[bl].toLowerCase() + '-' + th + '.pdf';
     return new File([pdf], namaBerkas, { type: 'application/pdf' });
   }
+  /* Cabang native (aplikasi Capacitor): WebView tidak mendukung
+     navigator.share dengan lampiran berkas, jadi PDF ditulis dulu ke
+     direktori cache lewat plugin Filesystem lalu dibagikan sebagai
+     berkas lewat plugin Share. Mengembalikan true bila dialog bagikan
+     native sudah dibuka; false bila bukan native / plugin tidak ada /
+     gagal — pemanggil lalu memakai jalur web yang lama. */
+  async function bagikanNative(berkas, judul, teks) {
+    const CAP = window.Capacitor;
+    if (!CAP || typeof CAP.isNativePlatform !== 'function' || !CAP.isNativePlatform()) return false;
+    const FS = CAP.Plugins && CAP.Plugins.Filesystem;
+    const SH = CAP.Plugins && CAP.Plugins.Share;
+    if (!FS || !SH) return false;
+    try {
+      const dataUrl = await new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = () => rej(new Error('baca berkas gagal'));
+        r.readAsDataURL(berkas);
+      });
+      const base64 = String(dataUrl).split(',')[1];
+      if (!base64) return false;
+      const tulis = await FS.writeFile({ path: berkas.name, data: base64, directory: 'CACHE' });
+      if (!tulis || !tulis.uri) return false;
+      await SH.share({ title: judul, text: teks, url: tulis.uri, dialogTitle: 'Bagikan Jadwal Shalat' });
+      return true;
+    } catch (e) { return false; }
+  }
   el('btn-wa').addEventListener('click', async () => {
     if (!dataBulanan) { await muatBulanan(); }
     if (!dataBulanan) { toast('Jadwal sebulan belum termuat — PDF belum dapat dibuat.'); return; }
@@ -707,6 +734,7 @@
     if (!berkas) { toast('PDF belum dapat dibuat.'); return; }
     const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
     const teksPengantar = 'Jadwal Shalat HISANIYAH — ' + NAMA_BULAN[bl] + ' ' + th + ' · ' + ShJadwal.labelKota(kota) + ' (berkas PDF terlampir)';
+    if (await bagikanNative(berkas, 'Jadwal Shalat ' + NAMA_BULAN[bl] + ' ' + th, teksPengantar)) return;
     let bisaBerkas = false;
     try { bisaBerkas = !!(navigator.canShare && navigator.canShare({ files: [berkas] })); } catch (e) {}
     if (bisaBerkas) {
