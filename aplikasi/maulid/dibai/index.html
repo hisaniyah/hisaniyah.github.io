@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Maulid Diba'i — Maulid &amp; Qasidah HISANIYAH — Aplikasi HISANIYAH</title>
 <meta name="description" content="Bacaan Maulid Diba'i lengkap di aplikasi HISANIYAH: teks Arab, latin, dan terjemahan.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 </head>
 <body>
 <script>document.body.classList.add(location.hash?'point-baca':'point-daftar');</script>
@@ -24,10 +25,6 @@
     </div>
   </div>
   <p class="ket-kecil" style="margin-bottom:14px">Maulid ad-Diba’i yang populer disebut Maulid Diba’ adalah karya Wajihuddin Abdurrahman bin Muhammad asy-Syaibani az-Zabidi asy-Syafi’i atau masyhur dengan sebutan Ibnud Diba&#x27;. Naskah dalam aplikasi ini sudah diselaraskan dengan naskah dalam &quot;Majmû’atul Maulid&quot; (Semarang: CV Al-Fikri, halaman, 2-37). Sebagai catatan, bacaan &quot;Mahallul Qiyâm: Yâ nabî salâm… dst&quot; adalah teks tambahan yang bukan bagian dari susunan Imam Abdurrahman ad-Diba&#x27;i. Ia sebenarnya bersumber dari Maulid al-Barzanji (Nadham). Teks ini disisipkan sekadar untuk memudahkan umat Islam, khususnya di Indonesia, yang biasa melantunkannya di sela-sela pembacaan Maulid ad-Diba&#x27;i.</p>
-  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
-  </div>
   <nav class="daftar-isi" aria-label="Daftar bacaan">
     <a href="#bacaan-niat-dan-hadiah-fatihah">1. Niat dan Hadiah Fatihah</a>
     <a href="#bacaan-ya-rabbi-shalli">2. Ya Rabbi shalli…</a>
@@ -914,20 +911,7 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/pref-baca.js"></script>
 <script src="/aplikasi/wirid/baca.js"></script>
-<script>
-(function () {
-  function saklar(id, kelas) {
-    var b = document.getElementById(id);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      document.body.classList.toggle(kelas);
-      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
-    });
-  }
-  saklar('saklar-latin', 'sembunyi-latin');
-  saklar('saklar-arti', 'sembunyi-arti');
-})();
-</script>
 </body>
 </html>
