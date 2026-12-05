@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ziarah — Aplikasi HISANIYAH</title>
 <meta name="description" content="Ziarah di aplikasi HISANIYAH: daftar makam masyayikh Raudlatul Ulum dan tokoh Jawa Timur beserta petanya, destinasi ziarah, serta amalan dan adab ziarah kubur.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 <style>
 .segmen { display:flex; background:#e3ecec; border-radius:999px; padding:4px; margin:0 0 14px; }
 .segmen button { flex:1; border:none; background:transparent; font-family:inherit; font-size:13.5px; font-weight:700; color:#5a6b68; padding:9px 4px; border-radius:999px; cursor:pointer; }
@@ -88,10 +89,6 @@
   </div>
 
   <div class="tab-panel" id="panel-amalan">
-  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
-  </div>
   <div class="ak-item">
     <button type="button" class="ak-kepala" aria-expanded="false"><span class="ak-no">1</span><span class="ak-judul">Salam saat Ziarah Kubur</span><span class="ak-panah">›</span></button>
     <div class="ak-isi"><section class="langkah ak-dalam"><p class="ket">Sayyidah A’isyah, istri Rasulullah, pernah bertanya tentang apa yang seharusnya dibaca kala ia pergi ke kuburan. Nabi lalu mengajarkan bacaan ini yang berisi setidaknya tiga hal: mengucapkan salam, mendoakan kebaikan bagi ahli kubur, dan menyadari bahwa peziarah pun suatu saat akan berbaring di dalam tanah. Jawaban Nabi atas pertanyaan Siti A’isyah yang terekam dalam Shahih Muslim itu sekaligus memberi isyarat bahwa…</p>
@@ -279,6 +276,7 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/pref-baca.js"></script>
 <script src="/aplikasi/sholat.js"></script>
 <script src="/aplikasi/lokasi.js"></script>
 <script src="/aplikasi/ziarah/data.js"></script>
@@ -296,18 +294,6 @@
   btns.forEach(function (b) { b.addEventListener('click', function () { aktifkanTab(b.getAttribute('data-tab')); }); });
   if (location.hash === '#amalan') aktifkanTab('amalan');
   if (location.hash === '#destinasi') aktifkanTab('destinasi');
-
-  /* ---------- saklar latin & terjemahan (amalan) ---------- */
-  function saklar(id, kelas) {
-    var b = document.getElementById(id);
-    if (!b) return;
-    b.addEventListener('click', function () {
-      document.body.classList.toggle(kelas);
-      b.classList.toggle('aktif', !document.body.classList.contains(kelas));
-    });
-  }
-  saklar('saklar-latin', 'sembunyi-latin');
-  saklar('saklar-arti', 'sembunyi-arti');
 
   /* ---------- akordeon amalan ---------- */
   document.querySelectorAll('.ak-kepala').forEach(function (k) {
