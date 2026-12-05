@@ -216,6 +216,26 @@
     const data = await ambilJSON(API + '/cal/hijr/' + kunciTanggal(t));
     return { teks: (data.date && data.date[1]) || '', num: data.num || [] };
   }
+  /* Tanggal Hijriah yang berlaku pada suatu saat (aturan Beranda, 6 Des 2026):
+     hari Hijriah berganti saat Maghrib, bukan tengah malam. Bila waktu lokal
+     'sekarang' sudah melewati waktu Maghrib pada jadwal yang diberikan,
+     tanggal Hijriah dihitung dari tanggal Masehi HARI BERIKUTNYA; sebelum
+     Maghrib (atau bila jadwal/Maghrib tidak tersedia) dari tanggal Masehi
+     hari ini. Konversinya tetap hijriHari() di atas (basis NU + penyesuaian
+     pengguna), tanpa mekanisme baru. */
+  async function hijriSaat(jadwal, sekarang) {
+    const kini = sekarang ? new Date(sekarang) : new Date();
+    let acuan = kini;
+    const mg = jadwal && jadwal.maghrib;
+    if (mg) {
+      const [j, m] = String(mg).split(':').map(Number);
+      if (isFinite(j) && isFinite(m)) {
+        const waktuMaghrib = new Date(kini); waktuMaghrib.setHours(j, m, 0, 0);
+        if (kini > waktuMaghrib) { acuan = new Date(kini); acuan.setDate(acuan.getDate() + 1); }
+      }
+    }
+    return hijriHari(acuan);
+  }
   /* Waktu sholat berikutnya dari jadwal hari ini (dan Subuh besok bila Isya lewat). */
   function berikutnya(jadwal, jadwalBesok, sekarang) {
     for (const [kunci, nama] of WAKTU) {
@@ -234,5 +254,5 @@
     return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
   }
 
-  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, pantauLokasi, koordinat, jadwalHari, hijriHari, berikutnya, formatSisa, kunciTanggal, pad };
+  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, pantauLokasi, koordinat, jadwalHari, hijriHari, hijriSaat, berikutnya, formatSisa, kunciTanggal, pad };
 })();
