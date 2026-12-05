@@ -1,0 +1,47 @@
+/* Preferensi Membaca bersama aplikasi HISANIYAH (pref-baca.js).
+   Dimuat SETELAH wirid/baca.css di halaman yang memuat keduanya.
+   Mengatur: penyembunyian teks Latin & terjemahan (semantik sama seperti
+   baca.css lama), ukuran teks Latin/terjemah, tombol roda gigi di kop
+   halaman bacaan, dan panel overlay "Preferensi Membaca". */
+
+/* --- Sembunyi/tampil teks pendamping (berdiri sendiri, tanpa baca.css pun bekerja) --- */
+body.sembunyi-latin .latin { display: none; }
+body.sembunyi-arti .arti { display: none; }
+
+/* --- Ukuran teks Latin & terjemah mengikuti --ukuran-latin --- */
+body .latin, body .arti { font-size: var(--ukuran-latin, 13.5px); }
+body .ayat .latin, body .ayat .arti,
+body .langkah .latin, body .langkah .arti { font-size: var(--ukuran-latin, 13.5px); }
+
+/* --- Ukuran teks Arab halaman Hujjah (konten dirender JS, tanpa baca.css) --- */
+body .isi-bab .teks p.arab { font-size: var(--ukuran-arab, 26px); }
+
+/* --- Tombol roda gigi di kop halaman bacaan --- */
+.pref-gir { margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; padding: 0; border: none; border-radius: 50%; background: transparent; cursor: pointer; }
+.pref-gir:active { background: #e7f2f2; }
+
+/* --- Panel overlay Preferensi Membaca --- */
+.pref-overlay { position: fixed; inset: 0; z-index: 9999; background: #f4f8f8; display: flex; flex-direction: column; font-family: inherit; }
+.pref-overlay[hidden] { display: none; }
+.pref-kop { background: #fff; border-bottom: 1px solid #e3ecec; display: flex; align-items: center; gap: 10px; padding: 11px 14px; padding-top: calc(11px + env(safe-area-inset-top, 0px)); flex: none; }
+.pref-kembali { font-size: 19px; font-weight: 700; color: #016767; background: none; border: none; padding: 0 2px; cursor: pointer; font-family: inherit; }
+.pref-judul { font-weight: 800; font-size: 16.5px; color: #016767; }
+.pref-isi { flex: 1; overflow-y: auto; padding: 12px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.pref-catatan { font-size: 12.5px; color: #5c7373; margin: 2px 4px 10px; }
+.pref-kartu { background: #fff; border-radius: 14px; padding: 13px 15px 10px; margin-bottom: 10px; box-shadow: 0 1px 2px rgba(1, 60, 60, .05); }
+.pref-kartu h5 { margin: 0 0 4px; font-size: 15.5px; color: #016767; display: flex; align-items: center; gap: 7px; font-weight: 800; }
+.pref-kartu h5::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: #FE880D; flex: none; }
+.pref-baris { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #eef3f3; font-size: 15px; color: #173b3b; }
+.pref-baris:last-child { border-bottom: none; }
+.pref-saklar { width: 50px; height: 29px; border-radius: 999px; background: #cfdcdc; border: none; position: relative; cursor: pointer; transition: background .25s; flex: none; padding: 0; }
+.pref-saklar::after { content: ""; position: absolute; top: 3px; left: 3px; width: 23px; height: 23px; border-radius: 50%; background: #fff; transition: left .25s; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.pref-saklar.on { background: #FE880D; }
+.pref-saklar.on::after { left: 24px; }
+.pref-geser { display: flex; align-items: center; gap: 10px; }
+.pref-geser > span { font-size: 20px; color: #5c7373; font-weight: 700; }
+.pref-geser input[type="range"] { flex: 1; accent-color: #016767; }
+.pref-pratinjau { text-align: center; padding: 8px 6px 10px; background: #eef6f6; border-radius: 10px; margin-top: 6px; }
+.pref-contoh-arab { font-family: 'Amiri', serif; direction: rtl; color: #173b3b; line-height: 2; }
+.pref-contoh-latin { color: #173b3b; }
+.pref-redup { opacity: .45; }
+.pref-reset { width: 100%; background: none; border: 1.5px solid #016767; color: #016767; border-radius: 12px; padding: 11px 0; font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit; margin-top: 2px; }
