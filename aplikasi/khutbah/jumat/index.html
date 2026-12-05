@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Khutbah Jumat — Aplikasi HISANIYAH</title>
+<meta name="description" content="Naskah Khutbah Jumat di aplikasi HISANIYAH: khutbah berbahasa Arab dan naskah-naskah terbaru.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/khutbah/" aria-label="Kembali ke menu Khutbah">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Khutbah Jumat</div>
+      <div class="s">Khutbah pertama & kedua untuk shalat Jumat</div>
+    </div>
+  </div>
+  <style>.judul-seksi { font-size:14px; font-weight:800; color:#016767; margin:18px 0 10px; }</style>
+  <h2 class="judul-seksi">Khutbah Bahasa Arab</h2>
+  <a class="kat-baris" href="/aplikasi/khutbah/jumat/arab.html">
+    <span class="kat-no">🔒</span>
+    <span class="kat-isi"><span class="kat-nama">Khutbah Bahasa Arab Saja</span><span class="kat-jml">Teks khutbah pertama &amp; kedua berbahasa Arab penuh</span></span>
+    <span class="kat-panah">›</span>
+  </a>
+  <h2 class="judul-seksi">Naskah Terbaru</h2>
+  <div id="dinamis-wadah"><p class="ket-kecil">Memuat naskah…</p></div>
+
+  <h2 class="judul-seksi">Contoh Naskah</h2>
+  <a class="kat-baris" href="/aplikasi/khutbah/kemuliaan-seorang-guru/">
+    <span class="kat-no">1</span>
+    <span class="kat-isi"><span class="kat-nama">Kemuliaan Seorang Guru</span><span class="kat-jml">Kiai Akhsanul Ihsan</span></span>
+    <span class="kat-panah">›</span>
+  </a>
+  <a class="kat-baris" href="/aplikasi/khutbah/hidup-lebih-bermanfaat/">
+    <span class="kat-no">2</span>
+    <span class="kat-isi"><span class="kat-nama">Hidup Lebih Bermanfaat</span><span class="kat-jml">KH Chabib Towus Ainul Yaqin</span></span>
+    <span class="kat-panah">›</span>
+  </a>
+  <a class="kat-baris" href="/aplikasi/khutbah/menyambut-rajab-syaban-ramadan/">
+    <span class="kat-no">3</span>
+    <span class="kat-isi"><span class="kat-nama">Menyambut Rajab, Sya’ban, dan Ramadan</span><span class="kat-jml">Naskah Khutbah Jumat</span></span>
+    <span class="kat-panah">›</span>
+  </a>
+  <a class="kat-baris" href="/aplikasi/khutbah/mendidik-generasi-muslim-milenial/">
+    <span class="kat-no">4</span>
+    <span class="kat-isi"><span class="kat-nama">Mendidik Generasi Muslim Milenial</span><span class="kat-jml">Naskah Khutbah Jumat</span></span>
+    <span class="kat-panah">›</span>
+  </a>
+
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+
+<script>
+(function () {
+  var SUB = 'jumat';
+  var wadah = document.getElementById('dinamis-wadah');
+  if (!wadah || typeof HisaData === 'undefined') return;
+  var esc = HisaData.esc;
+  var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  function fmt(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + (String(iso).length === 10 ? 'T00:00:00' : ''));
+    if (isNaN(d)) return String(iso);
+    return HARI[d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  HisaData.load().then(function () {
+    var kat = ((HisaData.cache && HisaData.cache.kategori) || []).find(function (k) { return k.slug === 'khutbah'; });
+    var items = kat ? HisaData.terbit().filter(function (b) { return b.Kategori_ID === kat.Kategori_ID && (b.sub_kategori || '') === SUB; }) : [];
+    if (!items.length) {
+      wadah.innerHTML = '<p class="ket-kecil">Belum ada naskah pada bagian ini. Naskah baru akan tampil di sini setelah diterbitkan.</p>';
+      return;
+    }
+    wadah.innerHTML = items.map(function (b, i) {
+      return '<a class="kat-baris" href="/aplikasi/berita/baca/?slug=' + encodeURIComponent(b.slug) + '">' +
+        '<span class="kat-no">' + (i + 1) + '</span>' +
+        '<span class="kat-isi"><span class="kat-nama">' + esc(b.judul) + '</span><span class="kat-jml">' + esc(fmt(b.publish_at)) + '</span></span>' +
+        '<span class="kat-panah">\u203a</span></a>';
+    }).join('');
+  }).catch(function () {
+    wadah.innerHTML = '<p class="ket-kecil">Naskah belum dapat dimuat. Periksa koneksi internet Anda, lalu buka kembali halaman ini.</p>';
+  });
+})();
+</script>
+</body>
+</html>
