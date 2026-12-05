@@ -23,6 +23,7 @@ body.point-baca .daftar-isi { display:none; }
 body.point-baca .app > .ket-kecil { display:none; }
 body.point-baca .langkah { display:none; }
 body.point-baca .langkah.point-terbuka { display:block; }
+body.point-baca .langkah:target { display:block; }
 .point-kembali { display:none; align-items:center; gap:6px; padding:9px 14px; margin:0 0 12px; border-radius:999px; border:1.5px solid #016767; background:#fff; color:#016767; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
 body.point-baca .point-kembali { display:inline-flex; }
 /* Daftar isi bacaan pada halaman kategori panjang */
