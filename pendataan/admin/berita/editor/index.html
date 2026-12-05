@@ -23,6 +23,12 @@
 <div class="panel"><form id="form" class="form-grid">
   <div class="field full"><label for="f-judul">Judul berita *</label><input id="f-judul" required maxlength="160" placeholder="Contoh: Silaturahmi Akbar Alumni"></div>
   <div class="field"><label for="f-kat">Kategori *</label><select id="f-kat" required></select></div>
+  <div class="field" id="f-sub-wrap" style="display:none"><label for="f-sub">Sub-jenis Khutbah</label><select id="f-sub">
+    <option value="">— Pilih sub-jenis —</option>
+    <option value="jumat">Khutbah Jumat</option>
+    <option value="idul-fitri">Khutbah Idul Fitri</option>
+    <option value="idul-adha">Khutbah Idul Adha</option>
+  </select><small>Pilihan ini hanya tampil untuk kategori Khutbah; menentukan sub-menu Khutbah di aplikasi tempat naskah ini muncul.</small></div>
   <div class="field"><label for="f-tgl">Tanggal terbit</label><input id="f-tgl" type="date"></div>
   <div class="field full"><label for="f-ringkas">Ringkasan *</label><textarea id="f-ringkas" rows="2" required maxlength="300" placeholder="Satu-dua kalimat pembuka yang tampil di daftar berita"></textarea></div>
   <div class="field full"><label>Isi berita *</label>
@@ -100,13 +106,21 @@
   document.getElementById('ed-title').textContent = rec ? 'Ubah Berita' : 'Tulis Berita';
   const kat = document.getElementById('f-kat');
   kat.innerHTML = HisaData.cache.kategori.map(k => `<option value="${esc(k.Kategori_ID)}">${esc(k.nama)}</option>`).join('');
+  /* Sub-jenis hanya untuk kategori Khutbah (slug 'khutbah') — tampil/sembunyi
+     mengikuti pilihan kategori; nilai tersimpan di kolom sub_kategori. */
+  const subWrap = document.getElementById('f-sub-wrap'), subSel = document.getElementById('f-sub');
+  const katKhutbah = () => { const k = HisaData.cache.kategori.find(x => x.Kategori_ID === kat.value); return !!k && (k.slug === 'khutbah' || k.nama === 'Khutbah'); };
+  const segarSub = () => { subWrap.style.display = katKhutbah() ? '' : 'none'; if (!katKhutbah()) subSel.value = ''; };
+  kat.addEventListener('change', segarSub);
   const $ = x => document.getElementById(x);
   if (rec) {
     $('f-judul').value = rec.judul; kat.value = rec.Kategori_ID; $('f-tgl').value = (rec.publish_at || '').slice(0,10);
     $('f-ringkas').value = rec.ringkasan; $('f-isi').innerHTML = sanitize(rec.isi);
     $('f-alt').value = rec.alt_gambar || ''; $('f-tags').value = rec.tags || ''; $('f-penulis').value = rec.penulis || '';
     $('f-unggulan').checked = !!rec.unggulan; $('f-grad').value = rec.gambar_grad || $('f-grad').value;
+    subSel.value = rec.sub_kategori || '';
   } else { $('f-tgl').value = new Date().toISOString().slice(0,10); $('f-penulis').value = 'Admin Media HISANIYAH'; }
+  segarSub();
   /* ===== Unggah gambar utama ===== */
   let mediaId = rec ? (rec.gambar_media_id || '') : '';
   let driveUrl = rec && /^https?:/.test(rec.gambar_utama_file_id || '') ? rec.gambar_utama_file_id : '';
@@ -175,6 +189,7 @@
   function collect(){
     return { Berita_ID: rec ? rec.Berita_ID : '', judul: $('f-judul').value.trim(), slug: rec ? rec.slug : '',
       ringkasan: $('f-ringkas').value.trim(), isi: sanitize($('f-isi').innerHTML), Kategori_ID: kat.value,
+      sub_kategori: katKhutbah() ? subSel.value : '',
       tags: $('f-tags').value.trim(), gambar_utama_file_id: driveUrl || '',
       gambar_media_id: mediaId,
       gambar_grad: $('f-grad').value, gambar_ikon: rec ? rec.gambar_ikon : 'news',
