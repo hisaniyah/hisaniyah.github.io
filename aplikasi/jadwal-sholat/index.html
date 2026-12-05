@@ -101,7 +101,7 @@
 
   <div class="js-hero">
     <svg class="siluet" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><g fill="#ffffff"><rect x="0" y="62" width="360" height="28"/><path d="M30 62a16 16 0 0 1 32 0z"/><rect x="44" y="30" width="4" height="20"/><circle cx="46" cy="27" r="4"/><path d="M96 62a22 22 0 0 1 44 0z"/><rect x="116" y="18" width="5" height="26"/><circle cx="118.5" cy="14" r="5"/><path d="M168 62a26 26 0 0 1 52 0z"/><rect x="191" y="8" width="6" height="32"/><circle cx="194" cy="5" r="4"/><path d="M238 62a22 22 0 0 1 44 0z"/><rect x="258" y="18" width="5" height="26"/><circle cx="260.5" cy="14" r="5"/><path d="M300 62a16 16 0 0 1 32 0z"/><rect x="314" y="30" width="4" height="20"/><circle cx="316" cy="27" r="4"/></g></svg>
-    <div class="lokasi"><span class="pin">📍</span> <span id="label-lokasi">—</span> <button type="button" id="btn-ganti-kota">(Ganti)</button></div>
+    <div class="lokasi"><span id="label-lokasi">—</span> <button type="button" id="btn-ganti-kota">(Ganti)</button></div>
     <div class="berikutnya" id="hero-berikutnya">Memuat…</div>
     <div class="hitung" id="hero-hitung"></div>
     <div class="aksi">
@@ -419,6 +419,20 @@
     el('kotak-cari').classList.toggle('terbuka');
     if (el('kotak-cari').classList.contains('terbuka')) el('input-kota').focus();
   });
+  /* Lokasi otomatis berpindah: pantau berkala dari sholat.js — kota hanya
+     berganti bila tangkapan lolos gerbang akurasi 1 km dan memang berbeda;
+     label + jadwal harian disegarkan dan tabel bulanan dibuang agar dirakit
+     ulang untuk kota baru. */
+  if (typeof ShJadwal.pantauLokasi === 'function') {
+    ShJadwal.pantauLokasi(async k => {
+      kota = k;
+      labelLokasi();
+      geserHari = 0;
+      bulanTampil = null; dataBulanan = null;
+      await muatHariIniSenyap(); await muatHarian();
+      toast('Lokasi berpindah: ' + ShJadwal.labelKota(kota));
+    });
+  }
   let jedaKetik = null;
   el('input-kota').addEventListener('input', () => {
     clearTimeout(jedaKetik);
@@ -562,7 +576,7 @@
         '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
       ).join('');
     const koor = await ambilKoordinat();
-    el('lok-bulanan').textContent = '📍 ' + ShJadwal.labelKota(kota) + ' — ' + ShJadwal.judulKota(kota.lokasi) + (koor ? ' · Koordinat: ' + formatDMS(koor.lat, koor.lon) : '');
+    el('lok-bulanan').textContent = ShJadwal.labelKota(kota) + ' — ' + ShJadwal.judulKota(kota.lokasi) + (koor ? ' · Koordinat: ' + formatDMS(koor.lat, koor.lon) : '');
     siapkanCetak(koor);
   }
   function siapkanCetak(koor) {
