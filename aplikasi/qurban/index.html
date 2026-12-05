@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Qurban — Aplikasi HISANIYAH</title>
 <meta name="description" content="Penjelasan qurban: pengertian, hukum, syarat hewan, tata cara penyembelihan, pembagian daging, niat dan doa menyembelih — Arab, latin, dan arti.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/pref-baca.css">
 <style>
 .teks{font-size:14.5px;line-height:1.8;color:#2c3e3a;margin:0 0 10px}.teks:last-child{margin-bottom:0}
 ol.list,ul.list{margin:0 0 6px;padding-left:20px;font-size:14.5px;line-height:1.8;color:#2c3e3a}
@@ -32,11 +33,7 @@ ol.list li,ul.list li{margin-bottom:5px}
     <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali">←</a>
     <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
     <div><div class="t">Qurban</div><div class="s">Panduan ibadah qurban Idul Adha</div></div>
-  </div>  <div class="saklar-baris" aria-label="Pengaturan tampilan teks">
-    <button id="saklar-latin" class="aktif" type="button">Latin</button>
-    <button id="saklar-arti" class="aktif" type="button">Terjemahan</button>
-  </div>
-  <section class="langkah">
+  </div>  <section class="langkah">
     <h3>1. Pengertian &amp; Hukum Qurban</h3>
     <p class="teks">Qurban (<i>udhiyah</i>) adalah hewan ternak yang disembelih pada hari Idul Adha (10 Dzulhijjah) dan hari-hari tasyrik (11–13 Dzulhijjah) dengan niat mendekatkan diri (<i>taqarrub</i>) kepada Allah. Ibadah ini meneladani ketaatan Nabi Ibrahim dan Nabi Ismail, dan termasuk syiar Islam yang nyata (QS Al-Hajj: 36).</p>
     <p class="teks">Menurut mazhab Syafi'i, hukum qurban adalah <b>sunnah muakkadah</b> — sunnah yang sangat ditekankan — bagi muslim yang mampu; bagi yang berkeluarga hukumnya sunnah kifayah. Qurban menjadi <b>wajib</b> bila dinazarkan, atau bila seseorang telah menentukan hewan tertentu sebagai hewan qurbannya. Syarat orang yang berqurban: muslim, baligh dan berakal, serta mampu — memiliki kelebihan harta dari kebutuhan pokok dirinya dan keluarganya pada hari raya dan hari tasyrik.</p>
@@ -128,8 +125,6 @@ ol.list li,ul.list li{margin-bottom:5px}
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script>
-(function(){function s(id,k){var b=document.getElementById(id);if(!b)return;b.addEventListener('click',function(){document.body.classList.toggle(k);b.classList.toggle('aktif',!document.body.classList.contains(k));});}s('saklar-latin','sembunyi-latin');s('saklar-arti','sembunyi-arti');})();
-</script>
+<script src="/aplikasi/pref-baca.js"></script>
 </body>
 </html>
