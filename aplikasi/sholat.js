@@ -14,15 +14,23 @@
   const KOTA_KEY = 'hisa_aplikasi_kota';
   const CACHE_KEY = 'hisa_aplikasi_jadwal_v1';
   const KOORD_KEY = 'hisa_aplikasi_koordinat';
-  /* Basis tanggal Hijriah: selisih sumber MyQuran terhadap NU berubah-
-     ubah mengikuti hasil rukyat NU tiap pergantian bulan (panjang bulan
-     29/30 hari), jadi basis ini dikalibrasi ulang tiap akhir bulan.
-     Kalibrasi 9 Des 2026 (masuk Rajab 1448): rukyat NU menetapkan
-     1 Rajab = Jumat 11 Des 2026, PERSIS sama dengan MyQuran/Kemenag,
-     sehingga basis = 0. (Kalibrasi sebelumnya +1, saat MyQuran tertinggal
-     sehari dari NU.) Penyesuaian pengguna (localStorage
-     'hisa_hijriah_sesuai') dihitung relatif terhadap basis ini. */
+  /* Tanggal Hijriah kini berjangkar pada ketetapan NU (sistem jangkar,
+     9 Des 2026): JANGKAR_NU memuat tanggal Masehi 1 <bulan> Hijriah versi
+     NU/LF PBNU, dan tanggal Hijriah dihitung aritmetik dari jangkar
+     terdekat. Cara lama (konversi MyQuran/Kemenag + geseran basis) tidak
+     bisa mengikuti rukyat NU — mis. Jumadal Akhirah 1448 istikmal 30 hari
+     versi NU, sedangkan tabel Kemenag hanya 29 hari sehingga tanggal
+     "30 Jumadal Akhirah" tidak ada di sana. Di luar jangkauan jangkar,
+     konversi MyQuran dipakai sebagai cadangan. Tambah SATU baris jangkar
+     tiap awal bulan baru begitu ikhbar NU keluar (tugas jaga akhir bulan).
+     HIJRI_BASIS dipertahankan = 0 hanya demi kompatibilitas ekspor. */
   const HIJRI_BASIS = 0;
+  const JANGKAR_NU = [
+    /* [tanggal Masehi 'YYYY-MM-DD' = 1 bulan Hijriah, tahun H, bulan H] */
+    ['2026-11-11', 1448, 6],  /* 1 Jumadal Akhirah 1448 — NU (istikmal, 30 hari, berakhir 10 Des 2026) */
+    ['2026-12-11', 1448, 7]   /* 1 Rajab 1448 — ketetapan rukyat NU (Jumat 11 Des 2026) */
+  ];
+  const NAMA_BULAN_H = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', "Sya'ban", 'Ramadhan', 'Syawal', "Dzulqa'dah", 'Dzulhijjah'];
   const KOTA_DEFAULT = { id: '1614', lokasi: 'KAB. MALANG', label: 'Ganjaran, Gondanglegi' };
   const WAKTU = [
     ['subuh', 'Subuh'], ['terbit', 'Terbit'], ['dzuhur', 'Dzuhur'],
@@ -199,23 +207,45 @@
       throw e;
     }
   }
-  /* Pergeseran tanggal Hijriah = HIJRI_BASIS + penyesuaian pengguna.
-     Penyesuaian dari Pengaturan (localStorage 'hisa_hijriah_sesuai',
-     rentang -3..+3 hari; kosong/0 = "Otomatis") kini RELATIF terhadap
-     basis, sehingga "Otomatis" menghasilkan tanggal yang sama dengan NU.
-     Tanggal Masehi yang dimintakan ke API digeser sebanyak total itu,
-     sehingga tanggal Hijriah yang tampil ikut bergeser. */
+  /* Penyesuaian pengguna dari Pengaturan (localStorage
+     'hisa_hijriah_sesuai', rentang -3..+3 hari; kosong/0 = "Otomatis"
+     mengikuti ketetapan NU). Tanggal Masehi digeser sebanyak itu sebelum
+     dihitung, sehingga tanggal Hijriah yang tampil ikut bergeser. */
   function geserHijriah() {
     let pakai = 0;
     try { pakai = parseInt(localStorage.getItem('hisa_hijriah_sesuai') || '0', 10) || 0; } catch (e) {}
     if (pakai > 3) pakai = 3;
     if (pakai < -3) pakai = -3;
-    return HIJRI_BASIS + pakai;
+    return pakai;
+  }
+  /* Hitung tanggal Hijriah dari JANGKAR_NU: ambil jangkar terakhir yang
+     tanggalnya <= t, tanggal Hijriah = 1 + selisih hari. Mengembalikan
+     null bila t di luar jangkauan jangkar (sebelum jangkar pertama, atau
+     >29 hari sesudah jangkar terakhir tanpa jangkar bulan berikutnya) —
+     pemanggil lalu memakai konversi MyQuran sebagai cadangan. */
+  function hijriDariJangkar(t) {
+    const tgl = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    let pakai = null;
+    for (const j of JANGKAR_NU) {
+      const [y, m, d] = j[0].split('-').map(Number);
+      const jd = new Date(y, m - 1, d);
+      if (jd <= tgl) pakai = { jd, y: j[1], m: j[2] }; else break;
+    }
+    if (!pakai) return null;
+    const selisih = Math.round((tgl - pakai.jd) / 86400000);
+    if (selisih < 0 || selisih > 29) return null;
+    const hD = selisih + 1, hM = pakai.m, hY = pakai.y;
+    return {
+      teks: hD + ' ' + (NAMA_BULAN_H[hM - 1] || '') + ' ' + hY + ' H',
+      num: [tgl.getDay() + 1, tgl.getDate(), tgl.getMonth() + 1, tgl.getFullYear(), hD, hM, hY]
+    };
   }
   async function hijriHari(tanggal) {
-    let t = tanggal;
+    let t = new Date(tanggal);
     const g = geserHijriah();
-    if (g) { t = new Date(tanggal); t.setDate(t.getDate() + g); }
+    if (g) t.setDate(t.getDate() + g);
+    const dariJangkar = hijriDariJangkar(t);
+    if (dariJangkar) return dariJangkar;
     const data = await ambilJSON(API + '/cal/hijr/' + kunciTanggal(t));
     return { teks: (data.date && data.date[1]) || '', num: data.num || [] };
   }
