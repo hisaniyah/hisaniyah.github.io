@@ -14,12 +14,15 @@
   const KOTA_KEY = 'hisa_aplikasi_kota';
   const CACHE_KEY = 'hisa_aplikasi_jadwal_v1';
   const KOORD_KEY = 'hisa_aplikasi_koordinat';
-  /* Basis tanggal Hijriah: sumber MyQuran terpaut 1 hari di belakang
-     NU/Kemenag (mis. 2 Des 2026: MyQuran 21 Jumadal Akhir 1448, NU 22).
-     Basis +1 hari ini SELALU diterapkan agar "Otomatis" sama dengan NU;
-     penyesuaian pengguna (localStorage 'hisa_hijriah_sesuai') dihitung
-     relatif terhadap basis ini. Periksa kembali tiap pergantian bulan. */
-  const HIJRI_BASIS = 1;
+  /* Basis tanggal Hijriah: selisih sumber MyQuran terhadap NU berubah-
+     ubah mengikuti hasil rukyat NU tiap pergantian bulan (panjang bulan
+     29/30 hari), jadi basis ini dikalibrasi ulang tiap akhir bulan.
+     Kalibrasi 9 Des 2026 (masuk Rajab 1448): rukyat NU menetapkan
+     1 Rajab = Jumat 11 Des 2026, PERSIS sama dengan MyQuran/Kemenag,
+     sehingga basis = 0. (Kalibrasi sebelumnya +1, saat MyQuran tertinggal
+     sehari dari NU.) Penyesuaian pengguna (localStorage
+     'hisa_hijriah_sesuai') dihitung relatif terhadap basis ini. */
+  const HIJRI_BASIS = 0;
   const KOTA_DEFAULT = { id: '1614', lokasi: 'KAB. MALANG', label: 'Ganjaran, Gondanglegi' };
   const WAKTU = [
     ['subuh', 'Subuh'], ['terbit', 'Terbit'], ['dzuhur', 'Dzuhur'],
