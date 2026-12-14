@@ -1,0 +1,44 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil berkas dari cermin Firebase
+        run: |
+          for f in \
+            berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html \
+            berita/ketika-para-kiai-berbeda/index.html \
+            berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html \
+            berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html \
+            berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html \
+            berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html \
+            berita/sejarah-berdirinya-hisaniyah/index.html \
+            berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html \
+            berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html \
+            berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html \
+            berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html \
+            berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html \
+            berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html \
+            berita/majelis-sholawat-haul-akbar-39/index.html \
+            berita/tawasul-khotmil-quran-haul-akbar-39/index.html \
+            berita/mubes-pengurus-korda-hisaniyah-2026/index.html \
+            berita/seminar-fiqhun-nisa-haul-akbar-39/index.html \
+            berita/ziarah-makam-masyayikh-haul-akbar-39/index.html \
+            sitemap.xml \
+            assets/js/berita-statis.js \
+            assets/img/berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab.jpg
+          do
+            mkdir -p "$(dirname "$f")"
+            curl -sfL "https://hisaniyah.web.app/$f" -o "$f"
+          done
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Terbitkan tulisan Ma'ruf Khozin: Hadis Palsu Salat 12 Rakaat Malam Jumat Pertama Bulan Rajab"
+          git push
