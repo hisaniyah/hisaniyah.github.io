@@ -1,0 +1,82 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh berkas dari cermin Firebase
+        run: |
+          set -e
+          for f in \
+            assets/img/berita/banner-hisaniyah-sejarah-og.jpg \
+            assets/img/berita/banner-hisaniyah-sejarah.jpg \
+            assets/img/berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab-og.jpg \
+            assets/img/berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab.jpg \
+            assets/img/berita/haul-acara-puncak-og.jpg \
+            assets/img/berita/haul-acara-puncak.jpg \
+            assets/img/berita/haul-majelis-sholawat-og.jpg \
+            assets/img/berita/haul-majelis-sholawat.jpg \
+            assets/img/berita/haul-mubes-korda-og.jpg \
+            assets/img/berita/haul-mubes-korda.jpg \
+            assets/img/berita/haul-peresmian-gedung-og.jpg \
+            assets/img/berita/haul-peresmian-gedung.jpg \
+            assets/img/berita/haul-puncak.jpg \
+            assets/img/berita/haul-ramah-tamah-og.jpg \
+            assets/img/berita/haul-ramah-tamah.jpg \
+            assets/img/berita/haul-seminar-fiqhun-nisa-panggung-og.jpg \
+            assets/img/berita/haul-seminar-fiqhun-nisa-panggung.jpg \
+            assets/img/berita/haul-seminar-fiqhun-nisa.jpg \
+            assets/img/berita/haul-upacara-hari-santri-og.jpg \
+            assets/img/berita/haul-upacara-hari-santri.jpg \
+            assets/img/berita/haul-ziarah-makam-og.jpg \
+            assets/img/berita/haul-ziarah-makam.jpg \
+            assets/img/berita/hisaniyah-bni-tapcash-og.jpg \
+            assets/img/berita/hisaniyah-bni-tapcash.jpg \
+            assets/img/berita/ketika-para-kiai-berbeda-og.jpg \
+            assets/img/berita/ketika-para-kiai-berbeda.jpg \
+            assets/img/berita/konsep-mustahiq-simbol-pendampingan-hakiki-og.jpg \
+            assets/img/berita/konsep-mustahiq-simbol-pendampingan-hakiki.jpg \
+            assets/img/berita/menakar-hisaniyah-catur-politik-og.jpg \
+            assets/img/berita/menakar-hisaniyah-catur-politik.jpg \
+            assets/img/berita/pelantikan-pengurus-pusat-2026-og.jpg \
+            assets/img/berita/pelantikan-pengurus-pusat-2026.jpg \
+            assets/img/berita/pelantikan-sambutan-rais-2026.jpg \
+            assets/img/berita/tabah-kala-musibah-tiga-kiai-og.jpg \
+            assets/img/berita/tabah-kala-musibah-tiga-kiai.jpg \
+            assets/js/berita-statis.js \
+            berita/detail/index.html \
+            berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html \
+            berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html \
+            berita/ketika-para-kiai-berbeda/index.html \
+            berita/konsep-mustahiq-simbol-pendampingan-hakiki/index.html \
+            berita/majelis-sholawat-haul-akbar-39/index.html \
+            berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html \
+            berita/mubes-pengurus-korda-hisaniyah-2026/index.html \
+            berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html \
+            berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html \
+            berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html \
+            berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html \
+            berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html \
+            berita/sejarah-berdirinya-hisaniyah/index.html \
+            berita/seminar-fiqhun-nisa-haul-akbar-39/index.html \
+            berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html \
+            berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html \
+            berita/tawasul-khotmil-quran-haul-akbar-39/index.html \
+            berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html \
+            berita/ziarah-makam-masyayikh-haul-akbar-39/index.html \
+            sitemap.xml \
+          ; do
+            mkdir -p "$(dirname "$f")"
+            curl -sfL "https://hisaniyah.web.app/$f" -o "$f"
+            echo "OK $f $(wc -c < "$f")"
+          done
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git commit -m "Pratinjau WhatsApp semua berita: gambar CMS diunduh ke domain sendiri" || echo "tidak ada perubahan"
+          git push
