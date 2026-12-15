@@ -49,17 +49,10 @@
       await HisaData.apiCall('auth.kode.tukar', { kode: kode, id_token: idToken });
       sessionStorage.removeItem('hisa_login_nonce');
       history.replaceState(null, '', location.pathname);
-      st.innerHTML = 'Berhasil masuk ✓<br><br>Membuka aplikasi HISANIYAH…<br>Anda akan otomatis masuk di sana.';
-      /* Aplikasi tertidur di latar selama browser terbuka, jadi perintah
-         menutup tab dari aplikasi tidak jalan. Halaman ini yang membuka
-         aplikasi kembali (intent ke paket aplikasi); sesudah aplikasi di
-         depan, polling-nya jalan lagi dan tab ini ditutup sendiri. */
-      setTimeout(() => {
-        try { location.href = 'intent://#Intent;package=id.or.hisaniyah;end'; } catch (e) {}
-        setTimeout(() => {
-          st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
-        }, 2500);
-      }, 800);
+      st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
+      /* Catatan 15 Des 2026 malam: percobaan membuka aplikasi lewat intent
+         paket justru melempar pengguna ke Play Store — JANGAN diulang.
+         Kembali manual + pluginBrowser.close() dari aplikasi. */
     } catch (e) {
       st.textContent = 'Gagal masuk: ' + e.message + '. Silakan kembali ke aplikasi dan coba lagi.';
     }
@@ -75,16 +68,15 @@
   crypto.getRandomValues(bait);
   const nonce = Array.from(bait).map((b) => b.toString(16).padStart(2, '0')).join('');
   try { sessionStorage.setItem('hisa_login_nonce', nonce); } catch (e) {}
-  /* Tanpa prompt=select_account (15 Des 2026): bila browser HP sudah masuk
-     satu akun Google, proses meluncur tanpa memilih akun lagi. login_hint
-     dari email terakhir membantu Google mengenali akun yang dimaksud. */
-  const hint = q.get('hint') || '';
+  /* prompt=select_account WAJIB (dikembalikan 15 Des 2026 malam): tanpa ini
+     Google memilih akun sendiri dan pengguna tidak bisa memilih akun lain —
+     tuan besar melaporkan tidak bisa memilih akun Google. */
   const url = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + encodeURIComponent(cid)
     + '&redirect_uri=' + encodeURIComponent('https://hisaniyah.or.id/pendataan/kembali/')
     + '&response_type=id_token&scope=' + encodeURIComponent('openid email profile')
     + '&nonce=' + encodeURIComponent(nonce)
     + '&state=' + encodeURIComponent(kode)
-    + (hint ? '&login_hint=' + encodeURIComponent(hint) : '');
+    + '&prompt=select_account';
   st.textContent = 'Membuka halaman Google…';
   location.replace(url);
 })();
