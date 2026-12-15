@@ -23,13 +23,15 @@
 html.wajah-portal body.portal-page{background:#fbfdfe!important}
 .login-gelombang{display:none}
 html.wajah-portal .portal-swoosh{display:none!important}
-html.wajah-portal .login-gelombang{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+html.wajah-portal .login-gelombang{display:block;position:fixed;z-index:0;pointer-events:none}
+html.wajah-portal .gelombang-atas{top:0;left:0;width:82vw;height:30vh}
+html.wajah-portal .gelombang-bawah{bottom:0;right:0;width:82vw;height:30vh}
 html.wajah-portal .portal-login-wrap{z-index:1}
 html.wajah-portal body.portal-page .kop-aplikasi{display:none!important}
 html.wajah-portal body.portal-page .nav-bawah{display:none!important}
 html.wajah-portal body.portal-page{overflow:hidden!important}
 html.wajah-portal .portal-login-wrap{flex:1;width:100%;height:100dvh;min-height:0;padding:0 18px 190px!important;box-sizing:border-box;position:relative;overflow:hidden;justify-content:center}
-html.wajah-portal .portal-logo{width:252px!important;height:252px!important}
+html.wajah-portal .portal-logo{width:min(74vw,310px)!important;height:auto!important}
 html.wajah-portal .portal-org{display:none}
 html.wajah-portal .portal-title{display:none}
 .portal-wordmark{display:none}
@@ -41,7 +43,8 @@ html.wajah-portal .portal-lewati{display:block;position:absolute;top:calc(env(sa
 /* Tombol seperti wondr by BNI (arahan tuan besar 16 Des 2026): tanpa kartu
    putih, tombol pil besar langsung di latar, posisinya pas di atas bar
    bawah dengan ruang napas. */
-html.wajah-portal .portal-card{position:absolute!important;left:26px;right:26px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);margin:0!important;border-radius:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:none!important}
+html.wajah-portal .portal-card{position:absolute!important;left:24px!important;right:24px!important;width:auto!important;max-width:none!important;bottom:calc(env(safe-area-inset-bottom,0px) + 52px);margin:0!important;border-radius:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:none!important;transform:none!important}
+html.wajah-portal .portal-gbtn{width:100%!important;max-width:none!important;margin:0!important}
 html.wajah-portal .portal-gbtn .g-circle{position:relative;margin-right:16px}
 html.wajah-portal .portal-gbtn .g-circle::after{content:"";position:absolute;right:-15px;top:5px;bottom:5px;width:1px;background:rgba(255,255,255,.55)}
 html.wajah-portal .portal-gbtn{border-radius:999px!important;min-height:60px!important;background:linear-gradient(90deg,#016767,#0e8a84)!important}
@@ -52,17 +55,19 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
 </style>
 </head>
 <body class="portal-page">
-<svg class="login-gelombang" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <path fill="#d7efed" d="M0,0 H400 C300,60 190,150 120,260 C70,340 30,430 0,520 Z"/>
-  <path fill="#9fdcd8" d="M0,0 H330 C240,45 150,120 95,215 C55,285 22,360 0,430 Z"/>
-  <path fill="#35b5ae" d="M0,0 H250 C175,32 105,90 62,165 C34,214 14,268 0,320 Z"/>
-  <path fill="#0a8a86" d="M0,0 H165 C110,22 62,62 36,112 C20,142 8,175 0,205 Z"/>
-  <path fill="none" stroke="#ffffff" stroke-width="2" opacity=".8" d="M0,215 C60,150 150,70 270,18"/>
-  <path fill="#d7efed" d="M400,800 H0 C100,740 210,650 280,540 C330,460 370,370 400,280 Z"/>
-  <path fill="#9fdcd8" d="M400,800 H70 C160,755 250,680 305,585 C345,515 378,440 400,370 Z"/>
-  <path fill="#35b5ae" d="M400,800 H150 C225,768 295,710 338,635 C366,586 386,532 400,480 Z"/>
-  <path fill="#0a8a86" d="M400,800 H235 C290,778 338,738 364,688 C380,658 392,625 400,595 Z"/>
-  <path fill="none" stroke="#ffffff" stroke-width="2" opacity=".8" d="M400,585 C340,650 250,730 130,782"/>
+<svg class="login-gelombang gelombang-atas" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#d7efed" d="M0,0 H400 C300,55 190,130 115,300 L0,300 Z"/>
+  <path fill="#9fdcd8" d="M0,0 H320 C235,42 150,105 88,300 L0,300 Z"/>
+  <path fill="#35b5ae" d="M0,0 H235 C168,30 102,78 58,300 L0,300 Z"/>
+  <path fill="#0a8a86" d="M0,0 H150 C102,20 58,52 30,300 L0,300 Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2" opacity=".85" d="M0,300 C70,180 170,80 320,12"/>
+</svg>
+<svg class="login-gelombang gelombang-bawah" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#d7efed" d="M400,300 H0 C100,245 210,170 285,0 L400,0 Z"/>
+  <path fill="#9fdcd8" d="M400,300 H80 C165,258 250,195 312,0 L400,0 Z"/>
+  <path fill="#35b5ae" d="M400,300 H165 C232,270 298,222 342,0 L400,0 Z"/>
+  <path fill="#0a8a86" d="M400,300 H250 C298,280 342,248 370,0 L400,0 Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="2" opacity=".85" d="M400,0 C330,120 230,220 80,288"/>
 </svg>
 <svg class="portal-swoosh" viewBox="0 0 330 175" preserveAspectRatio="none" aria-hidden="true"><path fill="#027C78" opacity=".45" d="M0,0 H330 C228,28 118,78 0,175 Z"/><path fill="#0E8A84" opacity=".45" d="M0,0 H258 C176,21 94,60 0,128 Z"/><path fill="#ABE8F4" opacity=".65" d="M0,0 H186 C128,14 68,41 0,86 Z"/></svg>
 <main class="portal-login-wrap">
