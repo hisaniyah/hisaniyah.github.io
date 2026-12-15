@@ -20,11 +20,12 @@
 /* Persis layar sambutan MASA Muhammadiyah (keputusan tuan besar 15 Des
    2026): latar terang bersih beraksen diagonal lembut, logo + wordmark
    besar di tengah, kartu putih di bawah berisi satu tombol pil besar. */
-html.wajah-portal body.portal-page{background:linear-gradient(115deg,#ffffff 58%,#e9f3f3 78%,#d5e9e8 100%)!important}
+html.wajah-portal body.portal-page{background:linear-gradient(115deg,#f4f9f9 42%,#dceeed 66%,#c2e0de 100%)!important}
 html.wajah-portal body.portal-page .kop-aplikasi{display:none!important}
 html.wajah-portal body.portal-page .nav-bawah{display:none!important}
-html.wajah-portal .portal-login-wrap{flex:1;width:100%;min-height:100dvh;padding:26vh 18px 22px!important;box-sizing:border-box;position:relative}
-html.wajah-portal .portal-logo{width:150px!important;height:150px!important}
+html.wajah-portal body.portal-page{overflow:hidden!important}
+html.wajah-portal .portal-login-wrap{flex:1;width:100%;height:100dvh;min-height:0;padding:27vh 18px 22px!important;box-sizing:border-box;position:relative;overflow:hidden}
+html.wajah-portal .portal-logo{width:168px!important;height:168px!important}
 html.wajah-portal .portal-org{display:none}
 html.wajah-portal .portal-title{display:none}
 .portal-wordmark{display:none}
@@ -33,9 +34,9 @@ html.wajah-portal .portal-sub{display:none}
 .portal-subapp{display:none}
 .portal-lewati{display:none}
 html.wajah-portal .portal-lewati{display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:22px;color:#016767;font-size:16px;font-weight:600;text-decoration:none;z-index:5}
-html.wajah-portal .portal-card{position:absolute!important;left:18px;right:18px;bottom:34px;margin:0!important;border-radius:24px!important;padding:20px!important;box-shadow:0 10px 34px rgba(1,80,80,.10)!important}
+html.wajah-portal .portal-card{position:absolute!important;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);margin:0!important;border-radius:24px!important;padding:20px!important;box-shadow:0 10px 34px rgba(1,80,80,.10)!important}
 html.wajah-portal .portal-gbtn{border-radius:999px!important;min-height:60px!important;background:linear-gradient(90deg,#016767,#0e8a84)!important}
-html.wajah-portal .portal-note{font-size:13.5px!important;margin-top:14px!important}
+html.wajah-portal .portal-note{display:none!important}
 html.wajah-portal #login-status:empty{display:none}
 html.tema-gelap.wajah-portal .portal-wordmark{color:#e6f0ef!important}
 html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
