@@ -304,7 +304,6 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
       <button type="button" id="aksi-qr"><span class="lingkar">${ikonQR}</span><span class="nama">Tampilkan QR</span></button>
       <button type="button" id="aksi-unduh"><span class="lingkar">${ikonUnduh}</span><span class="nama" id="aksi-unduh-nama">Unduh kartu</span></button>
     </div>
-    <button type="button" class="kta-serahkan" id="aksi-serahkan">Serahkan kartu ini</button>
     <div class="panel-serah" id="panel-serah" hidden>
       <p><b>Kode serah terima</b> untuk <span id="serah-nama"></span></p>
       <div class="kode" id="serah-kode">------</div>
@@ -437,33 +436,6 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
     setTimeout(() => { btnUnduh.disabled = false; namaUnduh.textContent = 'Unduh kartu'; }, 1200);
   });
 
-  /* Serahkan kartu ini: buat kode serah terima 6 digit (klaim.kode.buat). */
-  const btnSerah = document.getElementById('aksi-serahkan');
-  const panelSerah = document.getElementById('panel-serah');
-  btnSerah.addEventListener('click', async () => {
-    const k = aktif[idx];
-    if (!confirm('Buat kode serah terima untuk kartu ' + namaKTA(k) + '?\n\nKode berlaku 7 hari dan sekali pakai. Sesudah pemilik kartu memakainya, kartu ini berpindah ke akun Google-nya dan hilang dari daftar Anda.')) return;
-    btnSerah.disabled = true;
-    btnSerah.textContent = 'Membuat kode…';
-    try {
-      const r = await HisaData.apiCall('klaim.kode.buat', { Alumni_ID: k.alumni.Alumni_ID });
-      document.getElementById('serah-nama').textContent = namaKTA(k);
-      document.getElementById('serah-kode').textContent = r.kode;
-      document.getElementById('serah-status').textContent = '';
-      panelSerah.hidden = false;
-      panelSerah.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    } catch (e) {
-      alert('Gagal membuat kode: ' + e.message);
-    }
-    btnSerah.disabled = false;
-    btnSerah.textContent = 'Serahkan kartu ini';
-  });
-  document.getElementById('serah-salin').addEventListener('click', async () => {
-    const kode = document.getElementById('serah-kode').textContent.trim();
-    const st = document.getElementById('serah-status');
-    try { await navigator.clipboard.writeText(kode); st.textContent = 'Kode tersalin ✓'; }
-    catch (e) { st.textContent = 'Salin manual kode di atas.'; }
-  });
 })();
 </script>
 </body>
