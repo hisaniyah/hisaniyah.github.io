@@ -29,12 +29,29 @@
       <div id="sambutan" style="display:none;background:#FFF4E8;border:1.5px dashed #FE880D;border-radius:12px;padding:13px 15px;margin-bottom:16px;color:#7A4A12;font-weight:600">
         👋 Selamat datang di HISANIYAH! Akun Anda sudah jadi — satu langkah lagi: lengkapi data alumni di bawah ini agar nomor anggota &amp; kartu anggota digital (KTA) Anda langsung terbit.
       </div>
+      <div id="panel-klaim" hidden style="border:1.5px solid var(--teal);border-radius:14px;padding:16px;margin-bottom:18px;background:#F2FAF9">
+        <h3 style="font-size:16px;font-weight:800;color:var(--teal)">Sudah pernah didaftarkan? Klaim KTA saya</h3>
+        <p style="color:var(--ink-soft);font-size:14px;line-height:1.6;margin:6px 0 12px">Bila data Anda sudah pernah didaftarkan pengurus atau orang lain, ambil alih KTA Anda di sini — tidak perlu mengisi data baru. Nomor anggota tetap sama.</p>
+        <div id="klaim-email" hidden style="background:#FFF4E8;border:1.5px dashed #FE880D;border-radius:12px;padding:12px 14px;margin-bottom:14px">
+          <p style="font-size:14px;line-height:1.6;color:#7A4A12" id="klaim-email-teks"></p>
+          <button class="btn btn-orange" id="btn-klaim-email" type="button" style="padding:10px 18px;margin-top:8px">Ya, sambungkan KTA saya</button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="k-nomor">Nomor anggota</label><input id="k-nomor" placeholder="HIS-2026-0000" autocomplete="off"></div>
+          <div class="field"><label for="k-lahir">Tanggal lahir</label><input id="k-lahir" type="date"></div>
+          <div class="field full"><button class="btn btn-teal" id="btn-klaim-mandiri" type="button">Klaim dengan Nomor Anggota</button></div>
+          <div class="field"><label for="k-kode">Atau kode serah terima (6 digit)</label><input id="k-kode" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></div>
+          <div class="field" style="align-self:end"><button class="btn btn-outline" id="btn-klaim-kode" type="button">Pakai Kode</button></div>
+        </div>
+        <p id="klaim-status" style="font-weight:600;color:var(--ink-soft);font-size:14px;margin-top:10px"></p>
+        <p style="color:var(--ink-soft);font-size:13px;margin-top:8px">Belum pernah didaftarkan? Isi formulir data di bawah ini.</p>
+      </div>
       <form id="form" class="form-grid">
         <div class="field full"><label for="f-nama">Nama lengkap *</label><input id="f-nama" required maxlength="120"></div>
         <div class="field"><label for="f-tempat">Tempat lahir</label><input id="f-tempat" maxlength="60"></div>
         <div class="field"><label for="f-lahir">Tanggal lahir</label><input id="f-lahir" type="date"></div>
         <div class="field"><label for="f-jk">Jenis kelamin</label><select id="f-jk"><option value="">— pilih —</option><option>Laki-laki</option><option>Perempuan</option></select></div>
-        <div class="field"><label for="f-hub">Hubungan dengan pemilik akun</label><select id="f-hub"><option>Diri sendiri</option><option>Anak</option><option>Orang tua</option><option>Saudara</option><option>Suami/Istri</option><option>Keluarga lain</option></select></div>
+        <div class="field"><label for="f-hub">Hubungan dengan pemilik akun</label><select id="f-hub"><option>Diri sendiri</option><option>Anak</option><option>Orang tua</option><option>Saudara</option><option>Suami/Istri</option><option>Teman dekat</option><option>Lainnya</option></select></div>
         <div class="field"><label for="f-masuk">Tahun masuk pesantren *</label><input id="f-masuk" type="number" min="1950" max="2100" required placeholder="2014"></div>
         <div class="field"><label for="f-lulus">Tahun Keluar *</label><input id="f-lulus" type="number" min="1950" max="2100" required placeholder="2018"></div>
         <div class="field"><label for="f-korda">KORDA / wilayah</label><select id="f-korda"><option value="">— belum ada / tidak tahu —</option></select></div>
@@ -87,7 +104,59 @@
     HisaData.clearSession(); location.href = '/';
   }));
   const id = new URLSearchParams(location.search).get('id') || '';
-  if (!id) $('sambutan').style.display = 'block';
+  const tambah = new URLSearchParams(location.search).get('tambah') === '1';
+  if (tambah && !id) {
+    $('form-title').textContent = 'Penambahan Anggota';
+    $('f-hub').value = 'Teman dekat';
+  }
+  /* Akun kosong: tampilkan sambutan + panel klaim KTA (15 Des 2026).
+     Penambahan Anggota (akun sudah punya data) tidak menampilkan klaim. */
+  if (!id) {
+    try {
+      const me0 = await HisaData.apiCall('auth.me', {});
+      if (!(me0.kelola || []).length) {
+        if (!tambah) $('sambutan').style.display = 'block';
+        $('panel-klaim').hidden = false;
+        const selesaiKlaim = r => {
+          const aid = r && r.alumni && r.alumni.Alumni_ID ? r.alumni.Alumni_ID : '';
+          $('klaim-status').textContent = 'Berhasil! KTA Anda sudah tersambung ke akun ini. Mengalihkan…';
+          location.href = '/pendataan/akun/' + (aid ? '?baru=' + encodeURIComponent(aid) : '');
+        };
+        $('btn-klaim-mandiri').addEventListener('click', async () => {
+          $('klaim-status').textContent = 'Memeriksa…';
+          try {
+            const r = await HisaData.apiCall('klaim.mandiri', { no_anggota: $('k-nomor').value.trim(), tanggal_lahir: $('k-lahir').value });
+            selesaiKlaim(r);
+          } catch (err) { $('klaim-status').textContent = err.message; }
+        });
+        $('btn-klaim-kode').addEventListener('click', async () => {
+          $('klaim-status').textContent = 'Memeriksa kode…';
+          try {
+            const r = await HisaData.apiCall('klaim.kode.tukar', { kode: $('k-kode').value.trim() });
+            selesaiKlaim(r);
+          } catch (err) { $('klaim-status').textContent = err.message; }
+        });
+        try {
+          const cek = await HisaData.apiCall('klaim.email.cek', {});
+          const kandidat = (cek && cek.kandidat) || [];
+          if (kandidat.length) {
+            const k0 = kandidat[0];
+            $('klaim-email-teks').innerHTML = 'Kami menemukan data anggota atas nama <b>' + esc(k0.Nama) + '</b>' +
+              (k0.no_anggota ? ' (' + esc(k0.no_anggota) + ')' : '') +
+              ' dengan email yang sama dengan akun Google Anda. Sambungkan KTA ini ke akun Anda?';
+            $('klaim-email').hidden = false;
+            $('btn-klaim-email').addEventListener('click', async () => {
+              $('klaim-status').textContent = 'Menyambungkan…';
+              try {
+                const r = await HisaData.apiCall('klaim.email.sambung', { Alumni_ID: k0.Alumni_ID });
+                selesaiKlaim(r);
+              } catch (err) { $('klaim-status').textContent = err.message; }
+            });
+          }
+        } catch (err) { /* tawaran email gagal dimuat: klaim manual tetap jalan */ }
+      }
+    } catch (err) { /* auth.me gagal: formulir tetap bisa dicoba */ }
+  }
   await HisaData.load();
   (HisaData.cache.korda || []).forEach(k => { const o = document.createElement('option'); o.value = k.Korda_ID; o.textContent = k.nama_korda; $('f-korda').appendChild(o); });
   let rec = null;
