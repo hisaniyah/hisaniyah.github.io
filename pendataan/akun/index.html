@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/css/pages/akun.css">
 <link rel="stylesheet" href="/assets/css/portal.css">
 <style>
+html.wajah-portal .portal-keluar{display:none!important}
 /* Portal wajah aplikasi tiga menu ala BPJS (15 Des 2026) — hanya dirender
    saat mode aplikasi; tampilan web biasa tidak berubah. */
 .kartu-sapaan-portal{background:linear-gradient(120deg,#014545,#016767 60%,#027C78);color:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 26px rgba(1,80,80,.25)}
@@ -266,7 +267,6 @@ html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
       <a class="menu-row" href="#" data-view-link="data"><span class="ic">${svgOrang}</span><span class="teks"><b>Info Anggota</b><span>Data anggota yang Anda kelola</span></span><span class="chev">›</span></a>
       <a class="menu-row" href="#" data-view-link="ubah"><span class="ic">${svgFile}</span><span class="teks"><b>Perubahan Data Anggota</b><span>Perbarui data anggota Anda</span></span><span class="chev">›</span></a>
       <a class="menu-row" href="/pendataan/akun/data/?tambah=1"><span class="ic">${svgPlus}</span><span class="teks"><b>Penambahan Anggota</b><span>Daftarkan data anggota lain</span></span><span class="chev">›</span></a>
-      <a class="menu-row" href="/aplikasi/kta/"><span class="ic oranye">${svgCard}</span><span class="teks"><b>KTA Saya</b><span>Kartu anggota digital</span></span><span class="chev">›</span></a>
     </div>
   ` : `
     <p class="portal-greet">Selamat Datang,<strong>${esc(u.Nama)}</strong></p>
