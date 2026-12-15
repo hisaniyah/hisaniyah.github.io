@@ -20,18 +20,17 @@
 /* Persis layar sambutan MASA Muhammadiyah (keputusan tuan besar 15 Des
    2026): latar terang bersih beraksen diagonal lembut, logo + wordmark
    besar di tengah, kartu putih di bawah berisi satu tombol pil besar. */
-html.wajah-portal body.portal-page{background:#fbfdfe!important}
+html.wajah-portal body.portal-page{background:#ffffff!important}
 .login-gelombang{display:none}
 html.wajah-portal .portal-swoosh{display:none!important}
 html.wajah-portal .login-gelombang{display:block;position:fixed;z-index:0;pointer-events:none}
-html.wajah-portal .gelombang-atas{top:0;left:0;width:82vw;height:30vh}
-html.wajah-portal .gelombang-bawah{bottom:0;right:0;width:82vw;height:30vh}
+html.wajah-portal .gelombang-penuh{inset:0;width:100%;height:100%}
 html.wajah-portal .portal-login-wrap{z-index:1}
 html.wajah-portal body.portal-page .kop-aplikasi{display:none!important}
 html.wajah-portal body.portal-page .nav-bawah{display:none!important}
 html.wajah-portal body.portal-page{overflow:hidden!important}
 html.wajah-portal .portal-login-wrap{flex:1;width:100%;height:100dvh;min-height:0;padding:0 18px 190px!important;box-sizing:border-box;position:relative;overflow:hidden;justify-content:center}
-html.wajah-portal .portal-logo{width:min(78vw,330px)!important;height:auto!important;mix-blend-mode:multiply}
+html.wajah-portal .portal-logo{width:min(78vw,330px)!important;height:auto!important}
 html.wajah-portal .portal-org{display:none}
 html.wajah-portal .portal-title{display:none}
 .portal-wordmark{display:none}
@@ -39,7 +38,7 @@ html.wajah-portal .portal-wordmark{display:none}
 html.wajah-portal .portal-sub{display:none}
 .portal-subapp{display:none}
 .portal-lewati{display:none}
-html.wajah-portal .portal-lewati{display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:22px;color:#016767;font-size:16px;font-weight:600;text-decoration:none;z-index:5}
+html.wajah-portal .portal-lewati{display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 54px);right:22px;color:#016767;font-size:16px;font-weight:600;text-decoration:none;z-index:5}
 /* Tombol seperti wondr by BNI (arahan tuan besar 16 Des 2026): tanpa kartu
    putih, tombol pil besar langsung di latar, posisinya pas di atas bar
    bawah dengan ruang napas. */
@@ -47,7 +46,7 @@ html.wajah-portal .portal-card{position:absolute!important;left:24px!important;r
 html.wajah-portal .portal-gbtn{width:100%!important;max-width:none!important;margin:0!important}
 html.wajah-portal .portal-gbtn .g-circle{position:relative;margin-right:16px}
 html.wajah-portal .portal-gbtn .g-circle::after{content:"";position:absolute;right:-15px;top:5px;bottom:5px;width:1px;background:rgba(255,255,255,.55)}
-html.wajah-portal .portal-gbtn{border-radius:999px!important;min-height:60px!important;background:linear-gradient(90deg,#016767,#0e8a84)!important}
+html.wajah-portal .portal-gbtn{border-radius:999px!important;min-height:62px!important;background:linear-gradient(90deg,#016767,#0e8a84)!important;box-shadow:0 14px 30px rgba(1,80,80,.30)!important}
 html.wajah-portal .portal-note{display:none!important}
 html.wajah-portal #login-status:empty{display:none}
 html.tema-gelap.wajah-portal .portal-wordmark{color:#e6f0ef!important}
@@ -55,12 +54,14 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
 </style>
 </head>
 <body class="portal-page">
-<svg class="login-gelombang gelombang-atas" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-  <path fill="#d7efed" d="M0,0 H400 C300,55 190,130 115,300 L0,300 Z"/>
-  <path fill="#9fdcd8" d="M0,0 H320 C235,42 150,105 88,300 L0,300 Z"/>
-  <path fill="#35b5ae" d="M0,0 H235 C168,30 102,78 58,300 L0,300 Z"/>
-  <path fill="#0a8a86" d="M0,0 H150 C102,20 58,52 30,300 L0,300 Z"/>
-  <path fill="none" stroke="#ffffff" stroke-width="2" opacity=".85" d="M0,300 C70,180 170,80 320,12"/>
+<svg class="login-gelombang gelombang-penuh" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="400" height="800" fill="#ffffff"/>
+  <ellipse cx="30" cy="-60" rx="260" ry="190" fill="#FE880D"/>
+  <ellipse cx="-60" cy="-90" rx="230" ry="180" fill="#016767"/>
+  <ellipse cx="420" cy="-70" rx="210" ry="170" fill="#0b3d2e"/>
+  <ellipse cx="20" cy="760" rx="280" ry="230" fill="#35b5ae"/>
+  <ellipse cx="400" cy="790" rx="230" ry="210" fill="#FE880D"/>
+  <ellipse cx="-40" cy="830" rx="220" ry="190" fill="#0b3d2e"/>
 </svg>
 <svg class="login-gelombang gelombang-bawah" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
   <path fill="#d7efed" d="M400,300 H0 C100,245 210,170 285,0 L400,0 Z"/>
