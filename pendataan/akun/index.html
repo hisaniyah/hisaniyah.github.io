@@ -14,6 +14,35 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/pages/akun.css">
 <link rel="stylesheet" href="/assets/css/portal.css">
+<style>
+/* Portal wajah aplikasi tiga menu ala BPJS (15 Des 2026) — hanya dirender
+   saat mode aplikasi; tampilan web biasa tidak berubah. */
+.kartu-sapaan-portal{background:linear-gradient(120deg,#014545,#016767 60%,#027C78);color:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 26px rgba(1,80,80,.25)}
+.kartu-sapaan-portal .salam{font-size:13px;opacity:.9}
+.kartu-sapaan-portal .nama{font-size:21px;font-weight:800;margin-top:2px;line-height:1.3}
+.kartu-sapaan-portal .status{font-size:12.5px;margin-top:8px;opacity:.95}
+.menu-utama-portal{background:#fff;border:1px solid #e2ebeb;border-radius:18px;padding:4px 16px;box-shadow:0 4px 14px rgba(1,80,80,.06)}
+.menu-utama-portal .menu-row{min-height:64px}
+.menu-utama-portal .menu-row .teks b{font-size:15.5px}
+.grup-ubah{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#016767;margin:18px 0 8px}
+.baris-ubah{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e2ebeb;border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer;box-sizing:border-box}
+.baris-ubah .isi{flex:1;min-width:0}
+.baris-ubah .label{font-size:12px;color:#7a8a8a;font-weight:600}
+.baris-ubah .nilai{font-size:14.5px;font-weight:700;color:#14332f;margin-top:1px;word-break:break-word}
+.baris-ubah .chev{color:#016767;font-size:18px;font-weight:800;flex:none}
+.pil-anggota{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pil-anggota button{padding:8px 14px;border-radius:999px;border:1.5px solid #cfe0e0;background:#fff;color:#016767;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pil-anggota button.aktif{background:#016767;color:#fff;border-color:#016767}
+.detail-anggota{background:#fff;border:1px solid #e2ebeb;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.detail-anggota .baris-detail{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #eef3f3;font-size:13.5px}
+.detail-anggota .baris-detail:last-child{border-bottom:none}
+.detail-anggota .baris-detail span{color:#7a8a8a;font-weight:600;flex:none}
+.detail-anggota .baris-detail b{text-align:right;color:#14332f;word-break:break-word}
+html.tema-gelap .menu-utama-portal,html.tema-gelap .baris-ubah,html.tema-gelap .detail-anggota{background:#173034;border-color:#23484c}
+html.tema-gelap .baris-ubah .nilai,html.tema-gelap .detail-anggota .baris-detail b{color:#e6f0ef}
+html.tema-gelap .pil-anggota button{background:#173034;border-color:#2c545a;color:#35c4bb}
+html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
+</style>
 </head>
 <body>
 <div class="portal-shell">
@@ -81,6 +110,7 @@
     box.innerHTML = '<div class="notice">Tidak dapat terhubung ke server akun saat ini. Coba muat ulang halaman.</div>'; return;
   }
   const u = me.user;
+  const modeApp = document.documentElement.classList.contains('wajah-portal');
   if (u.Role === 'alumni' && !(me.kelola || []).length) {
     location.replace('/pendataan/akun/data/');
     return;
@@ -157,6 +187,50 @@
     }
     navExtra.innerHTML = h;
   }
+  /* --- Wajah aplikasi: Info Anggota (detail) & Perubahan Data Anggota --- */
+  const utamaK = urut[0] || null;
+  const fmtTgl = v => v ? HisaData.fmtDate(String(v).slice(0, 10)) : '-';
+  const detailAnggota = k => {
+    const a = k.alumni;
+    const baris = [
+      ['Nama', a.Nama], ['Nomor Anggota', a.no_anggota || '-'],
+      ['Status', stLabel(a.Status_Verifikasi)], ['Hubungan', k.relasi.Hubungan],
+      ['Tempat, Tanggal Lahir', [a.Tempat_Lahir, a.Tanggal_Lahir ? fmtTgl(a.Tanggal_Lahir) : ''].filter(Boolean).join(', ') || '-'],
+      ['Jenis Kelamin', a.Jenis_Kelamin || '-'],
+      ['Angkatan', a.angkatan_label || (a.Tahun_Masuk ? 'Angkatan ' + a.Tahun_Masuk : '-')],
+      ['Tahun Masuk', a.Tahun_Masuk || '-'], ['Tahun Keluar', a.Tahun_Keluar || '-'],
+      ['KORDA', a.korda_label || '-'], ['WhatsApp', a.WhatsApp || '-'],
+      ['Email', a.Email || '-'],
+      ['Alamat', [a.Alamat, a.Kabupaten, a.Provinsi].filter(Boolean).join(', ') || '-'],
+      ['Pendidikan', a.Pendidikan || '-'], ['Pekerjaan', a.Pekerjaan || '-'],
+    ];
+    return `<div class="detail-anggota">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div class="ava" style="width:48px;height:48px;border-radius:50%;background:var(--teal-pale,#e2f0ee);display:grid;place-items:center;font-weight:800;color:var(--teal);overflow:hidden;flex:none">${a.foto_file_id ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(a.foto_file_id)}&sz=w200" alt="" style="width:100%;height:100%;object-fit:cover">` : esc(inisialNama(a.Nama))}</div>
+        <div style="flex:1;min-width:0"><b style="font-size:16px">${esc(HisaData.rapikanNama(a.Nama || ''))}</b><div style="font-size:12.5px;color:var(--ink-soft)">${esc(metaBaris(k))}</div></div>
+        <span class="st ${esc(a.Status_Verifikasi)}">${esc(stLabel(a.Status_Verifikasi))}</span>
+      </div>
+      ${baris.map(([l, v]) => `<div class="baris-detail"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('')}
+    </div>`;
+  };
+  const GRUP_UBAH = [
+    ['Identitas', [
+      ['Nama', 'Nama Lengkap', 'text'], ['Tempat_Lahir', 'Tempat Lahir', 'text'],
+      ['Tanggal_Lahir', 'Tanggal Lahir', 'date'],
+      ['Jenis_Kelamin', 'Jenis Kelamin', 'select', ['', 'Laki-laki', 'Perempuan']],
+    ]],
+    ['Informasi Kontak dan Alamat', [
+      ['WhatsApp', 'No. WhatsApp', 'tel'], ['Email', 'Email', 'email'],
+      ['Alamat', 'Alamat Sekarang', 'textarea'], ['Kabupaten', 'Kabupaten/Kota', 'text'],
+      ['Provinsi', 'Provinsi', 'text'],
+    ]],
+    ['Keanggotaan', [
+      ['Tahun_Masuk', 'Tahun Masuk Pesantren', 'number'],
+      ['Tahun_Keluar', 'Tahun Keluar', 'number'],
+      ['Korda_ID', 'KORDA / Wilayah', 'korda'],
+      ['Pendidikan', 'Pendidikan Terakhir', 'text'], ['Pekerjaan', 'Pekerjaan', 'text'],
+    ]],
+  ];
   const baruId = new URLSearchParams(location.search).get('baru') || '';
   const baruK = baruId ? kelola.find(k => k.alumni.Alumni_ID === baruId && k.alumni.Status_Verifikasi === 'terverifikasi') : null;
   const berhasilHTML = baruK ? `
@@ -174,14 +248,27 @@
     <h3 style="font-size:15px;font-weight:800;margin:20px 0 10px">Kartu Anggota Digital Anda</h3>
     ${blokKTA(baruK)}
     <div class="portal-panel" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-      <p style="font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0">Ada keluarga yang juga alumni?<br>Daftarkan sekalian dengan akun ini.</p>
-      <a class="btn btn-outline" href="/pendataan/akun/data/" style="padding:11px 18px;flex:none">+ Daftarkan Anggota Keluarga</a>
+      <p style="font-size:14.5px;color:var(--ink-soft);line-height:1.6;margin:0">${modeApp ? 'Ada alumni lain yang ingin didaftarkan?<br>Daftarkan sekalian dengan akun ini.' : 'Ada keluarga yang juga alumni?<br>Daftarkan sekalian dengan akun ini.'}</p>
+      <a class="btn btn-outline" href="/pendataan/akun/data/?tambah=1" style="padding:11px 18px;flex:none">${modeApp ? '+ Penambahan Anggota' : '+ Daftarkan Anggota Keluarga'}</a>
     </div>
     <a class="btn btn-teal" href="/pendataan/akun/" style="justify-content:center;width:100%;margin-top:16px;padding:14px">Selesai — ke Dashboard</a>
   </section>` : '';
   box.innerHTML = `
   ${berhasilHTML}
   <section class="portal-view aktif" id="view-dashboard">
+  ${modeApp ? `
+    <div class="kartu-sapaan-portal">
+      <div class="salam">Assalamu'alaikum,</div>
+      <div class="nama">${esc(HisaData.rapikanNama((utamaK && utamaK.alumni.Nama) || u.Nama || ''))}</div>
+      <div class="status">${utamaK ? esc(stLabel(utamaK.alumni.Status_Verifikasi)) + (utamaK.alumni.no_anggota ? ' · ' + esc(utamaK.alumni.no_anggota) : '') : esc(peran)}</div>
+    </div>
+    <div class="menu-utama-portal">
+      <a class="menu-row" href="#" data-view-link="data"><span class="ic">${svgOrang}</span><span class="teks"><b>Info Anggota</b><span>Data anggota yang Anda kelola</span></span><span class="chev">›</span></a>
+      <a class="menu-row" href="#" data-view-link="ubah"><span class="ic">${svgFile}</span><span class="teks"><b>Perubahan Data Anggota</b><span>Perbarui data anggota Anda</span></span><span class="chev">›</span></a>
+      <a class="menu-row" href="/pendataan/akun/data/?tambah=1"><span class="ic">${svgPlus}</span><span class="teks"><b>Penambahan Anggota</b><span>Daftarkan data anggota lain</span></span><span class="chev">›</span></a>
+      <a class="menu-row" href="/aplikasi/kta/"><span class="ic oranye">${svgCard}</span><span class="teks"><b>KTA Saya</b><span>Kartu anggota digital</span></span><span class="chev">›</span></a>
+    </div>
+  ` : `
     <p class="portal-greet">Selamat Datang,<strong>${esc(u.Nama)}</strong></p>
     <div class="portal-panel">
       <h3 style="font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.6px;text-transform:uppercase;margin-bottom:16px">Akses Cepat</h3>
@@ -191,14 +278,27 @@
         ${tilePanel}
       </div>
     </div>
+  `}
   </section>
   <section class="portal-view" id="view-data">
+  ${modeApp ? `
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Info Anggota</h2>
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:16px">${urut.length} data anggota dikelola akun ini.</p>
+    ${urut.length ? urut.map(detailAnggota).join('') : '<div class="notice">Belum ada data anggota yang Anda kelola.</div>'}
+    <a class="btn btn-teal" href="/pendataan/akun/data/?tambah=1" style="justify-content:center;width:100%;padding:14px;margin-top:6px">+ Penambahan Anggota</a>
+  ` : `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
       <h2 style="font-size:22px;font-weight:800">Data Alumni</h2>
       <a class="btn btn-teal" href="/pendataan/akun/data/" style="padding:11px 18px">+ Tambah Data Alumni</a>
     </div>
     <p style="color:var(--ink-soft);font-size:14.5px;margin:-6px 0 16px">Satu akun Google boleh mengelola beberapa data alumni — data diri dan keluarga yang Anda daftarkan. Setiap data langsung aktif sebagai anggota begitu disimpan.</p>
     ${urut.length ? urut.map(k => barisData(k, 'penuh')).join('') : '<div class="notice">Belum ada data alumni yang Anda kelola.</div>'}
+  `}
+  </section>
+  <section class="portal-view" id="view-ubah">
+    <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Perubahan Data Anggota</h2>
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:14px">Ketuk baris untuk mengubah isinya.</p>
+    <div id="ubah-isi"></div>
   </section>
   <section class="portal-view" id="view-kta">
     <h2 style="font-size:22px;font-weight:800;margin-bottom:16px">KTA Alumni</h2>
@@ -230,7 +330,7 @@
   document.querySelectorAll('[data-view-link]').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); tampilView(a.getAttribute('data-view-link')); }));
   document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => tampilView(el.getAttribute('data-goto'))));
   const viewAwal = new URLSearchParams(location.search).get('view');
-  if (['dashboard', 'data', 'kta', 'akun'].includes(viewAwal)) tampilView(viewAwal);
+  if (['dashboard', 'data', 'kta', 'akun', 'ubah'].includes(viewAwal)) tampilView(viewAwal);
   if (baruK) tampilView('berhasil');
   document.querySelectorAll('.btn-unduh-kta').forEach(b => b.addEventListener('click', () => unduhKTA(b)));
   document.querySelectorAll('.btn-foto-kta').forEach(b => b.addEventListener('click', () => {
@@ -256,6 +356,100 @@
     } catch (err) { if (st) st.textContent = 'Gagal mengunggah: ' + err.message; }
     inp.value = '';
   }));
+  /* --- Perubahan Data Anggota: baris berkelompok, ketuk untuk mengubah --- */
+  (async () => {
+    const wadah = document.getElementById('ubah-isi');
+    if (!wadah) return;
+    if (!urut.length) { wadah.innerHTML = '<div class="notice">Belum ada data anggota yang Anda kelola.</div>'; return; }
+    let kordaList = [];
+    try { await HisaData.load(); kordaList = (HisaData.cache && HisaData.cache.korda) || []; } catch (e) {}
+    let aktifId = urut[0].alumni.Alumni_ID;
+    const nilaiTampil = (k, kunci) => {
+      const a = k.alumni;
+      if (kunci === 'Tanggal_Lahir') return a.Tanggal_Lahir ? fmtTgl(a.Tanggal_Lahir) : 'Belum diisi';
+      if (kunci === 'Korda_ID') return a.korda_label || 'Belum diisi';
+      return a[kunci] ? String(a[kunci]) : 'Belum diisi';
+    };
+    function renderUbah() {
+      const k = urut.find(x => x.alumni.Alumni_ID === aktifId) || urut[0];
+      let h = '';
+      if (urut.length > 1) {
+        h += '<div class="pil-anggota">' + urut.map(x =>
+          `<button type="button" data-pil="${esc(x.alumni.Alumni_ID)}" class="${x.alumni.Alumni_ID === aktifId ? 'aktif' : ''}">${esc(HisaData.rapikanNama(x.alumni.Nama || ''))}</button>`).join('') + '</div>';
+      }
+      if (!k.relasi.is_pengelola_utama) {
+        h += '<div class="notice">Data ini bukan Anda pengelola utamanya, jadi tidak dapat diubah dari akun ini.</div>';
+      }
+      for (const [grup, fields] of GRUP_UBAH) {
+        h += `<div class="grup-ubah">${esc(grup)}</div>`;
+        for (const [kunci, label] of fields) {
+          h += `<button type="button" class="baris-ubah" data-field="${esc(kunci)}" ${k.relasi.is_pengelola_utama ? '' : 'disabled'}>
+            <span class="isi"><span class="label">${esc(label)}</span><span class="nilai" style="display:block">${esc(nilaiTampil(k, kunci))}</span></span>
+            <span class="chev">›</span></button>`;
+        }
+      }
+      h += '<div id="ubah-editor"></div><p id="ubah-status" style="font-weight:600;color:var(--ink-soft);font-size:14px;margin-top:10px"></p>';
+      wadah.innerHTML = h;
+      wadah.querySelectorAll('[data-pil]').forEach(b => b.addEventListener('click', () => { aktifId = b.getAttribute('data-pil'); renderUbah(); }));
+      wadah.querySelectorAll('.baris-ubah').forEach(b => b.addEventListener('click', () => bukaEditor(k, b.getAttribute('data-field'))));
+    }
+    function bukaEditor(k, kunci) {
+      const def = GRUP_UBAH.flatMap(g => g[1]).find(f => f[0] === kunci);
+      if (!def) return;
+      const [, label, tipe, opsi] = def;
+      const ed = document.getElementById('ubah-editor');
+      const nilai = kunci === 'Tanggal_Lahir' ? String(k.alumni[kunci] || '').slice(0, 10) : (k.alumni[kunci] || '');
+      let isian = '';
+      if (tipe === 'select') {
+        isian = `<select id="ubah-input">${opsi.map(o => `<option value="${esc(o)}" ${o === nilai ? 'selected' : ''}>${esc(o || '— pilih —')}</option>`).join('')}</select>`;
+      } else if (tipe === 'korda') {
+        isian = `<select id="ubah-input"><option value="">— belum ada / tidak tahu —</option>${kordaList.map(x => `<option value="${esc(x.Korda_ID)}" ${x.Korda_ID === nilai ? 'selected' : ''}>${esc(x.nama_korda)}</option>`).join('')}</select>`;
+      } else if (tipe === 'textarea') {
+        isian = `<textarea id="ubah-input" rows="3" maxlength="300">${esc(nilai)}</textarea>`;
+      } else {
+        isian = `<input id="ubah-input" type="${tipe}" value="${esc(nilai)}" ${tipe === 'number' ? 'min="1950" max="2100"' : ''}>`;
+      }
+      ed.innerHTML = `<div class="portal-panel" style="margin-top:14px">
+        <div class="field"><label for="ubah-input">${esc(label)}</label>${isian}</div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-teal" id="ubah-simpan" type="button" style="padding:11px 20px">Simpan</button>
+          <button class="btn btn-outline" id="ubah-batal" type="button" style="padding:11px 20px">Batal</button>
+        </div></div>`;
+      ed.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const inp = document.getElementById('ubah-input');
+      if (inp && inp.focus) inp.focus();
+      document.getElementById('ubah-batal').addEventListener('click', () => { ed.innerHTML = ''; });
+      document.getElementById('ubah-simpan').addEventListener('click', async () => {
+        const baru = inp.value.trim ? inp.value.trim() : inp.value;
+        const st = document.getElementById('ubah-status');
+        if ((kunci === 'Nama' || kunci === 'Tahun_Masuk' || kunci === 'Tahun_Keluar') && !baru) {
+          st.textContent = label + ' wajib diisi.'; return;
+        }
+        st.textContent = 'Menyimpan…';
+        const a = k.alumni;
+        const data = {
+          Nama: a.Nama || '', Tempat_Lahir: a.Tempat_Lahir || '', Tanggal_Lahir: String(a.Tanggal_Lahir || '').slice(0, 10),
+          Jenis_Kelamin: a.Jenis_Kelamin || '', Tahun_Masuk: a.Tahun_Masuk || '', Tahun_Keluar: a.Tahun_Keluar || '',
+          Korda_ID: a.Korda_ID || '', WhatsApp: a.WhatsApp || '', Alamat: a.Alamat || '',
+          Kabupaten: a.Kabupaten || '', Provinsi: a.Provinsi || '', Pendidikan: a.Pendidikan || '',
+          Pekerjaan: a.Pekerjaan || '', Email: a.Email || '',
+        };
+        data[kunci] = baru;
+        try {
+          const r = await HisaData.apiCall('alumni.ubah', { Alumni_ID: a.Alumni_ID, data });
+          if (r && r.alumni) Object.assign(k.alumni, r.alumni);
+          else k.alumni[kunci] = baru;
+          if (kunci === 'Korda_ID') {
+            const kor = kordaList.find(x => x.Korda_ID === baru);
+            k.alumni.korda_label = kor ? kor.nama_korda : '';
+          }
+          renderUbah();
+          document.getElementById('ubah-status').textContent = 'Perubahan tersimpan ✓';
+        } catch (err) { st.textContent = 'Gagal menyimpan: ' + err.message; }
+      });
+    }
+    renderUbah();
+  })();
   document.querySelectorAll('.btn-keluar-portal').forEach(b => b.addEventListener('click', async (e) => {
     e.preventDefault();
     try { await HisaData.apiCall('auth.logout', {}); } catch(err){}
