@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Edit Profil — Aplikasi HISANIYAH</title>
+<meta name="description" content="Edit Profil aplikasi HISANIYAH: foto profil dan data anggota dari Portal Alumni.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Edit Profil ala contoh tuan besar (15 Des 2026): kop teal, foto bulat +
+   Ganti Foto, kolom data terkunci dari Portal Alumni, Simpan besar di bawah.
+   Yang bisa diganti di sini hanya foto; ubah data lewat Portal Alumni menu
+   Perubahan Data Anggota. */
+.kop-teal{background:linear-gradient(135deg,#017a7a,var(--teal) 55%,var(--teal-gelap));color:#fff;margin:-14px -14px 0;padding:16px;display:flex;align-items:center;gap:14px;border-radius:0 0 20px 20px;box-shadow:0 8px 20px rgba(1,103,103,.28)}
+.kop-teal .kembali{color:#fff;font-size:20px;font-weight:900;line-height:1;text-decoration:none}
+.kop-teal .t{font-size:17px;font-weight:800}
+.foto-baris{display:flex;align-items:center;gap:16px;margin-top:22px}
+.foto-bulat{width:88px;height:88px;flex:none;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;overflow:hidden}
+.foto-bulat img{width:100%;height:100%;object-fit:cover;display:block}
+.btn-ganti-foto{padding:9px 18px;border-radius:10px;border:1.5px solid #c9d8d8;background:#fff;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.kolom-profil{margin-top:20px}
+.kolom-profil label{display:block;font-size:13px;font-weight:600;color:#56706d;margin-bottom:7px}
+.kolom-profil input,.kolom-profil textarea{width:100%;box-sizing:border-box;padding:14px;border:1.5px solid #d7e3e3;border-radius:12px;font:inherit;font-size:15px;background:#fbfdfd;color:var(--ink)}
+.kolom-profil textarea{resize:none;min-height:76px}
+.catatan-kunci{font-size:12.5px;color:var(--abu);line-height:1.65;margin-top:18px}
+.catatan-kunci a{color:var(--teal);font-weight:800}
+.btn-simpan{display:block;width:100%;margin-top:22px;padding:15px;border:none;border-radius:13px;background:var(--teal);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.btn-simpan:disabled{opacity:.55;cursor:default}
+#profil-status{font-weight:700;color:var(--teal);font-size:13.5px;margin-top:12px;text-align:center;min-height:18px}
+html.tema-gelap .btn-ganti-foto{background:#173034;border-color:#2c545a;color:#e6f0ef}
+html.tema-gelap .kolom-profil input,html.tema-gelap .kolom-profil textarea{background:#12282b;border-color:#2c545a;color:#e6f0ef}
+html.tema-gelap .kolom-profil label{color:#a9c0be}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="kop-teal">
+    <a class="kembali" href="/aplikasi/pengaturan/" aria-label="Kembali ke Pengaturan">←</a>
+    <div class="t">Edit Profil</div>
+  </div>
+
+  <div id="profil-isi"><p class="ket-kecil" style="margin-top:22px">Memuat profil…</p></div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a class="aktif" href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan<span class="garis" style="display:block"></span></a>
+</nav>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/assets/js/foto-crop.js"></script>
+<script>
+(async () => {
+  const box = document.getElementById('profil-isi');
+  const { esc } = HisaData;
+  const ses = HisaData.getSession();
+  if (!ses) { location.href = '/pendataan/'; return; }
+  let me;
+  try { me = await HisaData.apiCall('auth.me', {}); }
+  catch (e) {
+    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/'; return; }
+    box.innerHTML = '<p class="ket-kecil" style="margin-top:22px">Profil belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>';
+    return;
+  }
+  const u = me.user;
+  const kelola = me.kelola || [];
+  if (u.Role === 'alumni' && !kelola.length) { location.replace('/pendataan/akun/data/'); return; }
+  const utama = kelola.find(k => k.relasi.Hubungan === 'Diri Sendiri') || kelola[0] || null;
+  const a = utama ? utama.alumni : {};
+  const nama = HisaData.rapikanNama(a.Nama || u.Nama || '');
+  const inisial = (nama || 'A').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const fotoUrl = a.foto_file_id
+    ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(a.foto_file_id) + '&sz=w400'
+    : (u.Foto || '');
+  const alamat = [a.Alamat, a.Kabupaten, a.Provinsi].filter(Boolean).join(', ');
+  box.innerHTML = `
+    <div class="foto-baris">
+      <div class="foto-bulat" id="foto-bulat">${fotoUrl ? `<img src="${esc(fotoUrl)}" alt="Foto profil">` : esc(inisial)}</div>
+      <button type="button" class="btn-ganti-foto" id="btn-ganti-foto">Ganti Foto</button>
+      <input type="file" id="input-foto" accept="image/*" hidden>
+    </div>
+    <div class="kolom-profil"><label for="p-nama">Nama</label><input id="p-nama" value="${esc(nama)}" readonly></div>
+    <div class="kolom-profil"><label for="p-email">Email</label><input id="p-email" value="${esc(u.Email || '')}" readonly></div>
+    <div class="kolom-profil"><label for="p-hp">Nomor HP</label><input id="p-hp" value="${esc(a.WhatsApp || '')}" placeholder="Belum diisi" readonly></div>
+    <div class="kolom-profil"><label for="p-alamat">Alamat Lengkap</label><textarea id="p-alamat" placeholder="Belum diisi" readonly>${esc(alamat)}</textarea></div>
+    <p class="catatan-kunci">Data di atas diambil dari Portal Alumni dan tidak dapat diubah di sini. Untuk mengubah data, buka <a href="/pendataan/akun/?view=ubah">Portal Alumni → Perubahan Data Anggota</a>. Di halaman ini yang dapat diganti hanya foto.</p>
+    <button type="button" class="btn-simpan" id="btn-simpan">Simpan</button>
+    <p id="profil-status"></p>`;
+  const status = document.getElementById('profil-status');
+  const inputFoto = document.getElementById('input-foto');
+  let b64Baru = '';
+  document.getElementById('btn-ganti-foto').addEventListener('click', () => {
+    if (!utama) { status.textContent = 'Isi data alumni dulu di Portal Alumni untuk mengganti foto.'; return; }
+    inputFoto.click();
+  });
+  inputFoto.addEventListener('change', async () => {
+    const f = inputFoto.files[0];
+    if (!f) return;
+    try {
+      const b64 = await cropFoto(f);
+      if (!b64) { status.textContent = 'Pengaturan foto dibatalkan.'; inputFoto.value = ''; return; }
+      b64Baru = b64;
+      document.getElementById('foto-bulat').innerHTML =
+        '<img src="data:image/jpeg;base64,' + b64 + '" alt="Foto profil baru">';
+      status.textContent = 'Foto baru dipilih. Ketuk Simpan untuk menyimpan.';
+    } catch (err) { status.textContent = 'Gagal membaca foto: ' + err.message; }
+    inputFoto.value = '';
+  });
+  document.getElementById('btn-simpan').addEventListener('click', async (e) => {
+    if (!b64Baru) { status.textContent = 'Tidak ada perubahan. Ketuk Ganti Foto untuk mengganti foto.'; return; }
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    status.textContent = 'Menyimpan foto…';
+    try {
+      const r = await HisaData.apiCall('alumni.foto.upload', { Alumni_ID: a.Alumni_ID, base64: b64Baru, mime: 'image/jpeg' });
+      document.getElementById('foto-bulat').innerHTML =
+        '<img src="' + esc(r.url_tampil) + '" alt="Foto profil">';
+      b64Baru = '';
+      status.textContent = 'Foto profil tersimpan ✓';
+    } catch (err) { status.textContent = 'Gagal menyimpan: ' + err.message; }
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>
