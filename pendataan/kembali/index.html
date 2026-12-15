@@ -51,24 +51,11 @@
       await HisaData.apiCall('auth.kode.tukar', { kode: kode, id_token: idToken });
       sessionStorage.removeItem('hisa_login_nonce');
       history.replaceState(null, '', location.pathname);
-      st.innerHTML = 'Berhasil masuk ✓<br><br>Membuka aplikasi HISANIYAH…';
-      /* Buka aplikasi kembali lewat intent MAIN/LAUNCHER ke paket aplikasi
-         (15 Des 2026 malam). Intent paket TANPA action/category melempar ke
-         Play Store — bentuk lengkap ini yang membuka aplikasinya. Bila
-         sesudah 2,5 detik halaman ini masih tampil, tampilkan tombol manual. */
-      const bukaAplikasi = () => {
-        try { location.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=id.or.hisaniyah;end'; } catch (e) {}
-      };
-      setTimeout(bukaAplikasi, 800);
-      setTimeout(() => {
-        st.innerHTML = 'Berhasil masuk ✓<br><br>Anda akan otomatis masuk di aplikasi HISANIYAH.';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = 'Kembali ke Aplikasi';
-        btn.style.cssText = 'display:block;margin:22px auto 0;padding:14px 30px;border:none;border-radius:999px;background:linear-gradient(90deg,#016767,#0e8a84);color:#fff;font-size:16px;font-weight:700;cursor:pointer';
-        btn.addEventListener('click', bukaAplikasi);
-        st.appendChild(btn);
-      }, 3300);
+      st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
+      /* JANGAN pakai intent membuka aplikasi di sini: dua bentuk intent
+         (paket polos 15 Des, MAIN/LAUNCHER 15-16 Des) sama-sama melempar
+         pengguna ke Play Store di HP tuan besar. Kembali manual seperti
+         semula + pluginBrowser.close() dari aplikasi. */
     } catch (e) {
       st.textContent = 'Gagal masuk: ' + e.message + '. Silakan kembali ke aplikasi dan coba lagi.';
     }
