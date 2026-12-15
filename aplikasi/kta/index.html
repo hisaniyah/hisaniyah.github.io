@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kartu Anggota — Aplikasi HISANIYAH</title>
-<meta name="description" content="Kartu Tanda Anggota (KTA) digital HISANIYAH: kartu anggota Anda dan keluarga, nomor anggota, QR verifikasi, dan unduhan kartu.">
+<meta name="description" content="Kartu Tanda Anggota (KTA) digital HISANIYAH: kartu anggota Anda, nomor anggota, QR verifikasi, dan unduhan kartu.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,8 +12,8 @@
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <style>
 /* Menu KTA gaya kartu peserta (keputusan tuan besar 15 Des 2026, meniru pola
-   BPJS Kesehatan): kartu besar, nomor anggota + salin, geser antar-kartu
-   keluarga, tiga aksi. Desain kartunya sendiri = desain KTA resmi yang sama
+   BPJS Kesehatan): kartu besar, nomor anggota + salin, geser antar-kartu,
+   tiga aksi + serah terima kartu. Desain kartunya sendiri = desain KTA resmi yang sama
    dengan Portal Alumni (assets/css/pages/akun.css) — disalin ke sini agar
    halaman aplikasi mandiri; var(--orange) portal menjadi var(--oranye). */
 .kartu-anggota{position:relative;overflow:hidden;aspect-ratio:85.6/54;display:flex;flex-direction:column;background:linear-gradient(120deg,#014545 0%,#015C5C 45%,var(--teal) 72%,#027C78 100%);color:#fff;border-radius:20px;padding:22px 24px 28px;box-shadow:0 16px 34px rgba(1,80,80,.28)}
@@ -101,6 +101,16 @@
 .kta-aksi .nama{display:block;font-size:12.5px;color:var(--teal);font-weight:700;margin-top:7px}
 .kta-aksi button:disabled{opacity:.55;cursor:default}
 
+/* Serah terima kartu (klaim KTA, 15 Des 2026) */
+.kta-serahkan{display:block;width:100%;margin-top:20px;padding:13px;border-radius:13px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.kta-serahkan:disabled{opacity:.55;cursor:default}
+.panel-serah{margin-top:12px;background:#fff;border:1.5px dashed var(--oranye);border-radius:16px;padding:16px;text-align:center}
+.panel-serah .kode{font-size:38px;font-weight:800;letter-spacing:10px;color:var(--teal);margin:6px 0}
+.panel-serah p{font-size:12.5px;color:#56706d;line-height:1.6}
+.panel-serah .salin-kode{margin-top:10px;padding:9px 18px;border-radius:10px;border:none;background:var(--teal);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+html.tema-gelap .kta-serahkan,html.tema-gelap .panel-serah{background:#173034 !important;border-color:#2c545a}
+html.tema-gelap .panel-serah p{color:#a9c0be}
+
 /* Keadaan khusus (belum ada kartu, pengurus tanpa data, data belum aktif) */
 .kta-keadaan{margin-top:14px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:18px 16px;text-align:center}
 .kta-keadaan h2{font-size:16px;font-weight:800;color:var(--ink)}
@@ -146,7 +156,7 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
     <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Kartu Anggota</div>
-      <div class="s">KTA digital Anda &amp; keluarga</div>
+      <div class="s">KTA digital Anda</div>
     </div>
   </div>
 
@@ -183,7 +193,7 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
 <script src="/assets/js/kta-download.js?v=3"></script>
 <script>
 /* Menu KTA gaya kartu peserta (15 Des 2026): satu akun Google dapat mengelola
-   beberapa data alumni keluarga — kartu digeser antar-anggota keluarga.
+   beberapa data alumni — kartu digeser antar-anggota.
    Data & sesi memakai jalur yang sama dengan Akun Saya Portal Alumni:
    sesi hisa_session, auth.me, gerbang alumni tanpa data ke formulir data. */
 (async () => {
@@ -208,7 +218,7 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
   const stLabel = s => ({ menunggu: 'Menunggu Verifikasi', terverifikasi: 'Terverifikasi', ditolak: 'Nonaktif', perlu_perbaikan: 'Perlu Perbaikan' }[s] || s);
   const inisialNama = n => (n || 'A').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   const namaKTA = k => HisaData.rapikanNama(k.alumni.Nama || '');
-  /* Urutan sama dengan Akun Saya: data diri dulu, lalu keluarga. */
+  /* Urutan sama dengan Akun Saya: data diri dulu, lalu data lainnya. */
   const urut = [...kelola.filter(k => k.relasi.Hubungan === 'Diri Sendiri'),
                 ...kelola.filter(k => k.relasi.Hubungan !== 'Diri Sendiri')];
   const aktif = urut.filter(k => k.alumni.Status_Verifikasi === 'terverifikasi');
@@ -287,12 +297,20 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
       <button type="button" class="kta-salin" id="kta-salin" aria-label="Salin nomor anggota">${ikonSalin}</button>
     </div>
     ${aktif.length > 1 ? `
-    <p class="kta-petunjuk">Geser untuk melihat kartu anggota keluarga lainnya.</p>
+    <p class="kta-petunjuk">Geser untuk melihat kartu anggota lainnya.</p>
     <div class="kta-titik" id="kta-titik">${aktif.map((_, i) => `<button type="button" data-ke="${i}" aria-label="Kartu ke-${i + 1}"></button>`).join('')}</div>` : ''}
     <div class="kta-aksi">
       <button type="button" id="aksi-perbesar"><span class="lingkar">${ikonPerbesar}</span><span class="nama">Perbesar kartu</span></button>
       <button type="button" id="aksi-qr"><span class="lingkar">${ikonQR}</span><span class="nama">Tampilkan QR</span></button>
       <button type="button" id="aksi-unduh"><span class="lingkar">${ikonUnduh}</span><span class="nama" id="aksi-unduh-nama">Unduh kartu</span></button>
+    </div>
+    <button type="button" class="kta-serahkan" id="aksi-serahkan">Serahkan kartu ini</button>
+    <div class="panel-serah" id="panel-serah" hidden>
+      <p><b>Kode serah terima</b> untuk <span id="serah-nama"></span></p>
+      <div class="kode" id="serah-kode">------</div>
+      <p>Berikan kode ini kepada pemilik kartu. Ia masuk dengan akun Google-nya sendiri, lalu memilih <b>Sudah pernah didaftarkan? Klaim KTA saya</b> dan memasukkan kode ini. Kode berlaku 7 hari, sekali pakai. Sesudah dipakai, kartu ini berpindah ke akunnya dan hilang dari daftar Anda. Nomor anggota tetap.</p>
+      <button type="button" class="salin-kode" id="serah-salin">Salin kode</button>
+      <p id="serah-status" style="font-weight:700;color:var(--teal)"></p>
     </div>
     ${blokBelum}
     <p class="kta-catatan">Ganti foto dan kelola data anggota di <a href="/pendataan/akun/?view=kta">Portal Alumni</a>.</p>`;
@@ -417,6 +435,34 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
     namaUnduh.textContent = 'Menyiapkan…';
     try { await unduhKTA(bayangan); } catch (e) {}
     setTimeout(() => { btnUnduh.disabled = false; namaUnduh.textContent = 'Unduh kartu'; }, 1200);
+  });
+
+  /* Serahkan kartu ini: buat kode serah terima 6 digit (klaim.kode.buat). */
+  const btnSerah = document.getElementById('aksi-serahkan');
+  const panelSerah = document.getElementById('panel-serah');
+  btnSerah.addEventListener('click', async () => {
+    const k = aktif[idx];
+    if (!confirm('Buat kode serah terima untuk kartu ' + namaKTA(k) + '?\n\nKode berlaku 7 hari dan sekali pakai. Sesudah pemilik kartu memakainya, kartu ini berpindah ke akun Google-nya dan hilang dari daftar Anda.')) return;
+    btnSerah.disabled = true;
+    btnSerah.textContent = 'Membuat kode…';
+    try {
+      const r = await HisaData.apiCall('klaim.kode.buat', { Alumni_ID: k.alumni.Alumni_ID });
+      document.getElementById('serah-nama').textContent = namaKTA(k);
+      document.getElementById('serah-kode').textContent = r.kode;
+      document.getElementById('serah-status').textContent = '';
+      panelSerah.hidden = false;
+      panelSerah.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      alert('Gagal membuat kode: ' + e.message);
+    }
+    btnSerah.disabled = false;
+    btnSerah.textContent = 'Serahkan kartu ini';
+  });
+  document.getElementById('serah-salin').addEventListener('click', async () => {
+    const kode = document.getElementById('serah-kode').textContent.trim();
+    const st = document.getElementById('serah-status');
+    try { await navigator.clipboard.writeText(kode); st.textContent = 'Kode tersalin ✓'; }
+    catch (e) { st.textContent = 'Salin manual kode di atas.'; }
   });
 })();
 </script>
