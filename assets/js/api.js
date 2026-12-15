@@ -60,6 +60,33 @@ const HisaData = (() => {
     if (!j.success) throw new Error(j.error || 'API gagal');
     return j.data;
   }
+  /* Perpanjangan sesi otomatis (sliding session, 15 Des 2026): token sesi
+     berlaku 30 hari; bila sisa berlakunya di bawah 15 hari, tukar diam-diam
+     lewat auth.sesi.segar agar pengguna yang rajin membuka aplikasi tidak
+     pernah diminta masuk lagi. Token lama 2 jam yang masih berlaku ikut
+     diperpanjang; yang sudah kedaluwarsa tetap harus masuk sekali lagi. */
+  function tokenExp(token){
+    try {
+      const b = String(token || '').split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(escape(atob(b)))).exp || 0;
+    } catch(e){ return 0; }
+  }
+  let _segarJalan = false;
+  async function segarkanSesi(){
+    if (_segarJalan || !API_URL) return;
+    const ses = getSession();
+    if (!ses || !ses.token) return;
+    const exp = tokenExp(ses.token);
+    if (!exp || exp * 1000 < Date.now()) return; // kedaluwarsa: biar halaman yang menangani
+    if (exp * 1000 - Date.now() > 15 * 24 * 3600 * 1000) return; // masih segar
+    _segarJalan = true;
+    try {
+      const r = await apiCall('auth.sesi.segar', {}, ses.token);
+      if (r && r.token) setSession({ token: r.token, user: r.user || ses.user });
+    } catch(e){ /* abaikan: sesi lama masih berlaku */ }
+    _segarJalan = false;
+  }
+  if (typeof window !== 'undefined') setTimeout(segarkanSesi, 900);
   async function load(){
     if (cache) return cache;
     if (API_URL) {
@@ -196,7 +223,7 @@ const HisaData = (() => {
       return `<img src="${esc(b.gambar_utama_file_id)}" alt="${esc(b.alt_gambar || b.judul)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">`;
     return `<span class="thumb-ph" style="background:${esc(b.gambar_grad || 'linear-gradient(135deg,#016767,#0E8A84)')}"><span><span data-ic="${esc(b.gambar_ikon || 'news')}"></span><br>${esc(label || b.judul)}</span></span>`;
   }
-  return { esc, slugify, fmtDate, sanitize, load, save, isLocalMode, resetLocal, kategoriNama, rapikanNama, apiCall, apiMode, getSession, setSession, clearSession, sesiAdmin, sesiPengurus, sesiCMS, clearPubCache: pubCacheClear,
+  return { esc, slugify, fmtDate, sanitize, load, save, isLocalMode, resetLocal, kategoriNama, rapikanNama, apiCall, apiMode, getSession, setSession, clearSession, segarkanSesi, sesiAdmin, sesiPengurus, sesiCMS, clearPubCache: pubCacheClear,
            terbit, populer, pengumumanAktif, upsertBerita, hapusBerita, upsertKategori, hapusKategori,
            upsertPengumuman, hapusPengumuman, exportJSON, importJSON, thumbHTML,
            mediaPut, mediaURL, mediaDel, hydrateMedia,
