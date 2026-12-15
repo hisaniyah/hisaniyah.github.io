@@ -65,12 +65,16 @@
   crypto.getRandomValues(bait);
   const nonce = Array.from(bait).map((b) => b.toString(16).padStart(2, '0')).join('');
   try { sessionStorage.setItem('hisa_login_nonce', nonce); } catch (e) {}
+  /* Tanpa prompt=select_account (15 Des 2026): bila browser HP sudah masuk
+     satu akun Google, proses meluncur tanpa memilih akun lagi. login_hint
+     dari email terakhir membantu Google mengenali akun yang dimaksud. */
+  const hint = q.get('hint') || '';
   const url = 'https://accounts.google.com/o/oauth2/v2/auth?client_id=' + encodeURIComponent(cid)
     + '&redirect_uri=' + encodeURIComponent('https://hisaniyah.or.id/pendataan/kembali/')
     + '&response_type=id_token&scope=' + encodeURIComponent('openid email profile')
     + '&nonce=' + encodeURIComponent(nonce)
     + '&state=' + encodeURIComponent(kode)
-    + '&prompt=select_account';
+    + (hint ? '&login_hint=' + encodeURIComponent(hint) : '');
   st.textContent = 'Membuka halaman Google…';
   location.replace(url);
 })();
