@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal Alumni — HISANIYAH</title>
-<meta name="description" content="Portal Alumni HISANIYAH: kelola data alumni, keluarga, dan kartu anggota digital Anda dalam satu tempat.">
+<meta name="description" content="Portal Alumni HISANIYAH: kelola data alumni dan kartu anggota digital Anda dalam satu tempat.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +13,19 @@
 <link rel="stylesheet" href="/assets/css/variables.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/portal.css">
+<style>
+/* Layar masuk bersih ala MASA (keputusan tuan besar 15 Des 2026) — hanya
+   wajah aplikasi: logo besar di tengah, latar terang polos, kartu di bawah
+   berisi satu tombol besar. Tampilan web biasa tidak berubah. */
+html.wajah-portal .portal-login-wrap{min-height:calc(100dvh - 150px);padding:9vh 18px 0!important}
+html.wajah-portal .portal-logo{width:132px!important;height:132px!important}
+html.wajah-portal .portal-org{margin-top:16px}
+html.wajah-portal .portal-title{font-size:30px!important;margin-top:14px!important}
+html.wajah-portal .portal-sub{display:none}
+html.wajah-portal .portal-card{margin-top:auto!important;margin-bottom:18px;border-radius:22px!important}
+html.wajah-portal .portal-gbtn{border-radius:999px!important;min-height:58px!important}
+html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
+</style>
 </head>
 <body class="portal-page">
 <svg class="portal-swoosh" viewBox="0 0 330 175" preserveAspectRatio="none" aria-hidden="true"><path fill="#027C78" opacity=".45" d="M0,0 H330 C228,28 118,78 0,175 Z"/><path fill="#0E8A84" opacity=".45" d="M0,0 H258 C176,21 94,60 0,128 Z"/><path fill="#ABE8F4" opacity=".65" d="M0,0 H186 C128,14 68,41 0,86 Z"/></svg>
@@ -60,8 +73,10 @@
       try {
         st.textContent = 'Menyiapkan proses masuk…';
         const dibuat = await HisaData.apiCall('auth.kode.buat', {});
-        st.textContent = 'Selesaikan masuk di browser HP Anda, lalu kembali ke aplikasi ini — halaman ini menunggu otomatis.';
-        await pluginBrowser.open({ url: 'https://hisaniyah.or.id/pendataan/kembali/?kode=' + encodeURIComponent(dibuat.kode) });
+        st.textContent = 'Selesaikan masuk di browser HP Anda — sesudah berhasil, Anda otomatis kembali ke aplikasi ini.';
+        let hint = '';
+        try { hint = localStorage.getItem('hisa_email_terakhir') || ''; } catch (e) {}
+        await pluginBrowser.open({ url: 'https://hisaniyah.or.id/pendataan/kembali/?kode=' + encodeURIComponent(dibuat.kode) + (hint ? '&hint=' + encodeURIComponent(hint) : '') });
         const batas = Date.now() + 10 * 60 * 1000;
         let hasil = null;
         while (Date.now() < batas) {
@@ -73,7 +88,11 @@
         }
         if (!hasil) throw new Error('waktu menunggu habis');
         HisaData.setSession({ token: hasil.token, user: hasil.user });
+        try { if (hasil.user && hasil.user.Email) localStorage.setItem('hisa_email_terakhir', hasil.user.Email); } catch (e) {}
         st.textContent = 'Berhasil masuk. Mengalihkan…';
+        /* Tab jembatan di browser ditutup sendiri (15 Des 2026) agar
+           pengguna langsung kembali ke aplikasi dalam keadaan sudah masuk. */
+        try { await pluginBrowser.close(); } catch (e) {}
         location.href = '/pendataan/akun/';
       } catch (e) {
         st.textContent = 'Proses masuk berhenti (' + e.message + '). Ketuk tombol untuk mencoba lagi.';
@@ -100,6 +119,7 @@
       try {
         const hasil = await HisaData.apiCall('auth.login', { id_token: resp.credential });
         HisaData.setSession({ token: hasil.token, user: hasil.user });
+        try { if (hasil.user && hasil.user.Email) localStorage.setItem('hisa_email_terakhir', hasil.user.Email); } catch (e) {}
         st.textContent = 'Berhasil masuk. Mengalihkan…';
         location.href = '/pendataan/akun/';
       } catch(e){ st.textContent = 'Gagal masuk: ' + e.message; }
