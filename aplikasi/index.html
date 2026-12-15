@@ -55,7 +55,7 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
 <body>
 <div class="app">
   <div class="app-head">
-    <div class="sapaan">Assalamu'alaikum, Sahabat Alumni</div>
+    <div class="sapaan" id="sapaan-atas">Assalamu'alaikum, Sahabat Alumni</div>
     <div class="head-row">
       <div class="brand">
         <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
@@ -184,9 +184,13 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
   document.getElementById('hikmah-isi').textContent = '\u201C' + h[0] + '\u201D';
   document.getElementById('hikmah-sumber').textContent = h[1];
 
-  /* ---------- Status anggota ---------- */
+  /* ---------- Sapaan & status anggota (keputusan 15 Des 2026) ----------
+     Sudah login: sapaan di atas kop dihapus, baris status di bawah kartu
+     jadwal menampilkan "Assalamu'alaikum, {Nama}" saja (nama anggota utama
+     akun). Belum login: sapaan atas tetap "Assalamu'alaikum, Sahabat Alumni". */
   const statusBox = document.getElementById('status-anggota');
   const statusTeks = document.getElementById('status-teks');
+  const sapaanAtas = document.getElementById('sapaan-atas');
   (async () => {
     let ses = null;
     try { ses = (typeof HisaData !== 'undefined') ? HisaData.getSession() : null; } catch (e) {}
@@ -194,22 +198,23 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
       statusTeks.innerHTML = '<b>Masuk untuk melihat KTA Anda</b><span> · KTA digital &amp; data alumni Anda</span>';
       return;
     }
+    if (sapaanAtas) sapaanAtas.style.display = 'none';
     statusBox.href = '/pendataan/akun/';
+    const namaSesi = (ses.user && (ses.user.Nama || ses.user.nama)) || 'Sahabat Alumni';
+    const tampilSapaan = nama => {
+      statusTeks.innerHTML = '<b>Assalamu\'alaikum, ' +
+        String(nama || 'Sahabat Alumni').replace(/[<>&]/g, '') + '</b>';
+    };
+    tampilSapaan(namaSesi);
     try {
       const me = await HisaData.apiCall('auth.me', {});
       const kelola = me.kelola || [];
-      const terverif = kelola.some(k => k.alumni && k.alumni.Status_Verifikasi === 'terverifikasi');
-      if (terverif) {
-        statusTeks.innerHTML = '<b>Anggota Terverifikasi</b><span> · KTA Digital Aktif</span>';
-      } else if (kelola.length) {
-        statusTeks.innerHTML = '<b>Data Anda sedang diproses</b><span> · Ketuk untuk melihat statusnya</span>';
-      } else {
-        statusTeks.innerHTML = '<b>Lengkapi data alumni Anda</b><span> · Ketuk untuk mengisi</span>';
+      const utama = kelola.find(k => k.relasi && k.relasi.Hubungan === 'Diri Sendiri') || kelola[0];
+      if (utama && utama.alumni && utama.alumni.Nama) {
+        tampilSapaan((typeof HisaData !== 'undefined' && HisaData.rapikanNama)
+          ? HisaData.rapikanNama(utama.alumni.Nama) : utama.alumni.Nama);
       }
-    } catch (e) {
-      const nama = (ses.user && (ses.user.Nama || ses.user.nama)) || 'Sahabat Alumni';
-      statusTeks.innerHTML = '<b>' + nama.replace(/[<>&]/g, '') + '</b><span> · Ketuk untuk membuka akun &amp; KTA Anda</span>';
-    }
+    } catch (e) { /* sapaan nama sesi tetap tampil */ }
   })();
 
   /* ---------- Jadwal sholat & hitung mundur ---------- */
