@@ -49,7 +49,17 @@
       await HisaData.apiCall('auth.kode.tukar', { kode: kode, id_token: idToken });
       sessionStorage.removeItem('hisa_login_nonce');
       history.replaceState(null, '', location.pathname);
-      st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
+      st.innerHTML = 'Berhasil masuk ✓<br><br>Membuka aplikasi HISANIYAH…<br>Anda akan otomatis masuk di sana.';
+      /* Aplikasi tertidur di latar selama browser terbuka, jadi perintah
+         menutup tab dari aplikasi tidak jalan. Halaman ini yang membuka
+         aplikasi kembali (intent ke paket aplikasi); sesudah aplikasi di
+         depan, polling-nya jalan lagi dan tab ini ditutup sendiri. */
+      setTimeout(() => {
+        try { location.href = 'intent://#Intent;package=id.or.hisaniyah;end'; } catch (e) {}
+        setTimeout(() => {
+          st.innerHTML = 'Berhasil masuk ✓<br><br>Silakan kembali ke aplikasi HISANIYAH — Anda akan otomatis masuk di sana. Halaman ini boleh ditutup.';
+        }, 2500);
+      }, 800);
     } catch (e) {
       st.textContent = 'Gagal masuk: ' + e.message + '. Silakan kembali ke aplikasi dan coba lagi.';
     }
