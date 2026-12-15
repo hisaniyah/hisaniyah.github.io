@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Kartu Anggota — Aplikasi HISANIYAH</title>
+<meta name="description" content="Kartu Tanda Anggota (KTA) digital HISANIYAH: kartu anggota Anda dan keluarga, nomor anggota, QR verifikasi, dan unduhan kartu.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+/* Menu KTA gaya kartu peserta (keputusan tuan besar 15 Des 2026, meniru pola
+   BPJS Kesehatan): kartu besar, nomor anggota + salin, geser antar-kartu
+   keluarga, tiga aksi. Desain kartunya sendiri = desain KTA resmi yang sama
+   dengan Portal Alumni (assets/css/pages/akun.css) — disalin ke sini agar
+   halaman aplikasi mandiri; var(--orange) portal menjadi var(--oranye). */
+.kartu-anggota{position:relative;overflow:hidden;aspect-ratio:85.6/54;display:flex;flex-direction:column;background:linear-gradient(120deg,#014545 0%,#015C5C 45%,var(--teal) 72%,#027C78 100%);color:#fff;border-radius:20px;padding:22px 24px 28px;box-shadow:0 16px 34px rgba(1,80,80,.28)}
+.kartu-anggota::before{content:"";position:absolute;right:-70px;top:-80px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(254,136,13,.38),rgba(254,136,13,0) 70%);pointer-events:none}
+.kartu-anggota::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--oranye)}
+.ka-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid rgba(255,255,255,.45);position:relative}
+.ka-head img.logo{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:5px;flex:none}
+.ka-org{line-height:1.25;min-width:0;border-left:2px solid rgba(255,255,255,.55);padding-left:12px}
+.ka-org strong{display:block;font-size:19px;font-weight:800;letter-spacing:2px}
+.ka-org span{display:block;font-size:10px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:#EAF6F5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ka-badge{margin-left:auto;flex:none;background:var(--oranye);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1.1px;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.ka-body{display:flex;gap:16px;align-items:center;padding-top:14px;position:relative;flex:1;min-height:0}
+.ka-foto{width:100px;height:128px;flex:none;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.14);border:3px solid #fff;display:grid;place-items:center}
+.ka-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.ka-foto span{font-size:30px;font-weight:800;color:#fff;letter-spacing:1px}
+.ka-info{flex:1;min-width:0;border-left:2px solid rgba(255,255,255,.45);border-right:2px solid rgba(255,255,255,.45);padding:2px 16px}
+.ka-label{display:block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--oranye);margin-bottom:3px}
+.ka-info h4{font-size:29px;font-weight:800;line-height:1.2;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ka-info h4.panjang{font-size:24px}
+.ka-info h4.sangat-panjang{font-size:19px;line-height:1.3}
+.ka-nomor{font-size:23px;font-weight:800;letter-spacing:1.5px;white-space:nowrap;margin:0}
+.ka-meta{font-size:15px;line-height:1.5;color:#fff;margin:10px 0 0}
+.ka-meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ka-qr{flex:none;text-align:center}
+.ka-qr img.qr{width:104px;height:104px;border-radius:14px;background:#fff;padding:6px;display:block}
+.ka-qr span{display:block;font-size:10.5px;letter-spacing:.3px;color:#fff;margin-top:7px;width:104px}
+@media (max-width:420px){
+  .kartu-anggota{padding:15px 16px 16px;border-radius:16px}
+  .kartu-anggota::after{height:6px}
+  .ka-head{padding-bottom:9px;gap:9px}
+  .ka-head img.logo{width:38px;height:38px;border-radius:10px;padding:4px}
+  .ka-org{border-left-width:1.5px;padding-left:9px}
+  .ka-org strong{font-size:15px;letter-spacing:1.4px}
+  .ka-org span{font-size:8px;letter-spacing:.6px}
+  .ka-badge{font-size:9px;padding:5px 9px}
+  .ka-body{gap:10px;padding-top:8px}
+  .ka-info{border-left-width:1.5px;border-right-width:1.5px;padding:1px 10px}
+  .ka-label{font-size:8px;letter-spacing:1.3px;margin-bottom:2px}
+  .ka-info h4{font-size:18px;margin-bottom:6px}
+  .ka-info h4.panjang{font-size:16.5px}
+  .ka-info h4.sangat-panjang{font-size:14px}
+  .ka-nomor{font-size:15px;letter-spacing:.8px}
+  .ka-meta{font-size:11.5px;line-height:1.4;margin-top:5px}
+  .ka-foto{width:54px;height:70px;border-radius:10px;border-width:2.5px}
+  .ka-foto span{font-size:19px}
+  .ka-qr img.qr{width:60px;height:60px;border-radius:10px}
+  .ka-qr span{width:60px;font-size:8px;margin-top:4px}
+}
+@media (max-width:340px){
+  .ka-info h4{font-size:17px}
+  .ka-info h4.panjang{font-size:15px}
+  .ka-info h4.sangat-panjang{font-size:12.5px}
+  .ka-nomor{font-size:13.5px}
+  .ka-foto{width:50px;height:66px}
+  .ka-qr img.qr{width:54px;height:54px}
+  .ka-qr span{width:54px}
+}
+
+/* Geser antar-kartu (carousel scroll-snap) */
+.kta-geser{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-top:14px;padding:2px 2px 12px}
+.kta-geser::-webkit-scrollbar{display:none}
+.kta-slide{flex:0 0 100%;scroll-snap-align:center;min-width:0}
+
+/* Panel nomor anggota + tombol salin */
+.kta-nomor-panel{margin-top:6px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px}
+.kta-nomor-panel .isi{flex:1;min-width:0}
+.kta-nomor-panel .label{font-size:12px;color:var(--abu);font-weight:600}
+.kta-nomor-panel .nomor{font-size:20px;font-weight:800;letter-spacing:.6px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kta-nomor-panel .siapa{font-size:11.5px;color:var(--abu);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kta-salin{flex:none;width:42px;height:42px;border-radius:12px;border:1.5px solid #cfe0e0;background:#fff;color:var(--teal);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.kta-salin:active{background:#eef7f5}
+.kta-tersalin{flex:none;font-size:12px;font-weight:800;color:var(--teal);display:none}
+.kta-tersalin.tampil{display:block}
+
+/* Petunjuk geser + titik penanda */
+.kta-petunjuk{text-align:center;font-size:12.5px;color:var(--abu);margin-top:14px}
+.kta-titik{display:flex;justify-content:center;gap:6px;margin-top:9px}
+.kta-titik button{width:8px;height:8px;border-radius:50%;border:none;padding:0;background:#c9d8d8;cursor:pointer}
+.kta-titik button.aktif{background:var(--teal)}
+
+/* Tiga aksi */
+.kta-aksi{display:flex;justify-content:space-around;margin-top:20px;text-align:center}
+.kta-aksi button{background:none;border:none;font:inherit;cursor:pointer;padding:0 4px}
+.kta-aksi .lingkar{width:56px;height:56px;margin:0 auto;border-radius:50%;background:#e2f0ee;display:flex;align-items:center;justify-content:center}
+.kta-aksi .nama{display:block;font-size:12.5px;color:var(--teal);font-weight:700;margin-top:7px}
+.kta-aksi button:disabled{opacity:.55;cursor:default}
+
+/* Keadaan khusus (belum ada kartu, pengurus tanpa data, data belum aktif) */
+.kta-keadaan{margin-top:14px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:18px 16px;text-align:center}
+.kta-keadaan h2{font-size:16px;font-weight:800;color:var(--ink)}
+.kta-keadaan p{font-size:13px;color:#56706d;line-height:1.65;margin-top:7px}
+.kta-belum{margin-top:14px;background:#fff;border:1px solid var(--garis);border-radius:16px;padding:6px 14px}
+.kta-belum .judul{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);padding:11px 0 3px}
+.kta-belum .baris{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--garis)}
+.kta-belum .baris .siapa{flex:1;min-width:0}
+.kta-belum .baris b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kta-belum .baris span{font-size:11.5px;color:var(--abu)}
+.st{padding:5px 13px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;flex:none}
+.st.menunggu{background:#FFF0D6;color:#9A6200}
+.st.terverifikasi{background:#DFF5E6;color:#13713B}
+.st.ditolak{background:#FDE3E3;color:#B03A3A}
+.st.perlu_perbaikan{background:#FFE9D6;color:#A85B00}
+.kta-catatan{font-size:11.5px;color:var(--abu);line-height:1.6;margin-top:16px;text-align:center}
+.kta-catatan a{color:var(--teal);font-weight:700}
+
+/* Lapis perbesar kartu & QR besar */
+.kta-lapis{position:fixed;inset:0;background:rgba(8,26,28,.88);z-index:90;display:none;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+.kta-lapis.tampil{display:flex}
+.kta-lapis .tutup{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+.kta-lapis .muat{color:#fff;font-size:13.5px;font-weight:700;text-align:center}
+.kta-lapis img.kartu-besar{width:min(96vw,860px);height:auto;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.45);display:none}
+.kta-lapis .panel-qr{background:#fff;border-radius:20px;padding:22px 22px 18px;text-align:center;max-width:330px;width:100%}
+.kta-lapis .panel-qr img{width:248px;height:248px;max-width:100%;display:block;margin:0 auto}
+.kta-lapis .panel-qr .nama{font-size:16px;font-weight:800;margin-top:13px}
+.kta-lapis .panel-qr .nomor{font-size:13px;color:#56706d;font-weight:700;margin-top:2px;letter-spacing:.5px}
+.kta-lapis .panel-qr .ket{font-size:12px;color:var(--abu);margin-top:9px;line-height:1.55}
+
+/* Mode gelap (kelas dari native.js, pola sama dengan halaman Notifikasi) */
+html.tema-gelap .kta-nomor-panel,html.tema-gelap .kta-keadaan,html.tema-gelap .kta-belum{background:#173034 !important;border-color:#23484c !important}
+html.tema-gelap .kta-nomor-panel .nomor,html.tema-gelap .kta-keadaan h2,html.tema-gelap .kta-belum .baris b{color:#e6f0ef !important}
+html.tema-gelap .kta-salin{background:#173034;border-color:#2c545a}
+html.tema-gelap .kta-aksi .lingkar{background:#173034}
+html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="judul-halaman">
+    <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
+    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <div>
+      <div class="t">Kartu Anggota</div>
+      <div class="s">KTA digital Anda &amp; keluarga</div>
+    </div>
+  </div>
+
+  <div id="kta-isi" aria-live="polite"><p class="berita-kosong">Memuat kartu anggota…</p></div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan</a>
+</nav>
+
+<div class="kta-lapis" id="lapis-perbesar" role="dialog" aria-modal="true" aria-label="Kartu anggota diperbesar">
+  <button type="button" class="tutup" data-tutup aria-label="Tutup">✕</button>
+  <p class="muat" id="perbesar-muat">Menyiapkan kartu…</p>
+  <img class="kartu-besar" id="perbesar-gambar" alt="Kartu anggota HISANIYAH">
+</div>
+
+<div class="kta-lapis" id="lapis-qr" role="dialog" aria-modal="true" aria-label="Kode QR verifikasi anggota">
+  <button type="button" class="tutup" data-tutup aria-label="Tutup">✕</button>
+  <div class="panel-qr">
+    <img id="qr-besar" alt="Kode QR verifikasi keanggotaan">
+    <div class="nama" id="qr-nama"></div>
+    <div class="nomor" id="qr-nomor"></div>
+    <p class="ket">Tunjukkan kode ini untuk dipindai petugas.<br>Pindai untuk verifikasi keanggotaan.</p>
+  </div>
+</div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/native.js"></script>
+<script src="/assets/js/kta-download.js?v=3"></script>
+<script>
+/* Menu KTA gaya kartu peserta (15 Des 2026): satu akun Google dapat mengelola
+   beberapa data alumni keluarga — kartu digeser antar-anggota keluarga.
+   Data & sesi memakai jalur yang sama dengan Akun Saya Portal Alumni:
+   sesi hisa_session, auth.me, gerbang alumni tanpa data ke formulir data. */
+(async () => {
+  const box = document.getElementById('kta-isi');
+  const { esc } = HisaData;
+  const ses = HisaData.getSession();
+  if (!ses) { location.href = '/pendataan/masuk/'; return; }
+  let me;
+  try { me = await HisaData.apiCall('auth.me', {}); }
+  catch (e) {
+    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/masuk/'; return; }
+    box.innerHTML = '<div class="berita-gagal" style="margin-top:14px"><p>Kartu anggota belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
+      '<button type="button" class="berita-ulang" id="kta-ulang">Coba Lagi</button></div>';
+    document.getElementById('kta-ulang').addEventListener('click', () => location.reload());
+    return;
+  }
+  const u = me.user;
+  const kelola = me.kelola || [];
+  /* Gerbang yang sama dengan Akun Saya: alumni tanpa data langsung ke formulir. */
+  if (u.Role === 'alumni' && !kelola.length) { location.replace('/pendataan/akun/data/'); return; }
+
+  const stLabel = s => ({ menunggu: 'Menunggu Verifikasi', terverifikasi: 'Terverifikasi', ditolak: 'Nonaktif', perlu_perbaikan: 'Perlu Perbaikan' }[s] || s);
+  const inisialNama = n => (n || 'A').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const namaKTA = k => HisaData.rapikanNama(k.alumni.Nama || '');
+  /* Urutan sama dengan Akun Saya: data diri dulu, lalu keluarga. */
+  const urut = [...kelola.filter(k => k.relasi.Hubungan === 'Diri Sendiri'),
+                ...kelola.filter(k => k.relasi.Hubungan !== 'Diri Sendiri')];
+  const aktif = urut.filter(k => k.alumni.Status_Verifikasi === 'terverifikasi');
+  const belum = urut.filter(k => k.alumni.Status_Verifikasi !== 'terverifikasi');
+
+  const barisBelum = k => `
+    <div class="baris">
+      <div class="siapa"><b>${esc(namaKTA(k))}</b><span>${esc(k.relasi.Hubungan)}${k.alumni.no_anggota ? ' · ' + esc(k.alumni.no_anggota) : ''}</span></div>
+      <span class="st ${esc(k.alumni.Status_Verifikasi)}">${esc(stLabel(k.alumni.Status_Verifikasi))}</span>
+    </div>`;
+  const blokBelum = belum.length ? `
+    <div class="kta-belum">
+      <div class="judul">Data Belum Aktif</div>
+      ${belum.map(barisBelum).join('')}
+    </div>
+    <p class="kta-catatan">KTA muncul setelah data berstatus Terverifikasi. Kelola data di <a href="/pendataan/akun/?view=data">Portal Alumni</a>.</p>` : '';
+
+  if (!kelola.length) {
+    /* Pengurus tanpa data alumni pribadi. */
+    box.innerHTML = `
+      <div class="kta-keadaan">
+        <h2>Belum Ada Kartu Anggota</h2>
+        <p>Akun ini masuk sebagai pengurus dan belum memiliki data alumni pribadi, jadi belum ada KTA yang bisa ditampilkan. Isi data alumni Anda agar KTA digital terbit, atau buka Portal Alumni untuk mengelola data.</p>
+        <a class="tombol" href="/pendataan/akun/data/">Isi Data Alumni</a>
+        <a class="tombol rangka" href="/pendataan/akun/">Buka Portal Alumni</a>
+      </div>`;
+    return;
+  }
+  if (!aktif.length) {
+    box.innerHTML = `
+      <div class="kta-keadaan">
+        <h2>KTA Belum Aktif</h2>
+        <p>Data alumni yang Anda kelola belum berstatus Terverifikasi, jadi kartu anggota belum dapat ditampilkan.</p>
+      </div>
+      ${blokBelum}`;
+    return;
+  }
+
+  /* Kartu resmi yang sama dengan Portal Alumni (blokKTA di Akun Saya). */
+  const kartuHTML = k => { const nama = namaKTA(k); return `
+    <div class="kta-slide">
+      <div class="kartu-anggota">
+        <div class="ka-head">
+          <img class="logo" src="/assets/img/logo-hisaniyah-trans-256.webp" alt="Logo HISANIYAH">
+          <div class="ka-org"><strong>HISANIYAH</strong><span>Himpunan Santri-Alumni K.H. Yahya Syabrawi</span></div>
+          <span class="ka-badge">KARTU ANGGOTA</span>
+        </div>
+        <div class="ka-body">
+          <div class="ka-foto">${k.alumni.foto_file_id ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(k.alumni.foto_file_id)}&sz=w200" alt="Foto ${esc(nama)}">` : `<span>${esc(inisialNama(nama))}</span>`}</div>
+          <div class="ka-info">
+            <span class="ka-label">Nama Anggota</span>
+            <h4 class="${nama.length > 28 ? 'sangat-panjang' : nama.length > 18 ? 'panjang' : ''}">${esc(nama)}</h4>
+            <span class="ka-label">Nomor Anggota</span>
+            <p class="ka-nomor">${esc(k.alumni.no_anggota || '-')}</p>
+            <p class="ka-meta">${k.alumni.angkatan_label ? `<span>${esc(k.alumni.angkatan_label)}</span>` : ''}${k.alumni.korda_label ? `<span>${esc(k.alumni.korda_label)}</span>` : ''}</p>
+          </div>
+          <div class="ka-qr"><img class="qr" alt="Kode QR verifikasi" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=${encodeURIComponent('https://hisaniyah.or.id/verifikasi/?kode=' + k.alumni.kode_verifikasi_qr)}"><span>Pindai untuk verifikasi</span></div>
+        </div>
+      </div>
+    </div>`; };
+
+  const ikonSalin = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  const ikonPerbesar = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#016767" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+  const ikonQR = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#016767" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>';
+  const ikonUnduh = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#016767" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
+
+  box.innerHTML = `
+    <div class="kta-geser" id="kta-geser" aria-label="Kartu anggota, geser untuk kartu lainnya">${aktif.map(kartuHTML).join('')}</div>
+    <div class="kta-nomor-panel">
+      <div class="isi">
+        <div class="label">Nomor Anggota</div>
+        <div class="nomor" id="kta-nomor"></div>
+        <div class="siapa" id="kta-siapa"></div>
+      </div>
+      <span class="kta-tersalin" id="kta-tersalin">Tersalin ✓</span>
+      <button type="button" class="kta-salin" id="kta-salin" aria-label="Salin nomor anggota">${ikonSalin}</button>
+    </div>
+    ${aktif.length > 1 ? `
+    <p class="kta-petunjuk">Geser untuk melihat kartu anggota keluarga lainnya.</p>
+    <div class="kta-titik" id="kta-titik">${aktif.map((_, i) => `<button type="button" data-ke="${i}" aria-label="Kartu ke-${i + 1}"></button>`).join('')}</div>` : ''}
+    <div class="kta-aksi">
+      <button type="button" id="aksi-perbesar"><span class="lingkar">${ikonPerbesar}</span><span class="nama">Perbesar kartu</span></button>
+      <button type="button" id="aksi-qr"><span class="lingkar">${ikonQR}</span><span class="nama">Tampilkan QR</span></button>
+      <button type="button" id="aksi-unduh"><span class="lingkar">${ikonUnduh}</span><span class="nama" id="aksi-unduh-nama">Unduh kartu</span></button>
+    </div>
+    ${blokBelum}
+    <p class="kta-catatan">Ganti foto dan kelola data anggota di <a href="/pendataan/akun/?view=kta">Portal Alumni</a>.</p>`;
+
+  const geser = document.getElementById('kta-geser');
+  const elNomor = document.getElementById('kta-nomor');
+  const elSiapa = document.getElementById('kta-siapa');
+  const titik = [...document.querySelectorAll('#kta-titik button')];
+  let idx = 0;
+  function terapkanIdx(i) {
+    idx = Math.max(0, Math.min(aktif.length - 1, i));
+    const k = aktif[idx];
+    elNomor.textContent = k.alumni.no_anggota || '-';
+    elSiapa.textContent = namaKTA(k) + ' · ' + k.relasi.Hubungan;
+    titik.forEach((t, j) => t.classList.toggle('aktif', j === idx));
+  }
+  terapkanIdx(0);
+  let jedaGeser = null;
+  geser.addEventListener('scroll', () => {
+    clearTimeout(jedaGeser);
+    jedaGeser = setTimeout(() => {
+      const lebar = geser.clientWidth + 12; /* lebar slide + gap */
+      terapkanIdx(Math.round(geser.scrollLeft / lebar));
+    }, 60);
+  }, { passive: true });
+  titik.forEach(t => t.addEventListener('click', () => {
+    const ke = Number(t.getAttribute('data-ke'));
+    geser.scrollTo({ left: ke * (geser.clientWidth + 12), behavior: 'smooth' });
+    terapkanIdx(ke);
+  }));
+
+  /* Salin nomor anggota */
+  const btnSalin = document.getElementById('kta-salin');
+  const elTersalin = document.getElementById('kta-tersalin');
+  let jedaSalin = null;
+  btnSalin.addEventListener('click', async () => {
+    const nomor = aktif[idx].alumni.no_anggota || '';
+    if (!nomor) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(nomor); ok = true; }
+    catch (e) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = nomor; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy'); ta.remove();
+      } catch (err) {}
+    }
+    elTersalin.textContent = ok ? 'Tersalin ✓' : 'Gagal menyalin';
+    elTersalin.classList.add('tampil');
+    clearTimeout(jedaSalin);
+    jedaSalin = setTimeout(() => elTersalin.classList.remove('tampil'), 1600);
+  });
+
+  /* Lapis perbesar & QR */
+  const lapisPerbesar = document.getElementById('lapis-perbesar');
+  const lapisQR = document.getElementById('lapis-qr');
+  [lapisPerbesar, lapisQR].forEach(l => {
+    l.addEventListener('click', e => { if (e.target === l || e.target.closest('[data-tutup]')) l.classList.remove('tampil'); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { lapisPerbesar.classList.remove('tampil'); lapisQR.classList.remove('tampil'); }
+  });
+
+  const dataKTA = k => ({
+    alumni: k.alumni.Alumni_ID,
+    nama: namaKTA(k),
+    nomor: k.alumni.no_anggota || '',
+    angkatan: k.alumni.angkatan_label || '',
+    korda: k.alumni.korda_label || '',
+    foto: k.alumni.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(k.alumni.foto_file_id) + '&sz=w400' : '',
+    kode: k.alumni.kode_verifikasi_qr || ''
+  });
+  const cacheBesar = {};
+  document.getElementById('aksi-perbesar').addEventListener('click', async () => {
+    const k = aktif[idx];
+    const img = document.getElementById('perbesar-gambar');
+    const muat = document.getElementById('perbesar-muat');
+    lapisPerbesar.classList.add('tampil');
+    if (cacheBesar[k.alumni.Alumni_ID]) {
+      img.src = cacheBesar[k.alumni.Alumni_ID];
+      img.style.display = 'block'; muat.style.display = 'none';
+      return;
+    }
+    img.style.display = 'none'; muat.style.display = 'block';
+    muat.textContent = 'Menyiapkan kartu…';
+    try {
+      const cv = await gambarKTA(dataKTA(k));
+      cacheBesar[k.alumni.Alumni_ID] = cv.toDataURL('image/png');
+      img.src = cacheBesar[k.alumni.Alumni_ID];
+      img.style.display = 'block'; muat.style.display = 'none';
+    } catch (e) {
+      muat.textContent = 'Maaf, kartu gagal diperbesar. Silakan coba lagi.';
+    }
+  });
+
+  document.getElementById('aksi-qr').addEventListener('click', () => {
+    const k = aktif[idx];
+    document.getElementById('qr-besar').src =
+      'https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&data=' +
+      encodeURIComponent('https://hisaniyah.or.id/verifikasi/?kode=' + (k.alumni.kode_verifikasi_qr || ''));
+    document.getElementById('qr-nama').textContent = namaKTA(k);
+    document.getElementById('qr-nomor').textContent = k.alumni.no_anggota || '';
+    lapisQR.classList.add('tampil');
+  });
+
+  /* Unduh PNG lewat jalur yang sudah ada (unduhKTA membaca data-* tombol);
+     tombol bayangan dipakai agar ikon/label aksi tidak tertimpa teks proses. */
+  const btnUnduh = document.getElementById('aksi-unduh');
+  const namaUnduh = document.getElementById('aksi-unduh-nama');
+  btnUnduh.addEventListener('click', async () => {
+    const d = dataKTA(aktif[idx]);
+    const bayangan = document.createElement('button');
+    bayangan.setAttribute('data-alumni', d.alumni);
+    bayangan.setAttribute('data-nama', d.nama);
+    bayangan.setAttribute('data-nomor', d.nomor);
+    bayangan.setAttribute('data-angkatan', d.angkatan);
+    bayangan.setAttribute('data-korda', d.korda);
+    bayangan.setAttribute('data-foto', d.foto);
+    bayangan.setAttribute('data-kode', d.kode);
+    btnUnduh.disabled = true;
+    namaUnduh.textContent = 'Menyiapkan…';
+    try { await unduhKTA(bayangan); } catch (e) {}
+    setTimeout(() => { btnUnduh.disabled = false; namaUnduh.textContent = 'Unduh kartu'; }, 1200);
+  });
+})();
+</script>
+</body>
+</html>
