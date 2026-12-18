@@ -1,0 +1,44 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unduh berkas dari Firebase
+        run: |
+          mkdir -p "$(dirname berita/cara-jitu-menguasai-tuduhan-bidah/index.html)" && curl -sfL https://hisaniyah.web.app/berita/cara-jitu-menguasai-tuduhan-bidah/index.html -o berita/cara-jitu-menguasai-tuduhan-bidah/index.html
+          mkdir -p "$(dirname berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html)" && curl -sfL https://hisaniyah.web.app/berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html -o berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html
+          mkdir -p "$(dirname berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html)" && curl -sfL https://hisaniyah.web.app/berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html -o berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html
+          mkdir -p "$(dirname berita/ketika-para-kiai-berbeda/index.html)" && curl -sfL https://hisaniyah.web.app/berita/ketika-para-kiai-berbeda/index.html -o berita/ketika-para-kiai-berbeda/index.html
+          mkdir -p "$(dirname berita/konsep-mustahiq-simbol-pendampingan-hakiki/index.html)" && curl -sfL https://hisaniyah.web.app/berita/konsep-mustahiq-simbol-pendampingan-hakiki/index.html -o berita/konsep-mustahiq-simbol-pendampingan-hakiki/index.html
+          mkdir -p "$(dirname berita/majelis-sholawat-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/majelis-sholawat-haul-akbar-39/index.html -o berita/majelis-sholawat-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html)" && curl -sfL https://hisaniyah.web.app/berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html -o berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html
+          mkdir -p "$(dirname berita/menguasai-tuduhan-bidah/index.html)" && curl -sfL https://hisaniyah.web.app/berita/menguasai-tuduhan-bidah/index.html -o berita/menguasai-tuduhan-bidah/index.html
+          mkdir -p "$(dirname berita/mubes-pengurus-korda-hisaniyah-2026/index.html)" && curl -sfL https://hisaniyah.web.app/berita/mubes-pengurus-korda-hisaniyah-2026/index.html -o berita/mubes-pengurus-korda-hisaniyah-2026/index.html
+          mkdir -p "$(dirname berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html)" && curl -sfL https://hisaniyah.web.app/berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html -o berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html
+          mkdir -p "$(dirname berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html -o berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html)" && curl -sfL https://hisaniyah.web.app/berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html -o berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html
+          mkdir -p "$(dirname berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html)" && curl -sfL https://hisaniyah.web.app/berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html -o berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html
+          mkdir -p "$(dirname berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html -o berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/sejarah-berdirinya-hisaniyah/index.html)" && curl -sfL https://hisaniyah.web.app/berita/sejarah-berdirinya-hisaniyah/index.html -o berita/sejarah-berdirinya-hisaniyah/index.html
+          mkdir -p "$(dirname berita/seminar-fiqhun-nisa-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/seminar-fiqhun-nisa-haul-akbar-39/index.html -o berita/seminar-fiqhun-nisa-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html)" && curl -sfL https://hisaniyah.web.app/berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html -o berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html
+          mkdir -p "$(dirname berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html -o berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/tawasul-khotmil-quran-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/tawasul-khotmil-quran-haul-akbar-39/index.html -o berita/tawasul-khotmil-quran-haul-akbar-39/index.html
+          mkdir -p "$(dirname berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html)" && curl -sfL https://hisaniyah.web.app/berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html -o berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html
+          mkdir -p "$(dirname berita/wudu-pakai-spray/index.html)" && curl -sfL https://hisaniyah.web.app/berita/wudu-pakai-spray/index.html -o berita/wudu-pakai-spray/index.html
+          mkdir -p "$(dirname berita/ziarah-makam-masyayikh-haul-akbar-39/index.html)" && curl -sfL https://hisaniyah.web.app/berita/ziarah-makam-masyayikh-haul-akbar-39/index.html -o berita/ziarah-makam-masyayikh-haul-akbar-39/index.html
+          mkdir -p "$(dirname sitemap.xml)" && curl -sfL https://hisaniyah.web.app/sitemap.xml -o sitemap.xml
+          mkdir -p "$(dirname assets/js/berita-statis.js)" && curl -sfL https://hisaniyah.web.app/assets/js/berita-statis.js -o assets/js/berita-statis.js
+          mkdir -p "$(dirname assets/img/berita/menguasai-tuduhan-bidah.jpg)" && curl -sfL https://hisaniyah.web.app/assets/img/berita/menguasai-tuduhan-bidah.jpg -o assets/img/berita/menguasai-tuduhan-bidah.jpg
+          mkdir -p "$(dirname assets/img/berita/menguasai-tuduhan-bidah-og.jpg)" && curl -sfL https://hisaniyah.web.app/assets/img/berita/menguasai-tuduhan-bidah-og.jpg -o assets/img/berita/menguasai-tuduhan-bidah-og.jpg
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Terbitkan berita Menguasai Tuduhan Bidah"
+          git push
