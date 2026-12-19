@@ -361,7 +361,7 @@
      berjaga sendiri (window.HisaAlarm) dan tidak mengubah tampilan. */
   if (!window.HisaAlarm) {
     const skripAlarm = document.createElement('script');
-    skripAlarm.src = '/aplikasi/alarm.js?v=20261219c';
+    skripAlarm.src = '/aplikasi/alarm.js?v=20261219d';
     document.head.appendChild(skripAlarm);
   }
 
