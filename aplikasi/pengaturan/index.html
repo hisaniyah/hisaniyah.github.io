@@ -231,7 +231,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       <div class="baris-atur baris-izin" id="baris-tes-alarm" role="button" tabindex="0">
         <div class="teks">
           <div class="nama">Tes Bunyi Alarm</div>
-          <div class="ket ket-tampil" id="ket-tes-alarm">Alarm tes bunyi 15 detik lagi</div>
+          <div class="ket ket-tampil" id="ket-tes-alarm">Pilih suara, alarm tes bunyi 15 detik lagi</div>
         </div>
         <span class="panah-buka">›</span>
       </div>
@@ -381,7 +381,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     <div class="pegangan"></div>
     <h3 id="lembar-bunyi-judul">Pilih Bunyi</h3>
     <div id="pilihan-bunyi"></div>
-    <p class="catatan">Ketuk ▶ untuk mencoba bunyinya sebelum memilih.</p>
+    <p class="catatan" id="lembar-bunyi-catatan">Ketuk ▶ untuk mencoba bunyinya sebelum memilih.</p>
   </div>
 </div>
 
@@ -419,7 +419,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js?v=20261219b"></script>
 <script src="/aplikasi/lokasi.js"></script>
-<script src="/aplikasi/alarm.js?v=20261219c"></script>
+<script src="/aplikasi/alarm.js?v=20261219d"></script>
 <script>
 (function(){
   'use strict';
@@ -812,12 +812,28 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     waktuDipilih = kunci;
     const nama = (A.WAKTU.find(w => w[0] === kunci) || [kunci, kunci])[1];
     el('lembar-bunyi-judul').textContent = 'Notifikasi Waktu ' + nama;
+    el('lembar-bunyi-catatan').textContent = 'Ketuk ▶ untuk mencoba bunyinya sebelum memilih.';
     const kini = A.bacaMode()[kunci];
     el('pilihan-bunyi').innerHTML = A.pilihanUntuk(kunci).map(m =>
       '<button type="button" class="pilihan-bunyi-baris' + (m === kini ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + (m === kini) + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
         '<span class="nama">' + A.LABEL_BUNYI[m] + '</span>' +
         (m !== 'senyap' ? '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + A.LABEL_BUNYI[m] + '">▶</span>' : '') +
+      '</button>'
+    ).join('');
+    lembarBunyi.classList.add('tampil');
+  }
+  /* Lembar yang sama untuk Tes Bunyi Alarm: semua bunyi yang bisa
+     dipilih pengguna (termasuk adzan Subuh); ketuk baris menjadwalkan
+     alarm tes 15 detik dengan suara itu, ▶ memutar pratinjaunya. */
+  function bukaPilihanTes() {
+    waktuDipilih = '__tes__';
+    el('lembar-bunyi-judul').textContent = 'Tes Bunyi Alarm';
+    el('lembar-bunyi-catatan').textContent = 'Ketuk ▶ untuk mencoba bunyinya. Ketuk nama bunyi untuk menjadwalkan alarm tes 15 detik lagi dengan suara itu.';
+    el('pilihan-bunyi').innerHTML = A.PILIHAN_TES.map(m =>
+      '<button type="button" class="pilihan-bunyi-baris" data-mode="' + m + '">' +
+        '<span class="nama">' + A.LABEL_BUNYI[m] + '</span>' +
+        '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + A.LABEL_BUNYI[m] + '">▶</span>' +
       '</button>'
     ).join('');
     lembarBunyi.classList.add('tampil');
@@ -837,6 +853,12 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     if (tp) { e.stopPropagation(); putarPratinjau(tp.getAttribute('data-putar'), tp); return; }
     const b = e.target.closest('button[data-mode]');
     if (!b || !waktuDipilih) return;
+    if (waktuDipilih === '__tes__') {
+      const bunyiTes = b.getAttribute('data-mode');
+      tutupPilihanBunyi();
+      jadwalkanTesAlarm(bunyiTes);
+      return;
+    }
     A.simpanMode(waktuDipilih, b.getAttribute('data-mode'));
     gambarDaftarNotif();
     tutupPilihanBunyi();
@@ -892,15 +914,19 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   if (!A.adaNative) {
     el('ket-tes-alarm').textContent = 'Perlu update aplikasi HISANIYAH ke versi 1.4 untuk memakai tes bunyi alarm';
   }
-  const ketukTesAlarm = async () => {
-    const berhasil = A.tesAlarm ? await A.tesAlarm() : false;
+  /* Ketuk baris Tes Bunyi Alarm membuka panel pilihan suara (pratinjau
+     ▶ jalan di mana pun); ketuk nama bunyi menjadwalkan alarm tes
+     dengan suara itu. Tanpa plugin native panel tetap tampil, tetapi
+     penjadwalan memberi keterangan perlu aplikasi 1.4. */
+  async function jadwalkanTesAlarm(bunyi) {
+    const berhasil = A.tesAlarm ? await A.tesAlarm(bunyi) : false;
     el('izin-umpan').textContent = berhasil
       ? 'Alarm tes bunyi 15 detik lagi — kunci layar untuk membuktikannya.'
-      : 'Tes bunyi perlu aplikasi HISANIYAH versi 1.4 — silakan update aplikasi di Play Store.';
+      : 'Tes bunyi alarm hanya bisa di aplikasi HISANIYAH versi 1.4 — silakan update aplikasi di Play Store.';
     if (berhasil) setTimeout(segarkanAlarmBerikutnya, 1000);
-  };
-  el('baris-tes-alarm').addEventListener('click', ketukTesAlarm);
-  el('baris-tes-alarm').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ketukTesAlarm(); } });
+  }
+  el('baris-tes-alarm').addEventListener('click', bukaPilihanTes);
+  el('baris-tes-alarm').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaPilihanTes(); } });
   segarkanAlarmBerikutnya();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanAlarmBerikutnya(); });
   window.addEventListener('pageshow', segarkanAlarmBerikutnya);
