@@ -12,7 +12,9 @@
      Mulla) dan adzan Subuh tidak tampil di waktu lain. Imsak/Terbit/Dhuha
      mengikuti pilihan waktu biasa.
    - Bawaan: Imsak=Tarhim, Subuh=Subuh — Mishary Rashid, Zuhur/Ashar/
-     Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=Notifikasi Bawaan.
+     Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=Alarm Bawaan HP.
+     Bedug/Kentongan dihapus 19 Des 2026; pilihan lama itu dimigrasi
+     ke 'bawaan' (suara alarm bawaan HP).
      Pilihan tersimpan pengguna tidak ditimpa.
    - Di aplikasi Android (native): membuat kanal notifikasi per bunyi
      (bunyi dari res/raw), lalu menjadwalkan notifikasi 7 hari ke depan dari
@@ -46,20 +48,19 @@
     adzan_kurdi: 'Mishary Rashid (Irama Kurdi)',
     adzan_subuh_mishary: 'Subuh — Mishary Rashid',
     adzan_subuh_makkah: 'Subuh Makkah — Syekh Ali Mulla',
-    tarhim: 'Tarhim', bedug: 'Bedug',
-    kentongan: 'Kentongan', bawaan: 'Notifikasi Bawaan', senyap: 'Senyap'
+    tarhim: 'Tarhim', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
   };
   /* Urutan tampil panel pilihan bunyi. Subuh hanya adzan Subuh;
      waktu lain (termasuk Imsak/Terbit/Dhuha) hanya adzan biasa. */
-  var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bedug', 'kentongan', 'bawaan', 'senyap'];
-  var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan', 'senyap'];
+  var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
+  var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan', 'senyap'];
   var PILIHAN = PILIHAN_BIASA;
   function pilihanUntuk(kunci) { return kunci === 'subuh' ? PILIHAN_SUBUH : PILIHAN_BIASA; }
   /* Pilihan suara Tes Bunyi Alarm: semua bunyi yang bisa dipilih
      pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
   var PILIHAN_TES = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi',
     'adzan_subuh_mishary', 'adzan_subuh_makkah',
-    'tarhim', 'bedug', 'kentongan', 'bawaan'];
+    'tarhim', 'bawaan'];
   /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
      (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {
@@ -68,9 +69,7 @@
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3',
-    bedug: '/assets/audio/bedug.mp3',
-    kentongan: '/assets/audio/kentongan.mp3'
+    tarhim: '/assets/audio/tarhim.mp3'
   };
   var KUNCI_MODE = 'hisa_notif_sholat';
   var KUNCI_JADWAL = 'hisa_alarm_terakhir';
@@ -79,6 +78,7 @@
   function modeSah(kunci, v) { return pilihanUntuk(kunci).indexOf(v) >= 0; }
   /* Migrasi kunci lama 'adzan' dan penjaga pemisahan Subuh vs biasa. */
   function sesuaikan(kunci, v) {
+    if (v === 'bedug' || v === 'kentongan') return 'bawaan'; /* dihapus 19 Des 2026 */
     if (v === 'adzan') return kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
     if (kunci === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) return 'adzan_subuh_mishary';
     if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return 'adzan_mishary';
@@ -265,7 +265,7 @@
   var kanalSiap = false;
   function buatKanal(LN) {
     if (kanalSiap) return Promise.resolve();
-    var bunyiKanal = ['adzan', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan'];
+    var bunyiKanal = ['adzan', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan'];
     return Promise.all(bunyiKanal.map(function (b) {
       var kanal = {
         id: 'sholat-' + b,
@@ -282,7 +282,7 @@
 
   var sedangJadwal = false;
   function tandaJadwal(kotaId, mode) {
-    return kotaId + '|v2|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',');
+    return kotaId + '|v3|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',');
   }
 
   /* Jadwalkan ulang notifikasi 7 hari ke depan. paksa=true melewati jeda
