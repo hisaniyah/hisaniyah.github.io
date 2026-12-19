@@ -185,7 +185,7 @@
 (function () {
   const el = id => document.getElementById(id);
   const API = 'https://api.myquran.com/v2';
-  const ADZAN_URL = 'https://www.islamcan.com/audio/adhan/azan2.mp3';
+  const ADZAN_URL = '/assets/audio/adzan-mishary.mp3';
   const NAMA_HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   /* 8 waktu: kunci API, nama tampil, ikon sederhana */
@@ -194,20 +194,33 @@
     ['dzuhur', 'Zuhur', '☀'], ['ashar', 'Ashar', '⛅'], ['maghrib', 'Maghrib', '🌇'], ['isya', 'Isya', '☾']
   ];
   /* ---------- Mode notifikasi per waktu (localStorage hisa_notif_sholat) ----------
-     Objek kunci -> 'senyap' | 'bawaan' | 'adzan' | 'tarhim' | 'bedug' | 'kentongan'.
-     Pilihan diatur di halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/).
-     Format lama dibaca juga: 'notif' -> 'bawaan', boolean false -> 'senyap'. */
-  const MODE_IKON = { adzan: '🔊', tarhim: '🔊', bedug: '🔊', kentongan: '🔊', bawaan: '🔔', senyap: '🚫' };
-  const MODE_LABEL = { adzan: 'Adzan', tarhim: 'Tarhim', bedug: 'Bedug', kentongan: 'Kentongan', bawaan: 'Bawaan', senyap: 'Senyap' };
-  const MODE_BAWAAN = { imsak: 'tarhim', subuh: 'adzan', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
-  const MODE_SUARA = { adzan: ADZAN_URL, tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3' };
+     Pilihan muadzin paket 1.3: waktu biasa adzan_mishary/adzan_makkah/
+     adzan_kurdi, Subuh hanya adzan_subuh_mishary/adzan_subuh_makkah,
+     di samping tarhim/bedug/kentongan/bawaan/senyap. Pilihan diatur di
+     halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/) dan Pengaturan.
+     Format lama dibaca juga: 'adzan' -> Mishary (Subuh -> Subuh Mishary),
+     'notif' -> 'bawaan', boolean false -> 'senyap'. */
+  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', bedug: '🔊', kentongan: '🔊', bawaan: '🔔', senyap: '🚫' };
+  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', bedug: 'Bedug', kentongan: 'Kentongan', bawaan: 'Bawaan', senyap: 'Senyap' };
+  const MODE_BAWAAN = { imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
+  const MODE_SUARA = {
+    adzan_mishary: ADZAN_URL,
+    adzan_makkah: '/assets/audio/adzan-makkah.mp3',
+    adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
+    adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
+    adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
+    tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3'
+  };
   function bacaMode() {
     let o = {};
     try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) {}
     const hasil = {};
     DELAPAN.forEach(([k]) => {
-      const v = o[k];
-      if (v === 'adzan' || v === 'tarhim' || v === 'bedug' || v === 'kentongan' || v === 'bawaan' || v === 'senyap') hasil[k] = v;
+      let v = o[k];
+      if (v === 'adzan') v = k === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
+      if (k === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) v = 'adzan_subuh_mishary';
+      if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = 'adzan_mishary';
+      if (MODE_LABEL[v]) hasil[k] = v;
       else if (v === 'notif') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
@@ -341,7 +354,7 @@
       if (janji && janji.catch) janji.catch(() => bipLembut());
     } catch (e) { bipLembut(); }
   }
-  function putarAdzan() { putarBunyi('adzan'); }
+  function putarAdzan() { putarBunyi('adzan_mishary'); }
   function tampilBanner(teks) {
     el('banner-teks').textContent = teks;
     el('banner-tiba').classList.add('tampil');
