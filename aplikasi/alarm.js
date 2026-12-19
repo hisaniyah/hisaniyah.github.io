@@ -55,6 +55,11 @@
   var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan', 'senyap'];
   var PILIHAN = PILIHAN_BIASA;
   function pilihanUntuk(kunci) { return kunci === 'subuh' ? PILIHAN_SUBUH : PILIHAN_BIASA; }
+  /* Pilihan suara Tes Bunyi Alarm: semua bunyi yang bisa dipilih
+     pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
+  var PILIHAN_TES = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi',
+    'adzan_subuh_mishary', 'adzan_subuh_makkah',
+    'tarhim', 'bedug', 'kentongan', 'bawaan'];
   /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
      (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {
@@ -137,7 +142,7 @@
      Kontrak: getState(), setBunyi({waktu,kunci}),
      setKotaManual({id,nama,label}),
      setStateAwal({kotaId,kotaNama,label,sumber,bunyi}),
-     deteksiLokasi(), tesAlarm(), jadwalkanUlang().
+     deteksiLokasi(), tesAlarm({bunyi}), jadwalkanUlang().
      State: {kotaId,kotaNama,label,sumber,lat,lng,bunyi,
      berikutnya:{nama,jam,epoch}|null}. */
   function pluginAlarm() {
@@ -200,12 +205,15 @@
     return janjiMigrasi;
   }
 
-  /* Tes bunyi alarm (plugin menjadwalkannya 15 detik lagi).
+  /* Tes bunyi alarm (plugin menjadwalkannya 15 detik lagi). Parameter
+     bunyi (kunci PILIHAN_TES) memilih suara yang dites; tanpa parameter
+     plugin memakai bunyi Maghrib terpilih seperti perilaku lama.
      Mengembalikan false bila plugin tidak ada (perlu update aplikasi). */
-  function tesAlarm() {
+  function tesAlarm(bunyi) {
     var P = pluginAlarm();
     if (!P || !P.tesAlarm) return Promise.resolve(false);
-    return P.tesAlarm()
+    var opsi = (bunyi && PILIHAN_TES.indexOf(bunyi) >= 0) ? { bunyi: bunyi } : {};
+    return P.tesAlarm(opsi)
       .then(function () { return true; })
       .catch(function () { return false; });
   }
@@ -407,6 +415,7 @@
     PILIHAN: PILIHAN,
     PILIHAN_BIASA: PILIHAN_BIASA,
     PILIHAN_SUBUH: PILIHAN_SUBUH,
+    PILIHAN_TES: PILIHAN_TES,
     pilihanUntuk: pilihanUntuk,
     SUMBER_PRATINJAU: SUMBER_PRATINJAU,
     bacaMode: bacaMode,
