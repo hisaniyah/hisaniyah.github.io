@@ -349,15 +349,26 @@
   if (!isNative) return;
   const Plugins = CAP.Plugins || {};
 
-  /* Bilah status: minta WebView TIDAK menggambar di bawah bilah status
-     (bila plugin StatusBar terpasang di aplikasi). Isi halaman lalu mulai
-     persis di bawah bilah notifikasi di semua HP. Bila plugin tidak ada,
-     geseran env(safe-area-inset-*) pada CSS di atas menjadi penopangnya. */
+  /* Mesin alarm jadwal sholat (paket 1.2): dimuat di semua halaman
+     aplikasi native agar jadwal notifikasi 7 hari selalu segar setiap
+     aplikasi dibuka, halaman apa pun yang pertama dibuka. Modulnya
+     berjaga sendiri (window.HisaAlarm) dan tidak mengubah tampilan. */
+  if (!window.HisaAlarm) {
+    const skripAlarm = document.createElement('script');
+    skripAlarm.src = '/aplikasi/alarm.js';
+    document.head.appendChild(skripAlarm);
+  }
+
+  /* Bilah status teal #016767 dengan ikon putih (paket 1.2, menyatu dengan
+     kop aplikasi): minta WebView TIDAK menggambar di bawah bilah status
+     (bila plugin StatusBar terpasang di aplikasi). Warna dasarnya juga
+     dipasang di styles.xml tema Android, jadi strip teal berlaku walau
+     plugin StatusBar tidak ada. */
   if (Plugins.StatusBar) {
     try {
       Plugins.StatusBar.setOverlaysWebView({ overlay: false });
-      Plugins.StatusBar.setBackgroundColor({ color: '#ffffff' });
-      Plugins.StatusBar.setStyle({ style: 'LIGHT' });
+      Plugins.StatusBar.setBackgroundColor({ color: '#016767' });
+      Plugins.StatusBar.setStyle({ style: 'DARK' });
     } catch(e){}
   }
 
