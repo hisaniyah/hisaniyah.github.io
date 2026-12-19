@@ -466,6 +466,10 @@
     const b = e.target.closest('button[data-id]');
     if (!b) return;
     kota = ShJadwal.setKota({ id: b.dataset.id, lokasi: b.dataset.lokasi });
+    /* Native 1.4+: pilihan manual diteruskan ke plugin AlarmSholat. */
+    if (window.HisaAlarm && HisaAlarm.setKotaManual) {
+      HisaAlarm.setKotaManual({ id: b.dataset.id, lokasi: b.dataset.lokasi, label: ShJadwal.judulKota(b.dataset.lokasi) });
+    }
     el('hasil-kota').innerHTML = '';
     el('input-kota').value = '';
     el('kotak-cari').classList.remove('terbuka');
