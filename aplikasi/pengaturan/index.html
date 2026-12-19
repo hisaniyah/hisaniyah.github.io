@@ -406,9 +406,9 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js"></script>
+<script src="/aplikasi/sholat.js?v=20261219b"></script>
 <script src="/aplikasi/lokasi.js"></script>
-<script src="/aplikasi/alarm.js"></script>
+<script src="/aplikasi/alarm.js?v=20261219b"></script>
 <script>
 (function(){
   'use strict';
@@ -529,6 +529,9 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     }
   }
   segarkanLokasi();
+  /* Koreksi lokasi otomatis (alarm.js) mengubah kota di latar: segarkan
+     label begitu kabarnya tiba, tanpa pengguna menyentuh apa pun. */
+  window.addEventListener('hisa:kota-berubah', segarkanLokasi);
 
   /* Saklar Pengaturan Otomatis (bawaan aktif) */
   const saklarOtomatis = el('saklar-otomatis');
