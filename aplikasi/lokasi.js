@@ -159,14 +159,24 @@
       }
       var loc = { lat: lat, lng: lng, nama: '', ketinggian: null, akurasi: akurasi, sumber: 'gps', waktu: Date.now() };
       simpan(loc);
-      return fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=jsonv2&accept-language=id&zoom=14')
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; })
-        .then(function (j) {
+      var ambilAlamat = function (zoom) {
+        return fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lng + '&format=jsonv2&accept-language=id&zoom=' + zoom)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      };
+      /* Dua zoom: 14=desa+kabupaten, 12=kecamatan (Ganjaran/Gondanglegi). */
+      return Promise.all([ambilAlamat(14), ambilAlamat(12)])
+        .then(function (hasil) {
+          var j = hasil[0];
           var a = (j && j.address) || {};
-          var tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || a.city || '';
-          var wilayah = a.county || a.city || a.state_district || a.state || '';
-          var nama = tempat && wilayah && tempat !== wilayah ? tempat + ', ' + wilayah : (tempat || wilayah || (j && j.display_name ? String(j.display_name).split(',').slice(0, 2).join(',') : ''));
+          var a12 = (hasil[1] && hasil[1].address) || {};
+          var tempat = a.village || a.suburb || a.town || a.hamlet || a12.village || a12.suburb || '';
+          var kecamatan = a12.municipality || a12.city_district || a12.town || a.municipality || a.city_district || '';
+          var wilayah = a.county || a12.county || a.city || a.state_district || a.state || '';
+          if (kecamatan && tempat && kecamatan.toLowerCase() === tempat.toLowerCase()) kecamatan = '';
+          var nama = tempat && kecamatan ? tempat + ', ' + kecamatan
+            : (tempat && wilayah && tempat !== wilayah ? tempat + ', ' + wilayah
+              : (tempat || wilayah || (j && j.display_name ? String(j.display_name).split(',').slice(0, 2).join(',') : '')));
           var terkini = bacaMentah() || loc;
           terkini.nama = nama || terkini.nama || '';
           /* Pertahankan ketinggian yang mungkin sudah terisi simpan(). */

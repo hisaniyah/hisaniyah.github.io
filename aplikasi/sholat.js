@@ -121,14 +121,26 @@
        cadangan BigDataCloud (gratis tanpa kunci) — agar koreksi otomatis
        tidak berhenti hanya karena satu layanan diam. Keduanya teruji untuk
        koordinat Ganjaran (-8,13861; 112,62222): Kabupaten Malang. */
-    let wilayah = '', tempat = '';
+    let wilayah = '', tempat = '', kecamatan = '';
     try {
-      const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
-      if (r.ok) {
-        const a = ((await r.json()) || {}).address || {};
-        wilayah = a.county || a.city || a.state_district || '';
-        tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
-      }
+      /* Dua zoom seperti mesin native: zoom 14 memberi desa + kabupaten,
+         zoom 12 memberi kecamatan. Di Ganjaran zoom 14 hanya memuat
+         village=Ganjaran + county=Kabupaten Malang (tanpa kecamatan),
+         sedangkan municipality=Gondanglegi baru muncul di zoom 12.
+         Format lama "desa, Kab. X" dari satu zoom inilah yang terus
+         menimpa label native "Ganjaran, Gondanglegi" di Beranda. */
+      const ambilAlamat = async zoom => {
+        const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=' + zoom);
+        return r.ok ? (((await r.json()) || {}).address || {}) : {};
+      };
+      const [a14, a12] = await Promise.all([
+        ambilAlamat(14).catch(() => ({})),
+        ambilAlamat(12).catch(() => ({}))
+      ]);
+      wilayah = a14.county || a12.county || a14.city || a12.city || a14.state_district || '';
+      tempat = a14.village || a14.suburb || a14.town || a14.hamlet || a12.village || a12.suburb || '';
+      kecamatan = a12.municipality || a12.city_district || a12.town || a14.municipality || a14.city_district || '';
+      if (kecamatan && tempat && kecamatan.toLowerCase() === tempat.toLowerCase()) kecamatan = '';
     } catch (e) {}
     if (!wilayah) {
       try {
@@ -141,7 +153,7 @@
             const kab = /kabupaten/i.test(adm[0].description || '');
             wilayah = (kab ? 'Kabupaten ' : 'Kota ') + adm[0].name;
           }
-          tempat = tempat || d.city || d.locality || '';
+          tempat = tempat || d.locality || d.city || '';
         }
       } catch (e) {}
     }
@@ -160,7 +172,9 @@
     const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
     const pilih = cocokJenis[0] || cocokPersis[0];
     if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
-    const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
+    const label = (tempat && kecamatan)
+      ? tempat + ', ' + kecamatan
+      : (tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi));
     const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
     return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };
   }

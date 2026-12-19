@@ -131,7 +131,7 @@
     if (window.ShJadwal) return Promise.resolve(window.ShJadwal);
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = '/aplikasi/sholat.js?v=20261219b';
+      s.src = '/aplikasi/sholat.js?v=20261219c';
       s.onload = function () { window.ShJadwal ? res(window.ShJadwal) : rej(new Error('sholat.js kosong')); };
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);
@@ -192,7 +192,7 @@
           kotaId: String(kota.id),
           kotaNama: kota.lokasi || '',
           label: labelKotaWeb(kota),
-          sumber: kota.sumber || 'manual',
+          sumber: kota.sumber || 'bawaan',
           bunyi: bacaMode()
         });
         try { localStorage.setItem(KUNCI_MIGRASI, '1'); } catch (e) {}
@@ -490,11 +490,18 @@
        lolos gerbang. Kota berubah → jadwal alarm dipasang ulang dan
        halaman diberi tahu lewat peristiwa 'hisa:kota-berubah'. */
     var sedangKoreksi = false;
+    /* Label lama format "Desa, Kab./Kota X" harus disegarkan jadi
+       "Desa, Kecamatan" secepatnya: jeda 10 menit dilewati khusus untuk
+       label lama itu, supaya pengguna tidak menunggu/menyentuh apa pun. */
+    var labelLamaKabupaten = function () {
+      var k = kotaWeb();
+      return /,\s*(Kab\.|Kota)\s+/i.test(labelKotaWeb(k));
+    };
     var koreksiLokasi = function () {
       if (sedangKoreksi || document.hidden) return;
       try {
         var cekTerakhir = parseInt(localStorage.getItem('hisa_lokasi_cek_terakhir') || '0', 10) || 0;
-        if (Date.now() - cekTerakhir < 10 * 60 * 1000) return;
+        if (Date.now() - cekTerakhir < 10 * 60 * 1000 && !labelLamaKabupaten()) return;
       } catch (e) {}
       sedangKoreksi = true;
       (async function () {
