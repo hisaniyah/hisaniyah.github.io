@@ -118,15 +118,33 @@
     });
   }
 
+  /* Kompatibilitas aplikasi lama: pilihan muadzin baru (adzan_mishary dst.)
+     berkas suaranya baru tertanam di AAB 1.3 (versionCode 5). Di aplikasi
+     1.2 ke bawah berkas itu tidak ada sehingga alarm bisa senyap — untuk
+     itu bunyi adzan apa pun dipetakan ke berkas lama 'adzan.mp3' yang
+     memang tertanam di sana. Pilihan pengguna tetap tersimpan apa adanya
+     dan berlaku penuh sesudah update ke 1.3. */
+  var versiNative = null;
+  function bunyiUntukNative(m) {
+    if (m.indexOf('adzan') !== 0) return Promise.resolve(m);
+    if (versiNative !== null) return Promise.resolve(versiNative >= 5 ? m : 'adzan');
+    var App = plugin('App');
+    if (!App || !App.getInfo) { versiNative = 0; return Promise.resolve('adzan'); }
+    return App.getInfo().then(function (info) {
+      versiNative = parseInt(info && info.build, 10) || 0;
+      return versiNative >= 5 ? m : 'adzan';
+    }).catch(function () { versiNative = 0; return 'adzan'; });
+  }
+
   var kanalSiap = false;
   function buatKanal(LN) {
     if (kanalSiap) return Promise.resolve();
-    var bunyiKanal = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan'];
+    var bunyiKanal = ['adzan', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan'];
     return Promise.all(bunyiKanal.map(function (b) {
       var kanal = {
         id: 'sholat-' + b,
-        name: 'Pengingat Waktu Shalat — ' + LABEL_BUNYI[b],
-        description: 'Alarm waktu shalat HISANIYAH dengan bunyi ' + LABEL_BUNYI[b].toLowerCase(),
+        name: 'Pengingat Waktu Shalat — ' + (LABEL_BUNYI[b] || 'Adzan'),
+        description: 'Alarm waktu shalat HISANIYAH dengan bunyi ' + (LABEL_BUNYI[b] || 'Adzan').toLowerCase(),
         importance: 5,
         visibility: 1,
         vibration: true
@@ -138,7 +156,7 @@
 
   var sedangJadwal = false;
   function tandaJadwal(kotaId, mode) {
-    return kotaId + '|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',');
+    return kotaId + '|v2|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',');
   }
 
   /* Jadwalkan ulang notifikasi 7 hari ke depan. paksa=true melewati jeda
@@ -179,6 +197,10 @@
           if (lama.length) await LN.cancel({ notifications: lama });
         } catch (e) {}
         var labelKota = Sh.labelKota(kota);
+        var petaBunyi = {};
+        await Promise.all(WAKTU.map(function (w) {
+          return bunyiUntukNative(mode[w[0]]).then(function (b) { petaBunyi[w[0]] = b; });
+        }));
         var daftar = [];
         var sekarang = new Date();
         for (var h = 0; h < 7; h++) {
@@ -189,7 +211,7 @@
           if (!hasil || !hasil.jadwal) continue;
           WAKTU.forEach(function (w, idx) {
             var kunci = w[0], nama = w[1];
-            var m = mode[kunci];
+            var m = petaBunyi[kunci] || mode[kunci];
             if (m === 'senyap') return;
             var jam = hasil.jadwal[kunci];
             if (!jam) return;
