@@ -227,6 +227,11 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
           <span class="ikon-info" aria-hidden="true">i</span>
           <span class="panah-buka">›</span>
         </div>
+        <div class="baris-atur baris-izin" data-izin="layarpenuh" id="baris-izin-layarpenuh" style="display:none" role="button" tabindex="0">
+          <div class="teks"><div class="nama">Izinkan Alarm Tampil Layar Penuh</div></div>
+          <span class="ikon-info" aria-hidden="true">i</span>
+          <span class="panah-buka">›</span>
+        </div>
         <div class="baris-atur baris-izin" data-izin="panduan" role="button" tabindex="0">
           <div class="teks"><div class="nama">Panduan Lainnya</div></div>
           <span class="panah-buka">›</span>
@@ -876,6 +881,13 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       const c = document.querySelector('[data-centang="' + k + '"]');
       if (c) c.classList.toggle('tampil', !!v);
     });
+    /* Full-screen intent (Android 14+): baris izinnya hanya tampil bila
+       belum diizinkan; aplikasi lama tidak mengirim status ini, baris
+       tetap tersembunyi. */
+    const barisLayarPenuh = el('baris-izin-layarpenuh');
+    if (barisLayarPenuh) {
+      barisLayarPenuh.style.display = status.layarPenuh === false ? '' : 'none';
+    }
   }
   segarkanCentangIzin();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanCentangIzin(); });
@@ -890,7 +902,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       judul: 'Panduan untuk HP Anda',
       langkah: [
         'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis / Auto-start</strong> untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>. Bila diarahkan ke daftar aplikasi, pilih HISANIYAH dan izinkan <strong>penggunaan daya latar belakang tinggi</strong>.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>. Bila diarahkan ke daftar aplikasi, pilih HISANIYAH dan nyalakan <strong>High background power consumption</strong> (konsumsi daya latar belakang tinggi) — ini yang paling menentukan di HP Vivo/iQOO.',
         'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
         'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu ketuk ikon kunci agar aplikasi tidak dibersihkan dari latar belakang.',
         'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
