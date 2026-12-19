@@ -111,7 +111,7 @@
        sebesar bilah navigasi, mengikuti env() peranti masing-masing —
        jadi rapi di semua HP, bukan hanya satu model. */
     'html.di-aplikasi body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }',
-    'html.di-aplikasi .nav-bawah { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e2ebeb; padding: 9px 6px calc(11px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; color: #8a9a9a; z-index: 50; box-sizing: border-box; }',
+    'html.di-aplikasi .nav-bawah { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e2ebeb; padding: 7px 6px calc(4px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; color: #8a9a9a; z-index: 50; box-sizing: border-box; }',
     'html.di-aplikasi .nav-bawah a { flex: 1; color: inherit; text-decoration: none; }',
     'html.di-aplikasi .nav-bawah svg { display: block; margin: 0 auto 3px; }',
     'html.di-aplikasi .nav-bawah .aktif { color: #016767; font-weight: 800; }',
@@ -371,6 +371,19 @@
       Plugins.StatusBar.setStyle({ style: 'DARK' });
     } catch(e){}
   }
+
+  /* Strip teal di area bar notifikasi (keputusan tuan besar 19 Des 2026):
+     Android baru memaksa bar notifikasi transparan sehingga latar terang
+     halaman tembus ke atas dan ikon putih tak terbaca. Lapisan tetap ini
+     mengisi area aman atas dengan teal #016767 sejak awal, tidak berubah
+     mengikuti guliran; latar halaman sendiri tidak diubah. */
+  try {
+    const strip = document.createElement('div');
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.cssText = 'position:fixed;top:0;left:0;right:0;' +
+      'height:env(safe-area-inset-top,0px);background:#016767;z-index:9999;pointer-events:none';
+    (document.body || document.documentElement).appendChild(strip);
+  } catch(e){}
 
   async function daftarkanToken(token){
     try {
