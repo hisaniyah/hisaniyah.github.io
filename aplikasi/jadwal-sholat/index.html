@@ -143,7 +143,7 @@
     <p class="ket-kecil">Tombol PDF membuat berkas PDF jadwal sebulan, lalu membukanya ke WhatsApp untuk langsung dikirim.</p>
   </section>
 
-  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk memilih bunyi pengingatnya: adzan, tarhim, bedug, kentongan, notifikasi bawaan, atau senyap — bunyinya bisa dicoba dulu sebelum dipilih. Bunyi berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
+  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk memilih bunyi pengingatnya: adzan, tarhim, alarm bawaan HP, atau senyap — bunyinya bisa dicoba dulu sebelum dipilih. Bunyi berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
 </div>
 
 <div class="js-lapis" id="lapis-bagikan">
@@ -196,12 +196,12 @@
   /* ---------- Mode notifikasi per waktu (localStorage hisa_notif_sholat) ----------
      Pilihan muadzin paket 1.3: waktu biasa adzan_mishary/adzan_makkah/
      adzan_kurdi, Subuh hanya adzan_subuh_mishary/adzan_subuh_makkah,
-     di samping tarhim/bedug/kentongan/bawaan/senyap. Pilihan diatur di
+     di samping tarhim/bawaan (alarm bawaan HP)/senyap. Pilihan diatur di
      halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/) dan Pengaturan.
      Format lama dibaca juga: 'adzan' -> Mishary (Subuh -> Subuh Mishary),
      'notif' -> 'bawaan', boolean false -> 'senyap'. */
-  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', bedug: '🔊', kentongan: '🔊', bawaan: '🔔', senyap: '🚫' };
-  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', bedug: 'Bedug', kentongan: 'Kentongan', bawaan: 'Bawaan', senyap: 'Senyap' };
+  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', bawaan: '⏰', senyap: '🚫' };
+  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', bawaan: 'Alarm HP', senyap: 'Senyap' };
   const MODE_BAWAAN = { imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const MODE_SUARA = {
     adzan_mishary: ADZAN_URL,
@@ -209,7 +209,7 @@
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3'
+    tarhim: '/assets/audio/tarhim.mp3'
   };
   function bacaMode() {
     let o = {};
@@ -221,7 +221,7 @@
       if (k === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) v = 'adzan_subuh_mishary';
       if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = 'adzan_mishary';
       if (MODE_LABEL[v]) hasil[k] = v;
-      else if (v === 'notif') hasil[k] = 'bawaan';
+      else if (v === 'notif' || v === 'bedug' || v === 'kentongan') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
     });
