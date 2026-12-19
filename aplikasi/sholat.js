@@ -117,10 +117,34 @@
     }
     simpanKoordinat(lat, lon, akurasi);
     const sumber = akurasi <= 100 ? 'gps' : 'jaringan';
-    const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
-    if (!r.ok) throw new Error('Layanan lokasi tidak menjawab');
-    const a = ((await r.json()) || {}).address || {};
-    const wilayah = a.county || a.city || a.state_district || '';
+    /* Nama wilayah dari reverse-geocode. Utama Nominatim; bila gagal/kosong
+       cadangan BigDataCloud (gratis tanpa kunci) — agar koreksi otomatis
+       tidak berhenti hanya karena satu layanan diam. Keduanya teruji untuk
+       koordinat Ganjaran (-8,13861; 112,62222): Kabupaten Malang. */
+    let wilayah = '', tempat = '';
+    try {
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=14');
+      if (r.ok) {
+        const a = ((await r.json()) || {}).address || {};
+        wilayah = a.county || a.city || a.state_district || '';
+        tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
+      }
+    } catch (e) {}
+    if (!wilayah) {
+      try {
+        const r2 = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=id');
+        if (r2.ok) {
+          const d = await r2.json();
+          const adm = ((d.localityInfo || {}).administrative || [])
+            .filter(x => x.adminLevel === 5 || /kabupaten|kota/i.test(x.description || ''));
+          if (adm.length) {
+            const kab = /kabupaten/i.test(adm[0].description || '');
+            wilayah = (kab ? 'Kabupaten ' : 'Kota ') + adm[0].name;
+          }
+          tempat = tempat || d.city || d.locality || '';
+        }
+      } catch (e) {}
+    }
     const bersih = wilayah.replace(/^(Kabupaten|Kota)\s+/i, '').trim();
     if (!bersih) throw new Error('Wilayah Anda tidak dikenali');
     const hasil = await cariKota(bersih);
@@ -136,7 +160,6 @@
     const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
     const pilih = cocokJenis[0] || cocokPersis[0];
     if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
-    const tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
     const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
     const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
     return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };

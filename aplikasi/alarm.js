@@ -111,7 +111,7 @@
     if (window.ShJadwal) return Promise.resolve(window.ShJadwal);
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = '/aplikasi/sholat.js';
+      s.src = '/aplikasi/sholat.js?v=20261219b';
       s.onload = function () { window.ShJadwal ? res(window.ShJadwal) : rej(new Error('sholat.js kosong')); };
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);
@@ -294,5 +294,55 @@
     };
     document.addEventListener('visibilitychange', periksaKota);
     window.addEventListener('pageshow', periksaKota);
+
+    /* Koreksi lokasi OTOMATIS di semua halaman aplikasi (19 Des 2026,
+       perintah tuan besar: pengguna tidak boleh disuruh memilih manual).
+       Dulu deteksi hanya berjalan di Beranda/Jadwal Sholat, jadi label
+       keliru tersimpan ("Ganjaran, Kab. Pemalang" untuk koordinat Malang)
+       tidak pernah terkoreksi selama pengguna berada di halaman lain.
+       Kini alarm.js — dimuat native.js di SEMUA halaman native — sesudah
+       halaman dimuat menjalankan deteksiLokasi() diam-diam: maks. sekali
+       per 10 menit, hanya bila izin lokasi sudah pernah diberikan (tidak
+       pernah memunculkan permintaan izin sendiri), gerbang akurasi 1 km
+       tetap berlaku sehingga pilihan manual hanya ditimpa tangkapan yang
+       lolos gerbang. Kota berubah → jadwal alarm dipasang ulang dan
+       halaman diberi tahu lewat peristiwa 'hisa:kota-berubah'. */
+    var sedangKoreksi = false;
+    var koreksiLokasi = function () {
+      if (sedangKoreksi || document.hidden) return;
+      try {
+        var cekTerakhir = parseInt(localStorage.getItem('hisa_lokasi_cek_terakhir') || '0', 10) || 0;
+        if (Date.now() - cekTerakhir < 10 * 60 * 1000) return;
+      } catch (e) {}
+      sedangKoreksi = true;
+      (async function () {
+        try {
+          var Geo = plugin('Geolocation');
+          if (Geo && Geo.checkPermissions) {
+            var izin = await Geo.checkPermissions();
+            if (!izin || izin.location !== 'granted') return;
+          }
+          var Sh = await pastikanShJadwal();
+          var sebelum = Sh.getKota();
+          try { localStorage.setItem('hisa_lokasi_cek_terakhir', String(Date.now())); } catch (e) {}
+          var hasil = await Sh.deteksiLokasi();
+          if (hasil && hasil.diterapkan && (hasil.id !== sebelum.id || Sh.labelKota(hasil) !== Sh.labelKota(sebelum))) {
+            /* Selaraskan nama lokasi bersama (hisa_lokasi_v1) yang dibaca
+               Pengaturan lebih dulu daripada label kota — di sanalah label
+               "Kab. Pemalang" lama ikut tersimpan. */
+            try {
+              var loc = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+              if (loc) { loc.nama = Sh.labelKota(hasil); localStorage.setItem('hisa_lokasi_v1', JSON.stringify(loc)); }
+            } catch (e) {}
+            jadwalkanUlang(true);
+            try { window.dispatchEvent(new CustomEvent('hisa:kota-berubah', { detail: hasil })); } catch (e) {}
+          }
+        } catch (e) { /* koreksi otomatis tidak pernah mengganggu halaman */ }
+        finally { sedangKoreksi = false; }
+      })();
+    };
+    setTimeout(koreksiLokasi, 2000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) koreksiLokasi(); });
+    window.addEventListener('pageshow', koreksiLokasi);
   }
 })();
