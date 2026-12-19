@@ -209,7 +209,7 @@ a { text-decoration: none; color: inherit; }
 .nav-bawah {
   position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px;
   display: flex; justify-content: space-around; background: #fff; border-top: 1px solid var(--garis);
-  padding: 9px 6px calc(11px + env(safe-area-inset-bottom)); text-align: center; font-size: 10px; color: #8a9a9a; z-index: 50;
+  padding: 7px 6px calc(4px + env(safe-area-inset-bottom)); text-align: center; font-size: 10px; color: #8a9a9a; z-index: 50;
 }
 .nav-bawah a { flex: 1; }
 .nav-bawah svg { display: block; margin: 0 auto 3px; }
