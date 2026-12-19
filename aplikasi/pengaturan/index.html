@@ -106,6 +106,8 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
 .panduan-isi { font-size: 13.5px; line-height: 1.7; color: #33504c; }
 .panduan-isi h4 { margin: 16px 0 4px; font-size: 14.5px; color: #14332f; }
 .panduan-isi p { margin: 0 0 8px; }
+.panduan-isi ol { margin: 4px 0 10px; padding-left: 22px; }
+.panduan-isi li { margin: 0 0 5px; }
 html.tema-gelap .ikon-info { border-color: #e6f0ef; color: #e6f0ef; }
 html.tema-gelap .pilihan-bunyi-baris { color: #e6f0ef; border-bottom-color: #1d3236; }
 html.tema-gelap .panduan-isi { color: #b9cfcc; }
@@ -217,6 +219,11 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
         </div>
         <div class="baris-atur baris-izin" data-izin="autostart" role="button" tabindex="0">
           <div class="teks"><div class="nama">Izinkan Aplikasi Mulai Otomatis (Aktifkan Autostart)</div></div>
+          <span class="ikon-info" aria-hidden="true">i</span>
+          <span class="panah-buka">›</span>
+        </div>
+        <div class="baris-atur baris-izin" data-izin="popup" role="button" tabindex="0">
+          <div class="teks"><div class="nama">Izinkan Pop-up &amp; Tampil di Latar Belakang</div></div>
           <span class="ikon-info" aria-hidden="true">i</span>
           <span class="panah-buka">›</span>
         </div>
@@ -391,17 +398,12 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       <button type="button" id="panduan-kembali" aria-label="Kembali ke Pengaturan">←</button>
       <div class="t">Panduan Lainnya</div>
     </div>
-    <div class="panduan-isi">
-      <h4>Informasi</h4>
-      <p>Selain pengaturan di atas, pastikan ponsel Anda tidak dalam mode hening dan volume notifikasi tidak mati. Untuk perangkat Xiaomi/Redmi/POCO jika masih mengalami kendala, pastikan Anda telah mengaktifkan perizinan notifikasi, dengan masuk ke pengaturan ponsel, pilih aplikasi HISANIYAH, kemudian pilih "Notifikasi" dan aktifkan semua opsi notifikasi termasuk "Izinkan memainkan suara".</p>
+    <div class="panduan-isi" id="panduan-isi">
       <h4>Agar alarm selalu berbunyi tepat waktu</h4>
-      <p><strong>Izinkan Notifikasi</strong> — tanpa izin ini, pengingat waktu shalat tidak dapat tampil sama sekali.</p>
-      <p><strong>Izinkan Alarm &amp; Pengingat</strong> — agar alarm berbunyi persis pada menit waktu shalat, tidak tertunda oleh penghemat daya Android.</p>
-      <p><strong>Izinkan Penggunaan Daya Latar Belakang</strong> — agar aplikasi tidak dihentikan sistem saat tidak dibuka, sehingga jadwal alarm 7 hari ke depan tetap terjaga.</p>
-      <p><strong>Izinkan Aplikasi Mulai Otomatis (Autostart)</strong> — pada sebagian ponsel (terutama Xiaomi/Redmi/POCO, Oppo, Vivo, dan Realme), aplikasi perlu diizinkan mulai otomatis agar alarm tetap berjalan setelah ponsel dinyalakan ulang.</p>
+      <p>Pastikan ponsel tidak dalam mode hening, volume alarm/notifikasi menyala, dan semua baris izin di Pengaturan Lanjutan sudah diizinkan. Ketuk tiap baris izin untuk membuka layar yang sesuai dengan HP Anda.</p>
+      <div id="panduan-merek"></div>
       <h4>Bunyi tiap waktu</h4>
-      <p>Bawaan aplikasi: Imsak berbunyi Tarhim, Subuh sampai Isya' berbunyi Adzan, Terbit dan Dhuha cukup notifikasi bawaan. Anda dapat mengganti bunyi tiap waktu — Tarhim, Adzan, Bedug, Kentongan, Notifikasi Bawaan, atau Senyap — dengan mengetuk nama waktunya pada daftar Notifikasi Waktu Shalat.</p>
-      <p>Jadwal alarm mengikuti kota yang dipilih pada Lokasi dan Pengaturan Waktu Shalat, dan diperbarui otomatis setiap aplikasi dibuka.</p>
+      <p>Anda dapat mengganti bunyi tiap waktu dengan mengetuk nama waktunya pada daftar Notifikasi Waktu Shalat. Jadwal alarm mengikuti kota yang dipilih pada Lokasi dan Pengaturan Waktu Shalat.</p>
     </div>
   </div>
 </div>
@@ -419,7 +421,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js?v=20261219b"></script>
 <script src="/aplikasi/lokasi.js"></script>
-<script src="/aplikasi/alarm.js?v=20261219d"></script>
+<script src="/aplikasi/alarm.js?v=20261219e"></script>
 <script>
 (function(){
   'use strict';
@@ -878,6 +880,106 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   segarkanCentangIzin();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanCentangIzin(); });
   window.addEventListener('pageshow', segarkanCentangIzin);
+  /* Panduan sesuai merek HP yang terdeteksi dari plugin native. Hanya
+     langkah untuk kelompok HP pengguna yang ditampilkan; web biasa dan
+     merek yang tidak dikenal memakai panduan Android umum. Nama menu bisa
+     sedikit berbeda menurut versi sistem, jadi tiap panduan menyebut kata
+     kunci yang dapat dicari di Pengaturan HP. */
+  const PANDUAN_MEREK = {
+    vivo: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis / Auto-start</strong> untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>. Bila diarahkan ke daftar aplikasi, pilih HISANIYAH dan izinkan <strong>penggunaan daya latar belakang tinggi</strong>.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu ketuk ikon kunci agar aplikasi tidak dibersihkan dari latar belakang.',
+        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
+      ]
+    },
+    xiaomi: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis</strong> untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>, pilih HISANIYAH, lalu pilih <strong>Tidak ada batasan</strong> pada penghemat baterai.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>. Pada Izin lainnya, izinkan <strong>Tampil di atas aplikasi lain</strong> dan <strong>Buka jendela pop-up saat berjalan di latar belakang</strong> bila pilihan itu tampil.',
+        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu ketuk ikon kunci agar aplikasi tidak dibersihkan dari latar belakang.',
+        'Pada izin Notifikasi HISANIYAH, pastikan suara notifikasi juga diizinkan.'
+      ]
+    },
+    oppo: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis / Auto launch</strong> untuk HISANIYAH bila pilihan itu tampil.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>, pilih HISANIYAH, lalu izinkan <strong>aktivitas latar belakang</strong> dan jangan batasi penggunaan baterainya.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu kunci aplikasi agar tidak dibersihkan dari latar belakang.',
+        'Bila ada menu pengoptimalan tidur/standby, kecualikan HISANIYAH dari pengoptimalan itu.'
+      ]
+    },
+    samsung: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih <strong>Tanpa batasan</strong> untuk HISANIYAH.',
+        'Buka Pengaturan HP &gt; Baterai &gt; Batas penggunaan latar belakang. Pastikan HISANIYAH tidak masuk daftar aplikasi tidur atau tidur nyenyak; bila ada, keluarkan dari daftar itu.',
+        'Tambahkan HISANIYAH ke daftar aplikasi yang tidak pernah tidur bila pilihan itu tersedia.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong> dan izinkan tampil di atas aplikasi lain bila pilihan itu tampil.',
+        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
+      ]
+    },
+    huawei: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, pilih HISANIYAH, lalu atur peluncuran secara manual.',
+        'Nyalakan <strong>Mulai otomatis</strong>, <strong>Mulai sekunder</strong>, dan <strong>Jalankan di latar belakang</strong> untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan jangan batasi penggunaan baterai HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/aktivitas latar belakang bila pilihan itu tampil.',
+        'Buka layar aplikasi terakhir dan kunci HISANIYAH agar tidak dibersihkan dari latar belakang.'
+      ]
+    },
+    transsion: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis</strong> untuk HISANIYAH bila daftar itu tampil.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih penggunaan baterai tanpa batasan untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up dan aktivitas latar belakang bila pilihan itu tampil.',
+        'Bila ada aplikasi pengelola ponsel/penghemat daya, masukkan HISANIYAH ke daftar yang dilindungi atau dikecualikan.',
+        'Buka layar aplikasi terakhir dan kunci HISANIYAH bila pilihan kunci tersedia.'
+      ]
+    },
+    umum: {
+      judul: 'Panduan untuk HP Anda',
+      langkah: [
+        'Ketuk baris <strong>Izinkan Notifikasi</strong> dan <strong>Izinkan Alarm &amp; Pengingat</strong>, lalu izinkan keduanya.',
+        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih penggunaan baterai tanpa batasan untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>. Bila HP Anda mempunyai menu mulai otomatis, nyalakan untuk HISANIYAH.',
+        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/tampil di atas aplikasi lain bila pilihan itu tampil.',
+        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
+      ]
+    }
+  };
+  function grupDariInfo(info) {
+    if (!info) return 'umum';
+    if (PANDUAN_MEREK[info.grup]) return info.grup;
+    const teks = ((info.manufacturer || '') + ' ' + (info.brand || '')).toLowerCase();
+    if (/vivo|iqoo/.test(teks)) return 'vivo';
+    if (/xiaomi|redmi|poco/.test(teks)) return 'xiaomi';
+    if (/oppo|realme|oneplus/.test(teks)) return 'oppo';
+    if (/samsung/.test(teks)) return 'samsung';
+    if (/huawei|honor|hihonor/.test(teks)) return 'huawei';
+    if (/infinix|tecno|itel|transsion/.test(teks)) return 'transsion';
+    return 'umum';
+  }
+  async function gambarPanduanMerek() {
+    const wadahPanduan = el('panduan-merek');
+    if (!wadahPanduan) return;
+    const info = A.infoPerangkat ? await A.infoPerangkat() : null;
+    const panduan = PANDUAN_MEREK[grupDariInfo(info)];
+    wadahPanduan.innerHTML = '<h4>' + panduan.judul + '</h4><ol>' +
+      panduan.langkah.map(l => '<li>' + l + '</li>').join('') + '</ol>' +
+      '<p>Nama menu dapat sedikit berbeda menurut versi sistem HP. Bila langkah di atas tidak persis sama, cari kata <strong>mulai otomatis</strong>, <strong>baterai</strong>, atau <strong>latar belakang</strong> di Pengaturan HP, lalu terapkan pada HISANIYAH.</p>';
+  }
+  gambarPanduanMerek();
+
   el('daftar-izin').addEventListener('click', async e => {
     const baris = e.target.closest('[data-izin]');
     if (!baris) return;
