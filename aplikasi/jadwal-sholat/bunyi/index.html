@@ -73,7 +73,7 @@
 (function () {
   const el = id => document.getElementById(id);
   const NAMA = { imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
-  const BAWAAN = { imsak: 'senyap', subuh: 'adzan', terbit: 'bawaan', dhuha: 'senyap', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
+  const BAWAAN = { imsak: 'tarhim', subuh: 'adzan', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan' };
   const SUMBER = { adzan: 'https://www.islamcan.com/audio/adhan/azan2.mp3', tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3' };
   const PILIHAN = [
     ['senyap', 'Senyap', false],
@@ -104,9 +104,14 @@
     return BAWAAN[kunci];
   }
   function simpan(mode) {
-    const o = bacaSemua();
-    o[kunci] = mode;
-    try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(o)); } catch (e) {}
+    /* Lewat HisaAlarm (alarm.js, dimuat native.js di aplikasi) agar alarm
+       native langsung dijadwalkan ulang; di web cukup simpan pilihan. */
+    if (window.HisaAlarm) { HisaAlarm.simpanMode(kunci, mode); }
+    else {
+      const o = bacaSemua();
+      o[kunci] = mode;
+      try { localStorage.setItem('hisa_notif_sholat', JSON.stringify(o)); } catch (e) {}
+    }
     if (mode !== 'senyap' && 'Notification' in window && Notification.permission === 'default') {
       try { Notification.requestPermission(); } catch (e) {}
     }
@@ -150,7 +155,7 @@
     const janji = audio.play();
     if (janji && janji.catch) janji.catch(() => {
       hentikan();
-      toast(mode === 'tarhim' ? 'Berkas suara Tarhim belum tersedia di aplikasi.' : 'Bunyi belum dapat diputar — periksa koneksi internet.');
+      toast('Bunyi belum dapat diputar — periksa koneksi internet.');
     });
   }
 
