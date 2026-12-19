@@ -1,12 +1,19 @@
-/* Mesin alarm jadwal sholat HISANIYAH (paket 1.2, pola NU Online).
+/* Mesin alarm jadwal sholat HISANIYAH (paket 1.2 pola NU Online,
+     pilihan muadzin paket 1.3 keputusan tuan besar 19 Des 2026).
    - Satu sumber kebenaran pilihan bunyi: localStorage 'hisa_notif_sholat',
-     objek kunci waktu -> 'tarhim' | 'adzan' | 'bedug' | 'kentongan' |
-     'bawaan' | 'senyap'. Dipakai bersama halaman Pengaturan (panel
-     Notifikasi Waktu Shalat), halaman Jadwal Sholat, dan halaman pilihan
-     bunyi (/aplikasi/jadwal-sholat/bunyi/). Format lama dibaca juga:
+     objek kunci waktu -> kunci bunyi. Dipakai bersama halaman Pengaturan
+     (panel Notifikasi Waktu Shalat), halaman Jadwal Sholat, dan halaman
+     pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/). Format lama dibaca
+     juga: 'adzan' -> adzan_mishary (Subuh -> adzan_subuh_mishary),
      'notif' -> 'bawaan', boolean false -> 'senyap', true -> bawaan waktu itu.
-   - Bawaan pola NU Online: Imsak=Tarhim, Subuh/Zuhur/Ashar/Maghrib/Isya'=Adzan,
-     Terbit/Dhuha=Notifikasi Bawaan. Pilihan tersimpan pengguna tidak ditimpa.
+   - Pilihan muadzin: waktu biasa Mishary Rashid (bawaan) / Makkah —
+     Syekh Ali Mulla / Mishary Rashid (Irama Kurdi); Subuh HANYA adzan
+     Subuh (Subuh — Mishary Rashid bawaan / Subuh Makkah — Syekh Ali
+     Mulla) dan adzan Subuh tidak tampil di waktu lain. Imsak/Terbit/Dhuha
+     mengikuti pilihan waktu biasa.
+   - Bawaan: Imsak=Tarhim, Subuh=Subuh — Mishary Rashid, Zuhur/Ashar/
+     Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=Notifikasi Bawaan.
+     Pilihan tersimpan pengguna tidak ditimpa.
    - Di aplikasi Android (native): membuat kanal notifikasi per bunyi
      (bunyi dari res/raw), lalu menjadwalkan notifikasi 7 hari ke depan dari
      jadwal MyQuran kota tersimpan (ShJadwal di sholat.js). 'senyap' tidak
@@ -25,18 +32,32 @@
     ['dzuhur', 'Zuhur'], ['ashar', 'Ashar'], ['maghrib', 'Maghrib'], ['isya', "Isya'"]
   ];
   var MODE_BAWAAN = {
-    imsak: 'tarhim', subuh: 'adzan', terbit: 'bawaan', dhuha: 'bawaan',
-    dzuhur: 'adzan', ashar: 'adzan', maghrib: 'adzan', isya: 'adzan'
+    imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan',
+    dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary'
   };
   var LABEL_BUNYI = {
-    tarhim: 'Tarhim', adzan: 'Adzan', bedug: 'Bedug',
+    adzan_mishary: 'Mishary Rashid',
+    adzan_makkah: 'Makkah — Syekh Ali Mulla',
+    adzan_kurdi: 'Mishary Rashid (Irama Kurdi)',
+    adzan_subuh_mishary: 'Subuh — Mishary Rashid',
+    adzan_subuh_makkah: 'Subuh Makkah — Syekh Ali Mulla',
+    tarhim: 'Tarhim', bedug: 'Bedug',
     kentongan: 'Kentongan', bawaan: 'Notifikasi Bawaan', senyap: 'Senyap'
   };
-  var PILIHAN = ['tarhim', 'adzan', 'bedug', 'kentongan', 'bawaan', 'senyap'];
-  /* Pratinjau bunyi di web/aplikasi (adzan dari sumber yang sama dengan
-     halaman Jadwal Sholat; tarhim/bedug/kentongan berkas sendiri). */
+  /* Urutan tampil panel pilihan bunyi. Subuh hanya adzan Subuh;
+     waktu lain (termasuk Imsak/Terbit/Dhuha) hanya adzan biasa. */
+  var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bedug', 'kentongan', 'bawaan', 'senyap'];
+  var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan', 'senyap'];
+  var PILIHAN = PILIHAN_BIASA;
+  function pilihanUntuk(kunci) { return kunci === 'subuh' ? PILIHAN_SUBUH : PILIHAN_BIASA; }
+  /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
+     (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {
-    adzan: 'https://www.islamcan.com/audio/adhan/azan2.mp3',
+    adzan_mishary: '/assets/audio/adzan-mishary.mp3',
+    adzan_makkah: '/assets/audio/adzan-makkah.mp3',
+    adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
+    adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
+    adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
     tarhim: '/assets/audio/tarhim.mp3',
     bedug: '/assets/audio/bedug.mp3',
     kentongan: '/assets/audio/kentongan.mp3'
@@ -45,15 +66,22 @@
   var KUNCI_JADWAL = 'hisa_alarm_terakhir';
   var ID_DASAR = 770000; /* rentang id notifikasi alarm sholat: 770000..770999 */
 
-  function modeSah(v) { return PILIHAN.indexOf(v) >= 0; }
+  function modeSah(kunci, v) { return pilihanUntuk(kunci).indexOf(v) >= 0; }
+  /* Migrasi kunci lama 'adzan' dan penjaga pemisahan Subuh vs biasa. */
+  function sesuaikan(kunci, v) {
+    if (v === 'adzan') return kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
+    if (kunci === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) return 'adzan_subuh_mishary';
+    if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return 'adzan_mishary';
+    return v;
+  }
 
   function bacaMode() {
     var o = {};
     try { o = JSON.parse(localStorage.getItem(KUNCI_MODE) || '{}') || {}; } catch (e) {}
     var hasil = {};
     WAKTU.forEach(function (w) {
-      var k = w[0], v = o[k];
-      if (modeSah(v)) hasil[k] = v;
+      var k = w[0], v = sesuaikan(k, o[k]);
+      if (modeSah(k, v)) hasil[k] = v;
       else if (v === 'notif') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
@@ -62,7 +90,8 @@
   }
 
   function simpanMode(kunci, mode) {
-    if (!modeSah(mode)) return bacaMode();
+    mode = sesuaikan(kunci, mode);
+    if (!modeSah(kunci, mode)) return bacaMode();
     var o = {};
     try { o = JSON.parse(localStorage.getItem(KUNCI_MODE) || '{}') || {}; } catch (e) {}
     o[kunci] = mode;
@@ -92,7 +121,7 @@
   var kanalSiap = false;
   function buatKanal(LN) {
     if (kanalSiap) return Promise.resolve();
-    var bunyiKanal = ['tarhim', 'adzan', 'bedug', 'kentongan', 'bawaan'];
+    var bunyiKanal = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bedug', 'kentongan', 'bawaan'];
     return Promise.all(bunyiKanal.map(function (b) {
       var kanal = {
         id: 'sholat-' + b,
@@ -217,6 +246,9 @@
     MODE_BAWAAN: MODE_BAWAAN,
     LABEL_BUNYI: LABEL_BUNYI,
     PILIHAN: PILIHAN,
+    PILIHAN_BIASA: PILIHAN_BIASA,
+    PILIHAN_SUBUH: PILIHAN_SUBUH,
+    pilihanUntuk: pilihanUntuk,
     SUMBER_PRATINJAU: SUMBER_PRATINJAU,
     bacaMode: bacaMode,
     simpanMode: simpanMode,
