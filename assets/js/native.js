@@ -115,8 +115,15 @@
        berposisi fixed inset:0 sehingga padding body tidak menolongnya —
        kopnya tertutup strip teal bar notifikasi. Beri jarak aman atas
        sebesar area bar notifikasi pada lapisnya sendiri (19 Des 2026). */
-    'html.di-aplikasi .lapis-shalat, html.di-aplikasi .lapis-wilayah { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; }',
+    'html.di-aplikasi .lapis-shalat { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; }',
+    /* Pilih Provinsi/Kabupaten-Kota: jarak aman ditaruh di isi (.wil-dalam),
+       BUKAN padding lapis + kepala lengket berjarak aman — gabungan itu
+       membuat kepala menimpa kotak "Cari provinsi…" (laporan 19 Des 2026). */
+    'html.di-aplikasi .wil-dalam { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }',
     'html.di-aplikasi .wil-kepala { top: env(safe-area-inset-top, 0px); }',
+    /* Kop lengket halaman aplikasi menempel di bawah strip teal bar status,
+       bukan di top:0 yang tertutup strip saat halaman digeser. */
+    'html.di-aplikasi .js-kop, html.di-aplikasi .bn-kop, html.di-aplikasi .cari-kop, html.di-aplikasi .kop-lengket, html.di-aplikasi .cari-surah { top: env(safe-area-inset-top, 0px); }',
     'html.di-aplikasi .nav-bawah { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e2ebeb; padding: 7px 6px calc(4px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; color: #8a9a9a; z-index: 50; box-sizing: border-box; }',
     'html.di-aplikasi .nav-bawah a { flex: 1; color: inherit; text-decoration: none; }',
     'html.di-aplikasi .nav-bawah svg { display: block; margin: 0 auto 3px; }',
