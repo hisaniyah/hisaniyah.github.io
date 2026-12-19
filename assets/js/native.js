@@ -442,49 +442,311 @@
     setTimeout(() => { const t = localStorage.getItem('hisa_fcm_token'); if (t) daftarkanToken(t); }, 4000);
   }
 
-  /* ---------- Izin pertama setelah masuk ----------
-     Sekali saja, sesudah pengguna pertama kali berhasil masuk di aplikasi:
-     tampilkan dialog izin notifikasi, lalu dialog izin lokasi, berurutan
-     (pola yang sama seperti aplikasi rujukan tuan besar). Bila ditolak,
-     tidak ditanya lagi — notifikasi tetap bisa diatur di Pengaturan dan
-     lokasi tetap bisa diminta lagi dari halaman Jadwal Sholat. Plugin
-     lokasi hanya ada di build 1.2+; di build lama langkahnya terlewati. */
-  function sudahMasuk(){
-    try {
-      if (typeof HisaData !== 'undefined' && HisaData.getSession && HisaData.getSession()) return true;
-      return !!localStorage.getItem('hisa_session');
-    } catch(e){ return false; }
+  /* ---------- Alur izin pertama kali buka aplikasi (19 Des 2026) ----------
+     Perintah tuan besar: SEMUA izin dimunculkan saat pertama kali aplikasi
+     native dibuka — notifikasi, lokasi/maps, alarm tepat, alarm tampil
+     layar penuh, baterai latar, autostart, pop-up latar belakang.
+     Berurutan satu per satu, ada tombol Izinkan + Lewati (tidak memaksa),
+     langkah yang sudah terpenuhi dilewati otomatis, dan sesudah selesai
+     atau dilewati semua tidak muncul lagi. Tanda selesai disimpan di
+     localStorage + native (SharedPreferences) agar tahan. Pengaturan tetap
+     bisa diubah kapan pun dari Pengaturan > Notifikasi Waktu Shalat >
+     Pengaturan Lanjutan. Web biasa tidak pernah menampilkan alur ini
+     (blok ini hanya jalan di aplikasi native), dan plugin lama yang tidak
+     mendukung tidak boleh menghalangi masuk aplikasi (gagal aman). */
+  const KUNCI_ALUR_IZIN = 'hisa_alur_izin_v1_selesai';
+  let alurIzinBerjalan = false;
+
+  function tandaiAlurIzinSelesai() {
+    try { localStorage.setItem(KUNCI_ALUR_IZIN, '1'); } catch (e) {}
+    try { localStorage.setItem('hisa_izin_diminta', '1'); } catch (e) {}
+    const P = Plugins.IzinSistem;
+    if (P && P.tandaiAlurIzinSelesai) {
+      try { P.tandaiAlurIzinSelesai().catch(function () {}); } catch (e) {}
+    }
   }
-  let izinBerjalan = false;
-  async function mintaIzinPertama(){
-    if (izinBerjalan) return;
-    let sudah = '1';
-    try { sudah = localStorage.getItem('hisa_izin_diminta') || ''; } catch(e){}
-    if (sudah || !sudahMasuk()) return;
-    izinBerjalan = true;
-    try { localStorage.setItem('hisa_izin_diminta', '1'); } catch(e){}
-    try {
-      if (Plugins.PushNotifications) {
-        const r = await Plugins.PushNotifications.requestPermissions();
-        if (r && r.receive === 'granted') { try { await Plugins.PushNotifications.register(); } catch(e){} }
-      }
-    } catch(e){}
-    try {
-      if (Plugins.Geolocation && Plugins.Geolocation.requestPermissions) {
-        await Plugins.Geolocation.requestPermissions();
-      }
-    } catch(e){}
-    izinBerjalan = false;
+  async function alurIzinSudahSelesai() {
+    try { if (localStorage.getItem(KUNCI_ALUR_IZIN)) return true; } catch (e) {}
+    const P = Plugins.IzinSistem;
+    if (P && P.statusAlurIzin) {
+      try {
+        const h = await P.statusAlurIzin();
+        if (h && h.selesai) {
+          try { localStorage.setItem(KUNCI_ALUR_IZIN, '1'); } catch (e) {}
+          return true;
+        }
+      } catch (e) {}
+    }
+    return false;
   }
-  mintaIzinPertama();
-  let cekIzin = 0;
-  const jedaIzin = setInterval(() => {
-    cekIzin++;
-    mintaIzinPertama();
-    let sudah = '1';
-    try { sudah = localStorage.getItem('hisa_izin_diminta') || ''; } catch(e){}
-    if (sudah || cekIzin > 24) clearInterval(jedaIzin);
-  }, 2500);
+
+  /* Teks panduan langkah khas merek, sederhana dan sesuai HP pengguna. */
+  function teksMerek(grup, jenis) {
+    const T = {
+      baterai: {
+        vivo: 'Di HP Vivo/iQOO ini yang paling menentukan: izinkan High background power consumption (konsumsi daya latar belakang tinggi) untuk HISANIYAH pada layar yang terbuka.',
+        xiaomi: 'Pilih HISANIYAH, lalu pilih Tidak ada batasan pada penghemat baterai.',
+        oppo: 'Pilih HISANIYAH, lalu izinkan aktivitas latar belakang dan jangan batasi penggunaan baterainya.',
+        samsung: 'Pilih Tanpa batasan untuk HISANIYAH, dan pastikan HISANIYAH tidak masuk daftar aplikasi tidur.',
+        huawei: 'Jangan batasi penggunaan baterai HISANIYAH pada layar yang terbuka.',
+        transsion: 'Pilih penggunaan baterai tanpa batasan untuk HISANIYAH.',
+        umum: 'Pilih penggunaan baterai tanpa batasan (tidak dioptimalkan) untuk HISANIYAH.'
+      },
+      autostart: {
+        vivo: 'Nyalakan Mulai otomatis / Auto-start untuk HISANIYAH pada daftar yang terbuka.',
+        xiaomi: 'Nyalakan Mulai otomatis untuk HISANIYAH pada daftar yang terbuka.',
+        oppo: 'Nyalakan Mulai otomatis / Auto launch untuk HISANIYAH bila pilihan itu tampil.',
+        samsung: 'HP Samsung tidak memakai menu mulai otomatis. Pastikan HISANIYAH tidak masuk daftar aplikasi tidur atau tidur nyenyak; bila ada, keluarkan dari daftar itu.',
+        huawei: 'Pilih HISANIYAH, atur peluncuran secara manual, lalu nyalakan Mulai otomatis, Mulai sekunder, dan Jalankan di latar belakang.',
+        transsion: 'Nyalakan Mulai otomatis untuk HISANIYAH bila daftar itu tampil.',
+        umum: 'Bila HP Anda mempunyai menu mulai otomatis, nyalakan untuk HISANIYAH. Bila tidak ada, langkah ini boleh dilewati.'
+      },
+      popup: {
+        vivo: 'Izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        xiaomi: 'Pada Izin lainnya, izinkan Tampil di atas aplikasi lain dan Buka jendela pop-up saat berjalan di latar belakang bila pilihan itu tampil.',
+        oppo: 'Izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        samsung: 'Izinkan tampil di atas aplikasi lain untuk HISANIYAH bila pilihan itu tampil.',
+        huawei: 'Izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        transsion: 'Izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
+        umum: 'Izinkan pop-up / tampil di atas aplikasi lain untuk HISANIYAH bila pilihan itu tampil.'
+      }
+    };
+    const per = T[jenis] || {};
+    return per[grup] || per.umum || '';
+  }
+  function grupDariInfoAlur(info) {
+    if (!info) return 'umum';
+    if (['vivo', 'xiaomi', 'oppo', 'samsung', 'huawei', 'transsion'].indexOf(info.grup) >= 0) return info.grup;
+    const teks = ((info.manufacturer || '') + ' ' + (info.brand || '')).toLowerCase();
+    if (/vivo|iqoo/.test(teks)) return 'vivo';
+    if (/xiaomi|redmi|poco/.test(teks)) return 'xiaomi';
+    if (/oppo|realme|oneplus/.test(teks)) return 'oppo';
+    if (/samsung/.test(teks)) return 'samsung';
+    if (/huawei|honor|hihonor/.test(teks)) return 'huawei';
+    if (/infinix|tecno|itel|transsion/.test(teks)) return 'transsion';
+    return 'umum';
+  }
+
+  const IKON_IZIN = {
+    notifikasi: '<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/>',
+    lokasi: '<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+    alarm: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3L2.5 5.5M19 3l2.5 2.5"/>',
+    layarpenuh: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/>',
+    baterai: '<rect x="2.5" y="8" width="16" height="8" rx="2"/><path d="M21.5 11v2M6 11v2M10 11v2"/>',
+    autostart: '<path d="M12 3v8"/><path d="M6.3 6.5a8 8 0 1 0 11.4 0"/>',
+    popup: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18M6.5 7.3h.01M9.5 7.3h.01"/>'
+  };
+
+  async function mulaiAlurIzin(paksa) {
+    if (alurIzinBerjalan || document.getElementById('alur-izin-pertama')) return;
+    if (!paksa && await alurIzinSudahSelesai()) return;
+    alurIzinBerjalan = true;
+    try {
+      const P = Plugins.IzinSistem;
+      let status = null, info = null;
+      if (P && P.statusIzin) { try { status = await P.statusIzin(); } catch (e) {} }
+      if (P && P.infoPerangkat) { try { info = await P.infoPerangkat(); } catch (e) {} }
+      const grup = grupDariInfoAlur(info);
+
+      /* Status runtime notifikasi & lokasi sebagai pelengkap status native
+         (aplikasi lama mungkin belum mengirim status lokasi). */
+      let notifSudah = !!(status && status.notifikasi);
+      if (!notifSudah && Plugins.PushNotifications && Plugins.PushNotifications.checkPermissions) {
+        try {
+          const r = await Plugins.PushNotifications.checkPermissions();
+          notifSudah = !!(r && r.receive === 'granted');
+        } catch (e) {}
+      }
+      let lokasiSudah = !!(status && status.lokasi);
+      if (!lokasiSudah && Plugins.Geolocation && Plugins.Geolocation.checkPermissions) {
+        try {
+          const r = await Plugins.Geolocation.checkPermissions();
+          lokasiSudah = !!(r && (r.location === 'granted' || r.coarseLocation === 'granted'));
+        } catch (e) {}
+      }
+
+      /* Daftar langkah; yang sudah terpenuhi dilewati otomatis. */
+      const langkah = [];
+      if (!notifSudah) langkah.push({
+        kunci: 'notifikasi', judul: 'Izinkan Notifikasi',
+        isi: 'Agar alarm waktu sholat dan pengumuman HISANIYAH bisa tampil dan berbunyi di HP Anda.'
+      });
+      if (!lokasiSudah) langkah.push({
+        kunci: 'lokasi', judul: 'Izinkan Lokasi',
+        isi: 'Agar jadwal sholat, arah kiblat, dan nama daerah Anda akurat mengikuti posisi HP. Pilih lokasi presisi bila ditanya.'
+      });
+      if (!status || !status.alarmTepat) langkah.push({
+        kunci: 'alarm', judul: 'Izinkan Alarm & Pengingat',
+        isi: 'Agar alarm sholat berbunyi tepat pada waktunya, tidak ditunda oleh HP. Nyalakan izin alarm untuk HISANIYAH pada layar yang terbuka.'
+      });
+      if (status && status.layarPenuh === false) langkah.push({
+        kunci: 'layarpenuh', judul: 'Izinkan Alarm Tampil Layar Penuh',
+        isi: 'Agar alarm sholat tampil penuh di layar terkunci seperti aplikasi jam. Izinkan HISANIYAH pada layar yang terbuka.'
+      });
+      if (!status || !status.baterai) langkah.push({
+        kunci: 'baterai', judul: 'Izinkan Penggunaan Daya Latar Belakang',
+        isi: 'Agar HP tidak menghentikan alarm HISANIYAH saat aplikasi ditutup. ' + teksMerek(grup, 'baterai')
+      });
+      langkah.push({
+        kunci: 'autostart', judul: 'Izinkan Aplikasi Mulai Otomatis',
+        isi: 'Agar alarm tetap terpasang sesudah HP dinyalakan ulang. ' + teksMerek(grup, 'autostart')
+      });
+      langkah.push({
+        kunci: 'popup', judul: 'Izinkan Pop-up & Tampil di Latar Belakang',
+        isi: 'Agar alarm bisa tampil walau aplikasi sedang tertutup. ' + teksMerek(grup, 'popup')
+      });
+
+      if (!langkah.length) { tandaiAlurIzinSelesai(); alurIzinBerjalan = false; return; }
+      tampilkanAlurIzin(langkah, grup);
+    } catch (e) {
+      /* Gagal aman: alur izin tidak boleh menghalangi masuk aplikasi. */
+      alurIzinBerjalan = false;
+    }
+  }
+
+  function tampilkanAlurIzin(langkah, grup) {
+    const lapis = document.createElement('div');
+    lapis.id = 'alur-izin-pertama';
+    lapis.setAttribute('role', 'dialog');
+    lapis.setAttribute('aria-modal', 'true');
+    lapis.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#f6f8f7;' +
+      'display:flex;flex-direction:column;align-items:center;overflow-y:auto;' +
+      'padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px));' +
+      'box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+    lapis.innerHTML =
+      '<div style="width:100%;max-width:430px;display:flex;flex-direction:column;flex:1">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between">' +
+          '<img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH" style="width:44px;height:44px;object-fit:contain">' +
+          '<button type="button" data-alur="lewati-semua" style="border:0;background:none;color:#5b7373;font-size:14px;font-weight:700;padding:10px 4px;cursor:pointer">Lewati semua</button>' +
+        '</div>' +
+        '<div style="height:6px;background:#dcebe9;border-radius:99px;margin:18px 0 8px;overflow:hidden">' +
+          '<div data-alur="kemajuan" style="height:100%;width:0;background:#FE880D;border-radius:99px;transition:width .3s"></div>' +
+        '</div>' +
+        '<div data-alur="hitung" style="font-size:12.5px;font-weight:700;color:#016767;letter-spacing:.4px"></div>' +
+        '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:22px 0">' +
+          '<div data-alur="ikon" style="width:84px;height:84px;border-radius:26px;background:#e2f0ee;color:#016767;display:flex;align-items:center;justify-content:center;margin-bottom:22px"></div>' +
+          '<h1 data-alur="judul" style="font-size:25px;line-height:1.25;color:#123b3b;margin:0 0 12px;font-weight:800"></h1>' +
+          '<p data-alur="isi" style="font-size:15.5px;line-height:1.65;color:#40595a;margin:0"></p>' +
+          '<p data-alur="catatan" style="font-size:13px;line-height:1.55;color:#7d9494;margin:16px 0 0"></p>' +
+        '</div>' +
+        '<button type="button" data-alur="izinkan" style="width:100%;min-height:56px;border:0;border-radius:16px;background:#016767;color:#fff;font-size:16.5px;font-weight:800;cursor:pointer">Izinkan</button>' +
+        '<button type="button" data-alur="lewati" style="width:100%;min-height:50px;border:0;background:none;color:#5b7373;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px">Lewati</button>' +
+      '</div>';
+    document.body.appendChild(lapis);
+
+    const el = function (nama) { return lapis.querySelector('[data-alur="' + nama + '"]'); };
+    let indeks = 0;
+    let menungguKembali = false;
+
+    function selesai() {
+      tandaiAlurIzinSelesai();
+      document.removeEventListener('visibilitychange', saatKembali);
+      lapis.remove();
+      alurIzinBerjalan = false;
+    }
+    function lanjut() {
+      menungguKembali = false;
+      indeks++;
+      if (indeks >= langkah.length) { selesai(); return; }
+      gambar();
+    }
+    function gambar() {
+      const l = langkah[indeks];
+      el('kemajuan').style.width = Math.round((indeks / langkah.length) * 100) + '%';
+      el('hitung').textContent = 'IZIN ' + (indeks + 1) + ' DARI ' + langkah.length;
+      el('ikon').innerHTML = '<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+        (IKON_IZIN[l.kunci] || IKON_IZIN.notifikasi) + '</svg>';
+      el('judul').textContent = l.judul;
+      el('isi').textContent = l.isi;
+      el('catatan').textContent = indeks === 0
+        ? 'Izin-izin ini membuat alarm sholat dan lokasi akurat. Semua boleh dilewati dan bisa diatur lagi nanti di Pengaturan.'
+        : 'Bisa diatur lagi nanti di Pengaturan > Notifikasi Waktu Shalat > Pengaturan Lanjutan.';
+      el('izinkan').textContent = 'Izinkan';
+      el('izinkan').disabled = false;
+    }
+    async function bukaPengaturanAlur(tujuan) {
+      const P = Plugins.IzinSistem;
+      if (!P) return false;
+      try {
+        if ((tujuan === 'baterai' || tujuan === 'autostart' || tujuan === 'popup') && P.bukaPengaturanOem) {
+          await P.bukaPengaturanOem({ jenis: tujuan });
+        } else if (P.bukaPengaturan) {
+          await P.bukaPengaturan({ tujuan: tujuan });
+        } else return false;
+        return true;
+      } catch (e) { return false; }
+    }
+    async function saatKembali() {
+      if (document.hidden || !menungguKembali) return;
+      /* Pengguna kembali dari layar pengaturan HP: bila izin langkah ini
+         kini terpenuhi, lanjut otomatis; bila belum/tidak terbaca, tombol
+         utama menjadi jalan lanjut agar tidak terjebak. */
+      const l = langkah[indeks];
+      let terpenuhi = false;
+      const P = Plugins.IzinSistem;
+      if (P && P.statusIzin) {
+        try {
+          const st = await P.statusIzin();
+          if (l.kunci === 'alarm') terpenuhi = !!(st && st.alarmTepat);
+          else if (l.kunci === 'layarpenuh') terpenuhi = !!(st && st.layarPenuh);
+          else if (l.kunci === 'baterai') terpenuhi = !!(st && st.baterai);
+          else if (l.kunci === 'notifikasi') terpenuhi = !!(st && st.notifikasi);
+        } catch (e) {}
+      }
+      if (terpenuhi) { setTimeout(lanjut, 500); return; }
+      el('izinkan').textContent = 'Sudah, lanjutkan';
+      el('izinkan').disabled = false;
+    }
+    document.addEventListener('visibilitychange', saatKembali);
+
+    el('lewati').addEventListener('click', lanjut);
+    el('lewati-semua').addEventListener('click', selesai);
+    el('izinkan').addEventListener('click', async function () {
+      const l = langkah[indeks];
+      if (menungguKembali) { lanjut(); return; }
+      el('izinkan').disabled = true;
+      try {
+        if (l.kunci === 'notifikasi') {
+          let diberi = false;
+          if (Plugins.PushNotifications && Plugins.PushNotifications.requestPermissions) {
+            const r = await Plugins.PushNotifications.requestPermissions();
+            diberi = !!(r && r.receive === 'granted');
+            if (diberi) { try { await Plugins.PushNotifications.register(); } catch (e) {} }
+          }
+          if (!diberi && await bukaPengaturanAlur('notifikasi')) {
+            menungguKembali = true;
+            el('izinkan').textContent = 'Sudah, lanjutkan';
+            el('izinkan').disabled = false;
+            return;
+          }
+          lanjut(); return;
+        }
+        if (l.kunci === 'lokasi') {
+          if (Plugins.Geolocation && Plugins.Geolocation.requestPermissions) {
+            await Plugins.Geolocation.requestPermissions();
+          }
+          lanjut(); return;
+        }
+        /* Langkah pengaturan sistem/merek: buka layarnya, lalu tunggu
+           pengguna kembali (tombol berubah jadi "Sudah, lanjutkan"). */
+        const terbuka = await bukaPengaturanAlur(l.kunci);
+        if (terbuka) {
+          menungguKembali = true;
+          el('izinkan').textContent = 'Sudah, lanjutkan';
+          el('izinkan').disabled = false;
+        } else {
+          lanjut();
+        }
+      } catch (e) {
+        lanjut();
+      }
+    });
+    gambar();
+  }
+
+  /* Pintu uji/pembuka ulang manual (mis. dari Pengaturan kelak). */
+  window.HisaAlurIzin = { mulai: function () { return mulaiAlurIzin(true); } };
+  setTimeout(function () { mulaiAlurIzin(false); }, 600);
 
   if (Plugins.Browser) {
     // Tautan luar (domain lain) bertanda _blank dibuka lewat browser dalam
