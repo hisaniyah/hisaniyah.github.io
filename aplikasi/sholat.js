@@ -155,7 +155,7 @@
   function pantauLokasi(onBerubah, opsi) {
     const intervalMs = (opsi && opsi.intervalMs) || 5 * 60 * 1000;
     const jedaMinMs = (opsi && opsi.jedaMinMs) || 60 * 1000;
-    let berhenti = false, sedang = false, cekTerakhir = Date.now();
+    let berhenti = false, sedang = false, cekTerakhir = 0;
     async function periksa() {
       if (berhenti || sedang) return;
       const kini = Date.now();
@@ -176,6 +176,10 @@
     if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('visibilitychange', padaTampak);
     if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('pageshow', padaTampak);
     const timer = setInterval(periksa, intervalMs);
+    /* Periksa sekali segera sesudah halaman dibuka agar kota tersimpan yang
+       keliru (mis. label Pemalang untuk koordinat Malang) langsung terkoreksi
+       tanpa menunggu jeda/interval pertama. */
+    setTimeout(periksa, 1500);
     return function hentikanPantau() {
       berhenti = true;
       clearInterval(timer);
