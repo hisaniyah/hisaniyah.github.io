@@ -565,6 +565,10 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
     if (!kotaPilih) return;
     const namaTampil = judulKotaAman(kotaPilih.lokasi);
     ShJadwal.setKota({ id: kotaPilih.id, lokasi: kotaPilih.lokasi });
+    /* Native 1.4+: pilihan manual diteruskan ke plugin AlarmSholat. */
+    if (window.HisaAlarm && HisaAlarm.setKotaManual) {
+      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil });
+    }
     kota = ShJadwal.getKota();
     segarkanLabel();
     muatJadwal();

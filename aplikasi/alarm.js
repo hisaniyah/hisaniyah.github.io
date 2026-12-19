@@ -21,6 +21,11 @@
      dan kota berubah (diperiksa saat halaman kembali terlihat).
    - Di web biasa modul ini hanya menyediakan baca/simpan pilihan bunyi;
      penjadwalan dan izin sistem hanya berjalan di aplikasi Android.
+   - Paket 1.4: bila plugin native AlarmSholat ada, alarm sistem dimiliki
+     plugin (jadwal ulang, deteksi lokasi, tes bunyi didelegasikan; jalur
+     LocalNotifications web tidak dipakai agar tidak dobel). Kota + pilihan
+     bunyi web dimigrasikan sekali ke plugin (hisa_native_migrasi_v1).
+     Tanpa plugin (aplikasi 1.3 ke bawah / web) perilaku lama persis.
    Dimuat oleh native.js (khusus native) dan langsung oleh halaman
    Pengaturan; penjaga window.HisaAlarm mencegah muat ganda. */
 (function () {
@@ -96,7 +101,17 @@
     try { o = JSON.parse(localStorage.getItem(KUNCI_MODE) || '{}') || {}; } catch (e) {}
     o[kunci] = mode;
     try { localStorage.setItem(KUNCI_MODE, JSON.stringify(o)); } catch (e) {}
-    jadwalkanUlang(true);
+    var P = pluginAlarm();
+    if (P && P.setBunyi) {
+      /* Native 1.4+: teruskan pilihan ke plugin (sesudah migrasi awal
+         agar tidak tertimpa), lalu jadwalkan ulang lewat plugin. */
+      pastikanMigrasi()
+        .then(function () { return P.setBunyi({ waktu: kunci, kunci: mode }); })
+        .catch(function () {})
+        .then(function () { jadwalkanUlang(true); });
+    } else {
+      jadwalkanUlang(true);
+    }
     return bacaMode();
   }
 
@@ -116,6 +131,109 @@
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);
     });
+  }
+
+  /* ---------- Plugin native AlarmSholat (paket 1.4+) ----------
+     Kontrak: getState(), setBunyi({waktu,kunci}),
+     setKotaManual({id,nama,label}),
+     setStateAwal({kotaId,kotaNama,label,sumber,bunyi}),
+     deteksiLokasi(), tesAlarm(), jadwalkanUlang().
+     State: {kotaId,kotaNama,label,sumber,lat,lng,bunyi,
+     berikutnya:{nama,jam,epoch}|null}. */
+  function pluginAlarm() {
+    return plugin('AlarmSholat');
+  }
+
+  /* Kota tersimpan web: ShJadwal bila sudah termuat, selain itu
+     localStorage 'hisa_aplikasi_kota' langsung (null bila belum ada). */
+  function kotaWeb() {
+    try {
+      if (window.ShJadwal && window.ShJadwal.getKota) {
+        var k = window.ShJadwal.getKota();
+        if (k && k.id) return k;
+      }
+    } catch (e) {}
+    try {
+      var s = JSON.parse(localStorage.getItem('hisa_aplikasi_kota') || 'null');
+      if (s && s.id) return s;
+    } catch (e) {}
+    return null;
+  }
+  function labelKotaWeb(k) {
+    if (!k) return '';
+    try { if (window.ShJadwal && window.ShJadwal.labelKota) return window.ShJadwal.labelKota(k); } catch (e) {}
+    return k.label || k.lokasi || '';
+  }
+
+  /* Migrasi sekali jalan ke plugin: kota tersimpan web + pilihan bunyi
+     (bacaMode) dikirim lewat setStateAwal. Tanda selesai hanya ditulis
+     bila pengiriman berhasil; gagal berarti dicoba lagi kesempatan
+     berikutnya. Panggilan bersamaan digabung dalam satu janji. */
+  var KUNCI_MIGRASI = 'hisa_native_migrasi_v1';
+  var janjiMigrasi = null;
+  function pastikanMigrasi() {
+    var P = pluginAlarm();
+    if (!P || !P.setStateAwal) return Promise.resolve(false);
+    try { if (localStorage.getItem(KUNCI_MIGRASI) === '1') return Promise.resolve(true); } catch (e) {}
+    if (janjiMigrasi) return janjiMigrasi;
+    janjiMigrasi = (async function () {
+      try {
+        var kota = kotaWeb();
+        if (!kota) {
+          try { var Sh = await pastikanShJadwal(); kota = Sh.getKota(); } catch (e) {}
+        }
+        if (!kota || !kota.id) return false;
+        await P.setStateAwal({
+          kotaId: String(kota.id),
+          kotaNama: kota.lokasi || '',
+          label: labelKotaWeb(kota),
+          sumber: kota.sumber || 'manual',
+          bunyi: bacaMode()
+        });
+        try { localStorage.setItem(KUNCI_MIGRASI, '1'); } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
+    })();
+    janjiMigrasi.then(function (ok) { if (!ok) janjiMigrasi = null; });
+    return janjiMigrasi;
+  }
+
+  /* Tes bunyi alarm (plugin menjadwalkannya 15 detik lagi).
+     Mengembalikan false bila plugin tidak ada (perlu update aplikasi). */
+  function tesAlarm() {
+    var P = pluginAlarm();
+    if (!P || !P.tesAlarm) return Promise.resolve(false);
+    return P.tesAlarm()
+      .then(function () { return true; })
+      .catch(function () { return false; });
+  }
+
+  /* State native (termasuk alarm berikutnya); null tanpa plugin. */
+  function getStateNative() {
+    var P = pluginAlarm();
+    if (!P || !P.getState) return Promise.resolve(null);
+    return P.getState()
+      .then(function (s) { return s || null; })
+      .catch(function () { return null; });
+  }
+
+  /* Pilihan kota manual di web diteruskan ke plugin. Menerima bentuk
+     kota web {id,lokasi,label} (atau {kotaId,kotaNama,label}); kota web
+     sendiri tetap disimpan pemanggil seperti biasa. Tanpa plugin tidak
+     melakukan apa-apa. */
+  function setKotaManual(kota) {
+    var P = pluginAlarm();
+    kota = kota || {};
+    var id = kota.id || kota.kotaId;
+    if (!P || !P.setKotaManual || !id) return Promise.resolve(false);
+    var nama = kota.lokasi || kota.kotaNama || kota.nama || '';
+    var label = kota.label || nama;
+    return pastikanMigrasi()
+      .then(function () { return P.setKotaManual({ id: String(id), nama: nama, label: label }); })
+      .then(function () { return true; })
+      .catch(function () { return false; });
   }
 
   /* Kompatibilitas aplikasi lama: pilihan muadzin baru (adzan_mishary dst.)
@@ -163,6 +281,25 @@
      12 jam (dipakai saat pilihan bunyi/kota berubah). Kegagalan apa pun
      diam-diam diabaikan — alarm tidak pernah mengganggu halaman. */
   function jadwalkanUlang(paksa) {
+    var P = pluginAlarm();
+    if (P && P.jadwalkanUlang) {
+      /* Native 1.4+: plugin yang menjadwalkan alarm sistem; jalur
+         LocalNotifications web TIDAK dipakai agar tidak dobel. Tanda
+         jadwal tetap dicatat agar pemeriksaan kota saat halaman kembali
+         terlihat tidak memanggil berulang tanpa perubahan. */
+      return pastikanMigrasi()
+        .then(function () { return P.jadwalkanUlang(); })
+        .then(function () {
+          try {
+            var kota = kotaWeb();
+            if (kota && kota.id) {
+              localStorage.setItem(KUNCI_JADWAL, JSON.stringify({ ts: Date.now(), tanda: tandaJadwal(kota.id, bacaMode()) }));
+            }
+          } catch (e) {}
+          return true;
+        })
+        .catch(function () { return false; });
+    }
     var LN = plugin('LocalNotifications');
     if (!LN || sedangJadwal) return Promise.resolve(false);
     sedangJadwal = true;
@@ -277,6 +414,10 @@
     jadwalkanUlang: jadwalkanUlang,
     statusIzin: statusIzin,
     bukaPengaturan: bukaPengaturan,
+    tesAlarm: tesAlarm,
+    getStateNative: getStateNative,
+    setKotaManual: setKotaManual,
+    adaNative: !!pluginAlarm(),
     isNative: isNative
   };
 
@@ -322,9 +463,35 @@
             var izin = await Geo.checkPermissions();
             if (!izin || izin.location !== 'granted') return;
           }
+          try { localStorage.setItem('hisa_lokasi_cek_terakhir', String(Date.now())); } catch (e) {}
+          var P = pluginAlarm();
+          if (P && P.deteksiLokasi) {
+            /* Native 1.4+: deteksi didelegasikan ke plugin (jeda 10 menit
+               dan syarat izin lokasi sudah diberikan sama seperti jalur
+               lama). Hasilnya state native; label/kota diselaraskan ke
+               localStorage web dan halaman diberi tahu bila berubah. */
+            var sebelumN = kotaWeb();
+            var state = await P.deteksiLokasi();
+            if (state && state.kotaId) {
+              var labelN = state.label || state.kotaNama || '';
+              if (!sebelumN || String(state.kotaId) !== String(sebelumN.id) || labelN !== labelKotaWeb(sebelumN)) {
+                var kotaBaru = { id: String(state.kotaId), lokasi: state.kotaNama || '', label: labelN, sumber: state.sumber || 'gps' };
+                try {
+                  if (window.ShJadwal && window.ShJadwal.setKota) window.ShJadwal.setKota(kotaBaru);
+                  else localStorage.setItem('hisa_aplikasi_kota', JSON.stringify(kotaBaru));
+                } catch (e) {}
+                try {
+                  var locN = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+                  if (locN) { locN.nama = labelN; localStorage.setItem('hisa_lokasi_v1', JSON.stringify(locN)); }
+                } catch (e) {}
+                jadwalkanUlang(true);
+                try { window.dispatchEvent(new CustomEvent('hisa:kota-berubah', { detail: kotaBaru })); } catch (e) {}
+              }
+            }
+            return;
+          }
           var Sh = await pastikanShJadwal();
           var sebelum = Sh.getKota();
-          try { localStorage.setItem('hisa_lokasi_cek_terakhir', String(Date.now())); } catch (e) {}
           var hasil = await Sh.deteksiLokasi();
           if (hasil && hasil.diterapkan && (hasil.id !== sebelum.id || Sh.labelKota(hasil) !== Sh.labelKota(sebelum))) {
             /* Selaraskan nama lokasi bersama (hisa_lokasi_v1) yang dibaca
