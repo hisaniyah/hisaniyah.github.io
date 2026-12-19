@@ -111,6 +111,12 @@
        sebesar bilah navigasi, mengikuti env() peranti masing-masing —
        jadi rapi di semua HP, bukan hanya satu model. */
     'html.di-aplikasi body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }',
+    /* Lapis layar-penuh (Pengaturan Waktu Shalat, Pilih Provinsi/Wilayah)
+       berposisi fixed inset:0 sehingga padding body tidak menolongnya —
+       kopnya tertutup strip teal bar notifikasi. Beri jarak aman atas
+       sebesar area bar notifikasi pada lapisnya sendiri (19 Des 2026). */
+    'html.di-aplikasi .lapis-shalat, html.di-aplikasi .lapis-wilayah { padding-top: env(safe-area-inset-top, 0px); box-sizing: border-box; }',
+    'html.di-aplikasi .wil-kepala { top: env(safe-area-inset-top, 0px); }',
     'html.di-aplikasi .nav-bawah { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e2ebeb; padding: 7px 6px calc(4px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; color: #8a9a9a; z-index: 50; box-sizing: border-box; }',
     'html.di-aplikasi .nav-bawah a { flex: 1; color: inherit; text-decoration: none; }',
     'html.di-aplikasi .nav-bawah svg { display: block; margin: 0 auto 3px; }',
@@ -384,6 +390,33 @@
       'height:env(safe-area-inset-top,0px);background:#016767;z-index:9999;pointer-events:none';
     (document.body || document.documentElement).appendChild(strip);
   } catch(e){}
+
+  /* Pemberitahuan update di dalam aplikasi (paket 1.3, pola NU Online):
+     plugin AppUpdate (Play In-App Updates) memeriksa versi baru di Play
+     Store sekali per sesi; bila ada, alur flexible menampilkan lembar
+     Google Play "Update available" — pengguna tetap bisa memakai aplikasi
+     selagi unduhan berjalan, lalu pemasangan diselesaikan otomatis saat
+     unduhan tuntas. Hanya bekerja untuk pemasangan dari Play Store. */
+  if (Plugins.AppUpdate) {
+    try {
+      if (!sessionStorage.getItem('hisa_cek_update')) {
+        sessionStorage.setItem('hisa_cek_update', '1');
+        const AU = Plugins.AppUpdate;
+        if (AU.addListener) {
+          AU.addListener('onFlexibleUpdateStateChange', function (s) {
+            if (s && s.installStatus === 11) { /* DOWNLOADED */
+              try { AU.completeFlexibleUpdate(); } catch (e) {}
+            }
+          });
+        }
+        AU.getAppUpdateInfo().then(function (info) {
+          if (info && info.updateAvailability === 2 && info.flexibleUpdateAllowed) {
+            return AU.startFlexibleUpdate();
+          }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
 
   async function daftarkanToken(token){
     try {
