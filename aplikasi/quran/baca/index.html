@@ -140,6 +140,13 @@ body.gelap-baca .ket-kecil { color:#8fa8a3; }
 body.gelap-baca tajweed.qalaqah { color:#64B5F6; }
 body.gelap-baca tajweed.iqlab { color:#4DD0E1; }
 body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color:#757575; }
+
+/* Ketuk halaman = tampilan penuh seperti NU Online (19 Des 2026) */
+.judul-halaman,.strip-surah,.strip-juz,.alat-baca,.saklar-baris,.nav-surah,.nav-juz,.nav-bawah,.player{transition:opacity .28s ease,transform .28s ease}
+body.layar-penuh .judul-halaman,body.layar-penuh .strip-surah,body.layar-penuh .strip-juz,body.layar-penuh .alat-baca,body.layar-penuh .saklar-baris,body.layar-penuh .nav-surah,body.layar-penuh .nav-juz{display:none !important}
+body.layar-penuh .nav-bawah,body.layar-penuh .player{opacity:0;pointer-events:none}
+body.layar-penuh .nav-bawah,body.layar-penuh .player{transform:translate(-50%,12px)}
+body.layar-penuh{padding-bottom:14px}
 </style>
 </head>
 <body>
@@ -428,7 +435,7 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
       var nA = parseInt(btnAksi.getAttribute('data-n'), 10);
       var aksi = btnAksi.getAttribute('data-aksi');
       tutupSemuaMenu();
-      if (aksi === 'putar') putarAyat(nA, 'ayat');
+      if (aksi === 'putar') putarAyat(nA, 'surah'); /* lanjut berurutan dari ayat ini (19 Des 2026) */
       else if (aksi === 'tandai') { simpanTerakhir(nA); btnAksi.textContent = '✓ Sudah Ditandai'; }
       else if (aksi === 'bookmark') { ubahBookmark(nA); }
       return;
@@ -447,8 +454,8 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
     if (!t.classList || !t.classList.contains('btn-ayat')) return;
     var n = parseInt(t.getAttribute('data-putar'), 10);
     var stp = HisaPlayer.status();
-    if (stp.aktif && stp.jenis === 'surah' && stp.surah === nomor && stp.ayat === n && stp.mode === 'ayat') { HisaPlayer.toggle(); return; }
-    putarAyat(n, 'ayat');
+    if (stp.aktif && stp.jenis === 'surah' && stp.surah === nomor && stp.ayat === n) { HisaPlayer.toggle(); return; }
+    putarAyat(n, 'surah'); /* selesai satu ayat otomatis lanjut ayat berikutnya */
   }
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest || !ev.target.closest('.ayat')) tutupSemuaMenu();
@@ -721,6 +728,19 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
   }
 
   muat();
+})();
+</script>
+
+<script>
+/* Ketuk area mushaf = tampilan penuh/biasa (pola NU Online, 19 Des 2026).
+   Ketuk tombol/tautan/menu ayat tidak ikut mengubah tampilan. */
+(function(){
+  var isi=document.getElementById('isi-surah');
+  if(!isi) return;
+  isi.addEventListener('click',function(ev){
+    if(ev.target.closest && ev.target.closest('button,a,.menu-ayat,input,select')) return;
+    document.body.classList.toggle('layar-penuh');
+  });
 })();
 </script>
 </body>
