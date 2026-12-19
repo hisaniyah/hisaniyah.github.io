@@ -126,9 +126,16 @@
     const hasil = await cariKota(bersih);
     if (!hasil || !hasil.length) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
     const mauKota = /^Kota\s/i.test(wilayah);
-    const cocokNama = hasil.filter(k => (k.lokasi || '').toUpperCase().includes(bersih.toUpperCase()));
-    const cocokJenis = cocokNama.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
-    const pilih = cocokJenis[0] || cocokNama[0] || hasil[0];
+    /* Pencocokan PERSIS nama wilayah (19 Des 2026): pencarian MyQuran
+       bersifat mengandung — "Malang" ikut menangkap "KAB. PEMALANG" dan
+       hasil pertamanya Pemalang, sehingga label terbaca Kab. Pemalang
+       padahal koordinat di Malang. Nama sesudah awalan KAB./KOTA harus
+       sama persis dengan nama wilayah dari Nominatim. */
+    const namaSaja = k => (k.lokasi || '').toUpperCase().replace(/^(KAB\.|KOTA)\s+/, '').trim();
+    const cocokPersis = hasil.filter(k => namaSaja(k) === bersih.toUpperCase());
+    const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
+    const pilih = cocokJenis[0] || cocokPersis[0];
+    if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
     const tempat = a.town || a.village || a.suburb || a.city_district || a.municipality || '';
     const label = tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi);
     const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
