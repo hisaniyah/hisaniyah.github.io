@@ -75,6 +75,7 @@ a.baris-atur { text-decoration: none; }
 .ikon-atur { flex: none; width: 26px; display: flex; align-items: center; justify-content: center; color: #14332f; font-weight: 800; font-size: 15px; }
 .baris-atur .ket { display: none; }
 #daftar-notif .ket { display: block; }
+.baris-atur .ket.ket-tampil { display: block; }
 .radio-baris small:not([data-hijriah-pratinjau]) { display: none; }
 .baris-atur { min-height: 30px; }
 .lapis-shalat { position: fixed; inset: 0; background: #f4f8f8; z-index: 64; display: none; overflow-y: auto; }
@@ -224,6 +225,16 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
           <span class="panah-buka">›</span>
         </div>
       </div>
+      <div class="baris-atur" id="baris-alarm-berikutnya" style="display:none">
+        <div class="teks"><div class="nama" id="alarm-berikutnya-teks"></div></div>
+      </div>
+      <div class="baris-atur baris-izin" id="baris-tes-alarm" role="button" tabindex="0">
+        <div class="teks">
+          <div class="nama">Tes Bunyi Alarm</div>
+          <div class="ket ket-tampil" id="ket-tes-alarm">Alarm tes bunyi 15 detik lagi</div>
+        </div>
+        <span class="panah-buka">›</span>
+      </div>
       <p class="catatan" id="catatan-notif">Alarm berbunyi tepat waktu shalat di aplikasi Android HISANIYAH, walau aplikasi ditutup dan layar terkunci. Ketuk nama waktu untuk memilih bunyinya.</p>
       <div class="umpan-balik" id="izin-umpan"></div>
     </div>
@@ -258,7 +269,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   <div class="kartu-atur">
     <div class="baris-atur">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div class="teks"><div class="nama">Versi Aplikasi</div></div>
-      <span class="nilai-kanan">1.3</span>
+      <span class="nilai-kanan">1.4</span>
     </div>
     <a class="baris-atur" href="https://play.google.com/store/apps/details?id=id.or.hisaniyah" target="_blank" rel="noopener">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><div class="teks"><div class="nama">Beri Rating</div><div class="ket">Nilai aplikasi HISANIYAH di Play Store</div></div>
@@ -408,7 +419,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js?v=20261219b"></script>
 <script src="/aplikasi/lokasi.js"></script>
-<script src="/aplikasi/alarm.js?v=20261219b"></script>
+<script src="/aplikasi/alarm.js?v=20261219c"></script>
 <script>
 (function(){
   'use strict';
@@ -695,6 +706,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     } else if (typeof ShJadwal !== 'undefined') {
       ShJadwal.setKota({ id: kotaPilih.id, lokasi: kotaPilih.lokasi });
     }
+    /* Native 1.4+: pilihan manual diteruskan ke plugin AlarmSholat. */
+    if (window.HisaAlarm && HisaAlarm.setKotaManual) {
+      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil });
+    }
     ketinggianDiminta = false;
     segarkanLokasi();
     if (window.HisaAlarm) HisaAlarm.jadwalkanUlang(true);
@@ -825,6 +840,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     A.simpanMode(waktuDipilih, b.getAttribute('data-mode'));
     gambarDaftarNotif();
     tutupPilihanBunyi();
+    setTimeout(segarkanAlarmBerikutnya, 800);
   });
 
   /* Pengaturan Lanjutan: baris izin sistem + panduan.
@@ -855,6 +871,40 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     if (baris && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); baris.click(); }
   });
   el('panduan-kembali').addEventListener('click', () => el('lapis-panduan').classList.remove('tampil'));
+
+  /* Tes Bunyi Alarm + status alarm berikutnya (paket 1.4): keduanya
+     memakai plugin native AlarmSholat lewat HisaAlarm. Tanpa plugin
+     (aplikasi 1.3 ke bawah / web) baris status disembunyikan dan baris
+     tes menampilkan keterangan perlu update aplikasi. */
+  async function segarkanAlarmBerikutnya() {
+    const baris = el('baris-alarm-berikutnya');
+    if (!baris) return;
+    const state = A.getStateNative ? await A.getStateNative() : null;
+    const b = state && state.berikutnya;
+    if (b && b.nama && b.jam) {
+      const NAMA_TAMPIL = { imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: "Isya'" };
+      el('alarm-berikutnya-teks').textContent = 'Alarm berikutnya: ' + (NAMA_TAMPIL[b.nama] || b.nama) + ' ' + b.jam;
+      baris.style.display = '';
+    } else {
+      baris.style.display = 'none';
+    }
+  }
+  if (!A.adaNative) {
+    el('ket-tes-alarm').textContent = 'Perlu update aplikasi HISANIYAH ke versi 1.4 untuk memakai tes bunyi alarm';
+  }
+  const ketukTesAlarm = async () => {
+    const berhasil = A.tesAlarm ? await A.tesAlarm() : false;
+    el('izin-umpan').textContent = berhasil
+      ? 'Alarm tes bunyi 15 detik lagi — kunci layar untuk membuktikannya.'
+      : 'Tes bunyi perlu aplikasi HISANIYAH versi 1.4 — silakan update aplikasi di Play Store.';
+    if (berhasil) setTimeout(segarkanAlarmBerikutnya, 1000);
+  };
+  el('baris-tes-alarm').addEventListener('click', ketukTesAlarm);
+  el('baris-tes-alarm').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ketukTesAlarm(); } });
+  segarkanAlarmBerikutnya();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanAlarmBerikutnya(); });
+  window.addEventListener('pageshow', segarkanAlarmBerikutnya);
+  window.addEventListener('hisa:kota-berubah', segarkanAlarmBerikutnya);
   if (!A.isNative) {
     el('catatan-notif').textContent = 'Pilihan bunyi tersimpan dan akan dipakai aplikasi Android HISANIYAH. Alarm berbunyi tepat waktu shalat di aplikasi, walau aplikasi ditutup dan layar terkunci; izin-izin di atas diatur dari dalam aplikasi.';
   }
