@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Notifikasi Waktu Sholat — Aplikasi HISANIYAH</title>
-<meta name="description" content="Pilih bunyi notifikasi waktu sholat HISANIYAH: adzan, tarhim, bedug, kentongan, notifikasi bawaan, atau senyap — coba dulu bunyinya sebelum memilih.">
+<meta name="description" content="Pilih bunyi notifikasi waktu sholat HISANIYAH: adzan, tarhim, alarm bawaan HP, atau senyap — coba dulu bunyinya sebelum memilih.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3', bedug: '/assets/audio/bedug.mp3', kentongan: '/assets/audio/kentongan.mp3'
+    tarhim: '/assets/audio/tarhim.mp3'
   };
   /* Subuh hanya adzan Subuh; waktu lain hanya adzan biasa (paket 1.3). */
   const PILIHAN_BIASA = [
@@ -88,18 +88,14 @@
     ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
     ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
     ['tarhim', 'Tarhim', true],
-    ['bedug', 'Bedug', true],
-    ['kentongan', 'Kentongan', true],
-    ['bawaan', 'Notifikasi Bawaan', true],
+    ['bawaan', 'Alarm Bawaan HP', true],
     ['senyap', 'Senyap', false]
   ];
   const PILIHAN_SUBUH = [
     ['adzan_subuh_mishary', 'Subuh — Mishary Rashid', true],
     ['adzan_subuh_makkah', 'Subuh Makkah — Syekh Ali Mulla', true],
     ['tarhim', 'Tarhim', true],
-    ['bedug', 'Bedug', true],
-    ['kentongan', 'Kentongan', true],
-    ['bawaan', 'Notifikasi Bawaan', true],
+    ['bawaan', 'Alarm Bawaan HP', true],
     ['senyap', 'Senyap', false]
   ];
   const waktu = (new URLSearchParams(location.search).get('waktu') || 'subuh').toLowerCase();
@@ -120,7 +116,7 @@
     let v = bacaSemua()[kunci];
     if (v === 'adzan') v = kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
     if (PILIHAN.some(p => p[0] === v)) return v;
-    if (v === 'notif') return 'bawaan';
+    if (v === 'notif' || v === 'bedug' || v === 'kentongan') return 'bawaan';
     if (v === false) return 'senyap';
     return BAWAAN[kunci];
   }
