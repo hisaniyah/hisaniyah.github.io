@@ -258,7 +258,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   <div class="kartu-atur">
     <div class="baris-atur">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><div class="teks"><div class="nama">Versi Aplikasi</div></div>
-      <span class="nilai-kanan">1.2</span>
+      <span class="nilai-kanan">1.3</span>
     </div>
     <a class="baris-atur" href="https://play.google.com/store/apps/details?id=id.or.hisaniyah" target="_blank" rel="noopener">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg></span><div class="teks"><div class="nama">Beri Rating</div><div class="ket">Nilai aplikasi HISANIYAH di Play Store</div></div>
@@ -722,8 +722,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   /* ---------- Notifikasi waktu shalat (pola NU Online, paket 1.2) ----------
      Satu sumber kebenaran pilihan bunyi: HisaAlarm (alarm.js) atas
      localStorage 'hisa_notif_sholat' — sama dengan halaman Jadwal Sholat
-     dan halaman pilihan bunyi. Bawaan: Imsak=Tarhim, Subuh/Zuhur/Ashar/
-     Maghrib/Isya'=Adzan, Terbit/Dhuha=Notifikasi Bawaan. Ketuk baris waktu
+     dan halaman pilihan bunyi. Bawaan: Imsak=Tarhim, Subuh=Subuh — Mishary
+     Rashid, Zuhur/Ashar/Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=
+     Notifikasi Bawaan; Subuh hanya adzan Subuh, waktu lain adzan biasa.
+     Ketuk baris waktu
      membuka lembar pilihan bunyi (dengan pratinjau); di bawahnya grup
      Pengaturan Lanjutan berisi baris izin sistem Android. */
   const A = window.HisaAlarm;
@@ -793,7 +795,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     const nama = (A.WAKTU.find(w => w[0] === kunci) || [kunci, kunci])[1];
     el('lembar-bunyi-judul').textContent = 'Notifikasi Waktu ' + nama;
     const kini = A.bacaMode()[kunci];
-    el('pilihan-bunyi').innerHTML = A.PILIHAN.map(m =>
+    el('pilihan-bunyi').innerHTML = A.pilihanUntuk(kunci).map(m =>
       '<button type="button" class="pilihan-bunyi-baris' + (m === kini ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + (m === kini) + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
         '<span class="nama">' + A.LABEL_BUNYI[m] + '</span>' +
