@@ -398,9 +398,39 @@
     return P.statusIzin().catch(function () { return null; });
   }
 
+  /* Info merek/model + status izin dari plugin native, untuk panduan
+     Pengaturan Lanjutan yang sesuai HP pengguna. Null di web biasa atau
+     aplikasi lama yang belum mempunyai metode ini. */
+  function infoPerangkat() {
+    var P = plugin('IzinSistem');
+    if (!P || !P.infoPerangkat) return Promise.resolve(null);
+    return P.infoPerangkat().catch(function () { return null; });
+  }
+
+  /* Buka layar khas merek: 'autostart' | 'baterai' | 'popup'. Plugin
+     memeriksa layar yang benar-benar ada di HP dan jatuh aman ke Info
+     aplikasi. Aplikasi lama belum punya metode ini, jadi dipakai jalur
+     bukaPengaturan lama sebagai cadangan. */
+  function bukaPengaturanOem(jenis) {
+    var P = plugin('IzinSistem');
+    if (!P) return Promise.resolve(false);
+    if (P.bukaPengaturanOem) {
+      return P.bukaPengaturanOem({ jenis: jenis })
+        .then(function (h) { return !h || h.berhasil !== false; })
+        .catch(function () { return false; });
+    }
+    return P.bukaPengaturan({ tujuan: jenis })
+      .then(function () { return true; })
+      .catch(function () { return false; });
+  }
+
   /* Buka pengaturan sistem Android: 'notifikasi' | 'alarm' | 'baterai' |
-     'autostart' | 'aplikasi'. Mengembalikan false di web biasa. */
+     'autostart' | 'popup' | 'aplikasi'. Tiga tujuan tengah diarahkan ke
+     layar yang tepat untuk merek HP pengguna. False di web biasa. */
   function bukaPengaturan(tujuan) {
+    if (tujuan === 'baterai' || tujuan === 'autostart' || tujuan === 'popup') {
+      return bukaPengaturanOem(tujuan);
+    }
     var P = plugin('IzinSistem');
     if (!P) return Promise.resolve(false);
     return P.bukaPengaturan({ tujuan: tujuan })
@@ -422,6 +452,8 @@
     simpanMode: simpanMode,
     jadwalkanUlang: jadwalkanUlang,
     statusIzin: statusIzin,
+    infoPerangkat: infoPerangkat,
+    bukaPengaturanOem: bukaPengaturanOem,
     bukaPengaturan: bukaPengaturan,
     tesAlarm: tesAlarm,
     getStateNative: getStateNative,
