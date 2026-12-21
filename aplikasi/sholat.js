@@ -137,6 +137,7 @@
     const bagian = String(label).split(',');
     if (bagian.length < 2) return ['', ''];
     const kedua = bagian.slice(1).join(',').trim();
+    if (/^kec\./i.test(bagian[0].trim())) return ['', bersihNama(bagian[0])];
     const desa = bersihNama(bagian[0]);
     if (/^(kab\.|kota\s|kabupaten\s)/i.test(kedua)) return [desa, ''];
     return [desa, bersihNama(kedua)];
@@ -199,6 +200,28 @@
     if (kandidat.kecamatan) return kandidat.kecamatan + ', ' + judulKota(lokasiKota);
     return judulKota(lokasiKota);
   }
+  /* Normalisasi kabupaten/kota untuk kota jadwal: DKI Jakarta (Jakarta
+     Pusat/Selatan/dst. dan "Daerah Khusus Ibukota Jakarta") adalah satu
+     kota jadwal MyQuran "KOTA JAKARTA" — pencarian "Jakarta Pusat" kosong
+     (teruji 22 Des 2026). Jenis Kab/Kota diambil dari field sumbernya
+     (county=KAB, city=KOTA), bukan dari awalan nama: "Jayapura" dari
+     field city adalah KOTA Jayapura, bukan Kab. Jayapura. */
+  function normalWilayah(nama, jenis) {
+    const bersih = bersihNama(nama);
+    if (!bersih) return { nama: '', jenis: jenis || '' };
+    if (/^(daerah khusus ibukota jakarta|dki jakarta|jakarta( pusat| selatan| utara| barat| timur)?|kepulauan seribu)$/i.test(bersih)) {
+      return { nama: 'Jakarta', jenis: 'KOTA' };
+    }
+    return { nama: bersih, jenis: jenis || (/^kota\s/i.test(String(nama)) ? 'KOTA' : (/^(kabupaten|kab\.)\s/i.test(String(nama)) ? 'KAB' : '')) };
+  }
+  /* Label turun tingkat: hanya field yang pasti (disepakati dua sumber,
+     atau satu-satunya sumber tanpa konflik) yang ditampilkan; selebihnya
+     kabupaten/kota jadwal. Lebih baik kurang rinci tapi benar. */
+  function labelTurunTingkat(status, lokasiKota) {
+    if (status && status.kecPasti) return 'Kec. ' + status.kecPasti + ', ' + judulKota(lokasiKota);
+    if (status && status.desaPasti) return status.desaPasti + ', ' + judulKota(lokasiKota);
+    return judulKota(lokasiKota);
+  }
   /* Keputusan label, cermin putuskanLabel() mesin native: kandidat hanya
      menggantikan label lama bila akurasi median <= 100 m, dua sumber
      tidak berbeda, dan histeresis jangkar lolos (bergerak > 750 m dari
@@ -210,7 +233,7 @@
      { label, labelLat, labelLng } — jangkar kosong berarti label
      generik kota / jangkar tidak diketahui. */
   function putuskanLabel(lamaTersimpan, koordinatLama, kandidat, konflik, sepakat,
-                         lokasiKota, lat, lon, akurasi) {
+                         lokasiKota, lat, lon, akurasi, status, kotaBerubah) {
     const labelLama = (lamaTersimpan && lamaTersimpan.label) || '';
     const [desaLama, kecLama] = uraiLabel(labelLama);
     const bermakna = !!desaLama;
@@ -230,8 +253,19 @@
     });
 
     const kandidatAda = !!(kandidat.desa || kandidat.kecamatan);
+    const jarakAwal = jangkarLama
+      ? jarakMeter(jangkarLama.lat, jangkarLama.lng, lat, lon) : Infinity;
     if (!kandidatAda || akurasi > GERBANG_LABEL_M || konflik) {
-      return bermakna ? pertahankan() : { label: judulKota(lokasiKota) };
+      /* Dekat jangkar + kabupaten sama: label lama dipertahankan (anti
+         lompat). Sudah jauh / kabupaten berganti: label lama di tempat
+         baru pasti salah, jadi turun tingkat ke field yang pasti saja —
+         tidak macet memakai nama desa tempat lama. */
+      if (bermakna && !kotaBerubah && jarakAwal <= HISTERESIS_LABEL_M) return pertahankan();
+      return { label: labelTurunTingkat(status, lokasiKota), labelLat: lat, labelLng: lon };
+    }
+    if (status && status.tunggal) {
+      if (bermakna && !kotaBerubah && jarakAwal <= HISTERESIS_LABEL_M) return pertahankan();
+      return { label: judulKota(lokasiKota), labelLat: lat, labelLng: lon };
     }
     const sebagianSama = bermakna && (
       (kandidat.desa && !kandidat.kecamatan && namaSama(desaLama, kandidat.desa))
@@ -307,50 +341,97 @@
       ambilAlamat(12).catch(() => ({})),
       ambilBdc().catch(() => ({}))
     ]);
+    const nomWilayahMentah = a14.county || a12.county || a14.city || a12.city || a14.state_district || '';
+    const nomJenis = (a14.county || a12.county) ? 'KAB' : ((a14.city || a12.city) ? 'KOTA' : '');
     const nom = {
-      wilayah: a14.county || a12.county || a14.city || a12.city || a14.state_district || '',
+      wilayah: nomWilayahMentah,
+      jenis: nomJenis,
       desa: bersihNama(a14.village || a14.suburb || a14.town || a14.hamlet || a12.village || a12.suburb || ''),
-      kecamatan: bersihNama(a12.municipality || a12.city_district || a12.town || a14.municipality || a14.city_district || '')
+      /* Kecamatan: municipality/city_district didahulukan; district hanya
+         cadangan (di Kota Malang district=Klojen benar, di Batu district
+         bocor "Lowokwaru" tetapi city_district=Batu menang lebih dulu). */
+      kecamatan: bersihNama(a12.municipality || a12.city_district || a14.municipality || a14.city_district
+        || a12.district || a14.district || a12.town || '')
     };
     if (nom.kecamatan && nom.desa && namaSama(nom.kecamatan, nom.desa)) nom.kecamatan = '';
     if (nom.kecamatan && namaSama(nom.kecamatan, bersihNama(nom.wilayah))) nom.kecamatan = '';
     /* BigDataCloud: tingkat administratif 5=kabupaten/kota, 6=kecamatan,
-       >=7=desa/kelurahan. Field locality TIDAK dipakai sebagai desa —
-       di banyak tempat isinya nama kecamatan/kota setempat, sehingga
-       akan menjadi konflik palsu melawan desa Nominatim. */
+       >=7=desa/kelurahan. Di banyak kabupaten (teruji Kab. Malang) BDC
+       tidak memberi tingkat 6/7, tetapi locality-nya adalah kecamatan
+       setempat (Gondanglegi/Turen/dst.) — dipakai sebagai pembanding
+       kecamatan bila bukan nama kabupaten/kotanya dan bukan desanya.
+       Tanpa ini dua sumber tidak pernah "sepakat" di Kab. Malang dan
+       label salah lama tidak pernah terkoreksi; dengan ini titik
+       menyimpang ke Kepanjen justru konflik (locality tetap
+       Gondanglegi) sehingga label tidak melompat. */
     const adm = ((dBdc.localityInfo || {}).administrative || []).filter(x => x && x.name);
-    const kabAdm = adm.find(x => x.adminLevel === 5 || /kabupaten|kota/i.test(x.description || ''));
-    const kecAdm = adm.find(x => x.adminLevel === 6 || /kecamatan|district/i.test(x.description || ''));
-    const desaAdm = adm.find(x => (typeof x.adminLevel === 'number' && x.adminLevel >= 7)
-      || /desa|kelurahan|village/i.test(x.description || ''));
+    /* Tingkat administratif didahulukan: deskripsi provinsi Jakarta
+       memuat kata "ibu kota" dan akan tertangkap sebagai kabupaten. */
+    const kabAdm = adm.find(x => x.adminLevel === 5);
+    const kecAdm = adm.find(x => x.adminLevel === 6)
+      || adm.find(x => x.adminLevel > 5 && /kecamatan|district/i.test(x.description || ''));
+    const desaAdm = adm.find(x => typeof x.adminLevel === 'number' && x.adminLevel >= 7)
+      || adm.find(x => /desa|kelurahan|village/i.test(x.description || ''));
     const bdc = {
-      wilayah: kabAdm
-        ? ((/kota|city/i.test(kabAdm.description || '') ? 'Kota ' : 'Kabupaten ') + kabAdm.name)
-        : '',
+      wilayah: kabAdm ? kabAdm.name : '',
+      jenis: kabAdm ? (/kota|city/i.test(kabAdm.description || '') ? 'KOTA' : 'KAB') : '',
       desa: bersihNama(desaAdm ? desaAdm.name : ''),
-      kecamatan: bersihNama(kecAdm ? kecAdm.name : '')
+      kecamatan: bersihNama(kecAdm ? kecAdm.name : ''),
+      kecDariAdmin: !!kecAdm
     };
+    if (!bdc.kecamatan && dBdc.locality) {
+      const loc = bersihNama(dBdc.locality);
+      if (loc && !namaSama(loc, bersihNama(bdc.wilayah)) && !namaSama(loc, bdc.desa)) bdc.kecamatan = loc;
+    }
     if (bdc.kecamatan && namaSama(bdc.kecamatan, bersihNama(bdc.wilayah))) bdc.kecamatan = '';
     if (bdc.desa && namaSama(bdc.desa, bersihNama(bdc.wilayah))) bdc.desa = '';
     if (bdc.desa && bdc.kecamatan && namaSama(bdc.desa, bdc.kecamatan)) bdc.desa = '';
+    /* Kecamatan Nominatim yang sebenarnya nama kota administrasi sumber
+       kedua (Kebayoran Baru: city_district="Jakarta Selatan") bukan
+       kecamatan — kosongkan agar kecamatan BDC yang rinci menang. */
+    if (nom.kecamatan && bdc.wilayah && (namaSama(nom.kecamatan, bersihNama(bdc.wilayah)) || namaSama(nom.kecamatan, normalWilayah(bdc.wilayah, bdc.jenis).nama))) nom.kecamatan = '';
+    if (nom.kecamatan && bdc.kecamatan && namaSama(nom.kecamatan, bdc.wilayah)) nom.kecamatan = '';
 
-    const wilayah = nom.wilayah || bdc.wilayah;
+    const nomWil = normalWilayah(nom.wilayah, nom.jenis);
+    const bdcWil = normalWilayah(bdc.wilayah, bdc.jenis);
+    /* Kabupaten/kota dua sumber berbeda: jangan menebak jadwal — kota
+       lama dipertahankan (diterapkan:false) bila ada; tanpa kota lama,
+       Nominatim (county/city eksplisit) yang dipakai. */
+    if (nomWil.nama && bdcWil.nama && !namaSama(nomWil.nama, bdcWil.nama) && lamaTersimpan) {
+      return { ...getKota(), akurasi, sumber: 'konflik-wilayah', diterapkan: false, jumlahFix: pos.jumlahFix };
+    }
+    const wil = nomWil.nama ? nomWil : bdcWil;
+    const wilayah = wil.nama;
     const kandidat = {
       desa: nom.desa || bdc.desa,
-      kecamatan: nom.kecamatan || bdc.kecamatan
+      /* Kecamatan tingkat admin BDC lebih rinci daripada city_district
+         Nominatim; selain itu Nominatim didahulukan. */
+      kecamatan: bdc.kecDariAdmin ? (bdc.kecamatan || nom.kecamatan) : (nom.kecamatan || bdc.kecamatan)
     };
+    if (kandidat.kecamatan && kandidat.desa && namaSama(kandidat.kecamatan, kandidat.desa)) kandidat.kecamatan = '';
     const desaBanding = !!(nom.desa && bdc.desa);
     const kecBanding = !!(nom.kecamatan && bdc.kecamatan);
-    const konflik = (desaBanding && !namaSama(nom.desa, bdc.desa))
-      || (kecBanding && !namaSama(nom.kecamatan, bdc.kecamatan));
-    const sepakat = !konflik && ((desaBanding && namaSama(nom.desa, bdc.desa))
-      || (kecBanding && namaSama(nom.kecamatan, bdc.kecamatan)));
+    const desaSepakat = desaBanding && namaSama(nom.desa, bdc.desa);
+    const kecSepakat = kecBanding && namaSama(nom.kecamatan, bdc.kecamatan);
+    const konflik = (desaBanding && !desaSepakat) || (kecBanding && !kecSepakat);
+    const sepakat = !konflik && (desaSepakat || kecSepakat);
+    const statusLabel = {
+      desaPasti: desaSepakat ? kandidat.desa : (!desaBanding && !konflik ? kandidat.desa : ''),
+      kecPasti: kecSepakat ? kandidat.kecamatan : (!kecBanding && !konflik ? kandidat.kecamatan : ''),
+      /* Desa+kecamatan dua-duanya hanya dari satu sumber dan sumber kedua
+         diam: tidak cukup bukti untuk label rinci (kasus Entrop, Jayapura:
+         Nominatim menjawab Buton/Kotaraja, BDC diam) — turun kabupaten. */
+      tunggal: !sepakat && !!kandidat.desa && !!kandidat.kecamatan
+        && !((nom.desa && bdc.kecamatan) || (bdc.desa && nom.kecamatan)
+             || desaSepakat || kecSepakat)
+    };
 
-    const bersih = wilayah.replace(/^(Kabupaten|Kota)\s+/i, '').trim();
+    const bersih = wilayah;
     if (!bersih) throw new Error('Wilayah Anda tidak dikenali');
     const hasil = await cariKota(bersih);
     if (!hasil || !hasil.length) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
-    const mauKota = /^Kota\s/i.test(wilayah);
+    const mauKota = wil.jenis === 'KOTA';
+    const mauKab = wil.jenis === 'KAB';
     /* Pencocokan PERSIS nama wilayah (19 Des 2026): pencarian MyQuran
        bersifat mengandung — "Malang" ikut menangkap "KAB. PEMALANG" dan
        hasil pertamanya Pemalang, sehingga label terbaca Kab. Pemalang
@@ -358,11 +439,17 @@
        sama persis dengan nama wilayah dari Nominatim. */
     const namaSaja = k => (k.lokasi || '').toUpperCase().replace(/^(KAB\.|KOTA)\s+/, '').trim();
     const cocokPersis = hasil.filter(k => namaSaja(k) === bersih.toUpperCase());
-    const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
-    const pilih = cocokJenis[0] || cocokPersis[0];
+    const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : (mauKab ? /^KAB/i.test(k.lokasi || '') : false));
+    /* Jenis tidak diketahui dan ada Kab+Kota bernama sama: jangan menebak
+       (Jayapura) — pakai kota lama bila cocok, selain itu gagal dengan
+       anggun dan kota lama tetap berlaku. */
+    const pilih = cocokJenis[0]
+      || (cocokPersis.length === 1 ? cocokPersis[0] : null)
+      || (lamaTersimpan ? cocokPersis.find(k => String(k.id) === String(lamaTersimpan.id)) : null);
     if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
     const keputusan = putuskanLabel(lamaTersimpan, koordinatLama, kandidat,
-      konflik, sepakat, pilih.lokasi, lat, lon, akurasi);
+      konflik, sepakat, pilih.lokasi, lat, lon, akurasi, statusLabel,
+      !lamaTersimpan || String(pilih.id) !== String(lamaTersimpan.id));
     const kandidatKota = { id: pilih.id, lokasi: pilih.lokasi, label: keputusan.label, sumber };
     if (typeof keputusan.labelLat === 'number' && typeof keputusan.labelLng === 'number') {
       kandidatKota.labelLat = keputusan.labelLat;
