@@ -36,6 +36,17 @@
     ['subuh', 'Subuh'], ['terbit', 'Terbit'], ['dzuhur', 'Dzuhur'],
     ['ashar', 'Ashar'], ['maghrib', 'Maghrib'], ['isya', 'Isya']
   ];
+  /* Akurasi label desa/kecamatan (paket 1.5, sama dengan mesin native):
+     kota jadwal cukup akurasi 1 km, label desa hanya berubah dari fix
+     median <= 100 m yang disepakati dua sumber (Nominatim vs
+     BigDataCloud) dan lolos histeresis jangkar 750 m — atau fix
+     <= 50 m yang disepakati dua sumber agar label salah lama terkoreksi.
+     Kasus: label melompat "Bulupitu, Kepanjen" padahal pengguna di
+     Ganjaran, Gondanglegi. */
+  const GERBANG_KOTA_M = 1000;
+  const GERBANG_LABEL_M = 100;
+  const PRESISI_KOREKSI_M = 50;
+  const HISTERESIS_LABEL_M = 750;
 
   const pad = n => String(n).padStart(2, '0');
   const kunciTanggal = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -56,6 +67,22 @@
     const simpan = { id: String(k.id), lokasi: k.lokasi || '' };
     if (k.label) simpan.label = k.label;
     simpan.sumber = k.sumber || 'manual';
+    /* Jangkar koordinat label (labelLat/labelLng) untuk histeresis gerak:
+       disimpan bila pemanggil memberikannya; dipertahankan bila label
+       yang disimpan sama persis dengan label lama (mis. sinkronisasi
+       label native dari alarm.js); dibuang bila label berganti tanpa
+       jangkar baru atau label dihapus (pilihan manual). */
+    if (typeof k.labelLat === 'number' && typeof k.labelLng === 'number') {
+      simpan.labelLat = k.labelLat;
+      simpan.labelLng = k.labelLng;
+    } else if (k.label) {
+      const lama = bacaKotaTersimpan();
+      if (lama && lama.label === k.label
+          && typeof lama.labelLat === 'number' && typeof lama.labelLng === 'number') {
+        simpan.labelLat = lama.labelLat;
+        simpan.labelLng = lama.labelLng;
+      }
+    }
     try { localStorage.setItem(KOTA_KEY, JSON.stringify(simpan)); } catch (e) {}
     return simpan;
   }
@@ -88,11 +115,149 @@
     }
     return new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, opsi));
   }
+  /* ---------- Aturan label desa/kecamatan (paket 1.5) ---------- */
+  function bersihNama(nama) {
+    if (!nama) return '';
+    const n = String(nama).trim().replace(/\s+/g, ' ')
+      .replace(/^(Kabupaten|Kotamadya|Kota|Kab\.|Kab|Kecamatan|Kec\.|Kec|Desa|Kelurahan|Kel\.)\s+/i, '')
+      .trim();
+    return n;
+  }
+  function kunciNama(nama) {
+    return bersihNama(nama).toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  }
+  function namaSama(a, b) {
+    if (!a || !b) return !a && !b;
+    return kunciNama(a) === kunciNama(b);
+  }
+  /* Urai label "Desa, Kecamatan" / "Desa, Kab. X" -> [desa, kecamatan];
+     label generik kota tanpa koma -> ['', ''] (belum bermakna). */
+  function uraiLabel(label) {
+    if (!label) return ['', ''];
+    const bagian = String(label).split(',');
+    if (bagian.length < 2) return ['', ''];
+    const kedua = bagian.slice(1).join(',').trim();
+    const desa = bersihNama(bagian[0]);
+    if (/^(kab\.|kota\s|kabupaten\s)/i.test(kedua)) return [desa, ''];
+    return [desa, bersihNama(kedua)];
+  }
+  function jarakMeter(lat1, lng1, lat2, lng2) {
+    const rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+      + Math.cos(lat1 * rad) * Math.cos(lat2 * rad)
+      * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function medianNilai(nilai) {
+    const urut = [...nilai].sort((a, b) => a - b);
+    const tengah = Math.floor(urut.length / 2);
+    return urut.length % 2 ? urut[tengah] : (urut[tengah - 1] + urut[tengah]) / 2;
+  }
+  /* Ambil beberapa fix lalu titik tengahnya (median lat/lng/akurasi),
+     sama seperti mesin native: target 3 fix, tambahan maks ~7 detik
+     sesudah fix pertama, berhenti lebih awal bila dua fix berurutan
+     sudah sangat presisi dan berdekatan. Fix pertama yang lebih kasar
+     dari gerbang kota langsung dikembalikan (jalur 'kasar' lama, tanpa
+     panggilan tambahan). */
+  async function ambilPosisiMedian() {
+    const normal = p => {
+      const c = (p && p.coords) || {};
+      return {
+        lat: c.latitude, lon: c.longitude,
+        akurasi: (typeof c.accuracy === 'number' && isFinite(c.accuracy)) ? c.accuracy : 999999
+      };
+    };
+    const fixes = [normal(await ambilPosisi({ enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }))];
+    if (fixes[0].akurasi <= GERBANG_KOTA_M) {
+      const batas = Date.now() + 7000;
+      while (fixes.length < 3 && Date.now() < batas) {
+        try {
+          fixes.push(normal(await ambilPosisi({
+            enableHighAccuracy: true,
+            timeout: Math.max(1000, batas - Date.now()),
+            maximumAge: 0
+          })));
+        } catch (e) { break; }
+        const a = fixes[fixes.length - 2], b = fixes[fixes.length - 1];
+        if (a.akurasi <= PRESISI_KOREKSI_M && b.akurasi <= PRESISI_KOREKSI_M
+            && jarakMeter(a.lat, a.lon, b.lat, b.lon) < 25) break;
+      }
+    }
+    const poolKota = fixes.filter(f => f.akurasi <= GERBANG_KOTA_M);
+    const pool = poolKota.length ? poolKota : fixes;
+    return {
+      lat: medianNilai(pool.map(f => f.lat)),
+      lon: medianNilai(pool.map(f => f.lon)),
+      akurasi: medianNilai(pool.map(f => f.akurasi)),
+      jumlahFix: pool.length
+    };
+  }
+  function buatLabel(kandidat, lokasiKota) {
+    if (kandidat.desa && kandidat.kecamatan) return kandidat.desa + ', ' + kandidat.kecamatan;
+    if (kandidat.desa) return kandidat.desa + ', ' + judulKota(lokasiKota);
+    if (kandidat.kecamatan) return kandidat.kecamatan + ', ' + judulKota(lokasiKota);
+    return judulKota(lokasiKota);
+  }
+  /* Keputusan label, cermin putuskanLabel() mesin native: kandidat hanya
+     menggantikan label lama bila akurasi median <= 100 m, dua sumber
+     tidak berbeda, dan histeresis jangkar lolos (bergerak > 750 m dari
+     jangkar, atau fix <= 50 m + dua sumber sepakat). Label pertama kali
+     (belum ada simpanan bermakna) boleh diisi dari fix lolos gerbang
+     label tanpa konflik; label format lama tanpa kecamatan boleh
+     dilengkapi bila desanya sama; kandidat sebagian yang sama
+     mengonfirmasi label lama tanpa menurunkannya. Mengembalikan
+     { label, labelLat, labelLng } — jangkar kosong berarti label
+     generik kota / jangkar tidak diketahui. */
+  function putuskanLabel(lamaTersimpan, koordinatLama, kandidat, konflik, sepakat,
+                         lokasiKota, lat, lon, akurasi) {
+    const labelLama = (lamaTersimpan && lamaTersimpan.label) || '';
+    const [desaLama, kecLama] = uraiLabel(labelLama);
+    const bermakna = !!desaLama;
+    const lengkap = !!(desaLama && kecLama);
+    const jangkarLama = (lamaTersimpan
+        && typeof lamaTersimpan.labelLat === 'number'
+        && typeof lamaTersimpan.labelLng === 'number')
+      ? { lat: lamaTersimpan.labelLat, lng: lamaTersimpan.labelLng }
+      : (koordinatLama ? { lat: koordinatLama.lat, lng: koordinatLama.lng } : null);
+    const pertahankan = () => {
+      const hasil = { label: labelLama };
+      if (jangkarLama) { hasil.labelLat = jangkarLama.lat; hasil.labelLng = jangkarLama.lng; }
+      return hasil;
+    };
+    const terima = () => ({
+      label: buatLabel(kandidat, lokasiKota), labelLat: lat, labelLng: lon
+    });
+
+    const kandidatAda = !!(kandidat.desa || kandidat.kecamatan);
+    if (!kandidatAda || akurasi > GERBANG_LABEL_M || konflik) {
+      return bermakna ? pertahankan() : { label: judulKota(lokasiKota) };
+    }
+    const sebagianSama = bermakna && (
+      (kandidat.desa && !kandidat.kecamatan && namaSama(desaLama, kandidat.desa))
+      || (kandidat.kecamatan && !kandidat.desa && namaSama(kecLama, kandidat.kecamatan)));
+    if (sebagianSama) {
+      return { label: labelLama, labelLat: lat, labelLng: lon };
+    }
+    const sama = bermakna && namaSama(desaLama, kandidat.desa)
+      && namaSama(kecLama, kandidat.kecamatan);
+    const melengkapi = bermakna && !lengkap && namaSama(desaLama, kandidat.desa);
+    if (sama || !bermakna || melengkapi) return terima();
+
+    const jarakJangkar = jangkarLama
+      ? jarakMeter(jangkarLama.lat, jangkarLama.lng, lat, lon)
+      : Infinity;
+    if (jarakJangkar > HISTERESIS_LABEL_M
+        || (akurasi <= PRESISI_KOREKSI_M && sepakat)) return terima();
+    return pertahankan();
+  }
   /* Deteksi lokasi perangkat -> kabupaten/kota terdekat -> jadwal Kemenag (MyQuran).
-     Nama wilayah dari OpenStreetMap Nominatim (tanpa kunci API); label tampilan
-     memakai nama kecamatan/kota setempat + nama kabupaten/kota versi Kemenag.
-     Koordinat yang diterapkan selalu disimpan (lihat koordinat()) agar fitur
-     lain (kiblat, jarak makam) bisa memakainya walau pencocokan kota gagal.
+     Nama wilayah dari OpenStreetMap Nominatim (tanpa kunci API) dibandingkan
+     dengan BigDataCloud (tanpa kunci) sebagai sumber kedua desa+kecamatan;
+     label tampilan memakai nama desa+kecamatan setempat + nama kabupaten/kota
+     versi Kemenag. Koordinat median yang diterapkan selalu disimpan (lihat
+     koordinat()) agar fitur lain (kiblat, jarak makam) bisa memakainya walau
+     pencocokan kota gagal.
 
      ATURAN AKURASI (diperketat 3 Des 2026 — pelajaran kasus posisi melompat
      ke kabupaten lain): jadwal sholat cukup presisi dengan akurasi 1 km,
@@ -106,57 +271,81 @@
                             halaman tetap bekerja dengan kota lama/bawaan,
                             dan deteksi dicoba lagi pada kunjungan berikut.
      Pilihan manual hanya ditimpa oleh tangkapan yang lolos gerbang ini.
+     LABEL desa/kecamatan lebih ketat lagi (paket 1.5, lihat putuskanLabel):
+     fix kasar (100–1000 m), dua sumber berbeda, atau gerak kecil dari
+     jangkar mempertahankan label lama — kota jadwal tetap boleh jalan.
      Parameter paksa dipertahankan untuk kesesuaian pemanggil lama. */
   async function deteksiLokasi(paksa) {
     if (!('geolocation' in navigator) && !(typeof window !== 'undefined' && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Geolocation)) throw new Error('Perangkat tidak mendukung penentuan lokasi');
-    const pos = await ambilPosisi({ enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
-    const akurasi = (pos.coords && pos.coords.accuracy) || 999999;
-    const lat = pos.coords.latitude, lon = pos.coords.longitude;
-    if (akurasi > 1000) {
-      return { ...getKota(), akurasi, sumber: 'kasar', diterapkan: false };
+    const lamaTersimpan = bacaKotaTersimpan();
+    const koordinatLama = koordinat();
+    const pos = await ambilPosisiMedian();
+    const akurasi = pos.akurasi;
+    const lat = pos.lat, lon = pos.lon;
+    if (akurasi > GERBANG_KOTA_M) {
+      return { ...getKota(), akurasi, sumber: 'kasar', diterapkan: false, jumlahFix: pos.jumlahFix };
     }
     simpanKoordinat(lat, lon, akurasi);
-    const sumber = akurasi <= 100 ? 'gps' : 'jaringan';
-    /* Nama wilayah dari reverse-geocode. Utama Nominatim; bila gagal/kosong
-       cadangan BigDataCloud (gratis tanpa kunci) — agar koreksi otomatis
-       tidak berhenti hanya karena satu layanan diam. Keduanya teruji untuk
-       koordinat Ganjaran (-8,13861; 112,62222): Kabupaten Malang. */
-    let wilayah = '', tempat = '', kecamatan = '';
-    try {
-      /* Dua zoom seperti mesin native: zoom 14 memberi desa + kabupaten,
-         zoom 12 memberi kecamatan. Di Ganjaran zoom 14 hanya memuat
-         village=Ganjaran + county=Kabupaten Malang (tanpa kecamatan),
-         sedangkan municipality=Gondanglegi baru muncul di zoom 12.
-         Format lama "desa, Kab. X" dari satu zoom inilah yang terus
-         menimpa label native "Ganjaran, Gondanglegi" di Beranda. */
-      const ambilAlamat = async zoom => {
-        const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=' + zoom);
-        return r.ok ? (((await r.json()) || {}).address || {}) : {};
-      };
-      const [a14, a12] = await Promise.all([
-        ambilAlamat(14).catch(() => ({})),
-        ambilAlamat(12).catch(() => ({}))
-      ]);
-      wilayah = a14.county || a12.county || a14.city || a12.city || a14.state_district || '';
-      tempat = a14.village || a14.suburb || a14.town || a14.hamlet || a12.village || a12.suburb || '';
-      kecamatan = a12.municipality || a12.city_district || a12.town || a14.municipality || a14.city_district || '';
-      if (kecamatan && tempat && kecamatan.toLowerCase() === tempat.toLowerCase()) kecamatan = '';
-    } catch (e) {}
-    if (!wilayah) {
-      try {
-        const r2 = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=id');
-        if (r2.ok) {
-          const d = await r2.json();
-          const adm = ((d.localityInfo || {}).administrative || [])
-            .filter(x => x.adminLevel === 5 || /kabupaten|kota/i.test(x.description || ''));
-          if (adm.length) {
-            const kab = /kabupaten/i.test(adm[0].description || '');
-            wilayah = (kab ? 'Kabupaten ' : 'Kota ') + adm[0].name;
-          }
-          tempat = tempat || d.locality || d.city || '';
-        }
-      } catch (e) {}
-    }
+    const sumber = akurasi <= GERBANG_LABEL_M ? 'gps' : 'jaringan';
+    /* Nama wilayah dua sumber, selalu keduanya dipanggil sejajar:
+       Nominatim dua zoom (14=desa+kabupaten, 12=kecamatan; di Ganjaran
+       zoom 14 hanya village=Ganjaran + county=Kabupaten Malang tanpa
+       kecamatan, municipality=Gondanglegi baru muncul di zoom 12) dan
+       BigDataCloud sebagai pembanding desa+kecamatan — bukan lagi hanya
+       cadangan bila Nominatim kosong. Keduanya teruji untuk koordinat
+       Ganjaran (-8,13861; 112,62222): Kabupaten Malang. */
+    const ambilAlamat = async zoom => {
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?lat=' + lat + '&lon=' + lon + '&format=jsonv2&accept-language=id&zoom=' + zoom);
+      return r.ok ? (((await r.json()) || {}).address || {}) : {};
+    };
+    const ambilBdc = async () => {
+      const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=id');
+      return r.ok ? ((await r.json()) || {}) : {};
+    };
+    const [a14, a12, dBdc] = await Promise.all([
+      ambilAlamat(14).catch(() => ({})),
+      ambilAlamat(12).catch(() => ({})),
+      ambilBdc().catch(() => ({}))
+    ]);
+    const nom = {
+      wilayah: a14.county || a12.county || a14.city || a12.city || a14.state_district || '',
+      desa: bersihNama(a14.village || a14.suburb || a14.town || a14.hamlet || a12.village || a12.suburb || ''),
+      kecamatan: bersihNama(a12.municipality || a12.city_district || a12.town || a14.municipality || a14.city_district || '')
+    };
+    if (nom.kecamatan && nom.desa && namaSama(nom.kecamatan, nom.desa)) nom.kecamatan = '';
+    if (nom.kecamatan && namaSama(nom.kecamatan, bersihNama(nom.wilayah))) nom.kecamatan = '';
+    /* BigDataCloud: tingkat administratif 5=kabupaten/kota, 6=kecamatan,
+       >=7=desa/kelurahan. Field locality TIDAK dipakai sebagai desa —
+       di banyak tempat isinya nama kecamatan/kota setempat, sehingga
+       akan menjadi konflik palsu melawan desa Nominatim. */
+    const adm = ((dBdc.localityInfo || {}).administrative || []).filter(x => x && x.name);
+    const kabAdm = adm.find(x => x.adminLevel === 5 || /kabupaten|kota/i.test(x.description || ''));
+    const kecAdm = adm.find(x => x.adminLevel === 6 || /kecamatan|district/i.test(x.description || ''));
+    const desaAdm = adm.find(x => (typeof x.adminLevel === 'number' && x.adminLevel >= 7)
+      || /desa|kelurahan|village/i.test(x.description || ''));
+    const bdc = {
+      wilayah: kabAdm
+        ? ((/kota|city/i.test(kabAdm.description || '') ? 'Kota ' : 'Kabupaten ') + kabAdm.name)
+        : '',
+      desa: bersihNama(desaAdm ? desaAdm.name : ''),
+      kecamatan: bersihNama(kecAdm ? kecAdm.name : '')
+    };
+    if (bdc.kecamatan && namaSama(bdc.kecamatan, bersihNama(bdc.wilayah))) bdc.kecamatan = '';
+    if (bdc.desa && namaSama(bdc.desa, bersihNama(bdc.wilayah))) bdc.desa = '';
+    if (bdc.desa && bdc.kecamatan && namaSama(bdc.desa, bdc.kecamatan)) bdc.desa = '';
+
+    const wilayah = nom.wilayah || bdc.wilayah;
+    const kandidat = {
+      desa: nom.desa || bdc.desa,
+      kecamatan: nom.kecamatan || bdc.kecamatan
+    };
+    const desaBanding = !!(nom.desa && bdc.desa);
+    const kecBanding = !!(nom.kecamatan && bdc.kecamatan);
+    const konflik = (desaBanding && !namaSama(nom.desa, bdc.desa))
+      || (kecBanding && !namaSama(nom.kecamatan, bdc.kecamatan));
+    const sepakat = !konflik && ((desaBanding && namaSama(nom.desa, bdc.desa))
+      || (kecBanding && namaSama(nom.kecamatan, bdc.kecamatan)));
+
     const bersih = wilayah.replace(/^(Kabupaten|Kota)\s+/i, '').trim();
     if (!bersih) throw new Error('Wilayah Anda tidak dikenali');
     const hasil = await cariKota(bersih);
@@ -172,11 +361,14 @@
     const cocokJenis = cocokPersis.filter(k => mauKota ? /^KOTA/i.test(k.lokasi || '') : /^KAB/i.test(k.lokasi || ''));
     const pilih = cocokJenis[0] || cocokPersis[0];
     if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
-    const label = (tempat && kecamatan)
-      ? tempat + ', ' + kecamatan
-      : (tempat ? tempat + ', ' + judulKota(pilih.lokasi) : judulKota(pilih.lokasi));
-    const kandidat = { id: pilih.id, lokasi: pilih.lokasi, label, sumber };
-    return { ...setKota(kandidat), akurasi, sumber, diterapkan: true };
+    const keputusan = putuskanLabel(lamaTersimpan, koordinatLama, kandidat,
+      konflik, sepakat, pilih.lokasi, lat, lon, akurasi);
+    const kandidatKota = { id: pilih.id, lokasi: pilih.lokasi, label: keputusan.label, sumber };
+    if (typeof keputusan.labelLat === 'number' && typeof keputusan.labelLng === 'number') {
+      kandidatKota.labelLat = keputusan.labelLat;
+      kandidatKota.labelLng = keputusan.labelLng;
+    }
+    return { ...setKota(kandidatKota), akurasi, sumber, diterapkan: true, jumlahFix: pos.jumlahFix };
   }
   /* Pantau lokasi otomatis (5 Des 2026): periksa posisi ulang saat halaman
      kembali terlihat (visibilitychange / pageshow) dan berkala selama
