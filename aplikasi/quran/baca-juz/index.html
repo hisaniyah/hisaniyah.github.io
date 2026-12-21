@@ -149,7 +149,11 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
 
 /* Ketuk halaman = tampilan penuh seperti NU Online (19 Des 2026) */
 .judul-halaman,.strip-surah,.strip-juz,.alat-baca,.saklar-baris,.nav-surah,.nav-juz,.nav-bawah,.player{transition:opacity .28s ease,transform .28s ease}
-body.layar-penuh .judul-halaman,body.layar-penuh .strip-surah,body.layar-penuh .strip-juz,body.layar-penuh .alat-baca,body.layar-penuh .saklar-baris,body.layar-penuh .nav-surah,body.layar-penuh .nav-juz{display:none !important}
+/* Layar penuh benar-benar bersih seperti NU Online (21 Des 2026): kop,
+   strip, alat, saklar, panel, tombol putar, tombol halaman
+   sebelumnya/berikutnya, navigasi bawah & pemutar semua hilang;
+   tinggal teks mushaf. Ketuk lagi kembali normal. */
+body.layar-penuh .judul-halaman,body.layar-penuh .strip-surah,body.layar-penuh .strip-juz,body.layar-penuh .alat-baca,body.layar-penuh .saklar-baris,body.layar-penuh .panel,body.layar-penuh .putar-surah,body.layar-penuh .nav-halaman,body.layar-penuh .nav-surah,body.layar-penuh .nav-juz,body.layar-penuh .btn-ayat,body.layar-penuh .btn-menu,body.layar-penuh .menu-ayat,body.layar-penuh .pemisah-surah,body.layar-penuh .pemisah-halaman{display:none !important}
 body.layar-penuh .nav-bawah,body.layar-penuh .player{opacity:0;pointer-events:none}
 body.layar-penuh .nav-bawah,body.layar-penuh .player{transform:translate(-50%,12px)}
 body.layar-penuh{padding-bottom:14px}
@@ -274,6 +278,9 @@ body.layar-penuh{padding-bottom:14px}
   }
   var tujuanS = parseInt(new URLSearchParams(location.search).get('s'), 10) || 0;
   var tujuanA = parseInt(new URLSearchParams(location.search).get('a'), 10) || 0;
+  /* Membuka juz selalu mulai dari ayat pertama juz itu (perintah tuan besar
+     21 Des 2026): posisi gulir lama tidak dipulihkan peramban/webview. */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   /* ===== Preferensi pembaca — kunci localStorage yang sama dengan pembaca
      per surah, agar pengaturan berlaku seragam di kedua pembaca ===== */
@@ -393,6 +400,29 @@ body.layar-penuh{padding-bottom:14px}
     el.scrollIntoView({ block: 'center' });
     el.classList.add('sorot-ayat');
     setTimeout(function () { el.classList.remove('sorot-ayat'); }, 2400);
+  }
+
+  /* Ayat pertama juz tepat di bawah kop lengket saat halaman dibuka, untuk
+     semua 30 juz dan kedua mode baca. Strip juz/alat/saklar/tombol putar/
+     kepala surah tetap ada di atasnya — cukup digeser ke atas untuk
+     menjangkaunya. Mode halaman: yang disejajarkan kotak mushaf pertama
+     (ayat pertama ada di baris pertamanya). */
+  function gulirKeAyatPertama() {
+    var el = isi.querySelector('.ayat[data-k]') || isi.querySelector('.mushaf');
+    if (!el) return;
+    var kop = document.querySelector('.judul-halaman');
+    function sejajarkan() {
+      var kopBawah = kop ? kop.getBoundingClientRect().bottom : 0;
+      var selisih = el.getBoundingClientRect().top - (kopBawah + 10);
+      if (Math.abs(selisih) > 1) window.scrollBy(0, selisih);
+    }
+    requestAnimationFrame(function () {
+      sejajarkan();
+      /* Font Arab yang datang belakangan bisa menggeser tinggi isi;
+         sejajarkan sekali lagi sesudahnya. */
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sejajarkan);
+      setTimeout(sejajarkan, 300);
+    });
   }
 
   /* ===== Pemutar murottal: memakai pemutar bersama HisaPlayer (player.js) =====
@@ -626,7 +656,8 @@ body.layar-penuh{padding-bottom:14px}
     document.getElementById('alat-gelap').classList.toggle('nyala', pref.gelap);
   }
 
-  function render() {
+  var renderPertama = true;
+  function render(keAyatPertama) {
     daftarPutar = [];
     if (modeBaca === 'halaman' && tajLengkap) renderHalaman();
     else renderAyat();
@@ -634,9 +665,13 @@ body.layar-penuh{padding-bottom:14px}
     pasangPenandaJuz();
     perbaruiAlat();
     if (tujuanS && tujuanA) {
+      /* Dibuka dari penanda/terakhir dibaca: tetap ke ayat tujuannya. */
       var ts = tujuanS, ta = tujuanA;
       setTimeout(function () { gulirKeAyat(ts, ta); }, 80);
+    } else if (renderPertama || keAyatPertama) {
+      gulirKeAyatPertama();
     }
+    renderPertama = false;
   }
 
   /* ===== Bilah alat ===== */
@@ -695,7 +730,7 @@ body.layar-penuh{padding-bottom:14px}
     if (nilai !== modeBaca) {
       modeBaca = nilai;
       if (modeBaca === 'halaman' && !tajLengkap) modeBaca = 'ayat';
-      render();
+      render(true);
     }
   });
 
