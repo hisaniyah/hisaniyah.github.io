@@ -151,3 +151,14 @@
   .prow a.btn{margin-left:auto}
   .prow .chev{margin-left:auto}
 }
+
+/* Wajah aplikasi Portal (keputusan 15 Des 2026, ditegaskan 21 Des 2026):
+   TIDAK ada tombol Keluar di halaman Portal mana pun — keluar hanya lewat
+   Pengaturan aplikasi. Aturan generik di sini (bukan per halaman) agar
+   halaman portal baru tidak lolos lagi seperti Tambah Data Alumni yang
+   dulu tidak punya aturan sembunyi sendiri. Topbar portal ikut hilang
+   karena isinya hanya burger/brand/Keluar dan kop aplikasi dari
+   native.js sudah menggantikannya. Web biasa (tanpa kelas wajah-portal
+   di <html>) tidak berubah: tombol Keluar oranye tetap tampil. */
+html.wajah-portal .portal-topbar{display:none!important}
+html.wajah-portal .portal-keluar,html.wajah-portal .btn-keluar-portal{display:none!important}
