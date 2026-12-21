@@ -82,8 +82,8 @@
 
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
-<script src="/assets/js/native.js"></script>
-<script src="/aplikasi/quran/player.js?v=20261221c"></script>
+<script src="/assets/js/native.js?v=20261221d"></script>
+<script src="/aplikasi/quran/player.js?v=20261221d"></script>
 <script>
 (function () {
   var wadah = document.getElementById('daftar-surah');
@@ -123,7 +123,7 @@
       '<div class="label">Terakhir Dibaca</div>' +
       '<div class="isi-t">' + esc(namaSurah(t.s)) + ' · Ayat ' + t.a + '</div>' +
       '<div class="waktu">' + esc(waktuLalu(t.ts)) + '</div></div>' +
-      '<a href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '">Lanjutkan ›</a></div>';
+      '<a href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '&v=20261221d">Lanjutkan ›</a></div>';
   }
 
   function tampilRiwayat() {
@@ -131,7 +131,7 @@
     var t = lsJson('hisa_quran_terakhir', null);
     html += '<div class="judul-bagian">Terakhir Dibaca</div>';
     if (t && t.s && t.a) {
-      html += '<a class="baris-surah" href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '">' +
+      html += '<a class="baris-surah" href="/aplikasi/quran/baca/?s=' + t.s + '&a=' + t.a + '&v=20261221d">' +
         '<span class="lencana">' + t.s + '</span>' +
         '<span class="info"><span class="nama">' + esc(namaSurah(t.s)) + '</span>' +
         '<span class="ket" style="display:block">Ayat ' + t.a + ' · ' + esc(waktuLalu(t.ts)) + '</span></span>' +
@@ -147,7 +147,7 @@
       html += '<p class="pesan-quran">Belum ada bookmark. Buka menu ⋮ pada sebuah ayat di pembaca, lalu pilih "Bookmark Ayat".</p>';
     } else {
       html += bm.map(function (b) {
-        return '<div class="baris-riwayat"><a class="baris-surah" href="/aplikasi/quran/baca/?s=' + b.s + '&a=' + b.a + '">' +
+        return '<div class="baris-riwayat"><a class="baris-surah" href="/aplikasi/quran/baca/?s=' + b.s + '&a=' + b.a + '&v=20261221d">' +
           '<span class="lencana">' + b.s + '</span>' +
           '<span class="info"><span class="nama">' + esc(namaSurah(b.s)) + '</span>' +
           '<span class="ket" style="display:block">Ayat ' + b.a + ' · ' + esc(waktuLalu(b.ts)) + '</span></span>' +
@@ -170,7 +170,7 @@
       return;
     }
     wadah.innerHTML = daftar.map(function (s) {
-      return '<a class="baris-surah" href="/aplikasi/quran/baca/?s=' + s.nomor + '">' +
+      return '<a class="baris-surah" href="/aplikasi/quran/baca/?s=' + s.nomor + '&v=20261221d">' +
         '<span class="lencana">' + s.nomor + '</span>' +
         '<span class="info"><span class="nama">' + esc(s.namaLatin) + '</span>' +
         '<span class="ket" style="display:block">' + esc(s.arti) + ' (' + s.jumlahAyat + ' Ayat)</span></span>' +
@@ -185,7 +185,7 @@
     }
     wadah.innerHTML = daftar.map(function (j) {
       var m = metaSurah[j.mulai.s] || {};
-      return '<a class="baris-surah" href="/aplikasi/quran/baca-juz/?j=' + j.juz + '">' +
+      return '<a class="baris-surah" href="/aplikasi/quran/baca-juz/?j=' + j.juz + '&v=20261221d">' +
         '<span class="lencana">' + j.juz + '</span>' +
         '<span class="info"><span class="nama">Juz ' + j.juz + ' — ' + esc(j.nama) + '</span>' +
         '<span class="ket" style="display:block">Mulai ' + esc(m.namaLatin || '') + ' ayat ' + j.mulai.a + ' (' + j.jumlahAyat + ' Ayat)</span></span>' +
