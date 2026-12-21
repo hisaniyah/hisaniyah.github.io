@@ -619,7 +619,7 @@
         '<td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
         '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
       ).join('') + '</table>' +
-      '<p class="c-kaki">Jadwal ini dibuat dari Aplikasi HISANIYAH (hisaniyah.or.id) dengan data jadwal shalat resmi Kementerian Agama RI untuk kota/kabupaten setempat, disajikan melalui MyQuran API. Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag. Aplikasi ini hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk memastikan akurasi.</p>';
+      '<p class="c-kaki">Jadwal ini diunduh dari <b>MyHisaniyah</b> dengan perhitungan otomatis berdasarkan koordinat lokasi pengguna. Aplikasi ini hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk memastikan akurasi.</p>';
   }
   function tampilkanBulanan() {
     if (!bulanTampil) { const t = new Date(); bulanTampil = new Date(t.getFullYear(), t.getMonth(), 1); }
@@ -630,21 +630,72 @@
   el('bulan-kurang').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() - 1, 1); muatBulanan(); });
   el('bulan-tambah').addEventListener('click', () => { bulanTampil = new Date(bulanTampil.getFullYear(), bulanTampil.getMonth() + 1, 1); muatBulanan(); });
   /* ================= PDF ASLI + BAGIKAN KE WA =================
-     Generator PDF teks mentah tanpa pustaka luar: halaman A4, kop judul +
-     lokasi + koordinat DMS, tabel monospace 8 waktu, catatan kaki mengikuti
-     teks cetak. Hasilnya Blob application/pdf dibungkus File. */
+     Generator PDF tanpa pustaka luar (diperbagus 21 Des 2026 atas perintah
+     tuan besar, mencontoh kerapian PDF jadwal sebulan aplikasi pembanding
+     dengan identitas HISANIYAH): halaman A4, kop logo resmi + judul +
+     lokasi + koordinat, garis oranye, kepala tabel teal #016767 tulisan
+     putih, baris berselang-seling putih/hijau muda, baris hari ini
+     tersorot oranye muda, watermark logo HISANIYAH transparan di tengah
+     tabel, catatan kaki persis teks tuan besar. Logo resmi proyek dimuat
+     dari /assets/img/logo-hisaniyah-trans-256.png dan ditanam sebagai
+     gambar PDF (RGB + topeng alpha, dikompresi deflate bila peramban
+     mendukung); bila logo gagal dimuat PDF tetap dibuat tanpa logo.
+     Data jam tidak diubah sama sekali — hanya tampilannya. */
   function teksPdfAman(s) {
     return String(s == null ? '' : s)
       .replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
-      .replace(/[–—]/g, '-').replace(/·/g, '-').replace(/°/g, ' deg ')
-      .replace(/[^\x20-\x7E]/g, '');
+      .replace(/[–—]/g, '-').replace(/·/g, '-')
+      .replace(/[^\x20-\x7E\xB0]/g, '');
   }
   function lolosPdf(s) { return teksPdfAman(s).replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)'); }
-  function padKiri(s, n) { s = String(s); while (s.length < n) s += ' '; return s; }
+  /* Lebar teks Helvetica diukur lewat kanvas (Arial/Helvetica sekeluarga
+     metriknya) agar tulisan benar-benar di tengah kolomnya. */
+  let _ctxUkurPdf = null;
+  function lebarTeksPdf(s, ukuran, tebal) {
+    try {
+      if (!_ctxUkurPdf) _ctxUkurPdf = document.createElement('canvas').getContext('2d');
+      _ctxUkurPdf.font = (tebal ? '700 ' : '400 ') + ukuran + 'px Helvetica, Arial, sans-serif';
+      return _ctxUkurPdf.measureText(teksPdfAman(s)).width;
+    } catch (e) { return teksPdfAman(s).length * ukuran * 0.52; }
+  }
+  async function kompresPdf(bytes) {
+    if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') {
+      return { data: bytes, filter: '' };
+    }
+    try {
+      const aliran = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+      const buf = await new Response(aliran).arrayBuffer();
+      return { data: new Uint8Array(buf), filter: ' /Filter /FlateDecode' };
+    } catch (e) { return { data: bytes, filter: '' }; }
+  }
+  async function ambilLogoPdf() {
+    try {
+      const r = await fetch('/assets/img/logo-hisaniyah-trans-256.png');
+      if (!r.ok) return null;
+      const blob = await r.blob();
+      const bmp = await createImageBitmap(blob);
+      const kanvas = document.createElement('canvas');
+      kanvas.width = bmp.width; kanvas.height = bmp.height;
+      const ctx = kanvas.getContext('2d');
+      ctx.drawImage(bmp, 0, 0);
+      const piksel = ctx.getImageData(0, 0, bmp.width, bmp.height).data;
+      const rgb = new Uint8Array(bmp.width * bmp.height * 3);
+      const alfa = new Uint8Array(bmp.width * bmp.height);
+      for (let i = 0, j = 0, k = 0; i < piksel.length; i += 4) {
+        rgb[j++] = piksel[i]; rgb[j++] = piksel[i + 1]; rgb[j++] = piksel[i + 2];
+        alfa[k++] = piksel[i + 3];
+      }
+      return {
+        lebar: bmp.width, tinggi: bmp.height,
+        rgb: await kompresPdf(rgb), alfa: await kompresPdf(alfa)
+      };
+    } catch (e) { return null; }
+  }
   async function buatFilePdfBulanan() {
     if (!dataBulanan || !bulanTampil) return null;
     const th = bulanTampil.getFullYear(), bl = bulanTampil.getMonth();
     const koor = await ambilKoordinat();
+    const logo = await ambilLogoPdf();
     let bulanHijriBerjalan = '';
     const selHijri = (b) => {
       const num = (b.hj && b.hj.num) || [];
@@ -653,83 +704,210 @@
       if (blnH && blnH !== bulanHijriBerjalan) { bulanHijriBerjalan = blnH; return tglH + ' ' + blnH.split(' ')[0]; }
       return String(tglH);
     };
-    const kepalaTabel = padKiri('Hari', 8) + padKiri('Tgl', 4) + padKiri('Hijriah', 15) +
-      ['Imsak', 'Subuh', 'Terbit', 'Dhuha', 'Zuhur', 'Ashar', 'Maghrib', 'Isya'].map(w => padKiri(w, 8)).join('');
-    const barisTeks = dataBulanan.baris.map(b =>
-      padKiri(NAMA_HARI[b.d.getDay()], 8) + padKiri(b.d.getDate(), 4) + padKiri(selHijri(b), 15) +
-      ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'].map(k => padKiri(b.h[k] || '--:--', 8)).join('')
-    );
-    const kop = [
-      'Jadwal Shalat Bulan ' + NAMA_BULAN[bl] + ' ' + th + (dataBulanan.rentangHijri ? ' (' + dataBulanan.rentangHijri + ')' : ''),
-      ShJadwal.labelKota(kota) + ' - ' + ShJadwal.judulKota(kota.lokasi) + ', Indonesia',
-      koor ? ('Koordinat: ' + formatDMS(koor.lat, koor.lon)) : 'Koordinat: -',
-      'Metode: Lembaga Falakiyah NU, Indonesia'
-    ];
-    const kaki = [
-      'Jadwal ini dibuat dari Aplikasi HISANIYAH (hisaniyah.or.id) dengan data jadwal shalat resmi',
-      'Kementerian Agama RI untuk kota/kabupaten setempat, disajikan melalui MyQuran API. Imsak dan',
-      'Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag. Aplikasi ini',
-      'hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk akurasi.'
-    ];
-    /* Susun aliran isi per halaman (A4: 595 x 842 pt, margin 36 pt). */
-    const BARIS_PER_HAL = 48;
+    const KUNCI_WAKTU = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
+    const kepala = ['Hari', NAMA_BULAN[bl], 'Hijriah', 'Imsak', 'Subuh', 'Terbit', 'Dhuha', 'Zuhur', 'Ashar', 'Maghrib', 'Isya'];
+    const hariIniKunci = ShJadwal.kunciTanggal(new Date());
+    const barisData = dataBulanan.baris.map(b => ({
+      sel: [NAMA_HARI[b.d.getDay()], String(b.d.getDate()), selHijri(b)]
+        .concat(KUNCI_WAKTU.map(k => b.h[k] || '--:--')),
+      hariIni: ShJadwal.kunciTanggal(b.d) === hariIniKunci
+    }));
+    const judul = 'Jadwal Shalat Bulan ' + NAMA_BULAN[bl] + ' ' + th +
+      (dataBulanan.rentangHijri ? ' (' + dataBulanan.rentangHijri + ')' : '');
+    const lokasi = ShJadwal.labelKota(kota) + ' - ' + ShJadwal.judulKota(kota.lokasi) + ', Indonesia';
+    const koordinat = koor ? ('Koordinat: ' + formatDMS(koor.lat, koor.lon)) : 'Koordinat: -';
+    /* Catatan kaki PERSIS teks tuan besar (21 Des 2026), termasuk nama
+       "MyHisaniyah" yang ditebalkan seperti pada referensi. */
+    const kaki = 'Jadwal ini diunduh dari MyHisaniyah dengan perhitungan otomatis berdasarkan ' +
+      'koordinat lokasi pengguna. Aplikasi ini hanya membantu; silakan cek perhitungan ' +
+      'jadwal shalat di daerah masing-masing untuk memastikan akurasi.';
+
+    /* Geometri A4 (595 x 842 pt), margin 36 pt. */
+    const X0 = 36, LEBAR = 523;
+    const KOLOM = [58, 52, 66].concat([43.375, 43.375, 43.375, 43.375, 43.375, 43.375, 43.375, 43.375]);
+    const X_KOLOM = [];
+    KOLOM.reduce((x, w) => { X_KOLOM.push(x); return x + w; }, X0);
+    const TINGGI_KEPALA = 24, TINGGI_BARIS = 17.2;
+    const ATAS_TABEL_1 = 730, ATAS_TABEL_LANJUT = 786, BATAS_BAWAH = 96;
+    const muat1 = Math.floor((ATAS_TABEL_1 - TINGGI_KEPALA - BATAS_BAWAH) / TINGGI_BARIS);
+    const muatLanjut = Math.floor((ATAS_TABEL_LANJUT - TINGGI_KEPALA - BATAS_BAWAH) / TINGGI_BARIS);
     const halaman = [];
-    for (let i = 0; i < barisTeks.length; i += BARIS_PER_HAL) halaman.push(barisTeks.slice(i, i + BARIS_PER_HAL));
+    let sisa = barisData.slice();
+    halaman.push(sisa.splice(0, muat1));
+    while (sisa.length) halaman.push(sisa.splice(0, muatLanjut));
     if (!halaman.length) halaman.push([]);
+
+    const angka = n => Math.round(n * 100) / 100;
+    function teksTengah(ops, s, tengahX, y, ukuran, tebal, warna) {
+      const x = tengahX - lebarTeksPdf(s, ukuran, tebal) / 2;
+      ops.push('BT /' + (tebal ? 'F2' : 'F1') + ' ' + ukuran + ' Tf ' + warna + ' rg ' +
+        angka(x) + ' ' + angka(y) + ' Td (' + lolosPdf(s) + ') Tj ET');
+    }
+    function teksKiri(ops, s, x, y, ukuran, tebal, warna) {
+      ops.push('BT /' + (tebal ? 'F2' : 'F1') + ' ' + ukuran + ' Tf ' + warna + ' rg ' +
+        angka(x) + ' ' + angka(y) + ' Td (' + lolosPdf(s) + ') Tj ET');
+    }
+    const TEAL = '0.004 0.404 0.404';       /* #016767 */
+    const TEAL_GELAP = '0.004 0.310 0.310'; /* #014F4F */
+    const ORANYE = '0.996 0.533 0.051';     /* #FE880D */
+
     const isiHalaman = halaman.map((barisHal, idx) => {
       const ops = [];
-      let y = 806;
+      let atasTabel;
       if (idx === 0) {
-        ops.push('BT /F2 13 Tf 36 ' + y + ' Td (' + lolosPdf(kop[0]) + ') Tj ET'); y -= 16;
-        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[1]) + ') Tj ET'); y -= 12;
-        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[2]) + ') Tj ET'); y -= 12;
-        ops.push('BT /F1 9 Tf 36 ' + y + ' Td (' + lolosPdf(kop[3]) + ') Tj ET'); y -= 20;
+        if (logo) ops.push('q 56 0 0 55.56 36 750 cm /Logo Do Q');
+        const xJudul = logo ? 104 : 36;
+        let ukuranJudul = 14;
+        while (ukuranJudul > 10 && lebarTeksPdf(judul, ukuranJudul, true) > (559 - xJudul)) ukuranJudul -= 0.5;
+        teksKiri(ops, judul, xJudul, 788, ukuranJudul, true, '0.078 0.200 0.184');
+        teksKiri(ops, lokasi, xJudul, 770, 10.5, false, '0.133 0.133 0.133');
+        teksKiri(ops, koordinat, xJudul, 756, 9, false, '0.420 0.478 0.478');
+        ops.push(ORANYE + ' rg 36 741.5 523 2.5 re f');
+        atasTabel = ATAS_TABEL_1;
       } else {
-        ops.push('BT /F2 11 Tf 36 ' + y + ' Td (' + lolosPdf(kop[0] + ' (lanjutan)') + ') Tj ET'); y -= 20;
+        teksKiri(ops, judul + ' (lanjutan)', 36, 800, 11, true, TEAL_GELAP);
+        ops.push(ORANYE + ' rg 36 792.5 523 2 re f');
+        atasTabel = ATAS_TABEL_LANJUT;
       }
-      ops.push('BT /F2 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(kepalaTabel) + ') Tj ET'); y -= 6;
-      ops.push('36 ' + y + ' m 559 ' + y + ' l S'); y -= 12;
-      barisHal.forEach(b => {
-        ops.push('BT /F1 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(b) + ') Tj ET');
-        y -= 11;
+      const bawahKepala = atasTabel - TINGGI_KEPALA;
+      /* Latar baris berselang-seling + sorotan hari ini. */
+      barisHal.forEach((b, i) => {
+        const atas = bawahKepala - i * TINGGI_BARIS;
+        if (b.hariIni) {
+          ops.push('1 0.910 0.800 rg ' + X0 + ' ' + angka(atas - TINGGI_BARIS) + ' ' + LEBAR + ' ' + TINGGI_BARIS + ' re f');
+          ops.push(ORANYE + ' rg ' + X0 + ' ' + angka(atas - TINGGI_BARIS) + ' 3 ' + TINGGI_BARIS + ' re f');
+        } else if (i % 2 === 1) {
+          ops.push('0.906 0.961 0.941 rg ' + X0 + ' ' + angka(atas - TINGGI_BARIS) + ' ' + LEBAR + ' ' + TINGGI_BARIS + ' re f');
+        }
       });
-      if (idx === halaman.length - 1) {
-        y -= 8;
-        kaki.forEach(l => { ops.push('BT /F1 7.5 Tf 36 ' + y + ' Td (' + lolosPdf(l) + ') Tj ET'); y -= 10; });
+      /* Watermark logo HISANIYAH transparan di tengah tabel. */
+      if (logo) {
+        const wWm = 360, hWm = 360 * logo.tinggi / logo.lebar;
+        const tengahTabelY = (bawahKepala + (bawahKepala - barisHal.length * TINGGI_BARIS)) / 2;
+        ops.push('q /GS1 gs ' + wWm + ' 0 0 ' + angka(hWm) + ' ' + angka((595 - wWm) / 2) + ' ' +
+          angka(tengahTabelY - hWm / 2) + ' cm /Logo Do Q');
       }
-      ops.push('BT /F1 7.5 Tf 36 24 Td (Halaman ' + (idx + 1) + ' dari ' + halaman.length + ') Tj ET');
+      /* Kepala tabel teal. */
+      ops.push(TEAL + ' rg ' + X0 + ' ' + bawahKepala + ' ' + LEBAR + ' ' + TINGGI_KEPALA + ' re f');
+      kepala.forEach((s, i) => {
+        if (i === 0) teksKiri(ops, s, X_KOLOM[i] + 7, bawahKepala + 8.2, 8.8, true, '1 1 1');
+        else teksTengah(ops, s, X_KOLOM[i] + KOLOM[i] / 2, bawahKepala + 8.2, 8.8, true, '1 1 1');
+      });
+      /* Isi tabel. */
+      barisHal.forEach((b, i) => {
+        const y = bawahKepala - i * TINGGI_BARIS - 12.2;
+        b.sel.forEach((s, j) => {
+          if (j === 0) teksKiri(ops, s, X_KOLOM[j] + 7, y, 9, b.hariIni, '0.078 0.200 0.184');
+          else teksTengah(ops, s, X_KOLOM[j] + KOLOM[j] / 2, y, 9, b.hariIni, '0.078 0.200 0.184');
+        });
+      });
+      const bawahTabel = bawahKepala - barisHal.length * TINGGI_BARIS;
+      ops.push('0.780 0.859 0.859 RG 0.7 w ' + X0 + ' ' + angka(bawahTabel) + ' m ' + (X0 + LEBAR) + ' ' + angka(bawahTabel) + ' l S');
+      if (idx === halaman.length - 1) {
+        /* Catatan kaki: dibungkus per kata selebar tabel, "MyHisaniyah"
+           ditebalkan; teksnya sendiri persis seperti ditetapkan. */
+        const kata = kaki.split(' ');
+        const barisKaki = [];
+        let barisIni = [];
+        kata.forEach(k => {
+          const calon = barisIni.concat([k]);
+          const lebar = calon.reduce((t, w) => t + lebarTeksPdf(w, 8.5, w === 'MyHisaniyah') + lebarTeksPdf(' ', 8.5, false), 0);
+          if (lebar > LEBAR && barisIni.length) { barisKaki.push(barisIni); barisIni = [k]; }
+          else barisIni = calon;
+        });
+        if (barisIni.length) barisKaki.push(barisIni);
+        let y = bawahTabel - 22;
+        barisKaki.forEach(barisKata => {
+          let x = X0;
+          barisKata.forEach(k => {
+            const tebal = (k === 'MyHisaniyah');
+            teksKiri(ops, k, x, y, 8.5, tebal, '0.200 0.200 0.200');
+            x += lebarTeksPdf(k, 8.5, tebal) + lebarTeksPdf(' ', 8.5, false);
+          });
+          y -= 11.5;
+        });
+      }
+      if (halaman.length > 1) {
+        teksTengah(ops, 'Halaman ' + (idx + 1) + ' dari ' + halaman.length, 297.5, 30, 7.5, false, '0.420 0.478 0.478');
+      }
       return ops.join('\n');
     });
-    /* Rakit objek PDF: 1 katalog, 2 halaman-induk, 3-4 font, lalu per halaman
-       2 objek (Page + aliran isi). */
+
+    /* Rakit objek PDF sebagai byte (gambar logo biner tidak boleh lewat
+       string JS yang akan ter-encode UTF-8). 1 katalog, 2 halaman-induk,
+       3-4 font Helvetica, 5 keadaan transparansi watermark, 6-7 gambar
+       logo + topeng alpha (bila ada), lalu per halaman Page + isi. */
     const objek = [];
-    const nomorFont1 = 3, nomorFont2 = 4;
-    let nomor = 5;
+    const nomorFont1 = 3, nomorFont2 = 4, nomorGS = 5;
+    let nomor = 6;
+    let nomorLogo = 0;
+    if (logo) { nomorLogo = nomor; nomor += 2; }
     const nomorHalaman = [];
     isiHalaman.forEach(() => { nomorHalaman.push(nomor, nomor + 1); nomor += 2; });
     objek[1] = '<< /Type /Catalog /Pages 2 0 R >>';
     objek[2] = '<< /Type /Pages /Kids [' + nomorHalaman.filter((_, i) => i % 2 === 0).map(n => n + ' 0 R').join(' ') + '] /Count ' + isiHalaman.length + ' >>';
-    objek[nomorFont1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
-    objek[nomorFont2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>';
-    isiHalaman.forEach((isi, i) => {
+    objek[nomorFont1] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+    objek[nomorFont2] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+    objek[nomorGS] = '<< /Type /ExtGState /ca 0.08 /CA 0.08 >>';
+    if (logo) {
+      objek[nomorLogo] = {
+        kamus: '<< /Type /XObject /Subtype /Image /Width ' + logo.lebar + ' /Height ' + logo.tinggi +
+          ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /SMask ' + (nomorLogo + 1) + ' 0 R' +
+          logo.rgb.filter + ' /Length ' + logo.rgb.data.length + ' >>',
+        aliran: logo.rgb.data
+      };
+      objek[nomorLogo + 1] = {
+        kamus: '<< /Type /XObject /Subtype /Image /Width ' + logo.lebar + ' /Height ' + logo.tinggi +
+          ' /ColorSpace /DeviceGray /BitsPerComponent 8' +
+          logo.alfa.filter + ' /Length ' + logo.alfa.data.length + ' >>',
+        aliran: logo.alfa.data
+      };
+    }
+    const sumberDaya = '<< /Font << /F1 ' + nomorFont1 + ' 0 R /F2 ' + nomorFont2 + ' 0 R >>' +
+      ' /ExtGState << /GS1 ' + nomorGS + ' 0 R >>' +
+      (logo ? ' /XObject << /Logo ' + nomorLogo + ' 0 R >>' : '') + ' >>';
+    for (let i = 0; i < isiHalaman.length; i++) {
       const nPage = nomorHalaman[i * 2], nIsi = nomorHalaman[i * 2 + 1];
-      objek[nPage] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + nomorFont1 + ' 0 R /F2 ' + nomorFont2 + ' 0 R >> >> /Contents ' + nIsi + ' 0 R >>';
-      objek[nIsi] = '<< /Length ' + isi.length + ' >>\nstream\n' + isi + '\nendstream';
-    });
-    let pdf = '%PDF-1.4\n';
+      const byteIsi = new Uint8Array(isiHalaman[i].length);
+      for (let c = 0; c < isiHalaman[i].length; c++) byteIsi[c] = isiHalaman[i].charCodeAt(c) & 0xFF;
+      const isiKompres = await kompresPdf(byteIsi);
+      objek[nPage] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources ' + sumberDaya + ' /Contents ' + nIsi + ' 0 R >>';
+      objek[nIsi] = {
+        kamus: '<<' + isiKompres.filter + ' /Length ' + isiKompres.data.length + ' >>',
+        aliran: isiKompres.data
+      };
+    }
+    const potongan = [];
     const ofset = [0];
+    let panjang = 0;
+    const dorongTeks = s => {
+      const b = new Uint8Array(s.length);
+      for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xFF;
+      potongan.push(b); panjang += b.length;
+    };
+    const dorongByte = b => { potongan.push(b); panjang += b.length; };
+    dorongTeks('%PDF-1.4\n');
     for (let n = 1; n < objek.length; n++) {
       if (!objek[n]) continue;
-      ofset[n] = pdf.length;
-      pdf += n + ' 0 obj\n' + objek[n] + '\nendobj\n';
+      ofset[n] = panjang;
+      dorongTeks(n + ' 0 obj\n');
+      if (typeof objek[n] === 'string') {
+        dorongTeks(objek[n] + '\n');
+      } else {
+        dorongTeks(objek[n].kamus + '\nstream\n');
+        dorongByte(objek[n].aliran);
+        dorongTeks('\nendstream\n');
+      }
+      dorongTeks('endobj\n');
     }
-    const awalXref = pdf.length;
+    const awalXref = panjang;
     const jumlah = objek.length;
-    pdf += 'xref\n0 ' + jumlah + '\n0000000000 65535 f \n';
-    for (let n = 1; n < jumlah; n++) pdf += String(ofset[n] || 0).padStart(10, '0') + ' 00000 n \n';
-    pdf += 'trailer\n<< /Size ' + jumlah + ' /Root 1 0 R >>\nstartxref\n' + awalXref + '\n%%EOF';
+    let ekor = 'xref\n0 ' + jumlah + '\n0000000000 65535 f \n';
+    for (let n = 1; n < jumlah; n++) ekor += String(ofset[n] || 0).padStart(10, '0') + ' 00000 n \n';
+    ekor += 'trailer\n<< /Size ' + jumlah + ' /Root 1 0 R >>\nstartxref\n' + awalXref + '\n%%EOF';
+    dorongTeks(ekor);
     const namaBerkas = 'jadwal-sholat-' + NAMA_BULAN[bl].toLowerCase() + '-' + th + '.pdf';
-    return new File([pdf], namaBerkas, { type: 'application/pdf' });
+    return new File(potongan, namaBerkas, { type: 'application/pdf' });
   }
   /* Cabang native (aplikasi Capacitor): WebView tidak mendukung
      navigator.share dengan lampiran berkas, jadi PDF ditulis dulu ke
