@@ -329,7 +329,16 @@
       AP.create(p).then(function () {
         nAda = true; nUrl = url;
         return AP.initialize({ audioId: IDA });
-      }).then(putarBilaPerlu).catch(function () { tanganiGalatNative(); });
+      }).then(function () {
+        /* Plugin native menolak pendaftaran onAudioEnd/onAudioReady/
+           onPlaybackStatusChange bila sumber audio belum ada, jadi
+           pendengar yang didaftarkan sebelum create() di atas tidak
+           pernah terpasang dan ayat tidak lanjut otomatis (keluhan
+           Juz 20, 21 Des 2026). Daftarkan ulang sekarang sumbernya ada. */
+        nDengarPasang = false;
+        pasangDengarNative();
+        putarBilaPerlu();
+      }).catch(function () { tanganiGalatNative(); });
     }
     if (!nAda) { buatBaru(); return; }
     if (nUrl !== url) {
