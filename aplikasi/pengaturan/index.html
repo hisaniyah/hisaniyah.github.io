@@ -20,6 +20,10 @@
 .profil-ava img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
 #profil-masuk .profil-ava img { object-fit: cover; }
 .lembar-latar { position: fixed; inset: 0; background: rgba(10,30,32,.55); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
+/* Lembar Pilih Lokasi dibuka dari dalam lapis Pengaturan Waktu Shalat
+   (z-index 64): lembarnya wajib di atas lapis itu, kalau tidak ia terbuka
+   di belakangnya dan baris Pilih Lokasi tampak tidak aktif (21 Des 2026). */
+#lembar-lokasi { z-index: 66; }
 .lembar-latar.tampil { display: flex; }
 .lembar-bawah { background: #fff; width: 100%; max-width: 480px; border-radius: 18px 18px 0 0; padding: 10px 18px 24px; box-sizing: border-box; }
 .lembar-bawah .pegangan { width: 42px; height: 4.5px; background: #dfe9e9; border-radius: 99px; margin: 2px auto 12px; }
