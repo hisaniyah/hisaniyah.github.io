@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pengaturan — Aplikasi HISANIYAH</title>
 <meta name="description" content="Pengaturan aplikasi HISANIYAH: tampilan, preferensi membaca, waktu shalat, kalender Hijriah, dan tentang aplikasi.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,6 +47,8 @@
 .profil-email { font-size: 12px; color: var(--abu); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btn-kecil { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 10px; border: 1.5px solid var(--teal); color: var(--teal); font-size: 12px; font-weight: 800; background: #fff; cursor: pointer; font-family: inherit; }
 .btn-kecil.isi { background: var(--teal); color: #fff; }
+.ava-tamu { background: #e8ecec; }
+.btn-login { border-color: #c9d4d4; color: #14332f; border-radius: 10px; padding: 7px 22px; text-decoration: none; }
 .grup-judul { font-size: 15px; font-weight: 800; color: #14332f; margin: 20px 0 8px; }
 .kartu-atur { background: #fff; border: 1px solid #e2ebeb; border-radius: 14px; padding: 2px 14px; margin-bottom: 6px; }
 .baris-atur { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid #eef3f3; }
@@ -137,11 +139,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     </div>
   </div>
   <div class="profil-kartu" id="profil-tamu">
-    <div class="profil-ava"><img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH"></div>
+    <div class="profil-ava ava-tamu" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#9aa5a5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5z"/></svg></div>
     <div class="profil-isi">
-      <div class="profil-nama">Assalamu'alaikum, Sahabat Alumni</div>
-      <div class="profil-email">Masuk untuk melihat KTA digital &amp; data alumni Anda.</div>
-      <a class="btn-kecil isi" href="/pendataan/">Masuk dengan Google</a>
+      <div class="profil-nama">Masuk ke Akunmu</div>
+      <a class="btn-kecil btn-login" href="/pendataan/">Login</a>
     </div>
   </div>
 
