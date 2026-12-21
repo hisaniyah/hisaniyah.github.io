@@ -74,6 +74,41 @@
   document.documentElement.classList.add('di-aplikasi');
   if (diPortal) document.documentElement.classList.add('wajah-portal');
 
+  /* ---------- 2a. Logo aplikasi MyHisaniyah di kop halaman ----------
+     Logo H baru adalah logo APLIKASI; logo organisasi tetap dipakai web
+     inti dan KTA (keputusan tuan besar 21 Des 2026). Penggantian dilakukan
+     bersama di sini agar halaman aplikasi lama yang kopnya masih menunjuk
+     berkas logo lama ikut tampil logo baru tanpa diubah satu per satu.
+     Hanya di bawah /aplikasi/, KECUALI /aplikasi/kta/; halaman yang src-nya
+     sudah logo baru tidak disentuh. */
+  if (diAplikasiPath && !path.startsWith('/aplikasi/kta')) {
+    const LOGO_APLIKASI = '/assets/img/logo-myhisaniyah-256.png';
+    const LOGO_LAMA = /\/assets\/img\/logo-hisaniyah(?:-trans)?-(?:256|512|1024)\.(?:png|webp)(?:\?.*)?$/;
+    const gantiLogoKop = function (akar) {
+      const imgs = (akar && akar.querySelectorAll) ? akar.querySelectorAll('img') : [];
+      imgs.forEach(function (img) {
+        const src = img.getAttribute('src') || '';
+        if (LOGO_LAMA.test(src)) {
+          img.setAttribute('src', LOGO_APLIKASI);
+          if (img.hasAttribute('srcset')) img.removeAttribute('srcset');
+        }
+      });
+    };
+    gantiLogoKop(document);
+    /* Kop yang disuntikkan belakangan oleh skrip halaman ikut diganti. */
+    try {
+      new MutationObserver(function (mutasi) {
+        mutasi.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType !== 1) return;
+            if (n.tagName === 'IMG') gantiLogoKop({ querySelectorAll: function () { return [n]; } });
+            else gantiLogoKop(n);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
   /* ---------- 2b. Tema tampilan (Pengaturan > Tampilan) ----------
      localStorage 'hisa_tema': 'terang' (bawaan) | 'gelap' | 'perangkat'.
      Bila gelap berlaku: <html> berkelas 'tema-gelap'; aturan gelap generik di
@@ -633,7 +668,7 @@
     lapis.innerHTML =
       '<div style="width:100%;max-width:430px;display:flex;flex-direction:column;flex:1">' +
         '<div style="display:flex;align-items:center;justify-content:space-between">' +
-          '<img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH" style="width:44px;height:44px;object-fit:contain">' +
+          '<img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH" style="width:44px;height:44px;object-fit:contain">' +
           '<button type="button" data-alur="lewati-semua" style="border:0;background:none;color:#5b7373;font-size:14px;font-weight:700;padding:10px 4px;cursor:pointer">Lewati semua</button>' +
         '</div>' +
         '<div style="height:6px;background:#dcebe9;border-radius:99px;margin:18px 0 8px;overflow:hidden">' +

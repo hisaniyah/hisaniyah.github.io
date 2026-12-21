@@ -83,7 +83,7 @@
     var F = '"Plus Jakarta Sans", Arial, sans-serif';
 
     var hasil = await Promise.all([
-      muatGambar('/assets/img/logo-hisaniyah-trans-256.png', false),
+      muatGambar('/assets/img/logo-organisasi-256.png', false),
       muatFoto(d),
       muatGambar('https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=6&data=' +
         encodeURIComponent('https://hisaniyah.or.id/verifikasi/?kode=' + (d.kode || '')), true)
