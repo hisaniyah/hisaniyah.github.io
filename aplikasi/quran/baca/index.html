@@ -143,7 +143,11 @@ body.gelap-baca tajweed.ham_wasl, body.gelap-baca tajweed.laam_shamsiyah { color
 
 /* Ketuk halaman = tampilan penuh seperti NU Online (19 Des 2026) */
 .judul-halaman,.strip-surah,.strip-juz,.alat-baca,.saklar-baris,.nav-surah,.nav-juz,.nav-bawah,.player{transition:opacity .28s ease,transform .28s ease}
-body.layar-penuh .judul-halaman,body.layar-penuh .strip-surah,body.layar-penuh .strip-juz,body.layar-penuh .alat-baca,body.layar-penuh .saklar-baris,body.layar-penuh .nav-surah,body.layar-penuh .nav-juz{display:none !important}
+/* Layar penuh benar-benar bersih seperti NU Online (21 Des 2026): kop,
+   strip, alat, saklar, panel, tombol putar, tombol halaman
+   sebelumnya/berikutnya, navigasi bawah & pemutar semua hilang;
+   tinggal teks mushaf. Ketuk lagi kembali normal. */
+body.layar-penuh .judul-halaman,body.layar-penuh .strip-surah,body.layar-penuh .strip-juz,body.layar-penuh .alat-baca,body.layar-penuh .saklar-baris,body.layar-penuh .panel,body.layar-penuh .putar-surah,body.layar-penuh .nav-halaman,body.layar-penuh .nav-surah,body.layar-penuh .nav-juz,body.layar-penuh .btn-ayat,body.layar-penuh .btn-menu,body.layar-penuh .menu-ayat,body.layar-penuh .pemisah-surah,body.layar-penuh .pemisah-halaman{display:none !important}
 body.layar-penuh .nav-bawah,body.layar-penuh .player{opacity:0;pointer-events:none}
 body.layar-penuh .nav-bawah,body.layar-penuh .player{transform:translate(-50%,12px)}
 body.layar-penuh{padding-bottom:14px}
