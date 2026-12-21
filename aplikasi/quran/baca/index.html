@@ -248,8 +248,8 @@ body.layar-penuh{padding-bottom:14px}
 
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
-<script src="/assets/js/native.js"></script>
-<script src="/aplikasi/quran/player.js?v=20261221c"></script>
+<script src="/assets/js/native.js?v=20261221d"></script>
+<script src="/aplikasi/quran/player.js?v=20261221d"></script>
 <script>
 (function () {
   var BASMALAH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
@@ -509,8 +509,9 @@ body.layar-penuh{padding-bottom:14px}
   }
 
   function kepalaHtml(d) {
-    var html = '<div class="kepala-surah"><div class="arab-besar" lang="ar">' + esc(d.nama) + '</div>' +
-      '<div class="ket">' + esc(d.namaLatin) + ' — ' + esc(d.arti) + ' · ' + d.jumlahAyat + ' ayat · Diturunkan di ' + esc(d.tempatTurun) + '</div></div>';
+    /* Kartu nama surah dihapus (tuan besar 21 Des 2026): nama surah sudah
+       ada di kop atas. Basmalah dan tombol putar tetap. */
+    var html = '';
     if (nomor !== 1 && nomor !== 9) html += '<div class="basmalah" lang="ar">' + BASMALAH + '</div>';
     html += '<button type="button" class="putar-surah" id="putar-surah">▶ Putar Surah Ini</button>';
     return html;
@@ -700,7 +701,7 @@ body.layar-penuh{padding-bottom:14px}
           var tautan = '';
           for (var s2 = Math.max(1, nomor - 2); s2 <= Math.min(114, nomor + 2); s2++) {
             if (!meta[s2]) continue;
-            tautan += '<a href="/aplikasi/quran/baca/?s=' + s2 + '"' + (s2 === nomor ? ' class="aktif"' : '') + '>' + esc(meta[s2].namaLatin) + '</a>';
+            tautan += '<a href="/aplikasi/quran/baca/?s=' + s2 + '&v=20261221d"' + (s2 === nomor ? ' class="aktif"' : '') + '>' + esc(meta[s2].namaLatin) + '</a>';
           }
           strip.innerHTML = tautan;
           var aktifEl = strip.querySelector('a.aktif');
@@ -722,9 +723,9 @@ body.layar-penuh{padding-bottom:14px}
 
         var sebelum = document.getElementById('taut-sebelum');
         var berikut = document.getElementById('taut-berikut');
-        if (nomor > 1) { sebelum.href = '/aplikasi/quran/baca/?s=' + (nomor - 1); sebelum.classList.remove('nonaktif'); }
+        if (nomor > 1) { sebelum.href = '/aplikasi/quran/baca/?s=' + (nomor - 1) + '&v=20261221d'; sebelum.classList.remove('nonaktif'); }
         else { sebelum.removeAttribute('href'); sebelum.classList.add('nonaktif'); }
-        if (nomor < 114) { berikut.href = '/aplikasi/quran/baca/?s=' + (nomor + 1); berikut.classList.remove('nonaktif'); }
+        if (nomor < 114) { berikut.href = '/aplikasi/quran/baca/?s=' + (nomor + 1) + '&v=20261221d'; berikut.classList.remove('nonaktif'); }
         else { berikut.removeAttribute('href'); berikut.classList.add('nonaktif'); }
         nav.style.display = 'flex';
       })
