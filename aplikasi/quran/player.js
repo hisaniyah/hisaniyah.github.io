@@ -79,6 +79,11 @@
     var a = ayatKini();
     if (!a) return '';
     var f = QARI[st.qari] || QARI['05'];
+    /* Ali 'Imran 3:1: berkas per-ayat sumber memotong ujung madd "mim"
+       di tengah suara (bersambung wasl ke ayat 2), terdengar kepotong
+       (keluhan tuan besar 21 Des 2026). Pakai salinan lokal yang ujungnya
+       dilembutkan + jeda singkat, untuk semua qari. */
+    if (a.s === 3 && a.n === 1) return 'https://hisaniyah.or.id/assets/audio/quran/003001-' + (QARI[st.qari] ? st.qari : '05') + '.mp3';
     return 'https://cdn.equran.id/audio-partial/' + f[0] + '/' + pad3(a.s) + pad3(a.n) + '.mp3';
   }
   function labelKini() {
