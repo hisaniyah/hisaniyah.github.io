@@ -5,14 +5,21 @@
   --teal: #016767; --teal-gelap: #014c4c; --oranye: #FE880D; --emas: #b8860b;
   --ink: #12262a; --abu: #7a8a8a; --latar: #f4f8f8; --garis: #e2ebeb;
 }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: #e8efef; color: var(--ink);
+  /* Layar tidak bisa ditarik melewati akhir isi (ruang kosong besar di
+     bawah menu terakhir, laporan tuan besar 21 Des 2026). */
+  overscroll-behavior-y: none;
 }
 .app {
-  max-width: 430px; margin: 0 auto; min-height: 100vh; background: var(--latar);
-  padding: 14px 14px 96px; position: relative;
+  max-width: 430px; margin: 0 auto; background: var(--latar);
+  /* Tinggi pas satu layar dikurangi area bar status, dan ruang bawah
+     hanya secukup navigasi bawah — tidak dobel dengan padding body
+     dari native.js, supaya guliran berhenti wajar di akhir isi. */
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px));
+  padding: 14px 14px calc(84px + env(safe-area-inset-bottom, 0px)); position: relative;
 }
 a { text-decoration: none; color: inherit; }
 
@@ -29,7 +36,14 @@ a { text-decoration: none; color: inherit; }
   display: flex; align-items: center; justify-content: center; background: #fff; flex: none;
 }
 .lonceng .titik { position: absolute; top: 7px; right: 8px; width: 8px; height: 8px; background: var(--oranye); border-radius: 50%; border: 2px solid #fff; }
-.judul-halaman { display: flex; align-items: center; gap: 11px; background: #fff; margin: 10px -14px 0; padding: 11px 16px; border-bottom: 1px solid var(--garis); }
+/* Kop halaman lengket (perintah tuan besar 21 Des 2026): panah kembali +
+   logo + judul tetap nampak saat halaman digeser, berhenti tepat di bawah
+   strip teal bar status (safe-area), isi bergeser di bawahnya. Pola sama
+   untuk semua varian kop halaman aplikasi. */
+.judul-halaman, .kop-teal, .kop-hujjah, .kop-hk, .bar-atas-teal {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
+}
+.judul-halaman { display: flex; align-items: center; gap: 11px; background: #fff; margin: 10px -14px 0; padding: 11px 16px; border-bottom: 1px solid var(--garis); box-shadow: 0 2px 10px rgba(1,60,60,.06); }
 .judul-halaman .kembali { font-size: 18px; color: var(--teal); font-weight: 900; }
 .judul-halaman img { width: 28px; height: 28px; object-fit: contain; }
 .judul-halaman .t { font-size: 15.5px; font-weight: 800; color: var(--teal); }
