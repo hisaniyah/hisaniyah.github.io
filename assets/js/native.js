@@ -339,7 +339,7 @@
     const TAUTAN = [
       { kunci: 'beranda', href: '/aplikasi/', label: 'Beranda',
         ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>' },
-      { kunci: 'quran', href: '/aplikasi/quran/', label: "Al Qur'an",
+      { kunci: 'quran', href: '/aplikasi/quran/?v=20261221d', label: "Al Qur'an",
         ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>' },
       { kunci: 'berita', href: '/aplikasi/berita/', label: 'Berita',
         ikon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>' },
