@@ -413,7 +413,7 @@
      berjaga sendiri (window.HisaAlarm) dan tidak mengubah tampilan. */
   if (!window.HisaAlarm) {
     const skripAlarm = document.createElement('script');
-    skripAlarm.src = '/aplikasi/alarm.js?v=20261219f';
+    skripAlarm.src = '/aplikasi/alarm.js?v=20261221e';
     document.head.appendChild(skripAlarm);
   }
 
@@ -494,10 +494,13 @@
     setTimeout(() => { const t = localStorage.getItem('hisa_fcm_token'); if (t) daftarkanToken(t); }, 4000);
   }
 
-  /* ---------- Alur izin pertama kali buka aplikasi (19 Des 2026) ----------
-     Perintah tuan besar: SEMUA izin dimunculkan saat pertama kali aplikasi
-     native dibuka — notifikasi, lokasi/maps, alarm tepat, alarm tampil
-     layar penuh, baterai latar, autostart, pop-up latar belakang.
+  /* ---------- Alur izin pertama kali buka aplikasi ----------
+     Keputusan tuan besar 20 Des 2026 (paket 1.41): izin pertama buka
+     dipangkas jadi TIGA langkah saja, berurutan persis: (1) Notifikasi,
+     (2) Pengingat & Alarm (alarm tepat), (3) Lokasi — "biar gk
+     kebanyakan". Langkah layar penuh, baterai latar, autostart, dan
+     pop-up TIDAK muncul di awal lagi; semuanya tetap tersedia di
+     Pengaturan > Notifikasi Waktu Shalat > Pengaturan Lanjutan.
      Berurutan satu per satu, ada tombol Izinkan + Lewati (tidak memaksa),
      langkah yang sudah terpenuhi dilewati otomatis, dan sesudah selesai
      atau dilewati semua tidak muncul lagi. Tanda selesai disimpan di
@@ -617,35 +620,22 @@
         } catch (e) {}
       }
 
-      /* Daftar langkah; yang sudah terpenuhi dilewati otomatis. */
+      /* Daftar langkah: TIGA saja, urutan persis keputusan tuan besar —
+         notifikasi, pengingat & alarm, lokasi. Yang sudah terpenuhi
+         dilewati otomatis. Layar penuh/baterai/autostart/pop-up tidak
+         di sini lagi (tetap ada di Pengaturan Lanjutan). */
       const langkah = [];
       if (!notifSudah) langkah.push({
         kunci: 'notifikasi', judul: 'Izinkan Notifikasi',
         isi: 'Agar alarm waktu sholat dan pengumuman HISANIYAH bisa tampil dan berbunyi di HP Anda.'
       });
-      if (!lokasiSudah) langkah.push({
-        kunci: 'lokasi', judul: 'Izinkan Lokasi',
-        isi: 'Agar jadwal sholat, arah kiblat, dan nama daerah Anda akurat mengikuti posisi HP. Pilih lokasi presisi bila ditanya.'
-      });
       if (!status || !status.alarmTepat) langkah.push({
         kunci: 'alarm', judul: 'Izinkan Alarm & Pengingat',
         isi: 'Agar alarm sholat berbunyi tepat pada waktunya, tidak ditunda oleh HP. Nyalakan izin alarm untuk HISANIYAH pada layar yang terbuka.'
       });
-      if (status && status.layarPenuh === false) langkah.push({
-        kunci: 'layarpenuh', judul: 'Izinkan Alarm Tampil Layar Penuh',
-        isi: 'Agar alarm sholat tampil penuh di layar terkunci seperti aplikasi jam. Izinkan HISANIYAH pada layar yang terbuka.'
-      });
-      if (!status || !status.baterai) langkah.push({
-        kunci: 'baterai', judul: 'Izinkan Penggunaan Daya Latar Belakang',
-        isi: 'Agar HP tidak menghentikan alarm HISANIYAH saat aplikasi ditutup. ' + teksMerek(grup, 'baterai')
-      });
-      langkah.push({
-        kunci: 'autostart', judul: 'Izinkan Aplikasi Mulai Otomatis',
-        isi: 'Agar alarm tetap terpasang sesudah HP dinyalakan ulang. ' + teksMerek(grup, 'autostart')
-      });
-      langkah.push({
-        kunci: 'popup', judul: 'Izinkan Pop-up & Tampil di Latar Belakang',
-        isi: 'Agar alarm bisa tampil walau aplikasi sedang tertutup. ' + teksMerek(grup, 'popup')
+      if (!lokasiSudah) langkah.push({
+        kunci: 'lokasi', judul: 'Izinkan Lokasi',
+        isi: 'Agar jadwal sholat, arah kiblat, dan nama daerah Anda akurat mengikuti posisi HP. Pilih lokasi presisi bila ditanya.'
       });
 
       if (!langkah.length) { tandaiAlurIzinSelesai(); alurIzinBerjalan = false; return; }
