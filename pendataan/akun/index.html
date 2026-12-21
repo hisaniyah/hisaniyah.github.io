@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/css/variables.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/pages/akun.css">
-<link rel="stylesheet" href="/assets/css/portal.css">
+<link rel="stylesheet" href="/assets/css/portal.css?v=20261221b">
 <style>
 html.wajah-portal .portal-keluar{display:none!important}
 /* Portal wajah aplikasi tiga menu ala BPJS (15 Des 2026) — hanya dirender
@@ -25,24 +25,63 @@ html.wajah-portal .portal-keluar{display:none!important}
 .menu-utama-portal{background:#fff;border:1px solid #e2ebeb;border-radius:18px;padding:4px 16px;box-shadow:0 4px 14px rgba(1,80,80,.06)}
 .menu-utama-portal .menu-row{min-height:64px}
 .menu-utama-portal .menu-row .teks b{font-size:15.5px}
-.grup-ubah{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#016767;margin:18px 0 8px}
-.baris-ubah{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid #e2ebeb;border-radius:14px;padding:12px 14px;margin-bottom:8px;font:inherit;cursor:pointer;box-sizing:border-box}
-.baris-ubah .isi{flex:1;min-width:0}
-.baris-ubah .label{font-size:12px;color:#7a8a8a;font-weight:600}
-.baris-ubah .nilai{font-size:14.5px;font-weight:700;color:#14332f;margin-top:1px;word-break:break-word}
-.baris-ubah .chev{color:#016767;font-size:18px;font-weight:800;flex:none}
-.pil-anggota{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.pil-anggota button{padding:8px 14px;border-radius:999px;border:1.5px solid #cfe0e0;background:#fff;color:#016767;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.pil-anggota button.aktif{background:#016767;color:#fff;border-color:#016767}
+/* Perubahan Data Anggota ala BPJS (21 Des 2026): tombol "Pilih peserta"
+   membuka daftar nama dari bawah (bottom sheet); sesudah peserta dipilih
+   kolom datanya langsung tampil terisi dan bisa diubah di tempat, satu
+   tombol Simpan Perubahan. Warna HISANIYAH teal #016767 + oranye #FE880D. */
+.pilih-peserta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfe0e0;border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;box-sizing:border-box;box-shadow:0 4px 14px rgba(1,80,80,.06)}
+.pilih-peserta .ava{width:46px;height:46px;border-radius:50%;background:#e2f0ee;color:#016767;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.pilih-peserta .ava img{width:100%;height:100%;object-fit:cover}
+.pilih-peserta .isi{flex:1;min-width:0}
+.pilih-peserta .label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#FE880D}
+.pilih-peserta .nama{display:block;font-size:16px;font-weight:800;color:#14332f;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilih-peserta .meta{display:block;font-size:12.5px;color:#7a8a8a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pilih-peserta .chev{width:32px;height:32px;border-radius:50%;background:#016767;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800;flex:none}
+.lembar-peserta-latar{position:fixed;inset:0;background:rgba(6,40,40,.48);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.lembar-peserta{background:#fff;width:100%;max-width:560px;max-height:82vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;animation:lembar-naik .22s ease-out}
+@keyframes lembar-naik{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+.lembar-peserta .pegangan{width:44px;height:5px;border-radius:99px;background:#d5e3e1;margin:2px auto 14px}
+.lembar-peserta h3{font-size:18px;font-weight:800;color:#14332f;margin:0}
+.lembar-peserta .sub{font-size:13.5px;color:#7a8a8a;margin:4px 0 14px}
+.baris-peserta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #e2ebeb;border-radius:14px;padding:12px 14px;margin-bottom:9px;font:inherit;cursor:pointer;box-sizing:border-box}
+.baris-peserta.terpilih{border-color:#016767;background:#eef7f6}
+.baris-peserta .ava{width:44px;height:44px;border-radius:50%;background:#e2f0ee;color:#016767;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.baris-peserta .ava img{width:100%;height:100%;object-fit:cover}
+.baris-peserta .isi{flex:1;min-width:0}
+.baris-peserta .nama{display:block;font-size:15px;font-weight:800;color:#14332f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.baris-peserta .meta{display:block;font-size:12.5px;color:#7a8a8a;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.baris-peserta .centang{width:26px;height:26px;border-radius:50%;background:#FE880D;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+.kartu-ubah{background:#fff;border:1px solid #e2ebeb;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 4px 14px rgba(1,80,80,.06)}
+.grup-ubah{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#016767;margin:0 0 12px;padding-left:10px;border-left:4px solid #FE880D;line-height:1.3}
+.kartu-ubah .field{margin-bottom:13px}
+.kartu-ubah .field:last-child{margin-bottom:2px}
+.kartu-ubah .field label{display:block;font-size:12.5px;font-weight:700;color:#5b7373;margin-bottom:5px}
+.kartu-ubah .field input,.kartu-ubah .field select,.kartu-ubah .field textarea{width:100%;min-height:48px;border:1.5px solid #d5e3e1;border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;background:#fff;color:#14332f;box-sizing:border-box}
+.kartu-ubah .field textarea{min-height:72px;resize:vertical}
+.kartu-ubah .field input:focus,.kartu-ubah .field select:focus,.kartu-ubah .field textarea:focus{border-color:#016767;outline:2px solid rgba(254,136,13,.35)}
+.kartu-ubah .field input:disabled,.kartu-ubah .field select:disabled,.kartu-ubah .field textarea:disabled{background:#f1f5f5;color:#8a9a9a}
+.bar-simpan-ubah{position:sticky;bottom:16px;margin-top:16px;background:#fff;border:1px solid #e2ebeb;border-radius:16px;padding:12px;box-shadow:0 10px 26px rgba(1,80,80,.16)}
+@media (max-width:1020px){.bar-simpan-ubah{bottom:calc(84px + env(safe-area-inset-bottom))}}
+html.wajah-portal .bar-simpan-ubah{bottom:calc(84px + env(safe-area-inset-bottom))}
+.bar-simpan-ubah .btn{width:100%;justify-content:center;padding:14px;font-size:15.5px}
+#ubah-status{font-weight:700;color:#016767;font-size:14px;margin:12px 2px 0}
+#ubah-status:empty{display:none}
 .detail-anggota{background:#fff;border:1px solid #e2ebeb;border-radius:16px;padding:14px 16px;margin-bottom:12px}
 .detail-anggota .baris-detail{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid #eef3f3;font-size:13.5px}
 .detail-anggota .baris-detail:last-child{border-bottom:none}
 .detail-anggota .baris-detail span{color:#7a8a8a;font-weight:600;flex:none}
 .detail-anggota .baris-detail b{text-align:right;color:#14332f;word-break:break-word}
-html.tema-gelap .menu-utama-portal,html.tema-gelap .baris-ubah,html.tema-gelap .detail-anggota{background:#173034;border-color:#23484c}
-html.tema-gelap .baris-ubah .nilai,html.tema-gelap .detail-anggota .baris-detail b{color:#e6f0ef}
-html.tema-gelap .pil-anggota button{background:#173034;border-color:#2c545a;color:#35c4bb}
-html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
+html.tema-gelap .menu-utama-portal,html.tema-gelap .detail-anggota,html.tema-gelap .pilih-peserta,html.tema-gelap .kartu-ubah,html.tema-gelap .bar-simpan-ubah{background:#173034;border-color:#23484c}
+html.tema-gelap .detail-anggota .baris-detail b,html.tema-gelap .pilih-peserta .nama{color:#e6f0ef}
+html.tema-gelap .pilih-peserta .ava,html.tema-gelap .baris-peserta .ava{background:#12282b;color:#35c4bb}
+html.tema-gelap .lembar-peserta{background:#12282b}
+html.tema-gelap .lembar-peserta h3,html.tema-gelap .baris-peserta .nama{color:#e6f0ef}
+html.tema-gelap .baris-peserta{background:#173034;border-color:#23484c}
+html.tema-gelap .baris-peserta.terpilih{border-color:#35c4bb;background:#1d3d42}
+html.tema-gelap .kartu-ubah .field label{color:#a9c0be}
+html.tema-gelap .kartu-ubah .field input,html.tema-gelap .kartu-ubah .field select,html.tema-gelap .kartu-ubah .field textarea{background:#12282b;border-color:#2c545a;color:#e6f0ef}
+html.tema-gelap .kartu-ubah .field input:disabled,html.tema-gelap .kartu-ubah .field select:disabled,html.tema-gelap .kartu-ubah .field textarea:disabled{background:#0f2225;color:#7d9494}
+html.tema-gelap #ubah-status{color:#35c4bb}
 </style>
 </head>
 <body>
@@ -297,7 +336,7 @@ html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
   </section>
   <section class="portal-view" id="view-ubah">
     <h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Perubahan Data Anggota</h2>
-    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:14px">Ketuk baris untuk mengubah isinya.</p>
+    <p style="color:var(--ink-soft);font-size:14px;margin-bottom:14px">Pilih peserta, lalu ubah kolom datanya langsung di bawah ini.</p>
     <div id="ubah-isi"></div>
   </section>
   <section class="portal-view" id="view-kta">
@@ -356,7 +395,14 @@ html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
     } catch (err) { if (st) st.textContent = 'Gagal mengunggah: ' + err.message; }
     inp.value = '';
   }));
-  /* --- Perubahan Data Anggota: baris berkelompok, ketuk untuk mengubah --- */
+  /* --- Perubahan Data Anggota ala BPJS (21 Des 2026) ---
+     Tombol "Pilih peserta" membuka daftar nama data anggota yang dikelola
+     dari bawah (bottom sheet); sesudah dipilih, kolom datanya langsung
+     tampil terisi dan bisa diubah di tempat — tidak lagi ketuk baris lalu
+     editor muncul di bawah. Mesin simpan tetap sama: satu panggilan
+     alumni.ubah berisi seluruh kolom (bentuk data persis seperti semula),
+     validasi wajib Nama/Tahun Masuk/Tahun Keluar tetap, dan data yang
+     bukan pengelola utama tetap tidak bisa diubah. */
   (async () => {
     const wadah = document.getElementById('ubah-isi');
     if (!wadah) return;
@@ -364,89 +410,128 @@ html.tema-gelap .pil-anggota button.aktif{background:#016767;color:#fff}
     let kordaList = [];
     try { await HisaData.load(); kordaList = (HisaData.cache && HisaData.cache.korda) || []; } catch (e) {}
     let aktifId = urut[0].alumni.Alumni_ID;
-    const nilaiTampil = (k, kunci) => {
-      const a = k.alumni;
-      if (kunci === 'Tanggal_Lahir') return a.Tanggal_Lahir ? fmtTgl(a.Tanggal_Lahir) : 'Belum diisi';
-      if (kunci === 'Korda_ID') return a.korda_label || 'Belum diisi';
-      return a[kunci] ? String(a[kunci]) : 'Belum diisi';
-    };
-    function renderUbah() {
-      const k = urut.find(x => x.alumni.Alumni_ID === aktifId) || urut[0];
-      let h = '';
-      if (urut.length > 1) {
-        h += '<div class="pil-anggota">' + urut.map(x =>
-          `<button type="button" data-pil="${esc(x.alumni.Alumni_ID)}" class="${x.alumni.Alumni_ID === aktifId ? 'aktif' : ''}">${esc(HisaData.rapikanNama(x.alumni.Nama || ''))}</button>`).join('') + '</div>';
-      }
-      if (!k.relasi.is_pengelola_utama) {
-        h += '<div class="notice">Data ini bukan Anda pengelola utamanya, jadi tidak dapat diubah dari akun ini.</div>';
-      }
-      for (const [grup, fields] of GRUP_UBAH) {
-        h += `<div class="grup-ubah">${esc(grup)}</div>`;
-        for (const [kunci, label] of fields) {
-          h += `<button type="button" class="baris-ubah" data-field="${esc(kunci)}" ${k.relasi.is_pengelola_utama ? '' : 'disabled'}>
-            <span class="isi"><span class="label">${esc(label)}</span><span class="nilai" style="display:block">${esc(nilaiTampil(k, kunci))}</span></span>
-            <span class="chev">›</span></button>`;
-        }
-      }
-      h += '<div id="ubah-editor"></div><p id="ubah-status" style="font-weight:600;color:var(--ink-soft);font-size:14px;margin-top:10px"></p>';
-      wadah.innerHTML = h;
-      wadah.querySelectorAll('[data-pil]').forEach(b => b.addEventListener('click', () => { aktifId = b.getAttribute('data-pil'); renderUbah(); }));
-      wadah.querySelectorAll('.baris-ubah').forEach(b => b.addEventListener('click', () => bukaEditor(k, b.getAttribute('data-field'))));
-    }
-    function bukaEditor(k, kunci) {
-      const def = GRUP_UBAH.flatMap(g => g[1]).find(f => f[0] === kunci);
-      if (!def) return;
-      const [, label, tipe, opsi] = def;
-      const ed = document.getElementById('ubah-editor');
-      const nilai = kunci === 'Tanggal_Lahir' ? String(k.alumni[kunci] || '').slice(0, 10) : (k.alumni[kunci] || '');
+    const avaPeserta = k => k.alumni.foto_file_id
+      ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(k.alumni.foto_file_id)}&sz=w200" alt="">`
+      : esc(inisialNama(k.alumni.Nama));
+    const nilaiAwal = (k, kunci) => kunci === 'Tanggal_Lahir'
+      ? String(k.alumni[kunci] || '').slice(0, 10) : (k.alumni[kunci] || '');
+    function isianKolom(k, kunci, label, tipe, opsi, bisaUbah) {
+      const nilai = nilaiAwal(k, kunci);
+      const nonaktif = bisaUbah ? '' : ' disabled';
+      const idKolom = 'ubah-' + kunci;
       let isian = '';
       if (tipe === 'select') {
-        isian = `<select id="ubah-input">${opsi.map(o => `<option value="${esc(o)}" ${o === nilai ? 'selected' : ''}>${esc(o || '— pilih —')}</option>`).join('')}</select>`;
+        isian = `<select id="${idKolom}" data-kunci="${esc(kunci)}"${nonaktif}>${opsi.map(o => `<option value="${esc(o)}" ${o === nilai ? 'selected' : ''}>${esc(o || '— pilih —')}</option>`).join('')}</select>`;
       } else if (tipe === 'korda') {
-        isian = `<select id="ubah-input"><option value="">— belum ada / tidak tahu —</option>${kordaList.map(x => `<option value="${esc(x.Korda_ID)}" ${x.Korda_ID === nilai ? 'selected' : ''}>${esc(x.nama_korda)}</option>`).join('')}</select>`;
+        isian = `<select id="${idKolom}" data-kunci="${esc(kunci)}"${nonaktif}><option value="">— belum ada / tidak tahu —</option>${kordaList.map(x => `<option value="${esc(x.Korda_ID)}" ${x.Korda_ID === nilai ? 'selected' : ''}>${esc(x.nama_korda)}</option>`).join('')}</select>`;
       } else if (tipe === 'textarea') {
-        isian = `<textarea id="ubah-input" rows="3" maxlength="300">${esc(nilai)}</textarea>`;
+        isian = `<textarea id="${idKolom}" data-kunci="${esc(kunci)}" rows="3" maxlength="300"${nonaktif}>${esc(nilai)}</textarea>`;
       } else {
-        isian = `<input id="ubah-input" type="${tipe}" value="${esc(nilai)}" ${tipe === 'number' ? 'min="1950" max="2100"' : ''}>`;
+        const wajib = ['Nama', 'Tahun_Masuk', 'Tahun_Keluar'].includes(kunci);
+        isian = `<input id="${idKolom}" data-kunci="${esc(kunci)}" type="${tipe}" value="${esc(nilai)}"${tipe === 'number' ? ' min="1950" max="2100" inputmode="numeric"' : ''}${tipe === 'tel' ? ' inputmode="tel" autocomplete="tel"' : ''}${wajib ? ' required' : ''}${nonaktif}>`;
       }
-      ed.innerHTML = `<div class="portal-panel" style="margin-top:14px">
-        <div class="field"><label for="ubah-input">${esc(label)}</label>${isian}</div>
-        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-          <button class="btn btn-teal" id="ubah-simpan" type="button" style="padding:11px 20px">Simpan</button>
-          <button class="btn btn-outline" id="ubah-batal" type="button" style="padding:11px 20px">Batal</button>
-        </div></div>`;
-      ed.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      const inp = document.getElementById('ubah-input');
-      if (inp && inp.focus) inp.focus();
-      document.getElementById('ubah-batal').addEventListener('click', () => { ed.innerHTML = ''; });
-      document.getElementById('ubah-simpan').addEventListener('click', async () => {
-        const baru = inp.value.trim ? inp.value.trim() : inp.value;
-        const st = document.getElementById('ubah-status');
-        if ((kunci === 'Nama' || kunci === 'Tahun_Masuk' || kunci === 'Tahun_Keluar') && !baru) {
-          st.textContent = label + ' wajib diisi.'; return;
-        }
-        st.textContent = 'Menyimpan…';
-        const a = k.alumni;
-        const data = {
-          Nama: a.Nama || '', Tempat_Lahir: a.Tempat_Lahir || '', Tanggal_Lahir: String(a.Tanggal_Lahir || '').slice(0, 10),
-          Jenis_Kelamin: a.Jenis_Kelamin || '', Tahun_Masuk: a.Tahun_Masuk || '', Tahun_Keluar: a.Tahun_Keluar || '',
-          Korda_ID: a.Korda_ID || '', WhatsApp: a.WhatsApp || '', Alamat: a.Alamat || '',
-          Kabupaten: a.Kabupaten || '', Provinsi: a.Provinsi || '', Pendidikan: a.Pendidikan || '',
-          Pekerjaan: a.Pekerjaan || '', Email: a.Email || '',
-        };
-        data[kunci] = baru;
-        try {
-          const r = await HisaData.apiCall('alumni.ubah', { Alumni_ID: a.Alumni_ID, data });
-          if (r && r.alumni) Object.assign(k.alumni, r.alumni);
-          else k.alumni[kunci] = baru;
-          if (kunci === 'Korda_ID') {
-            const kor = kordaList.find(x => x.Korda_ID === baru);
-            k.alumni.korda_label = kor ? kor.nama_korda : '';
+      const labelTampil = ['Nama', 'Tahun_Masuk', 'Tahun_Keluar'].includes(kunci) ? label + ' *' : label;
+      return `<div class="field"><label for="${idKolom}">${esc(labelTampil)}</label>${isian}</div>`;
+    }
+    function renderUbah(pesan) {
+      const k = urut.find(x => x.alumni.Alumni_ID === aktifId) || urut[0];
+      aktifId = k.alumni.Alumni_ID;
+      const bisaUbah = !!k.relasi.is_pengelola_utama;
+      let h = `<button type="button" class="pilih-peserta" id="btn-pilih-peserta" aria-haspopup="dialog">
+        <span class="ava">${avaPeserta(k)}</span>
+        <span class="isi"><span class="label">Pilih peserta</span>
+        <span class="nama">${esc(HisaData.rapikanNama(k.alumni.Nama || ''))}</span>
+        <span class="meta">${esc(metaBaris(k))}</span></span>
+        <span class="chev" aria-hidden="true">▾</span></button>`;
+      if (!bisaUbah) {
+        h += '<div class="notice" style="margin-top:14px">Data ini bukan Anda pengelola utamanya, jadi tidak dapat diubah dari akun ini.</div>';
+      }
+      for (const [grup, fields] of GRUP_UBAH) {
+        h += `<div class="kartu-ubah"><div class="grup-ubah">${esc(grup)}</div>`;
+        for (const [kunci, label, tipe, opsi] of fields) h += isianKolom(k, kunci, label, tipe, opsi, bisaUbah);
+        h += '</div>';
+      }
+      if (bisaUbah) {
+        h += `<div class="bar-simpan-ubah"><button class="btn btn-teal" id="ubah-simpan" type="button">Simpan Perubahan</button></div>`;
+      }
+      h += `<p id="ubah-status" role="status">${esc(pesan || '')}</p>`;
+      wadah.innerHTML = h;
+      document.getElementById('btn-pilih-peserta').addEventListener('click', bukaLembarPeserta);
+      const btnSimpan = document.getElementById('ubah-simpan');
+      if (btnSimpan) btnSimpan.addEventListener('click', () => simpanUbah(k, btnSimpan));
+    }
+    function bukaLembarPeserta() {
+      tutupLembarPeserta();
+      const latar = document.createElement('div');
+      latar.className = 'lembar-peserta-latar';
+      latar.id = 'lembar-peserta-latar';
+      latar.innerHTML = `<div class="lembar-peserta" role="dialog" aria-modal="true" aria-label="Pilih peserta">
+        <div class="pegangan"></div>
+        <h3>Pilih peserta</h3>
+        <p class="sub">Pilih data anggota yang mau diubah.</p>
+        ${urut.map(x => `<button type="button" class="baris-peserta${x.alumni.Alumni_ID === aktifId ? ' terpilih' : ''}" data-peserta="${esc(x.alumni.Alumni_ID)}">
+          <span class="ava">${avaPeserta(x)}</span>
+          <span class="isi"><span class="nama">${esc(HisaData.rapikanNama(x.alumni.Nama || ''))}</span>
+          <span class="meta">${esc(metaBaris(x))}</span></span>
+          <span class="st ${esc(x.alumni.Status_Verifikasi)}">${esc(stLabel(x.alumni.Status_Verifikasi))}</span>
+          ${x.alumni.Alumni_ID === aktifId ? '<span class="centang" aria-hidden="true">✓</span>' : ''}
+        </button>`).join('')}
+      </div>`;
+      document.body.appendChild(latar);
+      latar.addEventListener('click', e => { if (e.target === latar) tutupLembarPeserta(); });
+      latar.querySelectorAll('[data-peserta]').forEach(b => b.addEventListener('click', () => {
+        aktifId = b.getAttribute('data-peserta');
+        tutupLembarPeserta();
+        renderUbah();
+        const judul = document.querySelector('#view-ubah h2');
+        if (judul) judul.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+      document.addEventListener('keydown', escLembarPeserta);
+    }
+    function escLembarPeserta(e) { if (e.key === 'Escape') tutupLembarPeserta(); }
+    function tutupLembarPeserta() {
+      const latar = document.getElementById('lembar-peserta-latar');
+      if (latar) latar.remove();
+      document.removeEventListener('keydown', escLembarPeserta);
+    }
+    async function simpanUbah(k, btnSimpan) {
+      const st = document.getElementById('ubah-status');
+      const data = {};
+      let berubah = false;
+      for (const [, fields] of GRUP_UBAH) {
+        for (const [kunci, label] of fields) {
+          const inp = wadah.querySelector('[data-kunci="' + kunci + '"]');
+          const baru = inp ? (inp.value.trim ? inp.value.trim() : inp.value) : '';
+          data[kunci] = baru;
+          if (String(nilaiAwal(k, kunci) || '') !== String(baru)) berubah = true;
+          if (['Nama', 'Tahun_Masuk', 'Tahun_Keluar'].includes(kunci) && !baru) {
+            st.textContent = label + ' wajib diisi.';
+            if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+            return;
           }
-          renderUbah();
-          document.getElementById('ubah-status').textContent = 'Perubahan tersimpan ✓';
-        } catch (err) { st.textContent = 'Gagal menyimpan: ' + err.message; }
-      });
+          if ((kunci === 'Tahun_Masuk' || kunci === 'Tahun_Keluar') && baru && (Number(baru) < 1950 || Number(baru) > 2100)) {
+            st.textContent = label + ' harus antara 1950 dan 2100.';
+            if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+            return;
+          }
+        }
+      }
+      if (!berubah) { st.textContent = 'Tidak ada perubahan.'; return; }
+      btnSimpan.disabled = true;
+      btnSimpan.textContent = 'Menyimpan…';
+      st.textContent = 'Menyimpan…';
+      try {
+        const r = await HisaData.apiCall('alumni.ubah', { Alumni_ID: k.alumni.Alumni_ID, data });
+        if (r && r.alumni) Object.assign(k.alumni, r.alumni);
+        else Object.assign(k.alumni, data);
+        const kor = kordaList.find(x => x.Korda_ID === data.Korda_ID);
+        k.alumni.korda_label = kor ? kor.nama_korda : (data.Korda_ID ? k.alumni.korda_label : '');
+        renderUbah('Perubahan tersimpan ✓');
+      } catch (err) {
+        btnSimpan.disabled = false;
+        btnSimpan.textContent = 'Simpan Perubahan';
+        st.textContent = 'Gagal menyimpan: ' + err.message;
+      }
     }
     renderUbah();
   })();
