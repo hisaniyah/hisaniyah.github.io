@@ -111,6 +111,12 @@
        sebesar bilah navigasi, mengikuti env() peranti masing-masing —
        jadi rapi di semua HP, bukan hanya satu model. */
     'html.di-aplikasi body { padding-top: env(safe-area-inset-top, 0px); padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }',
+    /* Halaman aplikasi (.app) sudah menyediakan ruang bawah secukup
+       navigasi bawah di aplikasi.css; padding body di atas membuatnya
+       dobel sehingga layar bisa digeser sampai ruang kosong besar tampil
+       di bawah isi terakhir (laporan tuan besar 21 Des 2026). */
+    'html.di-aplikasi body:has(> .app) { padding-bottom: 0; }',
+    'html.di-aplikasi, html.di-aplikasi body { overscroll-behavior-y: none; }',
     /* Lapis layar-penuh (Pengaturan Waktu Shalat, Pilih Provinsi/Wilayah)
        berposisi fixed inset:0 sehingga padding body tidak menolongnya —
        kopnya tertutup strip teal bar notifikasi. Beri jarak aman atas
@@ -124,6 +130,10 @@
     /* Kop lengket halaman aplikasi menempel di bawah strip teal bar status,
        bukan di top:0 yang tertutup strip saat halaman digeser. */
     'html.di-aplikasi .js-kop, html.di-aplikasi .bn-kop, html.di-aplikasi .cari-kop, html.di-aplikasi .kop-lengket, html.di-aplikasi .cari-surah { top: env(safe-area-inset-top, 0px); }',
+    /* Kop halaman umum (panah kembali + logo + judul) dan variannya tetap
+       nampak saat digeser (21 Des 2026); aturan utama di aplikasi.css,
+       diulang di sini agar tetap berlaku walau CSS lama masih di cache. */
+    'html.di-aplikasi .judul-halaman, html.di-aplikasi .kop-teal, html.di-aplikasi .kop-hujjah, html.di-aplikasi .kop-hk, html.di-aplikasi .bar-atas-teal { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40; }',
     'html.di-aplikasi .nav-bawah { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 430px; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e2ebeb; padding: 7px 6px calc(4px + env(safe-area-inset-bottom)); text-align: center; font-size: 11px; color: #8a9a9a; z-index: 50; box-sizing: border-box; }',
     'html.di-aplikasi .nav-bawah a { flex: 1; color: inherit; text-decoration: none; }',
     'html.di-aplikasi .nav-bawah svg { display: block; margin: 0 auto 3px; }',
