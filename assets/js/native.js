@@ -82,7 +82,7 @@
      Hanya di bawah /aplikasi/, KECUALI /aplikasi/kta/; halaman yang src-nya
      sudah logo baru tidak disentuh. */
   if (diAplikasiPath && !path.startsWith('/aplikasi/kta')) {
-    const LOGO_APLIKASI = '/assets/img/logo-myhisaniyah-256.png?v=20261222b';
+    const LOGO_APLIKASI = '/assets/img/logo-myhisaniyah-256.png?v=20261222c';
     const LOGO_LAMA = /\/assets\/img\/logo-hisaniyah(?:-trans)?-(?:256|512|1024)\.(?:png|webp)(?:\?.*)?$/;
     const LOGO_KINI = /\/assets\/img\/logo-myhisaniyah-(?:256|512|1024)\.(?:png|webp)$/;
     const gantiLogoKop = function (akar) {
@@ -98,7 +98,7 @@
     /* Favicon aplikasi ikut versi logo kini agar cache lama tidak tertahan. */
     document.querySelectorAll('link[rel="icon"][href*="favicon-myhisaniyah"]').forEach(function (l) {
       const href = l.getAttribute('href') || '';
-      if (href.indexOf('?') < 0) l.setAttribute('href', href + '?v=20261222b');
+      if (href.indexOf('?') < 0) l.setAttribute('href', href + '?v=20261222c');
     });
     gantiLogoKop(document);
     /* Kop yang disuntikkan belakangan oleh skrip halaman ikut diganti. */
@@ -664,7 +664,7 @@
     lapis.innerHTML =
       '<div style="width:100%;max-width:430px;display:flex;flex-direction:column;flex:1">' +
         '<div style="display:flex;align-items:center;justify-content:space-between">' +
-          '<img src="/assets/img/logo-myhisaniyah-256.png?v=20261222b" alt="Logo HISANIYAH" style="width:44px;height:44px;object-fit:contain">' +
+          '<img src="/assets/img/logo-myhisaniyah-256.png?v=20261222c" alt="Logo HISANIYAH" style="width:44px;height:44px;object-fit:contain">' +
           '<button type="button" data-alur="lewati-semua" style="border:0;background:none;color:#5b7373;font-size:14px;font-weight:700;padding:10px 4px;cursor:pointer">Lewati semua</button>' +
         '</div>' +
         '<div style="height:6px;background:#dcebe9;border-radius:99px;margin:18px 0 8px;overflow:hidden">' +
