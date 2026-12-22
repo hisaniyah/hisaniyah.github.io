@@ -324,6 +324,10 @@
             desa: bersihNama(a.village || a.suburb || a.town || a.hamlet || a12.village || a12.suburb || ''),
             kecamatan: bersihNama(a12.municipality || a12.city_district || a.municipality || a.city_district
               || a12.district || a.district || a12.town || ''),
+            /* town zoom 12 = kota terdekat, bukan kecamatan (Segaran/
+               Gedangan: town Gondanglegi) — tandai asal lemah ini. */
+            kecDariTown: !(a12.municipality || a12.city_district || a.municipality || a.city_district
+              || a12.district || a.district) && !!a12.town,
             wilayah: a.county || a12.county || a.city || a12.city || a.state_district || ''
           };
           if (nom.kecamatan && nom.desa && namaSama(nom.kecamatan, nom.desa)) nom.kecamatan = '';
@@ -335,6 +339,13 @@
             if (!kecAdm && x.adminLevel === 6) kecAdm = x;
             if (!desaAdm && typeof x.adminLevel === 'number' && x.adminLevel >= 7) desaAdm = x;
           });
+          /* Kecamatan BDC sering hanya di informative berdeskripsi
+             eksplisit "kecamatan di Kabupaten ..." — bukti administratif. */
+          if (!kecAdm) {
+            (((dBdc.localityInfo || {}).informative) || []).forEach(function (x) {
+              if (!kecAdm && x && x.name && /^kecamatan\s/i.test(x.description || '')) kecAdm = x;
+            });
+          }
           var bdc = {
             desa: bersihNama(desaAdm ? desaAdm.name : ''),
             kecamatan: bersihNama(kecAdm ? kecAdm.name : ''),
@@ -352,6 +363,9 @@
           if (bdc.desa && bdc.kecamatan && namaSama(bdc.desa, bdc.kecamatan)) bdc.desa = '';
 
           if (nom.kecamatan && bdc.wilayah && namaSama(nom.kecamatan, bersihNama(bdc.wilayah))) nom.kecamatan = '';
+          /* town kota-terdekat kalah oleh kecamatan eksplisit BDC. */
+          if (nom.kecDariTown && nom.kecamatan && bdc.kecDariAdmin && bdc.kecamatan
+              && !namaSama(nom.kecamatan, bdc.kecamatan)) nom.kecamatan = '';
           var kandidat = {
             desa: nom.desa || bdc.desa,
             kecamatan: bdc.kecDariAdmin ? (bdc.kecamatan || nom.kecamatan) : (nom.kecamatan || bdc.kecamatan)

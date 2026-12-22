@@ -351,7 +351,12 @@
          cadangan (di Kota Malang district=Klojen benar, di Batu district
          bocor "Lowokwaru" tetapi city_district=Batu menang lebih dulu). */
       kecamatan: bersihNama(a12.municipality || a12.city_district || a14.municipality || a14.city_district
-        || a12.district || a14.district || a12.town || '')
+        || a12.district || a14.district || a12.town || ''),
+      /* town zoom 12 adalah kota terdekat, BUKAN kecamatan administratif
+         (Segaran/Gedangan 22 Des 2026: town=Gondanglegi padahal desanya
+         Segaran, Kec. Gedangan) — tandai asal lemah ini. */
+      kecDariTown: !(a12.municipality || a12.city_district || a14.municipality || a14.city_district
+        || a12.district || a14.district) && !!a12.town
     };
     if (nom.kecamatan && nom.desa && namaSama(nom.kecamatan, nom.desa)) nom.kecamatan = '';
     if (nom.kecamatan && namaSama(nom.kecamatan, bersihNama(nom.wilayah))) nom.kecamatan = '';
@@ -368,8 +373,14 @@
     /* Tingkat administratif didahulukan: deskripsi provinsi Jakarta
        memuat kata "ibu kota" dan akan tertangkap sebagai kabupaten. */
     const kabAdm = adm.find(x => x.adminLevel === 5);
+    const inf = ((dBdc.localityInfo || {}).informative || []).filter(x => x && x.name);
     const kecAdm = adm.find(x => x.adminLevel === 6)
-      || adm.find(x => x.adminLevel > 5 && /kecamatan|district/i.test(x.description || ''));
+      || adm.find(x => x.adminLevel > 5 && /kecamatan|district/i.test(x.description || ''))
+      /* Kecamatan BDC sering hanya di informative dengan deskripsi
+         eksplisit "kecamatan di Kabupaten ..." (teruji Gedangan,
+         Gondanglegi) — itu bukti administratif, lebih kuat daripada
+         town kota-terdekat Nominatim. */
+      || inf.find(x => /^kecamatan\s/i.test(x.description || ''));
     const desaAdm = adm.find(x => typeof x.adminLevel === 'number' && x.adminLevel >= 7)
       || adm.find(x => /desa|kelurahan|village/i.test(x.description || ''));
     const bdc = {
@@ -391,6 +402,13 @@
        kecamatan — kosongkan agar kecamatan BDC yang rinci menang. */
     if (nom.kecamatan && bdc.wilayah && (namaSama(nom.kecamatan, bersihNama(bdc.wilayah)) || namaSama(nom.kecamatan, normalWilayah(bdc.wilayah, bdc.jenis).nama))) nom.kecamatan = '';
     if (nom.kecamatan && bdc.kecamatan && namaSama(nom.kecamatan, bdc.wilayah)) nom.kecamatan = '';
+    /* Kecamatan Nominatim yang hanya berasal dari town (kota terdekat)
+       kalah oleh kecamatan administratif eksplisit BDC bila berbeda —
+       tanpa ini Segaran/Gedangan konflik melawan Gondanglegi dan label
+       turun ke "Kab. Malang". municipality/city_district/district
+       Nominatim tidak disentuh: konflik sungguhan tetap turun tingkat. */
+    if (nom.kecDariTown && nom.kecamatan && bdc.kecDariAdmin && bdc.kecamatan
+        && !namaSama(nom.kecamatan, bdc.kecamatan)) nom.kecamatan = '';
 
     const nomWil = normalWilayah(nom.wilayah, nom.jenis);
     const bdcWil = normalWilayah(bdc.wilayah, bdc.jenis);
