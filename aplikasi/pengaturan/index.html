@@ -493,6 +493,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   el('btn-keluar').addEventListener('click', async () => {
     try { await HisaData.apiCall('auth.logout', {}); } catch(e){}
     try { HisaData.clearSession(); } catch(e){}
+    try { sessionStorage.removeItem('hisa_lewati_login'); } catch(e){}
     location.href = '/aplikasi/';
   });
 

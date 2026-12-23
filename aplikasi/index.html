@@ -3,6 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>
+/* Skema masuk aplikasi (keputusan tuan besar 23 Des 2026): di aplikasi
+   native, bila belum login dan belum memilih "Lewati" pada sesi ini,
+   buka aplikasi langsung ke halaman login. Pemeriksaan di kepala halaman
+   agar Beranda tidak sempat berkedip; native.js memeriksa ulang sebagai
+   pengaman bila jembatan Capacitor belum siap di titik ini. */
+try {
+  var _cap = window.Capacitor;
+  if (_cap && _cap.isNativePlatform && _cap.isNativePlatform()) {
+    var _ses = null;
+    try { _ses = JSON.parse(localStorage.getItem('hisa_session') || 'null'); } catch (e) {}
+    var _lewati = false;
+    try { _lewati = sessionStorage.getItem('hisa_lewati_login') === '1'; } catch (e) {}
+    if (!(_ses && _ses.token) && !_lewati) location.replace('/pendataan/');
+  }
+} catch (e) {}
+</script>
 <title>Beranda Aplikasi — HISANIYAH</title>
 <meta name="description" content="Beranda aplikasi HISANIYAH: jadwal sholat, KTA digital, berita, HISANIYAH TV, dan portal alumni.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png?v=20261222c">
@@ -160,7 +177,7 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
 
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
-<script src="/assets/js/native.js?v=20261222c"></script>
+<script src="/assets/js/native.js?v=20261223a"></script>
 <script src="/aplikasi/quran/player.js?v=20261221d"></script>
 <script src="/aplikasi/sholat.js?v=20261221e"></script>
 <script>

@@ -36,6 +36,18 @@
     return;
   }
 
+  /* Skema masuk aplikasi (keputusan tuan besar 23 Des 2026): di aplikasi
+     native, Beranda hanya dibuka langsung bila sudah login atau pengguna
+     memilih "Lewati" pada sesi ini; selain itu langsung ke halaman login.
+     Pengaman untuk pemeriksaan kepala halaman di Beranda, bila jembatan
+     Capacitor belum siap saat itu. Halaman menu lain tidak digerbangi. */
+  if (isNative && (path === '/aplikasi/' || path === '/aplikasi/index.html')) {
+    let sesAda = false, lewati = false;
+    try { const s = JSON.parse(localStorage.getItem('hisa_session') || 'null'); sesAda = !!(s && s.token); } catch (e) {}
+    try { lewati = sessionStorage.getItem('hisa_lewati_login') === '1'; } catch (e) {}
+    if (!sesAda && !lewati) { location.replace('/pendataan/'); return; }
+  }
+
   /* Keluarga portal: Portal Alumni & KTA (/pendataan/, kecuali admin) dan
      KORDA (/korda/). Halaman KTA "KTA Saya" menaut ke /pendataan/akun/,
      jadi tercakup keluarga /pendataan/. */
