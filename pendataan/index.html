@@ -102,9 +102,15 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
   const CAPN = window.Capacitor;
   const diAplikasiNative = !!(CAPN && CAPN.isNativePlatform && CAPN.isNativePlatform());
   await HisaData.load();
-  /* Sudah login: di aplikasi langsung ke halaman utama (Beranda),
-     di web tetap ke Dashboard Portal Alumni. */
-  if (HisaData.getSession()) { location.href = diAplikasiNative ? '/aplikasi/' : '/pendataan/akun/'; return; }
+  /* Sudah login: membuka halaman login di aplikasi langsung ke halaman
+     utama (Beranda) dan di web ke Dashboard. TETAPI bila datang dari menu
+     Portal Alumni (?dari=menu), tujuannya Dashboard Portal Alumni —
+     tanpa ini menu terasa tidak berfungsi karena memantul ke Beranda. */
+  if (HisaData.getSession()) {
+    const dariMenu = new URLSearchParams(location.search).get('dari') === 'menu';
+    location.href = (diAplikasiNative && !dariMenu) ? '/aplikasi/' : '/pendataan/akun/';
+    return;
+  }
   const cid = window.HISA_GIS_CLIENT_ID || '';
   if (!cid) { st.textContent = 'Login Google belum diaktifkan pengurus.'; return; }
   if (!HisaData.apiMode()) { st.textContent = 'Layanan akun belum terhubung ke server.'; return; }
