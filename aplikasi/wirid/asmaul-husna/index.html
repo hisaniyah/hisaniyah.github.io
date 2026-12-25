@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Asmaul Husna — Wirid &amp; Doa HISANIYAH — Aplikasi HISANIYAH</title>
 <meta name="description" content="Daftar 99 Asmaul Husna lengkap: tulisan Arab, latin, dan artinya, di aplikasi HISANIYAH.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <link rel="stylesheet" href="/aplikasi/wirid/baca.css">
 <link rel="stylesheet" href="/aplikasi/pref-baca.css">
+<style>
+/* Asmaul Husna padat: kisi 3 kolom langsung banyak (perintah tuan besar 25 Des 2026) */
+.kisi-asma{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.kisi-asma .ayat.asma{min-width:0;margin:0;padding:10px 6px 12px;text-align:center}
+.kisi-asma .ayat.asma .no{margin-bottom:2px}
+.kisi-asma .ayat.asma .arab{font-size:calc(var(--ukuran-arab,26px)*.82);line-height:1.9;text-align:center}
+.kisi-asma .ayat.asma .latin{margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+.kisi-asma .ayat.asma .arti{margin-top:2px;line-height:1.45;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <script>(function(){var p=null;try{p=JSON.parse(localStorage.getItem('hisa_pref_baca')||'null');}catch(e){}var l,t;if(p){l=!!p.teksLatin;t=!!p.terjemahan;}else{l=localStorage.getItem('hisa_wirid_terjemah')==='1';t=l;}if(!l)document.body.className+=' sembunyi-latin';if(!t)document.body.className+=' sembunyi-arti';})();</script>
@@ -19,7 +28,7 @@
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/wirid/" aria-label="Kembali ke Wirid & Doa">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Asmaul Husna</div>
       <div class="s">99 nama indah Allah ﷻ</div>
@@ -30,6 +39,7 @@
   <div class="alat-baca" aria-label="Pengaturan bacaan">
     <span class="penanda-posisi" id="penanda-posisi"></span>
   </div>
+  <div class="kisi-asma">
     <div class="ayat asma">
       <span class="no">1</span>
       <div class="arab" lang="ar">الرَّحْمـٰنُ</div>
@@ -624,6 +634,7 @@
       <div class="latin">Ash-Shabûru</div>
       <div class="arti">Yang Mahasabar</div>
     </div>
+  </div>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
