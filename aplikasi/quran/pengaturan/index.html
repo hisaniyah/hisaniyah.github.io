@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pengaturan Al-Quran — Aplikasi HISANIYAH</title>
 <meta name="description" content="Pengaturan Al-Quran di aplikasi HISANIYAH: warna tajwid, qori murottal, mode baca, dan preferensi membaca.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -26,7 +26,6 @@ a.baris-atur { text-decoration: none; }
 .saklar .rel::after { content: ''; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .saklar input:checked + .rel { background: #016767; }
 .saklar input:checked + .rel::after { transform: translateX(21px); }
-.pilih-qari { flex: 0 1 170px; min-width: 0; padding: 9px 8px; border-radius: 10px; border: 1.5px solid #cfe0e0; background: #fff; color: #14332f; font-family: inherit; font-size: 13px; }
 .radio-baris { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #eef3f3; cursor: pointer; font-size: 14px; font-weight: 600; color: #14332f; }
 .radio-baris:last-child { border-bottom: none; }
 .radio-baris input { accent-color: #016767; width: 17px; height: 17px; }
@@ -43,7 +42,7 @@ a.baris-atur { text-decoration: none; }
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/quran/" aria-label="Kembali ke Al-Quran">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Pengaturan Al-Quran</div>
       <div class="s">Tajwid, murottal, tampilan &amp; preferensi membaca</div>
@@ -70,25 +69,13 @@ a.baris-atur { text-decoration: none; }
 
   <div class="grup-judul">Qori' Murottal</div>
   <div class="kartu-atur">
-    <div class="baris-atur">
-      <div class="teks">
-        <div class="nama">Pilih Qori</div>
-        <div class="ket">Suara murottal yang dipakai tombol putar per ayat dan per surah.</div>
-      </div>
-      <select class="pilih-qari" id="pilih-qari" aria-label="Pilih qori">
-        <option value="05">Misyari Rasyid Al-Afasi</option>
-        <option value="01">Abdullah Al-Juhany</option>
-        <option value="02">Abdul Muhsin Al-Qasim</option>
-        <option value="03">Abdurrahman as-Sudais</option>
-        <option value="04">Ibrahim Al-Dossari</option>
-        <option value="06">Yasser Al-Dosari</option>
-      </select>
-    </div>
-    <div class="baris-atur">
-      <div class="teks">
-        <div class="nama">Kelola Audio</div>
-        <div class="ket">Di versi web ini audio murottal diputar secara streaming dari server equran.id, sehingga belum ada berkas audio yang diunduh atau tersimpan di perangkat. Unduhan audio untuk didengar tanpa internet akan tersedia di aplikasi Android.</div>
-      </div>
+    <div style="padding:2px 0" id="pilih-qari" role="radiogroup" aria-label="Pilih qori">
+      <label class="radio-baris"><input type="radio" name="qari" value="05"><span>Misyari Rasyid Al-Afasi</span></label>
+      <label class="radio-baris"><input type="radio" name="qari" value="01"><span>Abdullah Al-Juhany</span></label>
+      <label class="radio-baris"><input type="radio" name="qari" value="02"><span>Abdul Muhsin Al-Qasim</span></label>
+      <label class="radio-baris"><input type="radio" name="qari" value="03"><span>Abdurrahman as-Sudais</span></label>
+      <label class="radio-baris"><input type="radio" name="qari" value="04"><span>Ibrahim Al-Dossari</span></label>
+      <label class="radio-baris"><input type="radio" name="qari" value="06"><span>Yasser Al-Dosari</span></label>
     </div>
   </div>
 
@@ -182,10 +169,13 @@ a.baris-atur { text-decoration: none; }
   ikatSaklar('sw-penanda', 'hisa_quran_penanda', true);
 
   var QARI_VALID = { '01': 1, '02': 1, '03': 1, '04': 1, '05': 1, '06': 1 };
-  var selQari = document.getElementById('pilih-qari');
   var q = lsGet('hisa_qari');
-  selQari.value = (q && QARI_VALID[q]) ? q : '05';
-  selQari.addEventListener('change', function () { lsSet('hisa_qari', selQari.value); });
+  var qariAktif = (q && QARI_VALID[q]) ? q : '05';
+  var radioQari = document.querySelectorAll('input[name="qari"]');
+  for (var i = 0; i < radioQari.length; i++) {
+    radioQari[i].checked = radioQari[i].value === qariAktif;
+    radioQari[i].addEventListener('change', function () { lsSet('hisa_qari', this.value); });
+  }
 
   var modeTersimpan = lsGet('hisa_quran_mode');
   var nilaiMode = (modeTersimpan === 'halaman' || modeTersimpan === 'ayat') ? modeTersimpan : 'tanya';
