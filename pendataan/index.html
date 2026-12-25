@@ -93,12 +93,8 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
 <script>
 (async () => {
   const st = document.getElementById('login-status');
-  /* "Lewati" diingat selama sesi aplikasi ini saja: Beranda tidak
-     memantulkan kembali ke halaman login (skema 23 Des 2026). */
-  const btnLewati = document.getElementById('btn-lewati');
-  if (btnLewati) btnLewati.addEventListener('click', () => {
-    try { sessionStorage.setItem('hisa_lewati_login', '1'); } catch (e) {}
-  });
+  /* "Lewati" langsung ke Beranda (26 Des 2026): Beranda tidak lagi
+     memantulkan pengguna belum login ke halaman login. */
   const CAPN = window.Capacitor;
   const diAplikasiNative = !!(CAPN && CAPN.isNativePlatform && CAPN.isNativePlatform());
   await HisaData.load();
