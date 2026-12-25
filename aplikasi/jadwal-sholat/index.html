@@ -36,6 +36,7 @@
   .js-baris { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e6eeee; border-radius: 13px; padding: 11px 13px; margin-top: 8px; font-size: 14px; }
   .js-baris .ikon { font-size: 17px; width: 24px; text-align: center; color: #5b7a76; }
   .js-baris .nama { flex: 1; font-weight: 600; color: #24403e; }
+  .js-baris .nama small { display: block; font-size: 11px; font-weight: 500; color: #7a8a8a; margin-top: 1px; }
   .js-baris .jam { font-weight: 800; font-variant-numeric: tabular-nums; color: #173a3a; }
   .js-baris.berjalan { background: #e4f5ec; border-color: #bfe6cf; }
   .js-baris .notif { background: none; border: none; cursor: pointer; font-size: 17px; padding: 4px 2px; line-height: 1; font-family: inherit; }
@@ -158,7 +159,7 @@
   <div class="js-dialog">
     <h3>Tentang Jadwal Shalat</h3>
     <p>Jadwal shalat dan tanggal Hijriah pada halaman ini diambil dari data resmi <b>Kementerian Agama RI</b> yang disajikan melalui <b>MyQuran API</b> — jadwal per kota/kabupaten Kemenag, bukan hitungan koordinat pribadi.</p>
-    <p>Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag dan dapat digeser melalui menu Pengaturan bila diperlukan.</p>
+    <p>Waktu Sahur ditampilkan 40 menit sebelum Imsak. Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag dan dapat digeser melalui menu Pengaturan bila diperlukan.</p>
     <p>Notifikasi berbunyi bekerja saat halaman/aplikasi terbuka. Untuk bunyi adzan dari latar atau saat layar terkunci, gunakan aplikasi HISANIYAH versi Android.</p>
     <button type="button" id="info-tutup">Mengerti</button>
   </div>
@@ -264,9 +265,25 @@
     }
     return aktif;
   }
+  /* Sahur = 40 menit sebelum Imsak (perintah tuan besar 26 Des 2026).
+     Hanya ditampilkan, TANPA bunyi/alarm: skema alarm (web + native
+     alarm.js) tetap 8 waktu yang ada, tidak menambah fitur bunyi baru. */
+  function jamSahur(imsak) {
+    if (!imsak) return '--:--';
+    const [jj, mm] = String(imsak).split(':').map(Number);
+    if (isNaN(jj) || isNaN(mm)) return '--:--';
+    const total = ((jj * 60 + mm - 40) % 1440 + 1440) % 1440;
+    return ShJadwal.pad(Math.floor(total / 60)) + ':' + ShJadwal.pad(total % 60);
+  }
   function gambarDaftar(j, adalahHariIni) {
     const berjalan = adalahHariIni ? kunciBerjalan(j, new Date()) : '';
-    el('daftar-jadwal').innerHTML = DELAPAN.map(([k, n, ikon]) =>
+    const barisSahur =
+      '<div class="js-baris">' +
+        '<span class="ikon" aria-hidden="true">🍽</span>' +
+        '<span class="nama">Sahur<small>40 menit sebelum Imsak</small></span>' +
+        '<span class="jam">' + jamSahur(j.imsak) + '</span>' +
+      '</div>';
+    el('daftar-jadwal').innerHTML = barisSahur + DELAPAN.map(([k, n, ikon]) =>
       '<div class="js-baris' + (k === berjalan ? ' berjalan' : '') + '">' +
         '<span class="ikon" aria-hidden="true">' + ikon + '</span>' +
         '<span class="nama">' + n + '</span>' +
@@ -585,11 +602,11 @@
       return String(tglH);
     };
     el('tabel-bulanan').innerHTML =
-      '<tr><th>Hari</th><th>Tanggal</th><th>Hijriah</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
+      '<tr><th>Hari</th><th>Tanggal</th><th>Hijriah</th><th>Sahur</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
       baris.map((b, i) =>
         '<tr class="' + (i % 2 ? 'ganjil' : '') + (ShJadwal.kunciTanggal(b.d) === hariIniKunci ? ' hari-ini' : '') + '">' +
         '<td>' + NAMA_HARI[b.d.getDay()] + '</td><td>' + b.d.getDate() + '</td><td>' + selHijri(b) + '</td>' +
-        '<td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
+        '<td>' + jamSahur(b.h.imsak) + '</td><td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
         '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
       ).join('');
     const koor = await ambilKoordinat();
@@ -613,10 +630,10 @@
       '<p class="c-lok">' + ShJadwal.labelKota(kota) + ' — ' + ShJadwal.judulKota(kota.lokasi) + ', Indonesia</p>' +
       (koor ? '<p class="c-koor">Koordinat: ' + formatDMS(koor.lat, koor.lon) + '</p>' : '<p class="c-koor"></p>') +
       '</div></div>' +
-      '<table><tr><th>Hari</th><th>' + NAMA_BULAN[bl] + '</th><th>Hijriah</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
+      '<table><tr><th>Hari</th><th>' + NAMA_BULAN[bl] + '</th><th>Hijriah</th><th>Sahur</th><th>Imsak</th><th>Subuh</th><th>Terbit</th><th>Dhuha</th><th>Zuhur</th><th>Ashar</th><th>Maghrib</th><th>Isya</th></tr>' +
       dataBulanan.baris.map((b, i) =>
         '<tr class="' + (i % 2 ? 'ganjil' : '') + '"><td>' + NAMA_HARI[b.d.getDay()] + '</td><td>' + b.d.getDate() + '</td><td>' + selHijri(b) + '</td>' +
-        '<td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
+        '<td>' + jamSahur(b.h.imsak) + '</td><td>' + (b.h.imsak || '--:--') + '</td><td>' + (b.h.subuh || '--:--') + '</td><td>' + (b.h.terbit || '--:--') + '</td><td>' + (b.h.dhuha || '--:--') + '</td>' +
         '<td>' + (b.h.dzuhur || '--:--') + '</td><td>' + (b.h.ashar || '--:--') + '</td><td>' + (b.h.maghrib || '--:--') + '</td><td>' + (b.h.isya || '--:--') + '</td></tr>'
       ).join('') + '</table>' +
       '<p class="c-kaki">Jadwal ini diunduh dari <b>MyHisaniyah</b> dengan perhitungan otomatis berdasarkan koordinat lokasi pengguna. Aplikasi ini hanya membantu; silakan cek perhitungan jadwal shalat di daerah masing-masing untuk memastikan akurasi.</p>';
@@ -705,10 +722,10 @@
       return String(tglH);
     };
     const KUNCI_WAKTU = ['imsak', 'subuh', 'terbit', 'dhuha', 'dzuhur', 'ashar', 'maghrib', 'isya'];
-    const kepala = ['Hari', NAMA_BULAN[bl], 'Hijriah', 'Imsak', 'Subuh', 'Terbit', 'Dhuha', 'Zuhur', 'Ashar', 'Maghrib', 'Isya'];
+    const kepala = ['Hari', NAMA_BULAN[bl], 'Hijriah', 'Sahur', 'Imsak', 'Subuh', 'Terbit', 'Dhuha', 'Zuhur', 'Ashar', 'Maghrib', 'Isya'];
     const hariIniKunci = ShJadwal.kunciTanggal(new Date());
     const barisData = dataBulanan.baris.map(b => ({
-      sel: [NAMA_HARI[b.d.getDay()], String(b.d.getDate()), selHijri(b)]
+      sel: [NAMA_HARI[b.d.getDay()], String(b.d.getDate()), selHijri(b), jamSahur(b.h.imsak)]
         .concat(KUNCI_WAKTU.map(k => b.h[k] || '--:--')),
       hariIni: ShJadwal.kunciTanggal(b.d) === hariIniKunci
     }));
@@ -724,7 +741,7 @@
 
     /* Geometri A4 (595 x 842 pt), margin 36 pt. */
     const X0 = 36, LEBAR = 523;
-    const KOLOM = [58, 52, 66].concat([43.375, 43.375, 43.375, 43.375, 43.375, 43.375, 43.375, 43.375]);
+    const KOLOM = [54, 44, 62].concat([40.34, 40.34, 40.34, 40.34, 40.34, 40.34, 40.34, 40.34, 40.28]); /* 9 kolom waktu (termasuk Sahur), total 523 */
     const X_KOLOM = [];
     KOLOM.reduce((x, w) => { X_KOLOM.push(x); return x + w; }, X0);
     const TINGGI_KEPALA = 24, TINGGI_BARIS = 17.2;
