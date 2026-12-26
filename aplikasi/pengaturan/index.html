@@ -436,8 +436,8 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js?v=20261221e"></script>
-<script src="/aplikasi/lokasi.js?v=20261221e"></script>
+<script src="/aplikasi/sholat.js?v=20261226b"></script>
+<script src="/aplikasi/lokasi.js?v=20261226b"></script>
 <script src="/aplikasi/alarm.js?v=20261226a"></script>
 <script>
 (function(){
@@ -610,10 +610,50 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     }
   });
 
-  /* ---------- Wilayah berjenjang: Provinsi -> Kab/Kota ---------- */
+  /* ---------- Wilayah berjenjang: Provinsi -> Kab/Kota -> Kecamatan -> Desa ----------
+     Kecamatan/desa dari berkas statis per provinsi /aplikasi/wilayah/<kode>.json
+     (poligon batas desa resmi BIG edisi 2026, diambil sekali 26 Des 2026;
+     83.529 desa). Kota jadwal tetap MyQuran; nama kab/kota MyQuran
+     dicocokkan ke nama BIG (503/518 cocok langsung, sisanya alias nama
+     lama di ALIAS_KOTA). Berhenti di tingkat mana pun boleh: tombol
+     "Gunakan ... saja" di kepala daftar kecamatan/desa. */
+  const KODE_BIG_PROVINSI = {
+    'Aceh':'11','Sumatera Utara':'12','Sumatera Barat':'13','Riau':'14',
+    'Kepulauan Riau':'21','Jambi':'15','Bengkulu':'17','Sumatera Selatan':'16',
+    'Kepulauan Bangka Belitung':'19','Lampung':'18','Banten':'36',
+    'Jawa Barat':'32','DKI Jakarta':'31','Jawa Tengah':'33',
+    'DI Yogyakarta':'34','Jawa Timur':'35','Bali':'51',
+    'Nusa Tenggara Barat':'52','Nusa Tenggara Timur':'53',
+    'Kalimantan Barat':'61','Kalimantan Selatan':'63','Kalimantan Tengah':'62',
+    'Kalimantan Timur':'64','Kalimantan Utara':'65','Gorontalo':'75',
+    'Sulawesi Selatan':'73','Sulawesi Tenggara':'74','Sulawesi Tengah':'72',
+    'Sulawesi Utara':'71','Sulawesi Barat':'76','Maluku':'81',
+    'Maluku Utara':'82','Papua':'91','Papua Selatan':'93','Papua Tengah':'94',
+    'Papua Pegunungan':'95','Papua Barat':'92','Papua Barat Daya':'96'
+  };
+  /* Nama lama MyQuran -> nama BIG sekarang. */
+  const ALIAS_KOTA = {
+    'KAB. KEPULAUAN SERIBU': 'Administrasi Kepulauan Seribu',
+    'KAB. KEPULAUAN SIAU TAGULANDANG BIARO': 'Kep. Siau Tagulandang Biaro',
+    'KAB. MAMUJU UTARA': 'Pasangkayu',
+    'KAB. MALUKU TENGGARA BARAT': 'Kepulauan Tanimbar',
+    'KOTA SOFIFI': 'Kota Tidore Kepulauan',
+    'KAB. YAPEN WAROPEN': 'Kepulauan Yapen',
+    'KAB. TOBA SAMOSIR': 'Toba',
+    'KOTA PADANGSIDEMPUAN': 'Kota Padangsidimpuan',
+    'PULAU TAMBELAN KAB. BINTAN': 'Bintan',
+    'PEKAJANG KAB. LINGGA': 'Lingga',
+    'PULAU SERASAN KAB. NATUNA': 'Natuna',
+    'PULAU MIDAI KAB. NATUNA': 'Natuna',
+    'PULAU LAUT KAB. NATUNA': 'Natuna'
+  };
   let semuaKota = null;
   let wilMode = 'provinsi';
   let wilProv = null;
+  let wilKota = null;      /* kota MyQuran terpilih {id, lokasi} */
+  let wilKabBig = [];      /* entri kab BIG cocok (Jakarta: 5 kota adm) */
+  let wilKec = null;       /* {kode, nama, desa:[], kabNama} */
+  const cacheWilayahBig = {};
   async function muatSemuaKota() {
     if (semuaKota) return semuaKota;
     try {
@@ -630,6 +670,34 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     }
     try { localStorage.setItem('hisa_kota_semua_v1', JSON.stringify(semuaKota)); } catch(e){}
     return semuaKota;
+  }
+  async function muatWilayahBig(prov) {
+    const kode = KODE_BIG_PROVINSI[prov.nama];
+    if (!kode) return null;
+    if (cacheWilayahBig[kode]) return cacheWilayahBig[kode];
+    const r = await fetch('/aplikasi/wilayah/' + kode + '.json?v=20261226');
+    if (!r.ok) throw new Error('data wilayah tidak tersedia');
+    const j = await r.json();
+    cacheWilayahBig[kode] = j;
+    return j;
+  }
+  function kunciWil(nama) {
+    return String(nama || '').trim().toLowerCase()
+      .replace(/^(kab\.|kota administrasi|kota|kabupaten|administrasi)\s+/, '')
+      .replace(/[^a-z0-9]/g, '');
+  }
+  function kabBigUntukKota(dataBig, kotaPilih) {
+    if (!dataBig || !Array.isArray(dataBig.kab)) return [];
+    if ((kotaPilih.lokasi || '').toUpperCase() === 'KOTA JAKARTA') {
+      return dataBig.kab.filter(k => k.kode !== '31.01');
+    }
+    const alias = ALIAS_KOTA[(kotaPilih.lokasi || '').toUpperCase()];
+    const target = kunciWil(alias || kotaPilih.lokasi);
+    const jenis = /^KOTA/i.test(kotaPilih.lokasi || '') ? 'KOTA' : 'KAB';
+    return dataBig.kab.filter(k => {
+      const jenisBig = parseInt(String(k.kode).split('.')[1], 10) >= 71 ? 'KOTA' : 'KAB';
+      return kunciWil(k.nama) === target && (alias || jenisBig === jenis);
+    });
   }
   function kotaProvinsi(prov) {
     if (!semuaKota) return [];
@@ -652,6 +720,21 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     b.setAttribute(dataAttr, nilai);
     return b;
   }
+  function tombolPakai(teks, dataAttr) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wil-item';
+    b.innerHTML = '<strong>' + bersih(teks) + '</strong>';
+    b.setAttribute(dataAttr, '1');
+    return b;
+  }
+  function daftarKecamatan() {
+    const hasil = [];
+    wilKabBig.forEach(kab => (kab.kec || []).forEach(kec => {
+      hasil.push({ kode: kec.kode, nama: kec.nama, desa: kec.desa || [], kabNama: kab.nama });
+    }));
+    return hasil.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+  }
   function renderWilayah() {
     const kata = el('wil-input').value.trim().toLowerCase();
     const daftar = el('wil-daftar');
@@ -664,7 +747,6 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       PROVINSI.filter(p => !kata || p.nama.toLowerCase().indexOf(kata) >= 0).forEach(p => {
         daftar.appendChild(tombolWil(p.nama, 'data-prov', p.nama));
       });
-      /* Jalan lain: pencarian bebas langsung ke kota (min. 3 huruf). */
       if (kata.length >= 3 && semuaKota) {
         const cocok = semuaKota.filter(k => (k.lokasi || '').toLowerCase().indexOf(kata) >= 0).slice(0, 20);
         if (cocok.length) {
@@ -676,19 +758,38 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
         }
       }
       if (!daftar.children.length) daftar.innerHTML = '<p class="catatan">Provinsi tidak ditemukan. Coba kata lain.</p>';
-    } else {
+    } else if (wilMode === 'kota') {
       el('wil-judul').textContent = wilProv.nama;
-      el('wil-sub').textContent = 'Pilih kabupaten/kota — jadwal sholat akan mengikuti kota ini';
+      el('wil-sub').textContent = 'Pilih kabupaten/kota, lalu kecamatan dan desanya';
       el('wil-input').placeholder = 'Cari kabupaten/kota di ' + wilProv.nama + '…';
       const kotaList = kotaProvinsi(wilProv).filter(k => !kata || (k.lokasi || '').toLowerCase().indexOf(kata) >= 0);
       kotaList.forEach(k => daftar.appendChild(tombolWil(judulKotaAman(k.lokasi), 'data-kota', String(k.id))));
       if (!kotaList.length) daftar.innerHTML = '<p class="catatan">Kabupaten/kota tidak ditemukan di provinsi ini.</p>';
+    } else if (wilMode === 'kecamatan') {
+      el('wil-judul').textContent = judulKotaAman(wilKota.lokasi);
+      el('wil-sub').textContent = 'Pilih kecamatan, atau gunakan kabupaten/kotanya saja';
+      el('wil-input').placeholder = 'Cari kecamatan…';
+      daftar.appendChild(tombolPakai('Gunakan ' + judulKotaAman(wilKota.lokasi) + ' saja', 'data-pakai-kota'));
+      const kecList = daftarKecamatan().filter(k => !kata || k.nama.toLowerCase().indexOf(kata) >= 0);
+      kecList.forEach(k => {
+        const label = wilKabBig.length > 1 ? k.nama + ' — ' + k.kabNama : k.nama;
+        daftar.appendChild(tombolWil(label, 'data-kec', k.kode));
+      });
+      if (!kecList.length) daftar.innerHTML += '<p class="catatan">Kecamatan tidak ditemukan.</p>';
+    } else {
+      el('wil-judul').textContent = 'Kec. ' + wilKec.nama;
+      el('wil-sub').textContent = 'Pilih desa/kelurahan, atau gunakan kecamatannya saja';
+      el('wil-input').placeholder = 'Cari desa/kelurahan…';
+      daftar.appendChild(tombolPakai('Gunakan Kec. ' + wilKec.nama + ' saja', 'data-pakai-kec'));
+      const desaList = (wilKec.desa || []).filter(n => !kata || n.toLowerCase().indexOf(kata) >= 0);
+      desaList.forEach(n => daftar.appendChild(tombolWil(n, 'data-desa', n)));
+      if (!desaList.length) daftar.innerHTML += '<p class="catatan">Desa/kelurahan tidak ditemukan.</p>';
     }
   }
   async function bukaWilayah() {
     el('lapis-wilayah').classList.add('tampil');
     wilMode = 'provinsi';
-    wilProv = null;
+    wilProv = null; wilKota = null; wilKabBig = []; wilKec = null;
     el('wil-input').value = '';
     el('wil-daftar').innerHTML = '<p class="catatan">Memuat daftar wilayah…</p>';
     try {
@@ -702,31 +803,29 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   function tutupWilayah() { el('lapis-wilayah').classList.remove('tampil'); }
   el('btn-cari-lokasi').addEventListener('click', () => { tutupLembar(); bukaWilayah(); });
   el('wil-kembali').addEventListener('click', () => {
-    if (wilMode === 'kota') { wilMode = 'provinsi'; wilProv = null; el('wil-input').value = ''; renderWilayah(); }
+    el('wil-input').value = '';
+    if (wilMode === 'desa') { wilMode = 'kecamatan'; wilKec = null; renderWilayah(); }
+    else if (wilMode === 'kecamatan') { wilMode = wilProv ? 'kota' : 'provinsi'; wilKota = null; wilKabBig = []; renderWilayah(); }
+    else if (wilMode === 'kota') { wilMode = 'provinsi'; wilProv = null; renderWilayah(); }
     else tutupWilayah();
   });
   let jedaWil = null;
   el('wil-input').addEventListener('input', () => { clearTimeout(jedaWil); jedaWil = setTimeout(renderWilayah, 180); });
-  el('wil-daftar').addEventListener('click', async e => {
-    const bProv = e.target.closest('button[data-prov]');
-    if (bProv) {
-      wilProv = PROVINSI.find(p => p.nama === bProv.getAttribute('data-prov')) || null;
-      if (wilProv) { wilMode = 'kota'; el('wil-input').value = ''; renderWilayah(); }
-      return;
-    }
-    const bKota = e.target.closest('button[data-kota]');
-    if (!bKota || !semuaKota) return;
-    const kotaPilih = semuaKota.find(k => String(k.id) === bKota.getAttribute('data-kota'));
-    if (!kotaPilih) return;
-    const namaTampil = judulKotaAman(kotaPilih.lokasi);
-    /* Koordinat kota dari API tidak tersedia: lokasi bersama menyimpan nama
-       + kota MyQuran saja, koordinat dikosongkan (diisi GPS saat tersedia). */
+  /* Terapkan pilihan manual tingkat mana pun: nama tampil + kota jadwal
+     MyQuran; koordinat hanya bila diketahui (titik tengah desa dari
+     poligon BIG), tidak pernah dikarang. */
+  function terapkanPilihanManual(kotaPilih, namaTampil, lat, lng) {
+    const adaKoord = typeof lat === 'number' && typeof lng === 'number';
     if (typeof HisaLokasi !== 'undefined' && HisaLokasi.setManual) {
-      HisaLokasi.setManual({ nama: namaTampil, kotaId: kotaPilih.id, kotaLokasi: kotaPilih.lokasi });
+      HisaLokasi.setManual({
+        nama: namaTampil, kotaId: kotaPilih.id, kotaLokasi: kotaPilih.lokasi,
+        lat: adaKoord ? lat : null, lng: adaKoord ? lng : null
+      });
     } else if (typeof ShJadwal !== 'undefined') {
-      ShJadwal.setKota({ id: kotaPilih.id, lokasi: kotaPilih.lokasi });
+      const kota = { id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil };
+      if (adaKoord) { kota.labelLat = lat; kota.labelLng = lng; }
+      ShJadwal.setKota(kota);
     }
-    /* Native 1.4+: pilihan manual diteruskan ke plugin AlarmSholat. */
     if (window.HisaAlarm && HisaAlarm.setKotaManual) {
       HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil });
     }
@@ -734,7 +833,89 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     segarkanLokasi();
     if (window.HisaAlarm) HisaAlarm.jadwalkanUlang(true);
     tutupWilayah();
-    el('lokasi-umpan').textContent = 'Lokasi diubah ke ' + namaTampil + '. Jadwal sholat mengikuti kota ini.';
+    el('lokasi-umpan').textContent = 'Lokasi diubah ke ' + namaTampil + '. Jadwal sholat mengikuti ' + judulKotaAman(kotaPilih.lokasi) + '.';
+  }
+  /* Titik tengah poligon desa dari BIG (untuk kiblat/ketinggian);
+     gagal = tanpa koordinat, pilihan tetap berlaku. */
+  async function titikTengahDesa(kodeKec, namaDesa) {
+    try {
+      const where = "KDCPUM='" + kodeKec + "' AND WADMKD='"
+        + String(namaDesa).replace(/'/g, "''") + "'";
+      const url = 'https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query'
+        + '?where=' + encodeURIComponent(where)
+        + '&outFields=KDEPUM&returnGeometry=false&returnCentroid=true&f=json';
+      const r = await Promise.race([
+        fetch(url),
+        new Promise((_, tolak) => setTimeout(() => tolak(new Error('lambat')), 8000))
+      ]);
+      if (!r.ok) return null;
+      const j = await r.json();
+      const c = j && j.features && j.features[0] && j.features[0].centroid;
+      if (c && typeof c.x === 'number' && typeof c.y === 'number') {
+        return { lat: c.y, lng: c.x };
+      }
+    } catch(e) {}
+    return null;
+  }
+  el('wil-daftar').addEventListener('click', async e => {
+    const bProv = e.target.closest('button[data-prov]');
+    if (bProv) {
+      wilProv = PROVINSI.find(p => p.nama === bProv.getAttribute('data-prov')) || null;
+      if (wilProv) { wilMode = 'kota'; el('wil-input').value = ''; renderWilayah(); }
+      return;
+    }
+    if (e.target.closest('button[data-pakai-kota]') && wilKota) {
+      terapkanPilihanManual(wilKota, judulKotaAman(wilKota.lokasi));
+      return;
+    }
+    if (e.target.closest('button[data-pakai-kec]') && wilKota && wilKec) {
+      terapkanPilihanManual(wilKota,
+        'Kec. ' + wilKec.nama + ', ' + judulKotaAman(wilKota.lokasi));
+      return;
+    }
+    const bKec = e.target.closest('button[data-kec]');
+    if (bKec) {
+      wilKec = daftarKecamatan().find(k => k.kode === bKec.getAttribute('data-kec')) || null;
+      if (wilKec) { wilMode = 'desa'; el('wil-input').value = ''; renderWilayah(); }
+      return;
+    }
+    const bDesa = e.target.closest('button[data-desa]');
+    if (bDesa && wilKota && wilKec) {
+      const namaDesa = bDesa.getAttribute('data-desa');
+      bDesa.disabled = true;
+      const tengah = await titikTengahDesa(wilKec.kode, namaDesa);
+      terapkanPilihanManual(wilKota, namaDesa + ', ' + wilKec.nama,
+        tengah ? tengah.lat : null, tengah ? tengah.lng : null);
+      return;
+    }
+    const bKota = e.target.closest('button[data-kota]');
+    if (!bKota || !semuaKota) return;
+    const kotaPilih = semuaKota.find(k => String(k.id) === bKota.getAttribute('data-kota'));
+    if (!kotaPilih) return;
+    /* Provinsi dari pilihan berjenjang; pencarian bebas kota menebak
+       provinsi dari awalan id MyQuran. */
+    let prov = wilProv;
+    if (!prov) {
+      prov = PROVINSI.find(p => !p.daftar && String(kotaPilih.id).indexOf(p.pref) === 0)
+        || PROVINSI.find(p => p.daftar && p.daftar.indexOf((kotaPilih.lokasi || '').toUpperCase()) >= 0)
+        || null;
+    }
+    bKota.disabled = true;
+    try {
+      const dataBig = prov ? await muatWilayahBig(prov) : null;
+      const kabBig = kabBigUntukKota(dataBig, kotaPilih);
+      if (kabBig.length && kabBig.some(k => (k.kec || []).length)) {
+        wilProv = prov;
+        wilKota = kotaPilih;
+        wilKabBig = kabBig;
+        wilKec = null;
+        wilMode = 'kecamatan';
+        el('wil-input').value = '';
+        renderWilayah();
+        return;
+      }
+    } catch(err) { /* data kecamatan/desa gagal: kota langsung dipakai */ }
+    terapkanPilihanManual(kotaPilih, judulKotaAman(kotaPilih.lokasi));
   });
 
   /* ---------- Tampilan / tema ---------- */
