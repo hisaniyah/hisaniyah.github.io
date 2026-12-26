@@ -118,19 +118,6 @@ html.tema-gelap .ikon-info { border-color: #e6f0ef; color: #e6f0ef; }
 html.tema-gelap .pilihan-bunyi-baris { color: #e6f0ef; border-bottom-color: #1d3236; }
 html.tema-gelap .panduan-isi { color: #b9cfcc; }
 html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
-/* Widget Layar Utama (paket 1.42): empat pilihan bergambar + tombol
-   Tambahkan (requestPinAppWidget lewat plugin IzinSistem). */
-.pilihan-widget { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef3f3; }
-.pilihan-widget:last-of-type { border-bottom: none; }
-.pilihan-widget img { flex: none; width: 118px; height: auto; align-self: flex-start; border-radius: 14px; }
-.pilihan-widget .isi { flex: 1 1 auto; min-width: 0; }
-.pilihan-widget .nama-widget { font-size: 14px; font-weight: 800; color: #14332f; }
-.pilihan-widget .ket-widget { font-size: 12px; color: #7a8a8a; margin-top: 2px; line-height: 1.55; }
-.pilihan-widget .terpasang { display: none; font-size: 11.5px; font-weight: 800; color: #0a9d6c; margin-top: 4px; }
-.btn-tambah-widget { margin-top: 8px; padding: 8px 18px; border-radius: 10px; border: none; background: var(--teal); color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-.btn-tambah-widget:disabled { opacity: .55; cursor: default; }
-html.tema-gelap .pilihan-widget { border-bottom-color: #1d3236; }
-html.tema-gelap .pilihan-widget .nama-widget { color: #e6f0ef; }
 </style>
 </head>
 <body>
@@ -292,53 +279,13 @@ html.tema-gelap .pilihan-widget .nama-widget { color: #e6f0ef; }
       <label class="radio-baris"><input type="radio" name="hijriah" value="3"><span>+3 Hari<small data-hijriah-pratinjau="3">Menghitung tanggal hasil…</small></span></label>
       <p class="catatan">Setiap pilihan menampilkan tanggal Hijriah hari ini bila pilihan itu yang dipakai. Penyesuaian berlaku untuk tanggal Hijriah di Beranda, Jadwal Sholat, dan Kalender Hijriah.</p>
     </div>
-    <div class="baris-atur baris-buka" data-panel="panel-widget" id="baris-widget" role="button" tabindex="0">
+    <a class="baris-atur" href="/aplikasi/pengaturan/widget/?v=20261226">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></span><div class="teks">
         <div class="nama">Widget Layar Utama</div>
         <div class="ket">Jadwal sholat &amp; kalender Hijriah di layar utama HP</div>
       </div>
       <span class="panah-buka">›</span>
-    </div>
-    <div class="panel-buka" id="panel-widget">
-      <div class="pilihan-widget">
-        <img src="/aplikasi/pengaturan/widget-a-lebar.png" alt="Pratinjau widget lebar: hitung mundur dan strip waktu sholat" loading="lazy">
-        <div class="isi">
-          <div class="nama-widget">Lebar — Hitung Mundur</div>
-          <div class="ket-widget">Hitung mundur waktu sholat berikutnya, tanggal Masehi &amp; Hijriah, dan strip enam waktu.</div>
-          <div class="terpasang" data-terpasang="lebar"></div>
-          <button type="button" class="btn-tambah-widget" data-widget="lebar">Tambahkan</button>
-        </div>
-      </div>
-      <div class="pilihan-widget">
-        <img src="/aplikasi/pengaturan/widget-b-kartu.png" alt="Pratinjau widget kartu ringkas enam waktu sholat" loading="lazy">
-        <div class="isi">
-          <div class="nama-widget">Kartu Ringkas</div>
-          <div class="ket-widget">Enam waktu sholat dalam kartu ringkas, waktu berikutnya berwarna oranye.</div>
-          <div class="terpasang" data-terpasang="kartu"></div>
-          <button type="button" class="btn-tambah-widget" data-widget="kartu">Tambahkan</button>
-        </div>
-      </div>
-      <div class="pilihan-widget">
-        <img src="/aplikasi/pengaturan/widget-c-lengkap.png" alt="Pratinjau widget lengkap: tanggal, hitung mundur, dan enam waktu sholat" loading="lazy">
-        <div class="isi">
-          <div class="nama-widget">Lengkap</div>
-          <div class="ket-widget">Tanggal, waktu berikutnya beserta hitung mundurnya, dan enam waktu sholat.</div>
-          <div class="terpasang" data-terpasang="lengkap"></div>
-          <button type="button" class="btn-tambah-widget" data-widget="lengkap">Tambahkan</button>
-        </div>
-      </div>
-      <div class="pilihan-widget">
-        <img src="/aplikasi/pengaturan/widget-d-kalender.png" alt="Pratinjau widget kalender Hijriah sebulan" loading="lazy">
-        <div class="isi">
-          <div class="nama-widget">Kalender Hijriah</div>
-          <div class="ket-widget">Kalender Hijriah sebulan penuh, hari ini dilingkari oranye.</div>
-          <div class="terpasang" data-terpasang="kalender"></div>
-          <button type="button" class="btn-tambah-widget" data-widget="kalender">Tambahkan</button>
-        </div>
-      </div>
-      <p class="catatan">Ketuk <strong>Tambahkan</strong>, lalu ikuti petunjuk yang muncul untuk menempatkan widget di layar utama. Cara lain yang selalu bisa dipakai: tekan lama area kosong di layar utama HP, pilih <strong>Widget</strong>, cari <strong>MyHisaniyah</strong>, lalu pilih widget yang diinginkan. Ketuk widget untuk membuka aplikasi.</p>
-      <div class="umpan-balik" id="widget-umpan"></div>
-    </div>
+    </a>
   </div>
 
   <!-- TENTANG APLIKASI -->
@@ -1181,74 +1128,10 @@ html.tema-gelap .pilihan-widget .nama-widget { color: #e6f0ef; }
     }));
   })();
 
-  /* ---------- Widget Layar Utama (paket 1.42) ----------
-     Tombol Tambahkan memanggil plugin native IzinSistem.tambahWidget
-     (requestPinAppWidget). Di web biasa / aplikasi sebelum 1.42
-     tombol memberi keterangan cara bawaan HP; cara tekan lama layar
-     utama > Widget > MyHisaniyah selalu jalan di aplikasi 1.42. */
-  function pluginWidget() {
-    try {
-      const CAP = window.Capacitor;
-      if (CAP && CAP.isNativePlatform && CAP.isNativePlatform()
-          && CAP.Plugins && CAP.Plugins.IzinSistem
-          && CAP.Plugins.IzinSistem.tambahWidget) {
-        return CAP.Plugins.IzinSistem;
-      }
-    } catch(e){}
-    return null;
-  }
-  async function segarkanStatusWidget() {
-    const P = pluginWidget();
-    if (!P || !P.statusWidget) return;
-    try {
-      const status = await P.statusWidget();
-      const terpasang = (status && status.terpasang) || {};
-      document.querySelectorAll('[data-terpasang]').forEach(elm => {
-        const jumlah = terpasang[elm.getAttribute('data-terpasang')] || 0;
-        elm.textContent = jumlah > 0
-          ? '✓ Sudah terpasang di layar utama' + (jumlah > 1 ? ' (' + jumlah + ')' : '')
-          : '';
-        elm.style.display = jumlah > 0 ? 'block' : 'none';
-      });
-    } catch(e){}
-  }
-  document.querySelectorAll('.btn-tambah-widget').forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const umpan = el('widget-umpan');
-      const P = pluginWidget();
-      if (!P) {
-        umpan.textContent = 'Widget ditambahkan dari aplikasi Android MyHisaniyah versi 1.42 — buka Pengaturan > Widget Layar Utama di aplikasi, atau tekan lama layar utama HP > Widget > MyHisaniyah.';
-        return;
-      }
-      btn.disabled = true;
-      try {
-        const hasil = await P.tambahWidget({ jenis: btn.getAttribute('data-widget') });
-        if (hasil && hasil.berhasil) {
-          umpan.textContent = 'Ikuti petunjuk yang muncul untuk menempatkan widget di layar utama.';
-        } else if (hasil && hasil.didukung === false) {
-          umpan.textContent = 'HP ini tidak mendukung tambah widget dari dalam aplikasi. Pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah, lalu pilih widgetnya.';
-        } else {
-          umpan.textContent = 'Widget belum ditambahkan. Coba lagi, atau pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah.';
-        }
-      } catch(e) {
-        umpan.textContent = 'Widget belum dapat ditambahkan dari sini. Pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah.';
-      } finally {
-        btn.disabled = false;
-        setTimeout(segarkanStatusWidget, 1500);
-      }
-    });
-  });
-  segarkanStatusWidget();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanStatusWidget(); });
-  /* Tautan langsung #widget membuka panelnya (mis. dari Beranda). */
+  /* Tautan lama #widget kini membuka halaman Widget Layar Utama sendiri. */
   if (location.hash === '#widget') {
-    const panel = el('panel-widget');
-    const baris = el('baris-widget');
-    if (panel) panel.classList.add('tampil');
-    if (baris) {
-      baris.classList.add('terbuka');
-      setTimeout(() => baris.scrollIntoView(), 60);
-    }
+    location.replace('/aplikasi/pengaturan/widget/?v=20261226');
+    return;
   }
 
   /* ---------- Bagikan aplikasi ---------- */
