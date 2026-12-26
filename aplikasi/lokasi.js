@@ -77,7 +77,11 @@
       waktu: o.waktu || null,
       /* Jangkar koordinat label nama (histeresis gerak, paket 1.5). */
       labelLat: angka(o.labelLat),
-      labelLng: angka(o.labelLng)
+      labelLng: angka(o.labelLng),
+      labelPending: o.labelPending || null,
+      labelPendingLat: angka(o.labelPendingLat),
+      labelPendingLng: angka(o.labelPendingLng),
+      labelPendingWaktu: angka(o.labelPendingWaktu)
     };
   }
   function punyaKoordinat(loc) {
@@ -155,9 +159,10 @@
   /* ---------- Aturan label nama lokasi (paket 1.5) ----------
      Cermin ringkas aturan label sholat.js/mesin native untuk jalur
      tanpa ShJadwal: nama desa/kecamatan hanya berubah dari fix
-     <= 100 m yang tidak berbeda antar dua sumber (Nominatim vs
-     BigDataCloud) dan lolos histeresis jangkar 750 m (atau fix
-     <= 50 m + dua sumber sepakat). Bila ShJadwal ada, keputusan label
+     <= 100 m dengan bukti administratif dua sumber (Nominatim vs
+     BigDataCloud) dan lolos histeresis jangkar 750 m atau konfirmasi
+     dua deteksi berurutan (diperketat 26 Des 2026). Bila ShJadwal ada,
+     keputusan label
      didelegasikan penuh ke ShJadwal.deteksiLokasi() agar satu aturan
      yang berlaku. */
   function bersihNama(nama) {
@@ -183,59 +188,81 @@
     if (/^(kab\.|kota\s|kabupaten\s)/i.test(kedua)) return [desa, ''];
     return [desa, bersihNama(kedua)];
   }
-  /* Keputusan nama: { nama, labelLat, labelLng } (jangkar boleh kosong). */
-  function putuskanNama(lama, kandidat, konflik, sepakat, namaGenerik, lat, lng, akurasi, status) {
+  /* Keputusan nama, cermin putuskanLabel() sholat.js/mesin native
+     (diperketat 26 Des 2026): { nama, labelLat, labelLng,
+     labelPending, ... }. Kandidat berbeda di dalam histeresis 750 m
+     menunggu konfirmasi deteksi berikutnya yang sama; jangkar label
+     yang sama tidak digeser tiap tangkapan. */
+  function putuskanNama(lama, status, namaGenerik, lat, lng, akurasi) {
     var namaLama = (lama && lama.nama) || '';
     var urai = uraiNama(namaLama);
     var desaLama = urai[0], kecLama = urai[1];
-    var bermakna = !!desaLama;
-    var lengkap = !!(desaLama && kecLama);
+    var bermakna = !!(desaLama || kecLama);
     var jangkar = null;
     if (lama && typeof lama.labelLat === 'number' && typeof lama.labelLng === 'number') {
       jangkar = { lat: lama.labelLat, lng: lama.labelLng };
     } else if (lama && typeof lama.lat === 'number' && typeof lama.lng === 'number') {
       jangkar = { lat: lama.lat, lng: lama.lng };
     }
+    var jarakJangkar = jangkar ? jarakKm(jangkar, { lat: lat, lng: lng }) * 1000 : Infinity;
+    var kandidatNama = '';
+    if (status && !status.konflik && status.desaTampil && status.kecTampil
+        && status.desaKuat && !namaSama(status.desaTampil, status.kecTampil)) {
+      kandidatNama = status.desaTampil + ', ' + status.kecTampil;
+    } else if (status && !status.konflik && status.desaTampil && namaGenerik) {
+      kandidatNama = status.desaTampil + ', ' + namaGenerik;
+    } else if (status && !status.konflik && status.kecTampil && namaGenerik) {
+      kandidatNama = 'Kec. ' + status.kecTampil + ', ' + namaGenerik;
+    } else if (status && status.kecPasti && namaGenerik) {
+      kandidatNama = 'Kec. ' + status.kecPasti + ', ' + namaGenerik;
+    } else if (status && status.desaPasti && namaGenerik) {
+      kandidatNama = status.desaPasti + ', ' + namaGenerik;
+    } else {
+      kandidatNama = namaGenerik || namaLama;
+    }
+    var kandidatKuat = !!(status && !status.konflik
+      && (status.desaTampil || status.kecTampil));
+    var samaNama = kandidatNama.toLowerCase() === namaLama.toLowerCase()
+      || (bermakna && status && namaSama(desaLama, status.desaTampil || '')
+          && namaSama(kecLama, status.kecTampil || ''));
     var pertahankan = function () {
-      var hasil = { nama: namaLama };
+      var hasil = { nama: namaLama, labelPending: null };
       if (jangkar) { hasil.labelLat = jangkar.lat; hasil.labelLng = jangkar.lng; }
       return hasil;
     };
-    var buatNama = function () {
-      if (kandidat.desa && kandidat.kecamatan) return kandidat.desa + ', ' + kandidat.kecamatan;
-      if (kandidat.desa && namaGenerik) return kandidat.desa + ', ' + namaGenerik;
-      return kandidat.desa || kandidat.kecamatan || namaGenerik || '';
+    var terima = function (nama) {
+      return { nama: nama, labelLat: lat, labelLng: lng, labelPending: null };
     };
-    var terima = function () {
-      return { nama: buatNama(), labelLat: lat, labelLng: lng };
-    };
-    var jarakAwal = jangkar ? jarakKm(jangkar, { lat: lat, lng: lng }) * 1000 : Infinity;
-    if ((!kandidat.desa && !kandidat.kecamatan) || akurasi > 100 || konflik) {
-      if (bermakna && jarakAwal <= 750) return pertahankan();
-      var turun = (status && status.kecPasti && namaGenerik)
-        ? 'Kec. ' + status.kecPasti + ', ' + namaGenerik
-        : ((status && status.desaPasti && namaGenerik)
-          ? status.desaPasti + ', ' + namaGenerik
-          : (namaGenerik || namaLama));
-      return { nama: turun, labelLat: lat, labelLng: lng };
+    if (samaNama && kandidatKuat && akurasi <= 100) {
+      var hasilSama = pertahankan();
+      if (!jangkar || jarakJangkar > 750) {
+        hasilSama.labelLat = lat; hasilSama.labelLng = lng;
+      }
+      return hasilSama;
     }
-    if (status && status.tunggal) {
-      if (bermakna && jarakAwal <= 750) return pertahankan();
-      return { nama: namaGenerik || namaLama, labelLat: lat, labelLng: lng };
+    if (!kandidatKuat || akurasi > 100) {
+      if (bermakna && jarakJangkar <= 750) return pertahankan();
+      return terima(kandidatNama);
     }
-    var sebagianSama = bermakna && (
-      (kandidat.desa && !kandidat.kecamatan && namaSama(desaLama, kandidat.desa))
-      || (kandidat.kecamatan && !kandidat.desa && namaSama(kecLama, kandidat.kecamatan)));
-    if (sebagianSama) return { nama: namaLama, labelLat: lat, labelLng: lng };
-    var sama = bermakna && namaSama(desaLama, kandidat.desa)
-      && namaSama(kecLama, kandidat.kecamatan);
-    var melengkapi = bermakna && !lengkap && namaSama(desaLama, kandidat.desa);
-    if (sama || !bermakna || melengkapi) return terima();
-    var jarakJangkar = jangkar
-      ? jarakKm(jangkar, { lat: lat, lng: lng }) * 1000
-      : Infinity;
-    if (jarakJangkar > 750 || (akurasi <= 50 && sepakat)) return terima();
-    return pertahankan();
+    if (!bermakna || jarakJangkar > 750) return terima(kandidatNama);
+    var desaSama = !!desaLama && namaSama(desaLama, status.desaTampil || '');
+    var melengkapi = desaSama && !kecLama && !!status.kecTampil;
+    var bolehKonfirmasi = status.sepakatKuat || !desaSama || melengkapi
+      || namaSama(kecLama, status.kecTampil || '');
+    if (!bolehKonfirmasi) return pertahankan();
+    var pendingCocok = lama && lama.labelPending === kandidatNama
+      && typeof lama.labelPendingLat === 'number'
+      && typeof lama.labelPendingLng === 'number'
+      && Date.now() - (lama.labelPendingWaktu || 0) <= 7 * 24 * 60 * 60 * 1000
+      && jarakKm({ lat: lama.labelPendingLat, lng: lama.labelPendingLng },
+          { lat: lat, lng: lng }) * 1000 <= 750;
+    if (pendingCocok) return terima(kandidatNama);
+    var hasil = pertahankan();
+    hasil.labelPending = kandidatNama;
+    hasil.labelPendingLat = lat;
+    hasil.labelPendingLng = lng;
+    hasil.labelPendingWaktu = Date.now();
+    return hasil;
   }
 
   function deteksiGPS() {
@@ -265,6 +292,12 @@
         loc.labelLat = lama.labelLat;
         loc.labelLng = lama.labelLng;
       }
+      if (lama && lama.labelPending) {
+        loc.labelPending = lama.labelPending;
+        loc.labelPendingLat = lama.labelPendingLat;
+        loc.labelPendingLng = lama.labelPendingLng;
+        loc.labelPendingWaktu = lama.labelPendingWaktu;
+      }
       simpan(loc);
 
       var terapkanKeputusan = function (keputusan) {
@@ -277,6 +310,19 @@
           /* Nama berganti tanpa jangkar diketahui: jangkar lama gugur. */
           delete terkini.labelLat;
           delete terkini.labelLng;
+        }
+        if ('labelPending' in keputusan) {
+          if (keputusan.labelPending) {
+            terkini.labelPending = keputusan.labelPending;
+            terkini.labelPendingLat = keputusan.labelPendingLat;
+            terkini.labelPendingLng = keputusan.labelPendingLng;
+            terkini.labelPendingWaktu = keputusan.labelPendingWaktu;
+          } else {
+            delete terkini.labelPending;
+            delete terkini.labelPendingLat;
+            delete terkini.labelPendingLng;
+            delete terkini.labelPendingWaktu;
+          }
         }
         terkini.lat = lat; terkini.lng = lng; terkini.akurasi = akurasi;
         terkini.sumber = 'gps'; terkini.waktu = Date.now();
@@ -320,18 +366,16 @@
           var a = (hasil[0] && hasil[0].address) || {};
           var a12 = (hasil[1] && hasil[1].address) || {};
           var dBdc = hasil[2] || {};
+          /* Bukti HANYA tingkat administratif (diperketat 26 Des 2026,
+             cermin sholat.js/native): town/hamlet/locality nama kota
+             terdekat/dusun, tidak pernah jadi kecamatan/sepakat. */
           var nom = {
-            desa: bersihNama(a.village || a.suburb || a.town || a.hamlet || a12.village || a12.suburb || ''),
+            desa: bersihNama(a.village || a.suburb || a12.village || a12.suburb || ''),
+            desaLemah: bersihNama(a.town || a.hamlet || ''),
             kecamatan: bersihNama(a12.municipality || a12.city_district || a.municipality || a.city_district
-              || a12.district || a.district || a12.town || ''),
-            /* town zoom 12 = kota terdekat, bukan kecamatan (Segaran/
-               Gedangan: town Gondanglegi) — tandai asal lemah ini. */
-            kecDariTown: !(a12.municipality || a12.city_district || a.municipality || a.city_district
-              || a12.district || a.district) && !!a12.town,
+              || a12.district || a.district || ''),
             wilayah: a.county || a12.county || a.city || a12.city || a.state_district || ''
           };
-          if (nom.kecamatan && nom.desa && namaSama(nom.kecamatan, nom.desa)) nom.kecamatan = '';
-          if (nom.kecamatan && namaSama(nom.kecamatan, bersihNama(nom.wilayah))) nom.kecamatan = '';
           var adm = ((dBdc.localityInfo || {}).administrative || []).filter(function (x) { return x && x.name; });
           var kabAdm = null, kecAdm = null, desaAdm = null;
           adm.forEach(function (x) {
@@ -339,6 +383,11 @@
             if (!kecAdm && x.adminLevel === 6) kecAdm = x;
             if (!desaAdm && typeof x.adminLevel === 'number' && x.adminLevel >= 7) desaAdm = x;
           });
+          if (!kecAdm) {
+            adm.forEach(function (x) {
+              if (!kecAdm && x.adminLevel > 5 && /kecamatan|district/i.test(x.description || '')) kecAdm = x;
+            });
+          }
           /* Kecamatan BDC sering hanya di informative berdeskripsi
              eksplisit "kecamatan di Kabupaten ..." — bukti administratif. */
           if (!kecAdm) {
@@ -346,48 +395,63 @@
               if (!kecAdm && x && x.name && /^kecamatan\s/i.test(x.description || '')) kecAdm = x;
             });
           }
+          if (!desaAdm) {
+            adm.forEach(function (x) {
+              if (!desaAdm && /desa|kelurahan|village/i.test(x.description || '')) desaAdm = x;
+            });
+          }
           var bdc = {
             desa: bersihNama(desaAdm ? desaAdm.name : ''),
             kecamatan: bersihNama(kecAdm ? kecAdm.name : ''),
-            kecDariAdmin: !!kecAdm,
+            locality: bersihNama(dBdc.locality || ''),
             wilayah: kabAdm
               ? ((/kota|city/i.test(kabAdm.description || '') ? 'Kota ' : 'Kabupaten ') + kabAdm.name)
               : ''
           };
-          if (!bdc.kecamatan && dBdc.locality) {
-            var locBdc = bersihNama(dBdc.locality);
-            if (locBdc && !namaSama(locBdc, bersihNama(bdc.wilayah)) && !namaSama(locBdc, bdc.desa)) bdc.kecamatan = locBdc;
-          }
-          if (bdc.kecamatan && namaSama(bdc.kecamatan, bersihNama(bdc.wilayah))) bdc.kecamatan = '';
-          if (bdc.desa && namaSama(bdc.desa, bersihNama(bdc.wilayah))) bdc.desa = '';
+          var kecAdminAda = !!(nom.kecamatan || bdc.kecamatan);
+          if (nom.kecamatan && (namaSama(nom.kecamatan, bersihNama(nom.wilayah))
+              || namaSama(nom.kecamatan, bersihNama(bdc.wilayah))
+              || namaSama(nom.kecamatan, nom.desa))) nom.kecamatan = '';
+          if (bdc.kecamatan && (namaSama(bdc.kecamatan, bersihNama(bdc.wilayah))
+              || namaSama(bdc.kecamatan, bersihNama(nom.wilayah)))) bdc.kecamatan = '';
           if (bdc.desa && bdc.kecamatan && namaSama(bdc.desa, bdc.kecamatan)) bdc.desa = '';
-
-          if (nom.kecamatan && bdc.wilayah && namaSama(nom.kecamatan, bersihNama(bdc.wilayah))) nom.kecamatan = '';
-          /* town kota-terdekat kalah oleh kecamatan eksplisit BDC. */
-          if (nom.kecDariTown && nom.kecamatan && bdc.kecDariAdmin && bdc.kecamatan
-              && !namaSama(nom.kecamatan, bdc.kecamatan)) nom.kecamatan = '';
-          var kandidat = {
-            desa: nom.desa || bdc.desa,
-            kecamatan: bdc.kecDariAdmin ? (bdc.kecamatan || nom.kecamatan) : (nom.kecamatan || bdc.kecamatan)
-          };
-          if (kandidat.kecamatan && kandidat.desa && namaSama(kandidat.kecamatan, kandidat.desa)) kandidat.kecamatan = '';
-          var desaBanding = !!(nom.desa && bdc.desa);
-          var kecBanding = !!(nom.kecamatan && bdc.kecamatan);
-          var desaSepakat = desaBanding && namaSama(nom.desa, bdc.desa);
-          var kecSepakat = kecBanding && namaSama(nom.kecamatan, bdc.kecamatan);
-          var konflik = (desaBanding && !desaSepakat) || (kecBanding && !kecSepakat);
-          var sepakat = !konflik && (desaSepakat || kecSepakat);
+          if (bdc.locality && (namaSama(bdc.locality, bersihNama(nom.wilayah))
+              || namaSama(bdc.locality, bersihNama(bdc.wilayah)))) bdc.locality = '';
+          var konflikKec = !!(nom.kecamatan && bdc.kecamatan
+            && !namaSama(nom.kecamatan, bdc.kecamatan));
+          var konflikLocality = !!(nom.kecamatan && !bdc.kecamatan && bdc.locality
+            && !namaSama(bdc.locality, nom.kecamatan)
+            && !namaSama(bdc.locality, nom.desa));
+          var konflikDesa = !!(nom.desa && bdc.desa && !namaSama(nom.desa, bdc.desa));
+          var konflik = konflikKec || konflikLocality || konflikDesa;
+          var kecKandidat = bdc.kecamatan || nom.kecamatan;
+          var desaKandidat = nom.desa || bdc.desa;
+          var desaKuat = !!desaKandidat;
+          if (!desaKandidat && nom.desaLemah
+              && (namaSama(nom.desaLemah, kecKandidat)
+                  || namaSama(nom.desaLemah, bdc.locality))) {
+            desaKandidat = nom.desaLemah;
+          }
+          var desaTerkorroborasi = kecAdminAda
+            || !!(nom.desa && bdc.desa && namaSama(nom.desa, bdc.desa))
+            || !!(desaKandidat && namaSama(desaKandidat, bdc.locality))
+            || !!(desaKuat && bdc.locality)
+            || !desaKuat;
           var statusLabel = {
-            desaPasti: desaSepakat ? kandidat.desa : (!desaBanding && !konflik ? kandidat.desa : ''),
-            kecPasti: kecSepakat ? kandidat.kecamatan : (!kecBanding && !konflik ? kandidat.kecamatan : ''),
-            tunggal: !sepakat && !!kandidat.desa && !!kandidat.kecamatan
-              && !((nom.desa && bdc.kecamatan) || (bdc.desa && nom.kecamatan)
-                   || desaSepakat || kecSepakat)
+            konflik: konflik,
+            sepakatKuat: !!((nom.kecamatan && bdc.kecamatan
+                && namaSama(nom.kecamatan, bdc.kecamatan))
+              || (nom.desa && bdc.desa && namaSama(nom.desa, bdc.desa))),
+            desaKuat: desaKuat,
+            desaTampil: (!konflik && desaKandidat && desaTerkorroborasi) ? desaKandidat : '',
+            kecTampil: konflik ? '' : kecKandidat,
+            desaPasti: (!konflikDesa && desaKandidat && desaTerkorroborasi) ? desaKandidat : '',
+            kecPasti: (konflikKec || konflikLocality) ? '' : kecKandidat
           };
           var wilayah = nom.wilayah || bdc.wilayah;
           if (/jakarta/i.test(wilayah)) wilayah = 'Kota Jakarta';
           return terapkanKeputusan(putuskanNama(
-            lama, kandidat, konflik, sepakat, wilayah, lat, lng, akurasi, statusLabel));
+            lama, statusLabel, wilayah, lat, lng, akurasi));
         });
     });
   }

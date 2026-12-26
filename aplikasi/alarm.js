@@ -11,8 +11,21 @@
      Subuh (Subuh — Mishary Rashid bawaan / Subuh Makkah — Syekh Ali
      Mulla) dan adzan Subuh tidak tampil di waktu lain. Imsak/Terbit/Dhuha
      mengikuti pilihan waktu biasa.
-   - Bawaan: Imsak=Tarhim, Subuh=Subuh — Mishary Rashid, Zuhur/Ashar/
-     Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=Alarm Bawaan HP.
+   - Bawaan: Sahur=Suara Sahur, Imsak=Tarhim, Subuh=Subuh — Mishary
+     Rashid, Zuhur/Ashar/Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=
+     Alarm Bawaan HP.
+   - Waktu Sahur (paket 1.42) = Imsak - 40 menit, bunyi khusus 'sahur'
+     (res/raw/sahur.mp3 native, /assets/audio/sahur.mp3 pratinjau web;
+     hanya tampil sebagai pilihan di waktu Sahur). Munculnya mengikuti
+     skema Imsak: pilihan hanya bulan Ramadhan (BAWAAN, pola
+     hisa_notif_imsak_ramadhan) atau setiap hari, tersimpan web
+     localStorage 'hisa_notif_sahur_ramadhan' ('1'/'0') + native prefs
+     sahurHanyaRamadhan lewat plugin setSahurMode. Plugin lama (<=1.41)
+     menolak waktu 'sahur' dengan aman dan tidak punya setSahurMode —
+     keduanya dijaga, pilihan web tetap tersimpan dan berlaku sesudah
+     update (diselaraskan tiap jadwalkanUlang). Jalur lama
+     LocalNotifications menjadwalkan Sahur juga, bunyi 'sahur' dipetakan
+     ke kanal Alarm Bawaan HP karena berkasnya belum tertanam di sana.
      Bedug/Kentongan dihapus 19 Des 2026; pilihan lama itu dimigrasi
      ke 'bawaan' (suara alarm bawaan HP).
      Pilihan tersimpan pengguna tidak ditimpa.
@@ -35,11 +48,11 @@
   if (window.HisaAlarm) return;
 
   var WAKTU = [
-    ['imsak', 'Imsak'], ['subuh', 'Subuh'], ['terbit', 'Terbit'], ['dhuha', 'Dhuha'],
+    ['sahur', 'Sahur'], ['imsak', 'Imsak'], ['subuh', 'Subuh'], ['terbit', 'Terbit'], ['dhuha', 'Dhuha'],
     ['dzuhur', 'Zuhur'], ['ashar', 'Ashar'], ['maghrib', 'Maghrib'], ['isya', "Isya'"]
   ];
   var MODE_BAWAAN = {
-    imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan',
+    sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan',
     dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary'
   };
   var LABEL_BUNYI = {
@@ -48,19 +61,25 @@
     adzan_kurdi: 'Mishary Rashid (Irama Kurdi)',
     adzan_subuh_mishary: 'Subuh — Mishary Rashid',
     adzan_subuh_makkah: 'Subuh Makkah — Syekh Ali Mulla',
-    tarhim: 'Tarhim', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
+    tarhim: 'Tarhim', sahur: 'Suara Sahur', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
   };
   /* Urutan tampil panel pilihan bunyi. Subuh hanya adzan Subuh;
      waktu lain (termasuk Imsak/Terbit/Dhuha) hanya adzan biasa. */
   var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
   var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan', 'senyap'];
+  /* Sahur: Suara Sahur di depan, sisanya mengikuti pilihan Imsak (biasa). */
+  var PILIHAN_SAHUR = ['sahur', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
   var PILIHAN = PILIHAN_BIASA;
-  function pilihanUntuk(kunci) { return kunci === 'subuh' ? PILIHAN_SUBUH : PILIHAN_BIASA; }
+  function pilihanUntuk(kunci) {
+    if (kunci === 'subuh') return PILIHAN_SUBUH;
+    if (kunci === 'sahur') return PILIHAN_SAHUR;
+    return PILIHAN_BIASA;
+  }
   /* Pilihan suara Tes Bunyi Alarm: semua bunyi yang bisa dipilih
      pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
   var PILIHAN_TES = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi',
     'adzan_subuh_mishary', 'adzan_subuh_makkah',
-    'tarhim', 'bawaan'];
+    'tarhim', 'sahur', 'bawaan'];
   /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
      (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {
@@ -69,7 +88,8 @@
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3'
+    tarhim: '/assets/audio/tarhim.mp3',
+    sahur: '/assets/audio/sahur.mp3'
   };
   var KUNCI_MODE = 'hisa_notif_sholat';
   var KUNCI_JADWAL = 'hisa_alarm_terakhir';
@@ -81,7 +101,9 @@
     if (v === 'bedug' || v === 'kentongan') return 'bawaan'; /* dihapus 19 Des 2026 */
     if (v === 'adzan') return kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
     if (kunci === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) return 'adzan_subuh_mishary';
-    if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return 'adzan_mishary';
+    if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return kunci === 'sahur' ? 'sahur' : 'adzan_mishary';
+    /* Suara Sahur hanya untuk waktu Sahur. */
+    if (kunci !== 'sahur' && v === 'sahur') return MODE_BAWAAN[kunci] || 'bawaan';
     return v;
   }
 
@@ -120,6 +142,37 @@
     return bacaMode();
   }
 
+  /* Pilihan munculnya alarm Sahur: hanya Ramadhan (bawaan, pola Imsak)
+     atau setiap hari. Web: localStorage 'hisa_notif_sahur_ramadhan'
+     ('0' = setiap hari, selain itu hanya Ramadhan). Native: prefs
+     sahurHanyaRamadhan lewat plugin setSahurMode (1.42+; plugin lama
+     tidak punya metode ini, dijaga keberadaannya). */
+  var KUNCI_SAHUR_RAMADHAN = 'hisa_notif_sahur_ramadhan';
+  function bacaSahurRamadhan() {
+    try { return localStorage.getItem(KUNCI_SAHUR_RAMADHAN) !== '0'; } catch (e) { return true; }
+  }
+  function simpanSahurRamadhan(hanyaRamadhan) {
+    hanyaRamadhan = !!hanyaRamadhan;
+    try { localStorage.setItem(KUNCI_SAHUR_RAMADHAN, hanyaRamadhan ? '1' : '0'); } catch (e) {}
+    jadwalkanUlang(true);
+    return hanyaRamadhan;
+  }
+  /* Bulan Hijriah tanggal setempat (Intl islamic tabular, sama dengan
+     pemeriksaan Imsak di halaman Jadwal Sholat dan hitungan native). */
+  function bulanHijriah(tanggal) {
+    try {
+      return parseInt(new Intl.DateTimeFormat('en-u-ca-islamic', { month: 'numeric' }).format(tanggal), 10);
+    } catch (e) { return NaN; }
+  }
+  /* Jam Sahur "HH:mm" dari jam Imsak "HH:mm" (kurang 40 menit). */
+  function jamSahur(imsak) {
+    var bagian = String(imsak || '').split(':').map(Number);
+    if (!isFinite(bagian[0]) || !isFinite(bagian[1])) return null;
+    var total = ((bagian[0] * 60 + bagian[1] - 40) % 1440 + 1440) % 1440;
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    return pad(Math.floor(total / 60)) + ':' + pad(total % 60);
+  }
+
   /* ---------- Native ---------- */
   var CAP = window.Capacitor || null;
   var isNative = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
@@ -140,8 +193,9 @@
 
   /* ---------- Plugin native AlarmSholat (paket 1.4+) ----------
      Kontrak: getState(), setBunyi({waktu,kunci}),
+     setSahurMode({hanyaRamadhan}) (1.42+),
      setKotaManual({id,nama,label}),
-     setStateAwal({kotaId,kotaNama,label,sumber,bunyi}),
+     setStateAwal({kotaId,kotaNama,label,sumber,bunyi,sahurHanyaRamadhan}),
      deteksiLokasi(), tesAlarm({bunyi}), jadwalkanUlang().
      State: {kotaId,kotaNama,label,sumber,lat,lng,bunyi,
      berikutnya:{nama,jam,epoch}|null}. */
@@ -193,7 +247,8 @@
           kotaNama: kota.lokasi || '',
           label: labelKotaWeb(kota),
           sumber: kota.sumber || 'bawaan',
-          bunyi: bacaMode()
+          bunyi: bacaMode(),
+          sahurHanyaRamadhan: bacaSahurRamadhan()
         });
         try { localStorage.setItem(KUNCI_MIGRASI, '1'); } catch (e) {}
         return true;
@@ -203,6 +258,23 @@
     })();
     janjiMigrasi.then(function (ok) { if (!ok) janjiMigrasi = null; });
     return janjiMigrasi;
+  }
+
+  /* Selaraskan pilihan Sahur web -> native (bunyi + hanya-Ramadhan).
+     Perlu karena migrasi awal hanya sekali: pilihan Sahur yang dibuat
+     di aplikasi <=1.41 (plugin menolak waktu 'sahur') baru sampai ke
+     native sesudah update 1.42 lewat sinkronisasi ini. Plugin lama
+     tanpa setSahurMode dilewati diam-diam; setBunyi sahur ke plugin
+     lama ditolak plugin itu sendiri tanpa galat. */
+  function sinkronSahur() {
+    var P = pluginAlarm();
+    if (!P || !P.setSahurMode) return Promise.resolve(false);
+    return P.setSahurMode({ hanyaRamadhan: bacaSahurRamadhan() })
+      .then(function () {
+        return P.setBunyi ? P.setBunyi({ waktu: 'sahur', kunci: bacaMode().sahur }) : null;
+      })
+      .then(function () { return true; })
+      .catch(function () { return false; });
   }
 
   /* Tes bunyi alarm (plugin menjadwalkannya 15 detik lagi). Parameter
@@ -282,7 +354,8 @@
 
   var sedangJadwal = false;
   function tandaJadwal(kotaId, mode) {
-    return kotaId + '|v3|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',');
+    return kotaId + '|v4|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',')
+      + '|sahurRamadhan=' + (bacaSahurRamadhan() ? '1' : '0');
   }
 
   /* Jadwalkan ulang notifikasi 7 hari ke depan. paksa=true melewati jeda
@@ -296,6 +369,7 @@
          jadwal tetap dicatat agar pemeriksaan kota saat halaman kembali
          terlihat tidak memanggil berulang tanpa perubahan. */
       return pastikanMigrasi()
+        .then(function () { return sinkronSahur(); })
         .then(function () { return P.jadwalkanUlang(); })
         .then(function () {
           try {
@@ -344,7 +418,12 @@
         var labelKota = Sh.labelKota(kota);
         var petaBunyi = {};
         await Promise.all(WAKTU.map(function (w) {
-          return bunyiUntukNative(mode[w[0]]).then(function (b) { petaBunyi[w[0]] = b; });
+          return bunyiUntukNative(mode[w[0]]).then(function (b) {
+            /* Berkas sahur.mp3 baru tertanam di AAB 1.42; jalur lama ini
+               hanya jalan di aplikasi <=1.3, jadi Suara Sahur dipetakan
+               ke Alarm Bawaan HP agar alarmnya tetap berbunyi. */
+            petaBunyi[w[0]] = b === 'sahur' ? 'bawaan' : b;
+          });
         }));
         var daftar = [];
         var sekarang = new Date();
@@ -358,8 +437,10 @@
             var kunci = w[0], nama = w[1];
             var m = petaBunyi[kunci] || mode[kunci];
             if (m === 'senyap') return;
-            var jam = hasil.jadwal[kunci];
+            /* Sahur = Imsak - 40 menit; hanya Ramadhan bila dipilih. */
+            var jam = kunci === 'sahur' ? jamSahur(hasil.jadwal.imsak) : hasil.jadwal[kunci];
             if (!jam) return;
+            if (kunci === 'sahur' && bacaSahurRamadhan() && bulanHijriah(tanggal) !== 9) return;
             var bagian = String(jam).split(':').map(Number);
             if (!isFinite(bagian[0]) || !isFinite(bagian[1])) return;
             var t = new Date(tanggal);
@@ -445,11 +526,15 @@
     PILIHAN: PILIHAN,
     PILIHAN_BIASA: PILIHAN_BIASA,
     PILIHAN_SUBUH: PILIHAN_SUBUH,
+    PILIHAN_SAHUR: PILIHAN_SAHUR,
     PILIHAN_TES: PILIHAN_TES,
     pilihanUntuk: pilihanUntuk,
     SUMBER_PRATINJAU: SUMBER_PRATINJAU,
     bacaMode: bacaMode,
     simpanMode: simpanMode,
+    bacaSahurRamadhan: bacaSahurRamadhan,
+    simpanSahurRamadhan: simpanSahurRamadhan,
+    jamSahur: jamSahur,
     jadwalkanUlang: jadwalkanUlang,
     statusIzin: statusIzin,
     infoPerangkat: infoPerangkat,
