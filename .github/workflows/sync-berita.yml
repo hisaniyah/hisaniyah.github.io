@@ -1,0 +1,23 @@
+name: sync-berita
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron berkas dari Firebase
+        run: |
+          mkdir -p aplikasi/lainnya
+          curl -sfL https://hisaniyah.web.app/aplikasi/aplikasi.css -o aplikasi/aplikasi.css
+          curl -sfL https://hisaniyah.web.app/aplikasi/index.html -o aplikasi/index.html
+          curl -sfL https://hisaniyah.web.app/aplikasi/lainnya/index.html -o aplikasi/lainnya/index.html
+      - name: Commit dan push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add aplikasi/aplikasi.css aplikasi/index.html aplikasi/lainnya/index.html
+          git diff --cached --quiet || git commit -m "Sinkron jarak menu rata dari Firebase"
+          git push
