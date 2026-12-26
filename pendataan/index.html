@@ -54,6 +54,33 @@ html.wajah-portal .portal-note{display:none!important}
 html.wajah-portal #login-status:empty{display:none}
 html.tema-gelap.wajah-portal .portal-wordmark{color:#e6f0ef!important}
 html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
+/* Carousel banner atas layar masuk (keputusan tuan besar 26 Des 2026):
+   sponsor urutan pertama, lalu fitur-fitur; dominasi putih kombinasi teal,
+   bisa digeser + titik indikator + geser otomatis halus. Hanya wajah
+   aplikasi; desain bawah dan alur login tidak diubah. */
+.banner-login{display:none}
+html.wajah-portal .banner-login{display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 46px);left:16px;right:16px;height:204px;z-index:4;border-radius:22px;overflow:hidden;background:#fff;border:1.5px solid #cfe8e6;box-shadow:0 14px 34px rgba(1,80,80,.16);touch-action:pan-y}
+html.wajah-portal .banner-login .trek{display:flex;height:100%;transition:transform .45s ease}
+html.wajah-portal .banner-login .slide{min-width:100%;height:100%;padding:18px 20px 30px;position:relative;background:#fff;color:#0b3d3d;box-sizing:border-box;overflow:hidden;text-align:left}
+html.wajah-portal .banner-login .slide::after{content:"";position:absolute;right:-52px;top:-70px;width:165px;height:165px;border-radius:50%;background:#e6f4f3}
+html.wajah-portal .banner-login .slide::before{content:"";position:absolute;right:30px;bottom:-78px;width:125px;height:125px;border-radius:50%;background:#fff1e2}
+html.wajah-portal .banner-login .kecil{font-size:10px;letter-spacing:2.4px;font-weight:800;color:#016767;text-transform:uppercase;margin-bottom:12px;position:relative;z-index:2}
+html.wajah-portal .banner-login .kecil::after{content:"";display:block;width:34px;height:3px;border-radius:99px;background:#FE880D;margin-top:6px}
+html.wajah-portal .banner-login .fitur{display:flex;gap:13px;align-items:center;position:relative;z-index:2;padding:9px 0}
+html.wajah-portal .banner-login .fitur+.fitur{border-top:1px solid #e2efee}
+html.wajah-portal .banner-login .ikon{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:#e6f4f3;display:grid;place-items:center}
+html.wajah-portal .banner-login .ikon img{width:34px;height:34px;object-fit:contain}
+html.wajah-portal .banner-login .ikon svg{width:27px;height:27px;fill:none;stroke:#016767;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.wajah-portal .banner-login .fitur h3{font-size:16.5px;line-height:1.2;font-weight:800;color:#0b3d3d;margin:0}
+html.wajah-portal .banner-login .fitur p{font-size:11.5px;line-height:1.35;color:#5b7373;margin:3px 0 0}
+html.wajah-portal .banner-login .sponsor{padding:34px 12px 30px}
+html.wajah-portal .banner-login .sponsor::before,html.wajah-portal .banner-login .sponsor::after{display:none}
+html.wajah-portal .banner-login .sponsor img.strip{width:100%;height:auto;display:block;margin-top:8px;position:relative;z-index:2}
+html.wajah-portal .banner-login .sponsor .terima{text-align:center;font-size:11px;color:#5b7373;margin-top:2px;position:relative;z-index:2}
+html.wajah-portal .banner-login .titik{position:absolute;left:0;right:0;bottom:11px;display:flex;justify-content:center;gap:6px;z-index:6}
+html.wajah-portal .banner-login .titik button{width:7px;height:7px;padding:0;border:none;border-radius:99px;background:#c9d8d8;cursor:pointer;transition:width .3s ease,background .3s ease}
+html.wajah-portal .banner-login .titik button.aktif{width:20px;background:#FE880D}
+@media (max-height:700px){html.wajah-portal .banner-login{height:178px}html.wajah-portal .banner-login .sponsor{padding-top:24px}html.wajah-portal .banner-login .fitur{padding:6px 0}html.wajah-portal .banner-login .fitur h3{font-size:15px}html.wajah-portal .banner-login .ikon{width:42px;height:42px;flex-basis:42px}html.wajah-portal body.portal-page .portal-logo{width:min(28vw,112px)!important}html.wajah-portal .portal-login-wrap{padding-bottom:150px!important}}
 </style>
 </head>
 <body class="portal-page">
@@ -69,6 +96,21 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
 
 <svg class="portal-swoosh" viewBox="0 0 330 175" preserveAspectRatio="none" aria-hidden="true"><path fill="#027C78" opacity=".45" d="M0,0 H330 C228,28 118,78 0,175 Z"/><path fill="#0E8A84" opacity=".45" d="M0,0 H258 C176,21 94,60 0,128 Z"/><path fill="#ABE8F4" opacity=".65" d="M0,0 H186 C128,14 68,41 0,86 Z"/></svg>
 <main class="portal-login-wrap">
+  <div class="banner-login" id="banner-login" aria-label="Sponsor dan fitur MyHisaniyah">
+    <div class="trek" id="banner-trek">
+      <section class="slide sponsor"><img class="strip" src="/assets/img/sponsor-login-6.webp?v=20261226" alt="Supported by: HISANIYAH, Pondok Pesantren Raudlatul Ulum I, LKJ Trading Sembako, Agen Sarung BHS, Romlie Sarung, Hamzah Law Firm"><div class="terima">Terima kasih para sponsor pendukung MyHisaniyah</div></section>
+      <section class="slide"><div class="kecil">Fitur Unggulan</div>
+        <div class="fitur"><div class="ikon"><img src="/assets/img/ikon-jadwal-sholat.png" alt=""></div><div><h3>Jadwal Sholat &amp; Alarm Adzan</h3><p>Jadwal resmi Kemenag, alarm tepat waktu.</p></div></div>
+        <div class="fitur"><div class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg></div><div><h3>Al-Qur'an &amp; Murottal</h3><p>114 surah dan 30 juz, audio per ayat.</p></div></div></section>
+      <section class="slide"><div class="kecil">Santri &amp; Alumni</div>
+        <div class="fitur"><div class="ikon"><img src="/assets/img/ikon-kta.png" alt=""></div><div><h3>KTA Digital &amp; Portal Alumni</h3><p>Kartu anggota digital terhubung Portal Alumni.</p></div></div>
+        <div class="fitur"><div class="ikon"><img src="/assets/img/ikon-wirid.png" alt=""></div><div><h3>Wirid &amp; Doa</h3><p>Bacaan harian santri lengkap dengan artinya.</p></div></div></section>
+      <section class="slide"><div class="kecil">Ilmu &amp; Amaliyah</div>
+        <div class="fitur"><div class="ikon"><img src="/assets/img/ikon-hujjah.png" alt=""></div><div><h3>Hujjah Aswaja</h3><p>Jawaban amaliyah karya KH. Ma'ruf Khozin.</p></div></div>
+        <div class="fitur"><div class="ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h3M14 15h3"/></svg></div><div><h3>Widget Jadwal Sholat</h3><p>Waktu sholat langsung di layar utama HP.</p></div></div></section>
+    </div>
+    <div class="titik" id="banner-titik"></div>
+  </div>
   <img class="portal-logo logo-web-inti" src="/assets/img/logo-hisaniyah-fix.jpg" alt="Logo HISANIYAH">
   <img class="portal-logo logo-aplikasi" src="/assets/img/logo-myhisaniyah-bertulisan.webp?v=20261222c" alt="Logo MyHisaniyah" style="width:min(36vw,158px);height:auto">
   <p class="portal-org">HIMPUNAN SANTRI-ALUMNI<br>K.H. YAHYA SYABRAWI</p>
@@ -90,6 +132,48 @@ html.tema-gelap.wajah-portal .portal-title{color:#e6f0ef!important}
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+/* Carousel banner login: geser sentuh, titik indikator, otomatis halus.
+   Terpisah dari alur login — tidak menyentuh tombol/sesi apa pun. */
+(() => {
+  const banner = document.getElementById('banner-login');
+  const trek = document.getElementById('banner-trek');
+  const wadahTitik = document.getElementById('banner-titik');
+  if (!banner || !trek || !wadahTitik) return;
+  const jumlah = trek.children.length;
+  let kini = 0, timer = null, sentuhX = null;
+  const titik = [];
+  for (let i = 0; i < jumlah; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Slide ' + (i + 1));
+    b.addEventListener('click', () => { tampil(i); mulaiLagi(); });
+    wadahTitik.appendChild(b);
+    titik.push(b);
+  }
+  function tampil(i) {
+    kini = ((i % jumlah) + jumlah) % jumlah;
+    trek.style.transform = 'translateX(-' + (kini * 100) + '%)';
+    titik.forEach((b, j) => b.classList.toggle('aktif', j === kini));
+  }
+  const kurangiGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mulaiLagi() {
+    if (timer) clearInterval(timer);
+    if (kurangiGerak) return;
+    timer = setInterval(() => { if (!document.hidden) tampil(kini + 1); }, 4500);
+  }
+  banner.addEventListener('touchstart', (e) => { sentuhX = e.touches[0].clientX; if (timer) clearInterval(timer); }, { passive: true });
+  banner.addEventListener('touchend', (e) => {
+    if (sentuhX === null) return;
+    const geser = e.changedTouches[0].clientX - sentuhX;
+    if (Math.abs(geser) > 40) tampil(kini + (geser < 0 ? 1 : -1));
+    sentuhX = null;
+    mulaiLagi();
+  }, { passive: true });
+  tampil(0);
+  mulaiLagi();
+})();
+</script>
 <script>
 (async () => {
   const st = document.getElementById('login-status');
