@@ -56,13 +56,19 @@
   try {
     const mintaMode = new URLSearchParams(location.search).get('mode') === 'aplikasi';
     if (diAplikasiPath || diPortal) {
-      /* Penanda sesi hanya boleh lahir dari halaman aplikasi/portal, dan
-         hanya mengaktifkan mode di kedua keluarga itu. */
-      if (mintaMode) sessionStorage.setItem('hisa_mode_aplikasi', '1');
-      if (diAplikasiPath) {
+      /* Penanda hanya boleh lahir dari halaman aplikasi/portal, dan hanya
+         mengaktifkan mode di kedua keluarga itu. Disimpan persisten
+         (localStorage) selain sesi, agar wajah aplikasi tetap muncul
+         sesudah aplikasi ditutup/dibuka atau sesi WebView ter-reset
+         (perbaikan 26 Des 2026: login paket tanam tampil wajah web). */
+      if (mintaMode || diAplikasiPath) {
         sessionStorage.setItem('hisa_mode_aplikasi', '1');
+        try { localStorage.setItem('hisa_mode_aplikasi', '1'); } catch(e){}
+      }
+      if (diAplikasiPath || mintaMode) {
         modeAplikasi = true;
-      } else if (sessionStorage.getItem('hisa_mode_aplikasi') === '1') {
+      } else if (sessionStorage.getItem('hisa_mode_aplikasi') === '1'
+                 || localStorage.getItem('hisa_mode_aplikasi') === '1') {
         modeAplikasi = true;
       }
     } else if (!isNative) {
