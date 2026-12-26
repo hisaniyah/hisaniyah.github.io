@@ -91,7 +91,7 @@ a { text-decoration: none; color: inherit; }
 
 /* Grid menu */
 .grid-menu { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 12px; text-align: center; font-size: 10.5px; font-weight: 500; color: #33454a; }
-.grid-menu a, .grid-menu .sel { background: transparent; border: none; padding: 6px 2px 4px; display: block; }
+.grid-menu a, .grid-menu .sel { background: transparent; border: none; padding: 6px 2px 4px; display: block; min-height: 76px; box-sizing: border-box; line-height: 1.25; }
 .grid-menu svg, .grid-menu img { display: block; margin: 0 auto 3px; width: 36px; height: 36px; }
 .kelompok { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1.2px; margin: 16px 2px 0; }
 .kelompok-pertama { margin-top: 13px; }
