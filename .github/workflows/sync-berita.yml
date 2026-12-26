@@ -1,0 +1,21 @@
+name: sync-berita
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron berkas dari Firebase
+        run: |
+          mkdir -p assets/img
+          for n in portal-alumni munakahat kta dawuh-guru lainnya; do curl -sfL https://hisaniyah.web.app/assets/img/ikon-$n.png -o assets/img/ikon-$n.png; done
+      - name: Commit dan push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/img/ikon-portal-alumni.png assets/img/ikon-munakahat.png assets/img/ikon-kta.png assets/img/ikon-dawuh-guru.png assets/img/ikon-lainnya.png
+          git diff --cached --quiet || git commit -m "Sinkron ikon transparan dari Firebase"
+          git push
