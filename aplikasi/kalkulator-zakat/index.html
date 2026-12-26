@@ -4,144 +4,247 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kalkulator Zakat — Aplikasi HISANIYAH</title>
-<meta name="description" content="Kalkulator zakat HISANIYAH: zakat maal, penghasilan, emas dan perak, perdagangan, dan fitrah — nisab, kadar, dan cara menghitungnya.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<meta name="description" content="Kalkulator zakat HISANIYAH: zakat mal, pertanian, perdagangan, emas, tambak, peternakan, perusahaan, profesi, dan fitrah — nisab 77,5 gram emas, kadar, dan cara menghitungnya.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <style>
-.tab-jenis { display:flex; gap:7px; overflow-x:auto; padding:12px 2px 2px; scrollbar-width:none; }
-.tab-jenis::-webkit-scrollbar { display:none; }
-.tab-jenis button { flex:0 0 auto; border:1.5px solid #cfe0dc; background:#fff; color:#33454a; border-radius:999px; padding:8px 14px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
-.tab-jenis button.aktif { background:#016767; border-color:#016767; color:#fff; }
-.panel-jenis { display:none; }
-.panel-jenis.aktif { display:block; }
-.judul-jenis { font-size:16px; font-weight:800; color:#016767; margin:0 0 4px; }
-.ket-jenis { font-size:12.5px; line-height:1.65; color:#56706d; margin:0; }
-.baris-harga { display:flex; gap:10px; }
-.baris-harga .kolom-input { flex:1; margin-top:0; }
-.info-jenis { margin-top:12px; }
-.info-jenis .baris { background:#fff; border:1px solid var(--garis); border-radius:14px; padding:12px 14px; margin-top:9px; }
-.info-jenis .nama { font-size:13.5px; font-weight:800; color:#016767; }
-.info-jenis .rincian { font-size:12.5px; line-height:1.65; color:#33454a; margin-top:3px; }
+.kartu-harga { background: linear-gradient(135deg, #016767, #0a7d7a); border: none; color: #fff; }
+.kartu-harga .label-harga { font-size: 10.5px; font-weight: 800; letter-spacing: 1.2px; opacity: .85; }
+.kartu-harga .nisab-besar { font-size: 23px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.kartu-harga .rincian-harga { font-size: 12px; line-height: 1.7; opacity: .92; margin-top: 4px; }
+.kartu-harga .baris-harga { display: flex; gap: 10px; margin-top: 11px; }
+.kartu-harga .kolom-input { flex: 1; margin-top: 0; }
+.kartu-harga .kolom-input label { color: #dff2ef; }
+.kartu-harga .kolom-input input { background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.35); color: #fff; }
+.kartu-harga .kolom-input input:focus { outline: 2px solid rgba(255,255,255,.55); border-color: #fff; }
+.tab-jenis { display: flex; gap: 7px; overflow-x: auto; padding: 14px 2px 2px; scrollbar-width: none; }
+.tab-jenis::-webkit-scrollbar { display: none; }
+.tab-jenis button { flex: 0 0 auto; border: 1.5px solid #cfe0dc; background: #fff; color: #33454a; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.tab-jenis button.aktif { background: #016767; border-color: #016767; color: #fff; }
+.panel-jenis { display: none; }
+.panel-jenis.aktif { display: block; }
+.judul-jenis { font-size: 16px; font-weight: 800; color: #016767; margin: 0 0 4px; }
+.ket-jenis { font-size: 12.5px; line-height: 1.65; color: #56706d; margin: 0; }
+.pilihan { display: flex; gap: 8px; margin-top: 11px; }
+.pilihan button { flex: 1; border: 1.5px solid #cfe0dc; background: #fff; color: #33454a; border-radius: 12px; padding: 11px 6px; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.pilihan button.aktif { background: #eef7f5; border-color: #016767; color: #016767; }
+.pilihan .sub { display: block; font-size: 10.5px; font-weight: 600; color: #7b9290; margin-top: 2px; }
+.pilihan button.aktif .sub { color: #0a7d7a; }
+.label-pilihan { font-size: 12px; font-weight: 700; color: #33454a; margin-top: 13px; }
+.hasil-hitung .status { font-weight: 800; }
+.hasil-hitung .rumus { color: #56706d; font-size: 12px; }
+.info-jenis { margin-top: 12px; }
+.info-jenis .baris { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 12px 14px; margin-top: 9px; }
+.info-jenis .nama { font-size: 13.5px; font-weight: 800; color: #016767; }
+.info-jenis .rincian { font-size: 12.5px; line-height: 1.65; color: #33454a; margin-top: 3px; }
 </style>
 </head>
 <body>
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Kalkulator Zakat</div>
       <div class="s">Hitung zakat Anda dengan mudah</div>
     </div>
   </div>
 
-  <section class="kartu">
+  <section class="kartu kartu-harga">
+    <div class="label-harga">NISAB EMAS 77,5 GRAM</div>
+    <div class="nisab-besar" id="nisab-tampil">—</div>
+    <div class="rincian-harga" id="harga-tampil">Memuat harga emas dan perak terkini…</div>
     <div class="baris-harga">
       <div class="kolom-input">
         <label for="harga-emas">Harga emas / gram (Rp)</label>
-        <input id="harga-emas" type="number" inputmode="numeric" min="0" value="2315000">
+        <input id="harga-emas" type="number" inputmode="numeric" min="0">
       </div>
       <div class="kolom-input">
         <label for="harga-perak">Harga perak / gram (Rp)</label>
-        <input id="harga-perak" type="number" inputmode="numeric" min="0" value="15000">
+        <input id="harga-perak" type="number" inputmode="numeric" min="0">
       </div>
     </div>
-    <p class="ket-kecil" style="margin-top:8px">Harga di atas adalah harga acuan awal — silakan sesuaikan dengan harga emas dan perak pada hari perhitungan agar nisabnya akurat.</p>
+    <div class="rincian-harga">Harga terisi otomatis mengikuti harga terkini dan dapat diubah bila Anda mempunyai harga acuan sendiri.</div>
   </section>
 
   <div class="tab-jenis" role="tablist" aria-label="Jenis zakat">
-    <button type="button" class="aktif" data-jenis="maal">Zakat Maal</button>
-    <button type="button" data-jenis="penghasilan">Penghasilan</button>
-    <button type="button" data-jenis="emas-perak">Emas &amp; Perak</button>
+    <button type="button" class="aktif" data-jenis="mal">Zakat Mal</button>
+    <button type="button" data-jenis="pertanian">Pertanian</button>
     <button type="button" data-jenis="perdagangan">Perdagangan</button>
+    <button type="button" data-jenis="emas">Emas</button>
+    <button type="button" data-jenis="tambak">Tambak</button>
+    <button type="button" data-jenis="peternakan">Peternakan</button>
+    <button type="button" data-jenis="perusahaan">Perusahaan</button>
+    <button type="button" data-jenis="profesi">Profesi</button>
     <button type="button" data-jenis="fitrah">Zakat Fitrah</button>
   </div>
 
-  <section class="kartu panel-jenis aktif" id="panel-maal">
-    <h3 class="judul-jenis">Zakat Maal (Harta)</h3>
-    <p class="ket-jenis">Zakat atas harta simpanan — uang tunai, tabungan, dan aset setara — yang telah mencapai nisab senilai <b>85 gram emas</b> dan dimiliki penuh selama satu tahun Hijriah (haul). Kadarnya <b>2,5%</b>.</p>
+  <section class="kartu panel-jenis aktif" id="panel-mal">
+    <h3 class="judul-jenis">Zakat Mal (Harta)</h3>
+    <p class="ket-jenis">Zakat atas harta simpanan — tabungan, deposito, investasi, dan sejenisnya — yang mencapai nisab senilai <b>77,5 gram emas</b> dan dimiliki selama satu tahun (haul). Kadarnya <b>2,5%</b>.</p>
     <div class="kolom-input">
-      <label for="maal-harta">Total harta yang dimiliki (Rp)</label>
-      <input id="maal-harta" type="number" inputmode="numeric" min="0" placeholder="mis. 250000000">
+      <label for="mal-harta">Total harta (Rp)</label>
+      <input id="mal-harta" type="number" inputmode="numeric" min="0" placeholder="mis. 200000000">
     </div>
     <div class="kolom-input">
-      <label for="maal-utang">Utang jatuh tempo (Rp, bila ada)</label>
-      <input id="maal-utang" type="number" inputmode="numeric" min="0" placeholder="mis. 0">
+      <label for="mal-utang">Total utang (Rp, bila ada)</label>
+      <input id="mal-utang" type="number" inputmode="numeric" min="0" placeholder="Utang yang harus dibayar dalam waktu dekat">
     </div>
-    <button class="tombol" data-hitung="maal">Hitung Zakat Maal</button>
-    <div class="hasil-hitung" id="hasil-maal"></div>
+    <button class="tombol" data-hitung="mal">Hitung Zakat Mal</button>
+    <div class="hasil-hitung" id="hasil-mal"></div>
   </section>
 
-  <section class="kartu panel-jenis" id="panel-penghasilan">
-    <h3 class="judul-jenis">Zakat Penghasilan / Profesi</h3>
-    <p class="ket-jenis">Zakat atas penghasilan dari pekerjaan atau profesi, ditunaikan saat penghasilan diterima. Nisabnya senilai <b>85 gram emas per tahun</b> (dibagi 12 untuk perhitungan bulanan), kadarnya <b>2,5%</b> dari penghasilan bersih.</p>
+  <section class="kartu panel-jenis" id="panel-pertanian">
+    <h3 class="judul-jenis">Zakat Pertanian</h3>
+    <p class="ket-jenis">Zakat atas hasil panen yang mencapai nisab <b>653 kg</b> (5 wasaq), ditunaikan setiap panen. Kadarnya <b>10%</b> untuk tadah hujan dan <b>5%</b> untuk irigasi.</p>
     <div class="kolom-input">
-      <label for="hasil-bulanan">Penghasilan bersih per bulan (Rp)</label>
-      <input id="hasil-bulanan" type="number" inputmode="numeric" min="0" placeholder="mis. 10000000">
+      <label for="tani-panen">Hasil panen (kg)</label>
+      <input id="tani-panen" type="number" inputmode="decimal" min="0" placeholder="mis. 1000">
     </div>
-    <button class="tombol" data-hitung="penghasilan">Hitung Zakat Penghasilan</button>
-    <div class="hasil-hitung" id="hasil-penghasilan"></div>
-  </section>
-
-  <section class="kartu panel-jenis" id="panel-emas-perak">
-    <h3 class="judul-jenis">Zakat Emas dan Perak</h3>
-    <p class="ket-jenis">Emas wajib dizakati bila mencapai nisab <b>85 gram</b>, perak bila mencapai <b>595 gram</b>, dan keduanya telah dimiliki selama satu tahun (haul). Kadarnya <b>2,5%</b> dari nilainya.</p>
-    <div class="kolom-input">
-      <label for="berat-emas">Berat emas yang dimiliki (gram)</label>
-      <input id="berat-emas" type="number" inputmode="decimal" min="0" placeholder="mis. 100">
+    <div class="label-pilihan">Jenis pengairan</div>
+    <div class="pilihan" id="pilihan-pengairan">
+      <button type="button" class="aktif" data-nilai="10">Tadah Hujan<span class="sub">kadar 10%</span></button>
+      <button type="button" data-nilai="5">Irigasi<span class="sub">kadar 5%</span></button>
     </div>
     <div class="kolom-input">
-      <label for="berat-perak">Berat perak yang dimiliki (gram, bila ada)</label>
-      <input id="berat-perak" type="number" inputmode="decimal" min="0" placeholder="mis. 0">
+      <label for="tani-harga">Harga per kg (Rp, bila ingin tahu nilainya)</label>
+      <input id="tani-harga" type="number" inputmode="numeric" min="0" value="7500">
     </div>
-    <button class="tombol" data-hitung="emas-perak">Hitung Zakat Emas &amp; Perak</button>
-    <div class="hasil-hitung" id="hasil-emas-perak"></div>
+    <button class="tombol" data-hitung="pertanian">Hitung Zakat Pertanian</button>
+    <div class="hasil-hitung" id="hasil-pertanian"></div>
   </section>
 
   <section class="kartu panel-jenis" id="panel-perdagangan">
     <h3 class="judul-jenis">Zakat Perdagangan</h3>
-    <p class="ket-jenis">Zakat atas harta usaha dagang: aset lancar (modal berputar, stok barang, kas, dan piutang lancar) dikurangi kewajiban/utang jatuh tempo. Nisabnya senilai <b>85 gram emas</b> sesudah haul, kadarnya <b>2,5%</b>.</p>
+    <p class="ket-jenis">Zakat atas harta usaha dagang yang mencapai nisab senilai <b>77,5 gram emas</b> sesudah haul. Kadarnya <b>2,5%</b>.</p>
     <div class="kolom-input">
-      <label for="dagang-aset">Aset lancar usaha (Rp)</label>
-      <input id="dagang-aset" type="number" inputmode="numeric" min="0" placeholder="mis. 300000000">
+      <label for="dagang-modal">Modal usaha (Rp)</label>
+      <input id="dagang-modal" type="number" inputmode="numeric" min="0" placeholder="mis. 150000000">
     </div>
     <div class="kolom-input">
-      <label for="dagang-utang">Utang usaha jatuh tempo (Rp, bila ada)</label>
-      <input id="dagang-utang" type="number" inputmode="numeric" min="0" placeholder="mis. 50000000">
+      <label for="dagang-untung">Keuntungan (Rp)</label>
+      <input id="dagang-untung" type="number" inputmode="numeric" min="0" placeholder="mis. 50000000">
+    </div>
+    <div class="kolom-input">
+      <label for="dagang-piutang">Piutang (Rp, bila ada)</label>
+      <input id="dagang-piutang" type="number" inputmode="numeric" min="0" placeholder="mis. 0">
+    </div>
+    <div class="kolom-input">
+      <label for="dagang-utang">Utang (Rp, bila ada)</label>
+      <input id="dagang-utang" type="number" inputmode="numeric" min="0" placeholder="mis. 0">
     </div>
     <button class="tombol" data-hitung="perdagangan">Hitung Zakat Perdagangan</button>
     <div class="hasil-hitung" id="hasil-perdagangan"></div>
   </section>
 
+  <section class="kartu panel-jenis" id="panel-emas">
+    <h3 class="judul-jenis">Zakat Emas</h3>
+    <p class="ket-jenis">Emas wajib dizakati bila mencapai nisab <b>77,5 gram</b> dan dimiliki selama satu tahun (haul). Kadarnya <b>2,5%</b> dari nilainya.</p>
+    <div class="kolom-input">
+      <label for="berat-emas">Berat emas yang dimiliki (gram)</label>
+      <input id="berat-emas" type="number" inputmode="decimal" min="0" placeholder="mis. 100">
+    </div>
+    <button class="tombol" data-hitung="emas">Hitung Zakat Emas</button>
+    <div class="hasil-hitung" id="hasil-emas"></div>
+  </section>
+
+  <section class="kartu panel-jenis" id="panel-tambak">
+    <h3 class="judul-jenis">Zakat Tambak</h3>
+    <p class="ket-jenis">Zakat atas keuntungan bersih usaha tambak dalam setahun yang mencapai nisab senilai <b>77,5 gram emas</b>. Kadarnya <b>2,5%</b>.</p>
+    <div class="kolom-input">
+      <label for="tambak-untung">Keuntungan bersih setahun (Rp)</label>
+      <input id="tambak-untung" type="number" inputmode="numeric" min="0" placeholder="mis. 200000000">
+    </div>
+    <button class="tombol" data-hitung="tambak">Hitung Zakat Tambak</button>
+    <div class="hasil-hitung" id="hasil-tambak"></div>
+  </section>
+
+  <section class="kartu panel-jenis" id="panel-peternakan">
+    <h3 class="judul-jenis">Zakat Peternakan</h3>
+    <p class="ket-jenis">Zakat hewan ternak yang digembalakan dan dimiliki selama satu tahun (haul). Zakatnya berupa hewan sesuai tabel jumlah ternak.</p>
+    <div class="label-pilihan">Jenis ternak</div>
+    <div class="pilihan" id="pilihan-ternak">
+      <button type="button" class="aktif" data-nilai="sapi">Sapi<span class="sub">nisab 30 ekor</span></button>
+      <button type="button" data-nilai="kerbau">Kerbau<span class="sub">nisab 30 ekor</span></button>
+      <button type="button" data-nilai="kambing">Kambing<span class="sub">nisab 40 ekor</span></button>
+      <button type="button" data-nilai="domba">Domba<span class="sub">nisab 40 ekor</span></button>
+    </div>
+    <div class="kolom-input">
+      <label for="ternak-jumlah">Jumlah ternak (ekor)</label>
+      <input id="ternak-jumlah" type="number" inputmode="numeric" min="0" placeholder="mis. 40">
+    </div>
+    <button class="tombol" data-hitung="peternakan">Hitung Zakat Peternakan</button>
+    <div class="hasil-hitung" id="hasil-peternakan"></div>
+  </section>
+
+  <section class="kartu panel-jenis" id="panel-perusahaan">
+    <h3 class="judul-jenis">Zakat Perusahaan</h3>
+    <p class="ket-jenis">Zakat atas laba bersih perusahaan dalam setahun yang mencapai nisab senilai <b>77,5 gram emas</b>. Kadarnya <b>2,5%</b>.</p>
+    <div class="kolom-input">
+      <label for="perusahaan-laba">Laba bersih setahun (Rp)</label>
+      <input id="perusahaan-laba" type="number" inputmode="numeric" min="0" placeholder="mis. 200000000">
+    </div>
+    <button class="tombol" data-hitung="perusahaan">Hitung Zakat Perusahaan</button>
+    <div class="hasil-hitung" id="hasil-perusahaan"></div>
+  </section>
+
+  <section class="kartu panel-jenis" id="panel-profesi">
+    <h3 class="judul-jenis">Zakat Profesi</h3>
+    <p class="ket-jenis">Yang dizakati adalah akumulasi gaji: gaji bulanan yang masih tersisa dalam tabungan dan terkumpul dalam 1 tahun perjalanan karier atau profesi, bila mencapai nisab <b>77,5 gram emas</b>. Kadarnya <b>2,5%</b>.</p>
+    <div class="kolom-input">
+      <label for="profesi-akumulasi">Nilai akhir gaji bulanan yang terkumpul dalam 1 tahun (Rp)</label>
+      <input id="profesi-akumulasi" type="number" inputmode="numeric" min="0" placeholder="mis. 200000000">
+    </div>
+    <p class="ket-kecil">Maksud nilai akhir gaji bulanan ini adalah gaji bulanan yang masih tersisa dalam tabungan dan telah mencapai 1 tahun perjalanan karier atau profesi.</p>
+    <button class="tombol" data-hitung="profesi">Hitung Zakat Profesi</button>
+    <div class="hasil-hitung" id="hasil-profesi"></div>
+  </section>
+
   <section class="kartu panel-jenis" id="panel-fitrah">
     <h3 class="judul-jenis">Zakat Fitrah</h3>
-    <p class="ket-jenis">Wajib bagi setiap muslim pada bulan Ramadhan, paling lambat sebelum shalat Idul Fitri. Besarnya <b>1 sha’</b> makanan pokok per jiwa — dalam praktiknya <b>2,5 kg beras</b> (sekitar 3,5 liter) per jiwa.</p>
+    <p class="ket-jenis">Wajib bagi setiap muslim pada bulan Ramadhan, paling lambat sebelum shalat Idul Fitri. Silakan pilih dikeluarkan dalam bentuk beras atau uang.</p>
+    <div class="label-pilihan">Dikeluarkan dalam bentuk</div>
+    <div class="pilihan" id="pilihan-fitrah">
+      <button type="button" class="aktif" data-nilai="beras">Beras<span class="sub">2,5 kg per jiwa</span></button>
+      <button type="button" data-nilai="uang">Uang<span class="sub">cara mazhab Hanafi</span></button>
+    </div>
     <div class="kolom-input">
       <label for="fitrah-jiwa">Jumlah jiwa</label>
       <input id="fitrah-jiwa" type="number" inputmode="numeric" min="0" placeholder="mis. 4">
     </div>
-    <div class="kolom-input">
-      <label for="fitrah-beras">Harga beras per kg (Rp)</label>
-      <input id="fitrah-beras" type="number" inputmode="numeric" min="0" placeholder="mis. 15000">
+    <div id="fitrah-uang" style="display:none">
+      <div class="label-pilihan">Acuan harga</div>
+      <div class="pilihan" id="pilihan-acuan">
+        <button type="button" class="aktif" data-nilai="kurma">Kurma</button>
+        <button type="button" data-nilai="gandum">Gandum</button>
+      </div>
+      <div class="kolom-input">
+        <label for="fitrah-harga" id="label-fitrah-harga">Harga kurma per kg (Rp)</label>
+        <input id="fitrah-harga" type="number" inputmode="numeric" min="0" placeholder="Isi harga menurut acuan Anda">
+      </div>
+      <p class="ket-kecil">Menurut mazhab Hanafi, zakat fitrah boleh dikeluarkan dalam bentuk uang dengan takaran <b>3,8 kg</b> dan kursnya dihitung dari harga <b>kurma atau gandum</b>. Harga per kg silakan diisi sendiri menurut acuan yang Anda pakai.</p>
     </div>
     <button class="tombol" data-hitung="fitrah">Hitung Zakat Fitrah</button>
     <div class="hasil-hitung" id="hasil-fitrah"></div>
-    <p class="ket-kecil">Menurut mazhab Hanafi, zakat fitrah boleh dikeluarkan dalam bentuk uang dengan takaran <b>3,8 kg</b> (sebagaimana disebutkan dalam <i>Al-Fiqh al-Islami</i>) dan kursnya dihitung dari harga <b>kurma atau gandum</b>, bukan beras. Contoh: harga kurma Rp200.000 per kg × 3,8 = <b>Rp760.000 per orang</b>.</p>
   </section>
 
   <h2 class="kelompok">JENIS-JENIS ZAKAT</h2>
   <div class="info-jenis">
-    <div class="baris"><div class="nama">Zakat Maal (Harta)</div><div class="rincian">Nisab senilai 85 gram emas, haul satu tahun, kadar 2,5%. Di dalamnya termasuk zakat penghasilan/profesi, emas dan perak, perdagangan, pertanian, dan peternakan.</div></div>
-    <div class="baris"><div class="nama">Zakat Penghasilan / Profesi</div><div class="rincian">Nisab senilai 85 gram emas per tahun (atau seperduabelasnya per bulan), kadar 2,5% dari penghasilan bersih, ditunaikan saat penghasilan diterima.</div></div>
-    <div class="baris"><div class="nama">Zakat Emas dan Perak</div><div class="rincian">Nisab emas 85 gram dan perak 595 gram, haul satu tahun, kadar 2,5% dari nilainya.</div></div>
-    <div class="baris"><div class="nama">Zakat Perdagangan</div><div class="rincian">Nisab senilai 85 gram emas, haul satu tahun, kadar 2,5% dari aset lancar bersih sesudah dikurangi utang jatuh tempo.</div></div>
-    <div class="baris"><div class="nama">Zakat Fitrah</div><div class="rincian">Wajib bagi setiap muslim, dibayarkan pada bulan Ramadhan sebelum shalat Idul Fitri, sebesar 3,5 liter atau 2,5 kg beras per jiwa.</div></div>
+    <div class="baris"><div class="nama">Zakat Mal (Harta)</div><div class="rincian">Nisab senilai 77,5 gram emas, haul satu tahun, kadar 2,5% dari harta bersih sesudah dikurangi utang.</div></div>
+    <div class="baris"><div class="nama">Zakat Pertanian</div><div class="rincian">Nisab 653 kg hasil panen, kadar 10% tadah hujan atau 5% irigasi, ditunaikan setiap panen.</div></div>
+    <div class="baris"><div class="nama">Zakat Perdagangan</div><div class="rincian">Nisab senilai 77,5 gram emas, haul satu tahun, kadar 2,5% dari modal + keuntungan + piutang − utang.</div></div>
+    <div class="baris"><div class="nama">Zakat Emas</div><div class="rincian">Nisab 77,5 gram, haul satu tahun, kadar 2,5% dari nilainya.</div></div>
+    <div class="baris"><div class="nama">Zakat Tambak</div><div class="rincian">Nisab senilai 77,5 gram emas, kadar 2,5% dari keuntungan bersih setahun.</div></div>
+    <div class="baris"><div class="nama">Zakat Peternakan</div><div class="rincian">Sapi dan kerbau nisab 30 ekor, kambing dan domba nisab 40 ekor, haul satu tahun, zakatnya berupa hewan sesuai tabel.</div></div>
+    <div class="baris"><div class="nama">Zakat Perusahaan</div><div class="rincian">Nisab senilai 77,5 gram emas, kadar 2,5% dari laba bersih setahun.</div></div>
+    <div class="baris"><div class="nama">Zakat Profesi</div><div class="rincian">Nisab senilai 77,5 gram emas, kadar 2,5% dari akumulasi gaji yang tersisa dalam tabungan selama 1 tahun.</div></div>
+    <div class="baris"><div class="nama">Zakat Fitrah</div><div class="rincian">Wajib bagi setiap muslim, dibayarkan pada bulan Ramadhan sebelum shalat Idul Fitri, sebesar 2,5 kg beras per jiwa — atau uang senilai 3,8 kg kurma/gandum menurut mazhab Hanafi.</div></div>
   </div>
 
-  <p class="ket-kecil">Hasil kalkulator ini adalah perkiraan untuk membantu. Untuk kepastian — termasuk zakat pertanian dan peternakan — silakan konsultasikan kepada amil zakat atau pengurus HISANIYAH terdekat. Lihat juga menu <a href="/aplikasi/infaq-sedekah/">Infaq &amp; Sedekah</a>.</p>
+  <p class="ket-kecil">Hasil kalkulator ini adalah perkiraan untuk membantu. Untuk kepastian, silakan konsultasikan kepada amil zakat atau pengurus HISANIYAH terdekat. Lihat juga menu <a href="/aplikasi/infaq-sedekah/">Infaq &amp; Sedekah</a>.</p>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -157,32 +260,70 @@
 <script src="/assets/js/native.js"></script>
 <script>
 var ZakatHitung = {
-  nisabEmas: function (hargaEmas) { return 85 * hargaEmas; },
-  maal: function (harta, utang, hargaEmas) {
-    var bersih = harta - (utang || 0), nisab = this.nisabEmas(hargaEmas);
+  NISAB_GRAM: 77.5,
+  nisab: function (hargaEmas) { return this.NISAB_GRAM * hargaEmas; },
+  uang: function (bersih, hargaEmas) {
+    var nisab = this.nisab(hargaEmas);
     return { bersih: bersih, nisab: nisab, wajib: bersih >= nisab, zakat: bersih >= nisab ? bersih * 0.025 : 0 };
   },
-  penghasilan: function (bulanan, hargaEmas) {
-    var nisabTahun = this.nisabEmas(hargaEmas), nisabBulan = nisabTahun / 12;
-    return { nisabTahun: nisabTahun, nisabBulan: nisabBulan, wajib: bulanan >= nisabBulan, zakat: bulanan >= nisabBulan ? bulanan * 0.025 : 0 };
+  pertanian: function (kg, kadarPersen, hargaPerKg) {
+    var wajib = kg >= 653, zakatKg = wajib ? kg * kadarPersen / 100 : 0;
+    return { wajib: wajib, zakatKg: zakatKg, nilai: zakatKg * (hargaPerKg || 0) };
   },
-  emasPerak: function (gramEmas, gramPerak, hargaEmas, hargaPerak) {
-    var zakatEmas = gramEmas >= 85 ? gramEmas * hargaEmas * 0.025 : 0;
-    var zakatPerak = gramPerak >= 595 ? gramPerak * hargaPerak * 0.025 : 0;
-    return { zakatEmas: zakatEmas, zakatPerak: zakatPerak, zakat: zakatEmas + zakatPerak };
+  emas: function (gram, hargaEmas) {
+    var wajib = gram >= this.NISAB_GRAM;
+    return { wajib: wajib, nilai: gram * hargaEmas, zakat: wajib ? gram * hargaEmas * 0.025 : 0 };
   },
-  perdagangan: function (aset, utang, hargaEmas) { return this.maal(aset, utang, hargaEmas); },
-  fitrah: function (jiwa, hargaBeras) {
-    return { kg: jiwa * 2.5, liter: jiwa * 3.5, uang: jiwa * 2.5 * hargaBeras };
-  }
+  sapi: function (n) {
+    if (n < 30) return null;
+    var terbaik = null;
+    for (var m = 0; m * 40 <= n; m++) {
+      for (var t = 0; t * 30 + m * 40 <= n; t++) {
+        var tertutup = m * 40 + t * 30;
+        if (!terbaik || tertutup > terbaik.tertutup || (tertutup === terbaik.tertutup && m > terbaik.musinnah)) {
+          terbaik = { tabi: t, musinnah: m, tertutup: tertutup };
+        }
+      }
+    }
+    return { tabi: terbaik.tabi, musinnah: terbaik.musinnah };
+  },
+  kambing: function (n) {
+    if (n < 40) return 0;
+    if (n <= 120) return 1;
+    if (n <= 200) return 2;
+    if (n < 400) return 3;
+    return Math.floor(n / 100);
+  },
+  fitrahBeras: function (jiwa) { return { kg: jiwa * 2.5, liter: jiwa * 3.5 }; },
+  fitrahUang: function (jiwa, hargaPerKg) { return jiwa * 3.8 * hargaPerKg; }
 };
 
 if (typeof document !== 'undefined') (function () {
   var el = function (id) { return document.getElementById(id); };
   var angka = function (id) { var v = Number(el(id).value); return isFinite(v) && v > 0 ? v : 0; };
   var rupiah = function (n) { return 'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var desimal = function (n) { return String(Math.round(n * 100) / 100).replace('.', ','); };
   var tampil = function (id, html) { var h = el(id); h.style.display = 'block'; h.innerHTML = html; };
   var kurang = '<span style="color:#56706d">Sedekah tetap dianjurkan seikhlasnya.</span>';
+  var pilihan = { pengairan: 10, ternak: 'sapi', fitrah: 'beras', acuan: 'kurma' };
+
+  function pasangPilihan(id, kunci, sesudah) {
+    el(id).querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        el(id).querySelectorAll('button').forEach(function (x) { x.classList.toggle('aktif', x === b); });
+        pilihan[kunci] = isNaN(Number(b.dataset.nilai)) ? b.dataset.nilai : Number(b.dataset.nilai);
+        if (sesudah) sesudah();
+      });
+    });
+  }
+  pasangPilihan('pilihan-pengairan', 'pengairan');
+  pasangPilihan('pilihan-ternak', 'ternak');
+  pasangPilihan('pilihan-fitrah', 'fitrah', function () {
+    el('fitrah-uang').style.display = pilihan.fitrah === 'uang' ? 'block' : 'none';
+  });
+  pasangPilihan('pilihan-acuan', 'acuan', function () {
+    el('label-fitrah-harga').textContent = 'Harga ' + pilihan.acuan + ' per kg (Rp)';
+  });
 
   document.querySelectorAll('.tab-jenis button').forEach(function (tombol) {
     tombol.addEventListener('click', function () {
@@ -191,54 +332,141 @@ if (typeof document !== 'undefined') (function () {
     });
   });
 
+  function segarkanNisab() {
+    var emas = angka('harga-emas'), perak = angka('harga-perak');
+    el('nisab-tampil').textContent = emas ? rupiah(ZakatHitung.nisab(emas)) : '—';
+    if (emas || perak) {
+      el('harga-tampil').innerHTML =
+        (emas ? 'Harga emas: <b>' + rupiah(emas) + '/gram</b>' : '') +
+        (emas && perak ? ' &nbsp;•&nbsp; ' : '') +
+        (perak ? 'Harga perak: <b>' + rupiah(perak) + '/gram</b>' : '');
+    }
+  }
+  el('harga-emas').addEventListener('input', segarkanNisab);
+  el('harga-perak').addEventListener('input', segarkanNisab);
+
+  var KUNCI_HARGA = 'hisa_harga_emas_perak_v1';
+  function pakaiHarga(emas, perak, keterangan) {
+    if (emas) el('harga-emas').value = Math.round(emas);
+    if (perak) el('harga-perak').value = Math.round(perak);
+    segarkanNisab();
+    if (keterangan) el('harga-tampil').innerHTML += '<br>' + keterangan;
+  }
+  try {
+    var tersimpan = JSON.parse(localStorage.getItem(KUNCI_HARGA) || 'null');
+    if (tersimpan && tersimpan.emas) pakaiHarga(tersimpan.emas, tersimpan.perak, 'Harga tersimpan terakhir — sedang memperbarui…');
+  } catch (e) {}
+  if (typeof fetch !== 'undefined') {
+    var ambil = function (url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); };
+    Promise.all([
+      ambil('https://api.gold-api.com/price/XAU'),
+      ambil('https://api.gold-api.com/price/XAG'),
+      ambil('https://open.er-api.com/v6/latest/USD')
+    ]).then(function (hasil) {
+      var kurs = hasil[2] && hasil[2].rates && hasil[2].rates.IDR;
+      if (!kurs || !hasil[0].price) throw new Error('data harga tidak lengkap');
+      var emas = hasil[0].price / 31.1034768 * kurs;
+      var perak = hasil[1].price ? hasil[1].price / 31.1034768 * kurs : 0;
+      var kini = new Date();
+      var jam = ('0' + kini.getHours()).slice(-2) + '.' + ('0' + kini.getMinutes()).slice(-2);
+      pakaiHarga(emas, perak, 'Harga pasar terkini, diperbarui pukul ' + jam + '.');
+      try { localStorage.setItem(KUNCI_HARGA, JSON.stringify({ emas: Math.round(emas), perak: Math.round(perak), waktu: Date.now() })); } catch (e) {}
+    }).catch(function () {
+      if (!angka('harga-emas')) pakaiHarga(2142737, 25003, 'Harga acuan awal — silakan sesuaikan dengan harga hari ini.');
+      else segarkanNisab();
+    });
+  }
+
+  function hasilUang(id, r, namaBersih, rumus) {
+    tampil(id,
+      (r.wajib ? '<span class="status">Wajib Zakat</span>' : '<span class="status">Belum Wajib Zakat</span>') + '<br>' +
+      namaBersih + ': <b>' + rupiah(r.bersih) + '</b><br>' +
+      'Nisab: <b>' + rupiah(r.nisab) + '</b> (77,5 gram emas)<br>' +
+      (r.wajib
+        ? 'Jumlah zakat yang wajib dikeluarkan:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span><br><span class="rumus">Kadar 2,5% &nbsp;•&nbsp; Rumus: ' + rumus + '</span>'
+        : 'Belum mencapai nisab — kurang ' + rupiah(r.nisab - r.bersih) + ' lagi. ' + kurang));
+  }
+
   var hitung = {
-    'maal': function () {
-      var harta = angka('maal-harta'), emas = angka('harga-emas');
-      if (!harta || !emas) return tampil('hasil-maal', 'Mohon isi <b>total harta</b> dan <b>harga emas per gram</b> terlebih dahulu.');
-      var r = ZakatHitung.maal(harta, angka('maal-utang'), emas);
-      tampil('hasil-maal', 'Nisab saat ini: <b>' + rupiah(r.nisab) + '</b> (85 gram × ' + rupiah(emas) + ')<br>' +
-        (r.wajib
-          ? 'Harta bersih Anda (' + rupiah(r.bersih) + ') sudah mencapai nisab. Zakat maal yang wajib dikeluarkan:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span><br><span style="color:#56706d">2,5% dari ' + rupiah(r.bersih) + '</span>'
-          : 'Harta bersih Anda (' + rupiah(r.bersih) + ') <b>belum mencapai nisab</b> — kurang ' + rupiah(r.nisab - r.bersih) + ' lagi, sehingga belum wajib zakat maal. ' + kurang));
+    'mal': function () {
+      var harta = angka('mal-harta'), emas = angka('harga-emas');
+      if (!harta || !emas) return tampil('hasil-mal', 'Mohon isi <b>total harta</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      hasilUang('hasil-mal', ZakatHitung.uang(harta - angka('mal-utang'), emas), 'Harta bersih', '(Total Harta − Total Utang) × 2,5%');
     },
-    'penghasilan': function () {
-      var bulanan = angka('hasil-bulanan'), emas = angka('harga-emas');
-      if (!bulanan || !emas) return tampil('hasil-penghasilan', 'Mohon isi <b>penghasilan bersih per bulan</b> dan <b>harga emas per gram</b> terlebih dahulu.');
-      var r = ZakatHitung.penghasilan(bulanan, emas);
-      tampil('hasil-penghasilan', 'Nisab penghasilan: <b>' + rupiah(r.nisabTahun) + ' per tahun</b> atau <b>' + rupiah(r.nisabBulan) + ' per bulan</b> (85 gram × ' + rupiah(emas) + ' ÷ 12)<br>' +
+    'pertanian': function () {
+      var kg = angka('tani-panen');
+      if (!kg) return tampil('hasil-pertanian', 'Mohon isi <b>hasil panen (kg)</b> terlebih dahulu.');
+      var r = ZakatHitung.pertanian(kg, pilihan.pengairan, angka('tani-harga'));
+      tampil('hasil-pertanian',
+        (r.wajib ? '<span class="status">Wajib Zakat</span>' : '<span class="status">Belum Wajib Zakat</span>') + '<br>' +
+        'Hasil panen: <b>' + desimal(kg) + ' kg</b> &nbsp;•&nbsp; Nisab: <b>653 kg</b><br>' +
         (r.wajib
-          ? 'Penghasilan Anda sudah mencapai nisab. Zakat penghasilan per bulan:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span><br><span style="color:#56706d">2,5% dari ' + rupiah(bulanan) + ' — atau ' + rupiah(r.zakat * 12) + ' per tahun</span>'
-          : 'Penghasilan Anda (' + rupiah(bulanan) + ') <b>belum mencapai nisab bulanan</b>, sehingga belum wajib zakat penghasilan. ' + kurang));
-    },
-    'emas-perak': function () {
-      var gEmas = angka('berat-emas'), gPerak = angka('berat-perak'), emas = angka('harga-emas'), perak = angka('harga-perak');
-      if ((!gEmas && !gPerak) || !emas || !perak) return tampil('hasil-emas-perak', 'Mohon isi <b>berat emas/perak</b> serta <b>harga emas dan perak per gram</b> terlebih dahulu.');
-      var r = ZakatHitung.emasPerak(gEmas, gPerak, emas, perak);
-      var baris = [];
-      baris.push(gEmas >= 85
-        ? 'Emas ' + gEmas + ' gram sudah mencapai nisab 85 gram — zakatnya <b>' + rupiah(r.zakatEmas) + '</b> (2,5% dari ' + rupiah(gEmas * emas) + ').'
-        : 'Emas ' + gEmas + ' gram <b>belum mencapai nisab</b> 85 gram.');
-      if (gPerak) baris.push(gPerak >= 595
-        ? 'Perak ' + gPerak + ' gram sudah mencapai nisab 595 gram — zakatnya <b>' + rupiah(r.zakatPerak) + '</b> (2,5% dari ' + rupiah(gPerak * perak) + ').'
-        : 'Perak ' + gPerak + ' gram <b>belum mencapai nisab</b> 595 gram.');
-      tampil('hasil-emas-perak', baris.join('<br>') + (r.zakat > 0
-        ? '<br>Total zakat emas &amp; perak:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span>'
-        : '<br>Belum wajib zakat emas/perak. ' + kurang));
+          ? 'Zakat yang wajib dikeluarkan:<br><span class="angka-besar">' + desimal(r.zakatKg) + ' kg</span>' +
+            (r.nilai ? '<br>Nilai zakat: <b>' + rupiah(r.nilai) + '</b>' : '') +
+            '<br><span class="rumus">Kadar ' + pilihan.pengairan + '% (' + (pilihan.pengairan === 10 ? 'tadah hujan' : 'irigasi') + ') &nbsp;•&nbsp; Rumus: Hasil Panen × ' + pilihan.pengairan + '%</span>'
+          : 'Belum mencapai nisab 653 kg. ' + kurang));
     },
     'perdagangan': function () {
-      var aset = angka('dagang-aset'), emas = angka('harga-emas');
-      if (!aset || !emas) return tampil('hasil-perdagangan', 'Mohon isi <b>aset lancar usaha</b> dan <b>harga emas per gram</b> terlebih dahulu.');
-      var r = ZakatHitung.perdagangan(aset, angka('dagang-utang'), emas);
-      tampil('hasil-perdagangan', 'Nisab saat ini: <b>' + rupiah(r.nisab) + '</b> (85 gram × ' + rupiah(emas) + ')<br>' +
+      var modal = angka('dagang-modal'), emas = angka('harga-emas');
+      if (!modal || !emas) return tampil('hasil-perdagangan', 'Mohon isi <b>modal usaha</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      var bersih = modal + angka('dagang-untung') + angka('dagang-piutang') - angka('dagang-utang');
+      hasilUang('hasil-perdagangan', ZakatHitung.uang(bersih, emas), 'Total harta usaha', '(Modal + Keuntungan + Piutang − Utang) × 2,5%');
+    },
+    'emas': function () {
+      var gram = angka('berat-emas'), emas = angka('harga-emas');
+      if (!gram || !emas) return tampil('hasil-emas', 'Mohon isi <b>berat emas</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      var r = ZakatHitung.emas(gram, emas);
+      tampil('hasil-emas',
+        (r.wajib ? '<span class="status">Wajib Zakat</span>' : '<span class="status">Belum Wajib Zakat</span>') + '<br>' +
+        'Berat emas: <b>' + desimal(gram) + ' gram</b> &nbsp;•&nbsp; Nisab: <b>77,5 gram</b><br>' +
+        'Nilai emas: <b>' + rupiah(r.nilai) + '</b><br>' +
         (r.wajib
-          ? 'Aset lancar bersih Anda (' + rupiah(r.bersih) + ') sudah mencapai nisab. Zakat perdagangan yang wajib dikeluarkan:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span><br><span style="color:#56706d">2,5% dari ' + rupiah(r.bersih) + '</span>'
-          : 'Aset lancar bersih Anda (' + rupiah(r.bersih) + ') <b>belum mencapai nisab</b> — kurang ' + rupiah(r.nisab - r.bersih) + ' lagi, sehingga belum wajib zakat perdagangan. ' + kurang));
+          ? 'Jumlah zakat yang wajib dikeluarkan:<br><span class="angka-besar">' + rupiah(r.zakat) + '</span><br><span class="rumus">Kadar 2,5% &nbsp;•&nbsp; Rumus: Berat Emas × Harga Emas × 2,5%</span>'
+          : 'Belum mencapai nisab 77,5 gram. ' + kurang));
+    },
+    'tambak': function () {
+      var untung = angka('tambak-untung'), emas = angka('harga-emas');
+      if (!untung || !emas) return tampil('hasil-tambak', 'Mohon isi <b>keuntungan bersih setahun</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      hasilUang('hasil-tambak', ZakatHitung.uang(untung, emas), 'Keuntungan bersih', 'Keuntungan Bersih × 2,5%');
+    },
+    'peternakan': function () {
+      var n = Math.floor(angka('ternak-jumlah')), jenis = pilihan.ternak;
+      if (!n) return tampil('hasil-peternakan', 'Mohon isi <b>jumlah ternak (ekor)</b> terlebih dahulu.');
+      var nama = jenis.charAt(0).toUpperCase() + jenis.slice(1);
+      if (jenis === 'sapi' || jenis === 'kerbau') {
+        var r = ZakatHitung.sapi(n);
+        if (!r) return tampil('hasil-peternakan', '<span class="status">Belum Wajib Zakat</span><br>' + nama + ' ' + n + ' ekor belum mencapai nisab <b>30 ekor</b>. ' + kurang);
+        var bagian = [];
+        if (r.musinnah) bagian.push(r.musinnah + ' ekor ' + jenis + ' musinnah (umur 2 tahun)');
+        if (r.tabi) bagian.push(r.tabi + ' ekor ' + jenis + ' tabi’ (umur 1 tahun)');
+        tampil('hasil-peternakan', '<span class="status">Wajib Zakat</span><br>Jenis: <b>' + nama + '</b> &nbsp;•&nbsp; Jumlah ternak: <b>' + n + ' ekor</b><br>Zakat yang wajib dikeluarkan:<br><span class="angka-besar">' + bagian.join(' dan ') + '</span><br><span class="rumus">Setiap 30 ekor zakatnya 1 tabi’ (umur 1 tahun), setiap 40 ekor 1 musinnah (umur 2 tahun).</span>');
+      } else {
+        var ekor = ZakatHitung.kambing(n);
+        if (!ekor) return tampil('hasil-peternakan', '<span class="status">Belum Wajib Zakat</span><br>' + nama + ' ' + n + ' ekor belum mencapai nisab <b>40 ekor</b>. ' + kurang);
+        tampil('hasil-peternakan', '<span class="status">Wajib Zakat</span><br>Jenis: <b>' + nama + '</b> &nbsp;•&nbsp; Jumlah ternak: <b>' + n + ' ekor</b><br>Zakat yang wajib dikeluarkan:<br><span class="angka-besar">' + ekor + ' ekor ' + jenis + '</span><br><span class="rumus">40–120 ekor zakatnya 1, 121–200 zakatnya 2, 201–399 zakatnya 3, sesudahnya setiap 100 ekor zakatnya 1.</span>');
+      }
+    },
+    'perusahaan': function () {
+      var laba = angka('perusahaan-laba'), emas = angka('harga-emas');
+      if (!laba || !emas) return tampil('hasil-perusahaan', 'Mohon isi <b>laba bersih setahun</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      hasilUang('hasil-perusahaan', ZakatHitung.uang(laba, emas), 'Laba bersih', 'Laba Bersih × 2,5%');
+    },
+    'profesi': function () {
+      var akumulasi = angka('profesi-akumulasi'), emas = angka('harga-emas');
+      if (!akumulasi || !emas) return tampil('hasil-profesi', 'Mohon isi <b>akumulasi gaji 1 tahun</b> dan <b>harga emas per gram</b> terlebih dahulu.');
+      hasilUang('hasil-profesi', ZakatHitung.uang(akumulasi, emas), 'Total akumulasi gaji', 'Total Akumulasi Gaji × 2,5%');
     },
     'fitrah': function () {
-      var jiwa = angka('fitrah-jiwa'), beras = angka('fitrah-beras');
-      if (!jiwa || !beras) return tampil('hasil-fitrah', 'Mohon isi <b>jumlah jiwa</b> dan <b>harga beras per kg</b> terlebih dahulu.');
-      var r = ZakatHitung.fitrah(jiwa, beras);
-      tampil('hasil-fitrah', 'Zakat fitrah untuk <b>' + jiwa + ' jiwa</b>: <b>' + String(r.kg).replace('.', ',') + ' kg beras</b> (sekitar ' + String(r.liter).replace('.', ',') + ' liter).<br>Bila dikeluarkan dalam bentuk uang senilai beras tersebut:<br><span class="angka-besar">' + rupiah(r.uang) + '</span><br><span style="color:#56706d">' + jiwa + ' jiwa × 2,5 kg × ' + rupiah(beras) + '</span>');
+      var jiwa = Math.floor(angka('fitrah-jiwa'));
+      if (!jiwa) return tampil('hasil-fitrah', 'Mohon isi <b>jumlah jiwa</b> terlebih dahulu.');
+      if (pilihan.fitrah === 'beras') {
+        var r = ZakatHitung.fitrahBeras(jiwa);
+        tampil('hasil-fitrah', 'Zakat fitrah untuk <b>' + jiwa + ' jiwa</b> dalam bentuk beras:<br><span class="angka-besar">' + desimal(r.kg) + ' kg beras</span><br><span class="rumus">Sekitar ' + desimal(r.liter) + ' liter &nbsp;•&nbsp; Rumus: ' + jiwa + ' jiwa × 2,5 kg</span>');
+      } else {
+        var harga = angka('fitrah-harga');
+        if (!harga) return tampil('hasil-fitrah', 'Mohon isi <b>harga ' + pilihan.acuan + ' per kg</b> terlebih dahulu.');
+        tampil('hasil-fitrah', 'Zakat fitrah untuk <b>' + jiwa + ' jiwa</b> dalam bentuk uang (acuan ' + pilihan.acuan + '):<br><span class="angka-besar">' + rupiah(ZakatHitung.fitrahUang(jiwa, harga)) + '</span><br><span class="rumus">Rumus: ' + jiwa + ' jiwa × 3,8 kg × ' + rupiah(harga) + ' (harga ' + pilihan.acuan + ' per kg)</span>');
+      }
     }
   };
 
