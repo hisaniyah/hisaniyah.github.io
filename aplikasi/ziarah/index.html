@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
-<link rel="stylesheet" href="/aplikasi/wirid/baca.css">
+<link rel="stylesheet" href="/aplikasi/wirid/baca.css?v=20261226b">
 <link rel="stylesheet" href="/aplikasi/pref-baca.css">
 <style>
 .segmen { display:flex; background:#e3ecec; border-radius:999px; padding:4px; margin:0 0 14px; }
@@ -28,7 +28,9 @@
 .cari-tokoh { margin:0 0 6px; }
 .cari-tokoh input { width:100%; padding:12px 14px; border:1.5px solid #d7e3e3; border-radius:12px; font:inherit; font-size:13.5px; background:#fff; }
 .cari-tokoh input:focus { outline:2px solid rgba(1,103,103,.35); border-color:#016767; }
-.tk-baris { display:flex; gap:12px; align-items:center; background:#fff; border-bottom:1px solid #e6eeee; padding:12px 6px; text-decoration:none; }
+.tk-baris { display:flex; gap:12px; align-items:center; background:#fff; border:1px solid #e2ebeb; border-radius:12px; padding:10px 12px; margin-bottom:8px; text-decoration:none; }
+.tk-baris:active { background:#f2f8f7; }
+.tk-panah { flex:0 0 auto; color:#9db8b8; font-size:19px; font-weight:800; }
 .tk-foto { flex:0 0 auto; width:58px; height:58px; border-radius:12px; object-fit:cover; background:#e6f2f2; }
 .tk-inisial { flex:0 0 auto; width:58px; height:58px; border-radius:50%; background:#016767; color:#fff; font-size:19px; font-weight:800; display:flex; align-items:center; justify-content:center; }
 .tk-isi { flex:1; min-width:0; }
@@ -342,7 +344,7 @@
     return '<a class="tk-baris" href="/aplikasi/ziarah/tokoh.html?nama=' + t.slug + '">' + fotoHtml(t) +
       '<span class="tk-isi"><span class="tk-nama">' + t.nama + '</span>' +
       '<span class="tk-wilayah">' + t.wilayah + '</span>' +
-      '<span class="tk-meta">' + meta + '</span></span></a>';
+      '<span class="tk-meta">' + meta + '</span></span><span class="tk-panah">›</span></a>';
   }
   function render() {
     var koord = koordAcuan();
