@@ -17,6 +17,12 @@
   .js-hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #0a7d7d, #016767 55%, #014f4f); color: #fff; margin: 0 -14px; padding: 20px 18px 16px; text-align: center; }
   .js-hero .siluet { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; opacity: .13; pointer-events: none; }
   .js-hero .lokasi { position: relative; font-size: 13.5px; font-weight: 700; }
+  /* Nama desa/kecamatan panjang tetap satu baris (huruf mengecil
+     seperlunya lewat pemilih-lokasi.js); tombol (Ganti) tidak terdorong. */
+  .js-hero .lokasi #label-lokasi { display: inline-block; vertical-align: middle; max-width: calc(100% - 64px); }
+  .js-hero .lokasi button { vertical-align: middle; white-space: nowrap; }
+  .js-hero .lokasi.tumpuk #label-lokasi { display: block; max-width: 100%; }
+  .js-hero .lokasi.tumpuk button { margin-top: 2px; }
   .js-hero .lokasi .pin { color: #ff5252; }
   .js-hero .lokasi button { background: none; border: none; color: #bfe8e8; font-size: 11.5px; text-decoration: underline; cursor: pointer; font-family: inherit; }
   .js-hero .berikutnya { position: relative; font-size: 30px; font-weight: 800; margin-top: 8px; letter-spacing: .2px; }
@@ -102,7 +108,7 @@
 
   <div class="js-hero">
     <svg class="siluet" viewBox="0 0 360 90" preserveAspectRatio="none" aria-hidden="true"><g fill="#ffffff"><rect x="0" y="62" width="360" height="28"/><path d="M30 62a16 16 0 0 1 32 0z"/><rect x="44" y="30" width="4" height="20"/><circle cx="46" cy="27" r="4"/><path d="M96 62a22 22 0 0 1 44 0z"/><rect x="116" y="18" width="5" height="26"/><circle cx="118.5" cy="14" r="5"/><path d="M168 62a26 26 0 0 1 52 0z"/><rect x="191" y="8" width="6" height="32"/><circle cx="194" cy="5" r="4"/><path d="M238 62a22 22 0 0 1 44 0z"/><rect x="258" y="18" width="5" height="26"/><circle cx="260.5" cy="14" r="5"/><path d="M300 62a16 16 0 0 1 32 0z"/><rect x="314" y="30" width="4" height="20"/><circle cx="316" cy="27" r="4"/></g></svg>
-    <div class="lokasi"><span id="label-lokasi">—</span> <button type="button" id="btn-ganti-kota">(Ganti)</button></div>
+    <div class="lokasi"><span id="label-lokasi" class="pas-satu-baris">—</span> <button type="button" id="btn-ganti-kota">(Ganti)</button></div>
     <div class="berikutnya" id="hero-berikutnya">Memuat…</div>
     <div class="hitung" id="hero-hitung"></div>
     <div class="aksi">
@@ -111,10 +117,6 @@
     </div>
   </div>
 
-  <div class="js-cari" id="kotak-cari">
-    <input id="input-kota" type="text" placeholder="Cari kota/kabupaten… mis. Malang, Pasuruan" autocomplete="off">
-    <div class="hasil" id="hasil-kota"></div>
-  </div>
 
   <div class="js-banner" id="banner-tiba" role="alert"><span id="banner-teks"></span><button type="button" id="banner-tutup">Tutup</button></div>
   <div id="pesan" class="ks-pesan" style="display:none;background:#fff3e0;color:#7a4a00;border:1px solid #ffe3c2;margin-top:12px"></div>
@@ -182,6 +184,7 @@
 <script src="/assets/js/native.js"></script>
 <script src="/aplikasi/sholat.js?v=20261226b"></script>
 <script src="/aplikasi/lokasi.js?v=20261226b"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261227"></script>
 <script>
 (function () {
   const el = id => document.getElementById(id);
@@ -254,7 +257,19 @@
     if (!teks) { p.style.display = 'none'; p.textContent = ''; return; }
     p.style.display = 'block'; p.textContent = teks;
   }
-  function labelLokasi() { el('label-lokasi').textContent = ShJadwal.labelKota(kota); }
+  function labelLokasi() {
+    const teks = el('label-lokasi');
+    teks.textContent = ShJadwal.labelKota(kota);
+    teks.title = teks.textContent;
+    /* Nama ekstrem: label memakai lebar penuh, (Ganti) turun di
+       bawahnya — nama tetap satu baris terbaca. */
+    const wadah = teks.parentElement;
+    if (wadah) wadah.classList.remove('tumpuk');
+    if (window.HisaPasSatuBaris && !HisaPasSatuBaris(teks, 9.5) && wadah) {
+      wadah.classList.add('tumpuk');
+      HisaPasSatuBaris(teks, 7.5);
+    }
+  }
 
   /* ================= HARIAN ================= */
   function kunciBerjalan(j, sekarang) {
@@ -451,9 +466,19 @@
       btn.textContent = teksAsli;
     }
   });
+  /* (Ganti): pemilih berjenjang bersama Provinsi -> Kab/Kota ->
+     Kecamatan -> Desa (pemilih-lokasi.js). Memilih desa langsung
+     menetapkan label + jadwal kota induknya (27 Des 2026; sebelumnya
+     hanya pencarian kota/kabupaten). */
   el('btn-ganti-kota').addEventListener('click', () => {
-    el('kotak-cari').classList.toggle('terbuka');
-    if (el('kotak-cari').classList.contains('terbuka')) el('input-kota').focus();
+    HisaPemilihLokasi.buka(async hasil => {
+      kota = HisaPemilihLokasi.terapkanPilihan(hasil);
+      labelLokasi();
+      geserHari = 0;
+      bulanTampil = null; dataBulanan = null;
+      await muatHariIniSenyap(); await muatHarian();
+      toast('Jadwal untuk: ' + ShJadwal.labelKota(kota));
+    });
   });
   /* Lokasi otomatis berpindah: pantau berkala dari sholat.js — kota hanya
      berganti bila tangkapan lolos gerbang akurasi 1 km dan memang berbeda;
@@ -469,40 +494,6 @@
       toast('Lokasi berpindah: ' + ShJadwal.labelKota(kota));
     });
   }
-  let jedaKetik = null;
-  el('input-kota').addEventListener('input', () => {
-    clearTimeout(jedaKetik);
-    const kata = el('input-kota').value.trim();
-    if (kata.length < 3) { el('hasil-kota').innerHTML = ''; return; }
-    jedaKetik = setTimeout(async () => {
-      try {
-        const hasil = await ShJadwal.cariKota(kata);
-        el('hasil-kota').innerHTML = (hasil || []).map(k =>
-          '<button type="button" data-id="' + String(k.id).replace(/"/g, '') + '" data-lokasi="' + String(k.lokasi).replace(/"/g, '') + '">' + ShJadwal.judulKota(k.lokasi) + '</button>'
-        ).join('') || '<p class="ket-kecil">Kota tidak ditemukan. Coba kata lain.</p>';
-      } catch (e) {
-        el('hasil-kota').innerHTML = '<p class="ket-kecil">Pencarian kota gagal — periksa koneksi internet Anda.</p>';
-      }
-    }, 350);
-  });
-  el('hasil-kota').addEventListener('click', async e => {
-    const b = e.target.closest('button[data-id]');
-    if (!b) return;
-    kota = ShJadwal.setKota({ id: b.dataset.id, lokasi: b.dataset.lokasi });
-    /* Native 1.4+: pilihan manual diteruskan ke plugin AlarmSholat. */
-    if (window.HisaAlarm && HisaAlarm.setKotaManual) {
-      HisaAlarm.setKotaManual({ id: b.dataset.id, lokasi: b.dataset.lokasi, label: ShJadwal.judulKota(b.dataset.lokasi) });
-    }
-    el('hasil-kota').innerHTML = '';
-    el('input-kota').value = '';
-    el('kotak-cari').classList.remove('terbuka');
-    labelLokasi();
-    geserHari = 0;
-    bulanTampil = null; dataBulanan = null;
-    await muatHariIniSenyap(); await muatHarian();
-    toast('Jadwal untuk: ' + ShJadwal.labelKota(kota));
-  });
-
   /* ================= BAGIKAN & INFO ================= */
   function bukaLapis(id) { el(id).classList.add('terbuka'); }
   function tutupLapis(id) { el(id).classList.remove('terbuka'); }
