@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Notifikasi Waktu Sholat — Aplikasi HISANIYAH</title>
 <meta name="description" content="Pilih bunyi notifikasi waktu sholat HISANIYAH: adzan, tarhim, alarm bawaan HP, atau senyap — coba dulu bunyinya sebelum memilih.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -72,18 +72,29 @@
 <script>
 (function () {
   const el = id => document.getElementById(id);
-  const NAMA = { imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
-  const BAWAAN = { imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
+  const NAMA = { sahur: 'Sahur', imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
+  const BAWAAN = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const SUMBER = {
     adzan_mishary: '/assets/audio/adzan-mishary.mp3',
     adzan_makkah: '/assets/audio/adzan-makkah.mp3',
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3'
+    tarhim: '/assets/audio/tarhim.mp3',
+    sahur: '/assets/audio/sahur.mp3'
   };
   /* Subuh hanya adzan Subuh; waktu lain hanya adzan biasa (paket 1.3). */
   const PILIHAN_BIASA = [
+    ['adzan_mishary', 'Mishary Rashid', true],
+    ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
+    ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
+    ['tarhim', 'Tarhim', true],
+    ['bawaan', 'Alarm Bawaan HP', true],
+    ['senyap', 'Senyap', false]
+  ];
+  /* Sahur (Imsak - 40 menit): Suara Sahur di depan, sisanya pilihan Imsak. */
+  const PILIHAN_SAHUR = [
+    ['sahur', 'Suara Sahur', true],
     ['adzan_mishary', 'Mishary Rashid', true],
     ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
     ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
@@ -111,10 +122,11 @@
     toast._j = setTimeout(() => t.classList.remove('tampil'), lama || 3400);
   }
   function bacaSemua() { try { return JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) { return {}; } }
-  const PILIHAN = kunci === 'subuh' ? PILIHAN_SUBUH : PILIHAN_BIASA;
+  const PILIHAN = kunci === 'subuh' ? PILIHAN_SUBUH : (kunci === 'sahur' ? PILIHAN_SAHUR : PILIHAN_BIASA);
   function modeKini() {
     let v = bacaSemua()[kunci];
     if (v === 'adzan') v = kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
+    if (kunci !== 'sahur' && v === 'sahur') v = BAWAAN[kunci];
     if (PILIHAN.some(p => p[0] === v)) return v;
     if (v === 'notif' || v === 'bedug' || v === 'kentongan') return 'bawaan';
     if (v === false) return 'senyap';
@@ -200,12 +212,18 @@
     toast('Bunyi ' + NAMA[kunci] + ': ' + label);
   });
 
-  /* ---------- Khusus Imsak: hanya Ramadhan / setiap hari ---------- */
-  if (kunci === 'imsak') {
+  /* ---------- Khusus Imsak & Sahur: hanya Ramadhan / setiap hari ----------
+     Bawaan keduanya hanya bulan Ramadhan. Sahur tersimpan di
+     'hisa_notif_sahur_ramadhan' dan diteruskan ke native lewat
+     HisaAlarm.simpanSahurRamadhan bila ada (aplikasi); di web cukup
+     localStorage, diselaraskan ke native saat aplikasi dibuka. */
+  if (kunci === 'imsak' || kunci === 'sahur') {
+    const kunciSimpan = kunci === 'sahur' ? 'hisa_notif_sahur_ramadhan' : 'hisa_notif_imsak_ramadhan';
+    el('bn-label-muncul').textContent = 'Munculkan Notifikasi ' + NAMA[kunci];
     el('bn-imsak').style.display = 'block';
     const gambarMuncul = () => {
       let hanya;
-      try { hanya = localStorage.getItem('hisa_notif_imsak_ramadhan') !== '0'; } catch (e) { hanya = true; }
+      try { hanya = localStorage.getItem(kunciSimpan) !== '0'; } catch (e) { hanya = true; }
       el('bn-pilihan-muncul').innerHTML =
         '<button type="button" class="bn-baris' + (hanya ? ' terpilih' : '') + '" data-muncul="1"><span class="radio" aria-hidden="true"></span><span class="nama">Hanya Bulan Ramadhan</span></button>' +
         '<button type="button" class="bn-baris' + (!hanya ? ' terpilih' : '') + '" data-muncul="0"><span class="radio" aria-hidden="true"></span><span class="nama">Setiap Hari</span></button>';
@@ -213,8 +231,14 @@
     el('bn-pilihan-muncul').addEventListener('click', e => {
       const b = e.target.closest('[data-muncul]');
       if (!b) return;
-      try { localStorage.setItem('hisa_notif_imsak_ramadhan', b.getAttribute('data-muncul')); } catch (err) {}
+      const hanya = b.getAttribute('data-muncul') === '1';
+      if (kunci === 'sahur' && window.HisaAlarm && HisaAlarm.simpanSahurRamadhan) {
+        HisaAlarm.simpanSahurRamadhan(hanya);
+      } else {
+        try { localStorage.setItem(kunciSimpan, b.getAttribute('data-muncul')); } catch (err) {}
+      }
       gambarMuncul();
+      toast(NAMA[kunci] + ': ' + (hanya ? 'Hanya Bulan Ramadhan' : 'Setiap Hari'));
     });
     gambarMuncul();
   }
