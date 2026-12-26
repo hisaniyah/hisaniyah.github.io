@@ -61,14 +61,14 @@
     adzan_kurdi: 'Mishary Rashid (Irama Kurdi)',
     adzan_subuh_mishary: 'Subuh — Mishary Rashid',
     adzan_subuh_makkah: 'Subuh Makkah — Syekh Ali Mulla',
-    tarhim: 'Tarhim', sahur: 'Suara Sahur', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
+    tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tarhim Tasahharu', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
   };
   /* Urutan tampil panel pilihan bunyi. Subuh hanya adzan Subuh;
      waktu lain (termasuk Imsak/Terbit/Dhuha) hanya adzan biasa. */
   var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
   var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan', 'senyap'];
   /* Sahur: Suara Sahur di depan, sisanya mengikuti pilihan Imsak (biasa). */
-  var PILIHAN_SAHUR = ['sahur', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
+  var PILIHAN_SAHUR = ['sahur', 'sahur_tasahharu', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
   var PILIHAN = PILIHAN_BIASA;
   function pilihanUntuk(kunci) {
     if (kunci === 'subuh') return PILIHAN_SUBUH;
@@ -79,7 +79,7 @@
      pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
   var PILIHAN_TES = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi',
     'adzan_subuh_mishary', 'adzan_subuh_makkah',
-    'tarhim', 'sahur', 'bawaan'];
+    'tarhim', 'sahur', 'sahur_tasahharu', 'bawaan'];
   /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
      (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {
@@ -89,7 +89,8 @@
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
     tarhim: '/assets/audio/tarhim.mp3',
-    sahur: '/assets/audio/sahur.mp3'
+    sahur: '/assets/audio/sahur.mp3',
+    sahur_tasahharu: '/assets/audio/sahur-tasahharu.mp3'
   };
   var KUNCI_MODE = 'hisa_notif_sholat';
   var KUNCI_JADWAL = 'hisa_alarm_terakhir';
@@ -103,7 +104,7 @@
     if (kunci === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) return 'adzan_subuh_mishary';
     if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return kunci === 'sahur' ? 'sahur' : 'adzan_mishary';
     /* Suara Sahur hanya untuk waktu Sahur. */
-    if (kunci !== 'sahur' && v === 'sahur') return MODE_BAWAAN[kunci] || 'bawaan';
+    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) return MODE_BAWAAN[kunci] || 'bawaan';
     return v;
   }
 
@@ -422,7 +423,7 @@
             /* Berkas sahur.mp3 baru tertanam di AAB 1.42; jalur lama ini
                hanya jalan di aplikasi <=1.3, jadi Suara Sahur dipetakan
                ke Alarm Bawaan HP agar alarmnya tetap berbunyi. */
-            petaBunyi[w[0]] = b === 'sahur' ? 'bawaan' : b;
+            petaBunyi[w[0]] = (b === 'sahur' || b === 'sahur_tasahharu') ? 'bawaan' : b;
           });
         }));
         var daftar = [];
