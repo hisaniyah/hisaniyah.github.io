@@ -200,11 +200,11 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
   const box = document.getElementById('kta-isi');
   const { esc } = HisaData;
   const ses = HisaData.getSession();
-  if (!ses) { location.href = '/pendataan/masuk/'; return; }
+  if (!ses) { location.href = '/pendataan/masuk/?mode=aplikasi'; return; }
   let me;
   try { me = await HisaData.apiCall('auth.me', {}); }
   catch (e) {
-    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/masuk/'; return; }
+    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/masuk/?mode=aplikasi'; return; }
     box.innerHTML = '<div class="berita-gagal" style="margin-top:14px"><p>Kartu anggota belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
       '<button type="button" class="berita-ulang" id="kta-ulang">Coba Lagi</button></div>';
     document.getElementById('kta-ulang').addEventListener('click', () => location.reload());
