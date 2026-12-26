@@ -40,7 +40,8 @@
 .wil-sub { font-size: 11.5px; color: var(--abu); margin-top: 1px; }
 .wil-cari input { width: 100%; box-sizing: border-box; padding: 11px 13px; border: 1.5px solid #d7e3e3; border-radius: 12px; font: inherit; font-size: 13.5px; background: #fff; }
 .wil-item { display: flex; align-items: center; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e2ebeb; border-radius: 12px; padding: 13px 14px; margin-top: 8px; font: inherit; font-size: 14px; font-weight: 700; color: #14332f; cursor: pointer; text-align: left; }
-.wil-item .panah-buka { margin-left: auto; }
+.wil-item .wil-teks { flex: 1 1 auto; }
+.wil-item .panah-buka { margin-left: 10px; flex: none; }
 .wil-grup { font-size: 11.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #016767; margin: 16px 0 2px; }
 .profil-isi { flex: 1; min-width: 0; }
 .profil-nama { font-size: 14.5px; font-weight: 800; color: #14332f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -60,6 +61,10 @@ a.baris-atur { text-decoration: none; }
 .panah-buka { color: #016767; font-size: 17px; font-weight: 800; flex: none; transition: transform .18s; }
 .baris-buka.terbuka .panah-buka { transform: rotate(90deg); }
 .nilai-kanan { font-size: 12.5px; color: var(--abu); text-align: right; flex: none; max-width: 46%; }
+/* Nama lokasi ekstrem: nilai turun sebaris penuh di bawah judul
+   barisnya, tetap satu baris terbaca (huruf mengecil seperlunya). */
+.baris-atur { flex-wrap: wrap; }
+.nilai-kanan.lokasi-panjang { flex: 1 1 100%; max-width: 100%; text-align: left; order: 5; }
 .panel-buka { display: none; padding: 2px 0 10px; }
 .panel-buka.tampil { display: block; }
 .saklar { position: relative; width: 48px; height: 27px; flex: 0 0 auto; display: inline-block; }
@@ -190,7 +195,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     </a>
     <div class="baris-atur" id="baris-lokasi-shalat" role="button" tabindex="0" aria-haspopup="dialog">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="teks"><div class="nama">Lokasi dan Pengaturan Waktu Shalat</div></div>
-      <span class="nilai-kanan" id="lokasi-teks-utama">—</span>
+      <span class="nilai-kanan pas-satu-baris" id="lokasi-teks-utama">—</span>
       <span class="panah-buka">›</span>
     </div>
     <div class="baris-atur baris-buka" data-panel="panel-notif" role="button" tabindex="0">
@@ -340,7 +345,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     <div class="kartu-atur">
     <div class="baris-atur" id="baris-pilih-lokasi" role="button" tabindex="0" aria-haspopup="dialog">
       <div class="teks"><div class="nama">Pilih Lokasi</div></div>
-      <span class="nilai-kanan" id="lokasi-teks">—</span>
+      <span class="nilai-kanan pas-satu-baris" id="lokasi-teks">—</span>
       <span class="panah-buka">›</span>
     </div>
     <div class="baris-atur">
@@ -389,9 +394,9 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   <div class="wil-dalam">
     <div class="wil-kepala">
       <button type="button" id="wil-kembali" aria-label="Kembali">←</button>
-      <div>
-        <div class="wil-judul" id="wil-judul">Pilih Provinsi</div>
-        <div class="wil-sub" id="wil-sub">Ketuk provinsi untuk melihat kabupaten/kotanya</div>
+      <div style="flex:1 1 auto;min-width:0">
+        <div class="wil-judul pas-satu-baris" id="wil-judul">Pilih Provinsi</div>
+        <div class="wil-sub pas-satu-baris" id="wil-sub">Ketuk provinsi untuk melihat kabupaten/kotanya</div>
       </div>
     </div>
     <div class="wil-cari"><input type="search" id="wil-input" placeholder="Cari provinsi…" autocomplete="off" aria-label="Cari wilayah"></div>
@@ -439,6 +444,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/aplikasi/sholat.js?v=20261226b"></script>
 <script src="/aplikasi/lokasi.js?v=20261226b"></script>
 <script src="/aplikasi/alarm.js?v=20261226a"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261227"></script>
 <script>
 (function(){
   'use strict';
@@ -542,8 +548,21 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       try { if (typeof ShJadwal !== 'undefined') nama = ShJadwal.labelKota(ShJadwal.getKota()); } catch(e){}
     }
     el('lokasi-teks').textContent = nama || '—';
+    el('lokasi-teks').title = nama || '';
     const teksUtama = el('lokasi-teks-utama');
-    if (teksUtama) teksUtama.textContent = nama || '—';
+    if (teksUtama) { teksUtama.textContent = nama || '—'; teksUtama.title = nama || ''; }
+    /* Nama desa/kecamatan panjang: huruf mengecil, tetap satu baris;
+       nama ekstrem memakai sebaris penuh di bawah judul barisnya. */
+    if (window.HisaPasSatuBaris) {
+      [el('lokasi-teks'), teksUtama].forEach(function (teks) {
+        if (!teks) return;
+        teks.classList.remove('lokasi-panjang');
+        if (!HisaPasSatuBaris(teks, 9.5)) {
+          teks.classList.add('lokasi-panjang');
+          HisaPasSatuBaris(teks, 7.5);
+        }
+      });
+    }
     const punya = !!(loc && typeof loc.lat === 'number' && typeof loc.lng === 'number');
     el('lokasi-koordinat').textContent = punya ? HisaLokasi.formatDMS(loc.lat, loc.lng) : 'Belum tersedia — gunakan "Lokasi Saat Ini" untuk mengisinya dari GPS';
     if (punya && typeof loc.ketinggian === 'number') {
@@ -560,6 +579,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     }
   }
   segarkanLokasi();
+  window.addEventListener('resize', segarkanLokasi);
   /* Koreksi lokasi otomatis (alarm.js) mengubah kota di latar: segarkan
      label begitu kabarnya tiba, tanpa pengguna menyentuh apa pun. */
   window.addEventListener('hisa:kota-berubah', segarkanLokasi);
@@ -656,6 +676,16 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   const cacheWilayahBig = {};
   async function muatSemuaKota() {
     if (semuaKota) return semuaKota;
+    /* Berkas tertanam lebih dulu: pemilih berfungsi tanpa internet
+       di paket aplikasi (27 Des 2026). */
+    try {
+      const r0 = await fetch('/aplikasi/kota.json');
+      if (r0.ok) {
+        const j0 = await r0.json();
+        if (j0 && Array.isArray(j0.data) && j0.data.length) semuaKota = j0.data;
+      }
+    } catch(e){}
+    if (semuaKota) return semuaKota;
     try {
       const r = await fetch(API_MYQURAN + '/sholat/kota/semua');
       const j = await r.json();
@@ -675,7 +705,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     const kode = KODE_BIG_PROVINSI[prov.nama];
     if (!kode) return null;
     if (cacheWilayahBig[kode]) return cacheWilayahBig[kode];
-    const r = await fetch('/aplikasi/wilayah/' + kode + '.json?v=20261226');
+    const r = await fetch('/aplikasi/wilayah/' + kode + '.json');
     if (!r.ok) throw new Error('data wilayah tidak tersedia');
     const j = await r.json();
     cacheWilayahBig[kode] = j;
@@ -716,7 +746,8 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'wil-item';
-    b.innerHTML = bersih(teks) + '<span class="panah-buka">›</span>';
+    b.innerHTML = '<span class="wil-teks pas-satu-baris">' + bersih(teks) + '</span><span class="panah-buka">›</span>';
+    b.title = teks;
     b.setAttribute(dataAttr, nilai);
     return b;
   }
@@ -724,7 +755,8 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'wil-item';
-    b.innerHTML = '<strong>' + bersih(teks) + '</strong>';
+    b.innerHTML = '<span class="wil-teks pas-satu-baris"><strong>' + bersih(teks) + '</strong></span>';
+    b.title = teks;
     b.setAttribute(dataAttr, '1');
     return b;
   }
@@ -736,6 +768,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     return hasil.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
   }
   function renderWilayah() {
+    el('lapis-wilayah').scrollTop = 0;
     const kata = el('wil-input').value.trim().toLowerCase();
     const daftar = el('wil-daftar');
     daftar.innerHTML = '';
@@ -785,6 +818,11 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       desaList.forEach(n => daftar.appendChild(tombolWil(n, 'data-desa', n)));
       if (!desaList.length) daftar.innerHTML += '<p class="catatan">Desa/kelurahan tidak ditemukan.</p>';
     }
+    pasWilayah();
+  }
+  /* Nama panjang di daftar/kepala: huruf mengecil, satu baris. */
+  function pasWilayah() {
+    if (window.HisaPasSemuaSatuBaris) HisaPasSemuaSatuBaris(el('lapis-wilayah'));
   }
   async function bukaWilayah() {
     el('lapis-wilayah').classList.add('tampil');
