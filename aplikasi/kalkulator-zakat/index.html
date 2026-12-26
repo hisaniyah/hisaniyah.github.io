@@ -58,7 +58,7 @@
     </div>
   </div>
 
-  <section class="kartu kartu-harga">
+  <section class="kartu kartu-harga" id="kartu-nisab" style="display:none">
     <div class="label-harga">NISAB EMAS 77,5 GRAM</div>
     <div class="nisab-besar" id="nisab-tampil">—</div>
     <div class="rincian-harga" id="harga-tampil">Memuat harga emas dan perak terkini…</div>
@@ -322,6 +322,7 @@ if (typeof document !== 'undefined') (function () {
     tombol.addEventListener('click', function () {
       el('grid-menu').style.display = 'none';
       el('kembali-menu').style.display = 'block';
+      el('kartu-nisab').style.display = ['mal','perdagangan','emas','tambak','perusahaan','profesi'].indexOf(tombol.dataset.jenis) >= 0 ? 'block' : 'none';
       document.querySelectorAll('.panel-jenis').forEach(function (p) { p.classList.toggle('aktif', p.id === 'panel-' + tombol.dataset.jenis); });
       window.scrollTo(0, 0);
     });
@@ -329,14 +330,19 @@ if (typeof document !== 'undefined') (function () {
   el('kembali-menu').addEventListener('click', function () {
     el('grid-menu').style.display = 'grid';
     el('kembali-menu').style.display = 'none';
+    el('kartu-nisab').style.display = 'none';
     document.querySelectorAll('.panel-jenis').forEach(function (p) { p.classList.remove('aktif'); });
     window.scrollTo(0, 0);
   });
   document.querySelectorAll('input[data-uang]').forEach(function (input) {
-    input.addEventListener('input', function () {
-      var digit = input.value.replace(/[^0-9]/g, '');
-      input.value = digit ? digit.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
-    });
+    var formatRibuan = function () {
+      var digit = input.value.replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, '');
+      var terformat = digit ? digit.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '';
+      if (input.value !== terformat) input.value = terformat;
+    };
+    input.addEventListener('input', formatRibuan);
+    input.addEventListener('keyup', formatRibuan);
+    input.addEventListener('change', formatRibuan);
   });
 
   function segarkanNisab() {
