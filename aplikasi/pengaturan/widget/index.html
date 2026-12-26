@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Widget Layar Utama — MyHisaniyah</title>
+<meta name="description" content="Pasang widget jadwal sholat dan kalender Hijriah MyHisaniyah di layar utama HP.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.bar-atas-teal { background: linear-gradient(135deg, #017a7a, var(--teal) 55%, var(--teal-gelap)); color: #fff; margin: -14px -14px 0; padding: 18px 16px 17px; display: flex; align-items: center; gap: 14px; border-radius: 0 0 20px 20px; box-shadow: 0 8px 20px rgba(1,103,103,.28); }
+.bar-atas-teal .kembali { color: #fff; font-size: 19px; font-weight: 900; line-height: 1; }
+.bar-atas-teal .t { font-size: 17px; font-weight: 800; }
+.sub-widget { font-size: 13px; color: #5f7370; line-height: 1.6; margin: 18px 2px 14px; }
+.kartu-widget { background: #fff; border: 1px solid #e2ebeb; border-radius: 18px; padding: 14px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(20,51,47,.05); }
+.panggung-widget { height: 172px; border-radius: 14px; background: linear-gradient(150deg,#e7f3f1,#f4f8f7 60%,#fdf3e7); display: flex; align-items: center; justify-content: center; padding: 14px; }
+.panggung-widget img { max-width: 88%; max-height: 144px; object-fit: contain; border-radius: 12px; box-shadow: 0 6px 18px rgba(1,77,79,.22); }
+.baris-widget { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.nama-widget { font-size: 15px; font-weight: 800; color: #14332f; }
+.btn-tambah-widget { flex: none; width: 118px; padding: 10px 0; text-align: center; border: none; border-radius: 999px; background: var(--teal); color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.btn-tambah-widget:disabled { opacity: .55; cursor: default; }
+.ket-widget { font-size: 12.5px; color: #7a8a8a; line-height: 1.6; margin-top: 5px; padding-right: 6px; }
+.terpasang { display: none; font-size: 11.5px; font-weight: 800; color: #0a9d6c; margin-top: 6px; }
+.catatan-widget { font-size: 12px; color: #7a8a8a; line-height: 1.65; margin: 4px 2px 0; }
+.catatan-widget strong { color: #3d5551; }
+.umpan-balik { font-size: 12.5px; color: var(--teal); font-weight: 700; line-height: 1.6; margin: 12px 2px 0; min-height: 20px; }
+html.tema-gelap .sub-widget { color: #a9bfbc; }
+html.tema-gelap .kartu-widget { background: #12262a; border-color: #1d3236; box-shadow: none; }
+html.tema-gelap .panggung-widget { background: linear-gradient(150deg,#17383b,#12262a 60%,#2a2118); }
+html.tema-gelap .nama-widget { color: #e6f0ef; }
+html.tema-gelap .catatan-widget strong { color: #cfe0dd; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar-atas-teal">
+    <a class="kembali" href="/aplikasi/pengaturan/" aria-label="Kembali ke Pengaturan">←</a>
+    <div class="t">Widget Layar Utama</div>
+  </div>
+
+  <p class="sub-widget">Pilih widget yang ingin dipasang di layar utama HP.</p>
+
+  <div class="kartu-widget">
+    <div class="panggung-widget"><img src="/aplikasi/pengaturan/widget-a-lebar.png" alt="Pratinjau widget lebar: hitung mundur dan strip waktu sholat"></div>
+    <div class="baris-widget"><div class="nama-widget">A. Lebar</div><button type="button" class="btn-tambah-widget" data-widget="lebar">Tambahkan</button></div>
+    <p class="ket-widget">Hitung mundur waktu sholat berikutnya, tanggal Masehi &amp; Hijriah, dan strip enam waktu.</p>
+    <div class="terpasang" data-terpasang="lebar"></div>
+  </div>
+
+  <div class="kartu-widget">
+    <div class="panggung-widget"><img src="/aplikasi/pengaturan/widget-b-kartu.png" alt="Pratinjau widget kartu ringkas enam waktu sholat" loading="lazy"></div>
+    <div class="baris-widget"><div class="nama-widget">B. Kartu Ringkas</div><button type="button" class="btn-tambah-widget" data-widget="kartu">Tambahkan</button></div>
+    <p class="ket-widget">Enam waktu sholat dalam kartu ringkas, waktu berikutnya berwarna oranye.</p>
+    <div class="terpasang" data-terpasang="kartu"></div>
+  </div>
+
+  <div class="kartu-widget">
+    <div class="panggung-widget"><img src="/aplikasi/pengaturan/widget-c-lengkap.png" alt="Pratinjau widget lengkap: tanggal, hitung mundur, dan enam waktu sholat" loading="lazy"></div>
+    <div class="baris-widget"><div class="nama-widget">C. Lengkap</div><button type="button" class="btn-tambah-widget" data-widget="lengkap">Tambahkan</button></div>
+    <p class="ket-widget">Tanggal, waktu berikutnya beserta hitung mundurnya, dan enam waktu sholat.</p>
+    <div class="terpasang" data-terpasang="lengkap"></div>
+  </div>
+
+  <div class="kartu-widget">
+    <div class="panggung-widget"><img src="/aplikasi/pengaturan/widget-d-kalender.png" alt="Pratinjau widget kalender Hijriah sebulan" loading="lazy"></div>
+    <div class="baris-widget"><div class="nama-widget">D. Kalender Hijriah</div><button type="button" class="btn-tambah-widget" data-widget="kalender">Tambahkan</button></div>
+    <p class="ket-widget">Kalender Hijriah sebulan penuh, hari ini dilingkari oranye.</p>
+    <div class="terpasang" data-terpasang="kalender"></div>
+  </div>
+
+  <p class="catatan-widget">Ketuk <strong>Tambahkan</strong>, lalu ikuti petunjuk yang muncul. Cara lain: tekan lama area kosong di layar utama HP, pilih <strong>Widget</strong>, cari <strong>MyHisaniyah</strong>. Ketuk widget untuk membuka aplikasi.</p>
+  <div class="umpan-balik" id="widget-umpan" role="status" aria-live="polite"></div>
+</div>
+<script src="/assets/js/native.js"></script>
+<script>
+(function () {
+  'use strict';
+  function el(id) { return document.getElementById(id); }
+  /* Tombol Tambahkan memanggil plugin native IzinSistem.tambahWidget
+     (requestPinAppWidget, paket 1.42). Di web biasa / aplikasi sebelum
+     1.42 tombol memberi keterangan cara bawaan HP. */
+  function pluginWidget() {
+    try {
+      const CAP = window.Capacitor;
+      if (CAP && CAP.isNativePlatform && CAP.isNativePlatform()
+          && CAP.Plugins && CAP.Plugins.IzinSistem
+          && CAP.Plugins.IzinSistem.tambahWidget) {
+        return CAP.Plugins.IzinSistem;
+      }
+    } catch (e) {}
+    return null;
+  }
+  async function segarkanStatusWidget() {
+    const P = pluginWidget();
+    if (!P || !P.statusWidget) return;
+    try {
+      const status = await P.statusWidget();
+      const terpasang = (status && status.terpasang) || {};
+      document.querySelectorAll('[data-terpasang]').forEach(elm => {
+        const jumlah = terpasang[elm.getAttribute('data-terpasang')] || 0;
+        elm.textContent = jumlah > 0
+          ? '✓ Sudah terpasang di layar utama' + (jumlah > 1 ? ' (' + jumlah + ')' : '')
+          : '';
+        elm.style.display = jumlah > 0 ? 'block' : 'none';
+      });
+    } catch (e) {}
+  }
+  document.querySelectorAll('.btn-tambah-widget').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const umpan = el('widget-umpan');
+      const P = pluginWidget();
+      if (!P) {
+        umpan.textContent = 'Widget ditambahkan dari aplikasi Android MyHisaniyah versi 1.42 — buka Pengaturan > Widget Layar Utama di aplikasi, atau tekan lama layar utama HP > Widget > MyHisaniyah.';
+        return;
+      }
+      btn.disabled = true;
+      try {
+        const hasil = await P.tambahWidget({ jenis: btn.getAttribute('data-widget') });
+        if (hasil && hasil.berhasil) {
+          umpan.textContent = 'Ikuti petunjuk yang muncul untuk menempatkan widget di layar utama.';
+        } else if (hasil && hasil.didukung === false) {
+          umpan.textContent = 'HP ini tidak mendukung tambah widget dari dalam aplikasi. Pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah, lalu pilih widgetnya.';
+        } else {
+          umpan.textContent = 'Widget belum ditambahkan. Coba lagi, atau pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah.';
+        }
+      } catch (e) {
+        umpan.textContent = 'Widget belum dapat ditambahkan dari sini. Pakai cara bawaan: tekan lama area kosong di layar utama, pilih Widget, cari MyHisaniyah.';
+      } finally {
+        btn.disabled = false;
+        setTimeout(segarkanStatusWidget, 1500);
+      }
+    });
+  });
+  segarkanStatusWidget();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanStatusWidget(); });
+})();
+</script>
+</body>
+</html>
