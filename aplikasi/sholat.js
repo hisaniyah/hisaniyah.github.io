@@ -298,6 +298,21 @@
       label, labelLat: lat, labelLng: lon, labelPending: null
     });
 
+    /* Dekat perbatasan desa (jarak ke batas < akurasi GPS, terbukti dari
+       query buffer poligon resmi BIG memuat >1 desa, 26 Des 2026):
+       jangan ganti desa sebelumnya — titik sebenarnya bisa berada di
+       desa sebelah dalam radius kesalahan GPS. Tanpa label lama yang
+       bermakna / kabupaten berganti: turun tingkat, tidak menebak. */
+    if (status && status.dekatBatas && !samaLabel) {
+      if (bermakna && !kotaBerubah) return pertahankan();
+      return terima(labelTurunTingkat(status, lokasiKota));
+    }
+    /* Poligon resmi BIG + fix sangat presisi + tidak dekat perbatasan:
+       koreksi label salah (Sumberurip) diterima langsung, tidak
+       menunggu konfirmasi dua deteksi seperti bukti OSM. */
+    if (status && status.bigResmi && kandidatKuat && akurasi <= PRESISI_KOREKSI_M) {
+      return terima(kandidatLabel);
+    }
     if (samaLabel && kandidatKuat && akurasi <= GERBANG_LABEL_M) {
       const hasil = pertahankan();
       if (!jangkarLama || jarakJangkar > HISTERESIS_LABEL_M) {
@@ -370,6 +385,10 @@
     }
     simpanKoordinat(lat, lon, akurasi);
     const sumber = akurasi <= GERBANG_LABEL_M ? 'gps' : 'jaringan';
+    /* Akurasi efektif label: fix melompat-lompat (sebaran besar) tidak
+       dipercaya untuk label walau akurasi terlapor kecil. */
+    const akurasiLabel = (pos.sebaran > SEBARAN_LABEL_M)
+      ? Math.max(akurasi, GERBANG_LABEL_M + 1) : akurasi;
     /* Nama wilayah dua sumber, selalu keduanya dipanggil sejajar:
        Nominatim dua zoom (14=desa+kabupaten, 12=kecamatan; di Ganjaran
        zoom 14 hanya village=Ganjaran + county=Kabupaten Malang tanpa
@@ -385,10 +404,64 @@
       const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=id');
       return r.ok ? ((await r.json()) || {}) : {};
     };
-    const [a14, a12, dBdc] = await Promise.all([
+    /* SUMBER UTAMA label desa/kecamatan/kabupaten (26 Des 2026, kasus
+       Sumberurip tampil Orooroombо): poligon batas desa resmi BIG
+       (Badan Informasi Geospasial), point-in-polygon. Data OSM
+       Nominatim batas desanya kasar/salah di pedesaan dan BigDataCloud
+       sering kosong di level desa, sehingga label salah lolos tanpa
+       bantahan. Nominatim+BigDataCloud kini cadangan bila BIG
+       gagal/kosong. Query kedua: buffer sejauh akurasi GPS — bila
+       memuat lebih dari satu desa, titik dekat perbatasan dan desa
+       sebelumnya tidak diganti (lihat putuskanLabel). */
+    const ambilBig = async () => {
+      const dasar = 'https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query';
+      const umum = 'geometry=' + lon + ',' + lat
+        + '&geometryType=esriGeometryPoint&inSR=4326'
+        + '&spatialRel=esriSpatialRelIntersects&returnGeometry=false&f=json';
+      const batasWaktu = janji => Promise.race([
+        janji, new Promise((_, tolak) => setTimeout(() => tolak(new Error('BIG lambat')), 8000))
+      ]);
+      const radius = Math.max(10, Math.min(akurasiLabel, 1000));
+      const [titik, buffer] = await Promise.all([
+        batasWaktu(fetch(dasar + '?' + umum
+          + '&outFields=WADMKD,WADMKC,WADMKK,KDPPUM,KDPKAB,KDCPUM,KDEPUM')
+          .then(r => (r.ok ? r.json() : null))),
+        batasWaktu(fetch(dasar + '?' + umum
+          + '&distance=' + radius + '&units=esriSRUnit_Meter'
+          + '&outFields=KDEPUM,KDCPUM&resultRecordCount=50')
+          .then(r => (r.ok ? r.json() : null))).catch(() => null)
+      ]);
+      const fitur = titik && Array.isArray(titik.features) ? titik.features : [];
+      if (!fitur.length) return null;
+      const at = fitur[0].attributes || {};
+      const namaResmi = v => String(v || '').trim().replace(/\s+/g, ' ');
+      const desa = namaResmi(at.WADMKD), kec = namaResmi(at.WADMKC);
+      if (!desa || !kec || !namaResmi(at.WADMKK)) return null;
+      const kodeDesaBuffer = new Set(), kodeKecBuffer = new Set();
+      ((buffer && buffer.features) || []).forEach(f => {
+        const a = f.attributes || {};
+        if (a.KDEPUM) kodeDesaBuffer.add(a.KDEPUM);
+        if (a.KDCPUM) kodeKecBuffer.add(a.KDCPUM);
+      });
+      let wilBig;
+      if (String(at.KDPPUM) === '31') {
+        wilBig = { nama: 'Jakarta', jenis: 'KOTA' };
+      } else if (/^kota\s/i.test(namaResmi(at.WADMKK))) {
+        wilBig = { nama: namaResmi(at.WADMKK).replace(/^kota\s+/i, ''), jenis: 'KOTA' };
+      } else {
+        wilBig = { nama: namaResmi(at.WADMKK), jenis: 'KAB' };
+      }
+      return {
+        desa, kec, wil: wilBig,
+        dekatBatas: kodeDesaBuffer.size > 1,
+        dekatBatasKec: kodeKecBuffer.size > 1
+      };
+    };
+    const [a14, a12, dBdc, big] = await Promise.all([
       ambilAlamat(14).catch(() => ({})),
       ambilAlamat(12).catch(() => ({})),
-      ambilBdc().catch(() => ({}))
+      ambilBdc().catch(() => ({})),
+      ambilBig().catch(() => null)
     ]);
     const nomWilayahMentah = a14.county || a12.county || a14.city || a12.city || a14.state_district || '';
     const nomJenis = (a14.county || a12.county) ? 'KAB' : ((a14.city || a12.city) ? 'KOTA' : '');
@@ -471,7 +544,21 @@
       || !!(desaKandidat && namaSama(desaKandidat, bdc.locality))
       || !!(desaKuat && bdc.locality)
       || !desaKuat;
-    const statusLabel = {
+    /* Poligon resmi BIG mengalahkan bukti Nominatim/BigDataCloud:
+       desa/kecamatan/kabupaten dari satu sumber resmi, bukan tebakan
+       nama terdekat. Dekat perbatasan: desa (dan kecamatan bila buffer
+       menyeberang kecamatan) tidak dinyatakan pasti. */
+    const statusLabel = big ? {
+      konflik: false,
+      sepakatKuat: true,
+      desaKuat: true,
+      desaTampil: big.desa,
+      kecTampil: big.kec,
+      desaPasti: big.dekatBatas ? '' : big.desa,
+      kecPasti: big.dekatBatasKec ? '' : big.kec,
+      dekatBatas: big.dekatBatas,
+      bigResmi: true
+    } : {
       konflik,
       sepakatKuat: !!((nom.kecamatan && bdc.kecamatan
           && namaSama(nom.kecamatan, bdc.kecamatan))
@@ -486,10 +573,10 @@
     /* Kabupaten/kota dua sumber berbeda: jangan menebak jadwal — kota
        lama dipertahankan (diterapkan:false) bila ada; tanpa kota lama,
        Nominatim (county/city eksplisit) yang dipakai. */
-    if (nomWil.nama && bdcWil.nama && !namaSama(nomWil.nama, bdcWil.nama) && lamaTersimpan) {
+    if (!big && nomWil.nama && bdcWil.nama && !namaSama(nomWil.nama, bdcWil.nama) && lamaTersimpan) {
       return { ...getKota(), akurasi, sumber: 'konflik-wilayah', diterapkan: false, jumlahFix: pos.jumlahFix };
     }
-    const wil = nomWil.nama ? nomWil : bdcWil;
+    const wil = big ? big.wil : (nomWil.nama ? nomWil : bdcWil);
     const wilayah = wil.nama;
 
     const bersih = wilayah;
@@ -513,10 +600,6 @@
       || (cocokPersis.length === 1 ? cocokPersis[0] : null)
       || (lamaTersimpan ? cocokPersis.find(k => String(k.id) === String(lamaTersimpan.id)) : null);
     if (!pilih) throw new Error('Jadwal untuk wilayah ' + bersih + ' belum tersedia');
-    /* Akurasi efektif label: fix melompat-lompat (sebaran besar) tidak
-       dipercaya untuk label walau akurasi terlapor kecil. */
-    const akurasiLabel = (pos.sebaran > SEBARAN_LABEL_M)
-      ? Math.max(akurasi, GERBANG_LABEL_M + 1) : akurasi;
     const keputusan = putuskanLabel(lamaTersimpan, koordinatLama, statusLabel,
       pilih.lokasi, lat, lon, akurasiLabel,
       !lamaTersimpan || String(pilih.id) !== String(lamaTersimpan.id));

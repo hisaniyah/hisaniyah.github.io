@@ -185,7 +185,7 @@
     if (window.ShJadwal) return Promise.resolve(window.ShJadwal);
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = '/aplikasi/sholat.js?v=20261221e';
+      s.src = '/aplikasi/sholat.js?v=20261226b';
       s.onload = function () { window.ShJadwal ? res(window.ShJadwal) : rej(new Error('sholat.js kosong')); };
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);

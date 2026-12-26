@@ -111,7 +111,16 @@
     try {
       if (!window.ShJadwal) return;
       if (kotaMyQuran && kotaMyQuran.id && typeof ShJadwal.setKota === 'function') {
-        ShJadwal.setKota({ id: kotaMyQuran.id, lokasi: kotaMyQuran.lokasi || '' });
+        var kota = { id: kotaMyQuran.id, lokasi: kotaMyQuran.lokasi || '' };
+        /* Label desa/kecamatan pilihan manual ikut tersimpan agar
+           tampilan jadwal/Beranda sama dengan nama lokasi bersama. */
+        if (kotaMyQuran.label) kota.label = kotaMyQuran.label;
+        if (typeof kotaMyQuran.labelLat === 'number'
+            && typeof kotaMyQuran.labelLng === 'number') {
+          kota.labelLat = kotaMyQuran.labelLat;
+          kota.labelLng = kotaMyQuran.labelLng;
+        }
+        ShJadwal.setKota(kota);
       }
     } catch (e) {}
   }
@@ -233,6 +242,15 @@
     var terima = function (nama) {
       return { nama: nama, labelLat: lat, labelLng: lng, labelPending: null };
     };
+    /* Dekat perbatasan desa (buffer poligon resmi BIG sejauh akurasi
+       GPS memuat >1 desa, 26 Des 2026): jangan ganti desa sebelumnya. */
+    if (status && status.dekatBatas && !samaNama) {
+      if (bermakna) return pertahankan();
+      return terima(namaGenerik || namaLama);
+    }
+    if (status && status.bigResmi && kandidatKuat && akurasi <= 50) {
+      return terima(kandidatNama);
+    }
     if (samaNama && kandidatKuat && akurasi <= 100) {
       var hasilSama = pertahankan();
       if (!jangkar || jarakJangkar > 750) {
@@ -361,8 +379,68 @@
           .then(function (r) { return r.ok ? r.json() : null; })
           .catch(function () { return null; });
       };
-      return Promise.all([ambilAlamat(14), ambilAlamat(12), ambilBdc()])
+      /* Sumber utama: poligon batas desa resmi BIG point-in-polygon
+         (26 Des 2026, kasus Sumberurip tampil Orooroombо dari OSM);
+         Nominatim/BigDataCloud cadangan. Buffer sejauh akurasi GPS
+         >1 desa = dekat perbatasan, desa lama tidak diganti. */
+      var ambilBig = function () {
+        var dasar = 'https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query';
+        var umum = 'geometry=' + lng + ',' + lat
+          + '&geometryType=esriGeometryPoint&inSR=4326'
+          + '&spatialRel=esriSpatialRelIntersects&returnGeometry=false&f=json';
+        var radius = Math.max(10, Math.min(akurasi || 100, 1000));
+        var batasWaktu = function (janji) {
+          return Promise.race([janji, new Promise(function (_, tolak) {
+            setTimeout(function () { tolak(new Error('BIG lambat')); }, 8000);
+          })]);
+        };
+        return Promise.all([
+          batasWaktu(fetch(dasar + '?' + umum
+            + '&outFields=WADMKD,WADMKC,WADMKK,KDPPUM')
+            .then(function (r) { return r.ok ? r.json() : null; })),
+          batasWaktu(fetch(dasar + '?' + umum
+            + '&distance=' + radius + '&units=esriSRUnit_Meter'
+            + '&outFields=KDEPUM,KDCPUM&resultRecordCount=50')
+            .then(function (r) { return r.ok ? r.json() : null; }))
+            .catch(function () { return null; })
+        ]).then(function (hasilBig) {
+          var fitur = hasilBig[0] && Array.isArray(hasilBig[0].features)
+            ? hasilBig[0].features : [];
+          if (!fitur.length) return null;
+          var at = fitur[0].attributes || {};
+          var namaResmi = function (v) {
+            return String(v || '').trim().replace(/\s+/g, ' ');
+          };
+          if (!namaResmi(at.WADMKD) || !namaResmi(at.WADMKC)
+              || !namaResmi(at.WADMKK)) return null;
+          var kodeDesa = {}, kodeKec = {}, nDesa = 0, nKec = 0;
+          ((hasilBig[1] && hasilBig[1].features) || []).forEach(function (f) {
+            var a = f.attributes || {};
+            if (a.KDEPUM && !kodeDesa[a.KDEPUM]) { kodeDesa[a.KDEPUM] = 1; nDesa++; }
+            if (a.KDCPUM && !kodeKec[a.KDCPUM]) { kodeKec[a.KDCPUM] = 1; nKec++; }
+          });
+          var wilayahBig = String(at.KDPPUM) === '31' ? 'Kota Jakarta'
+            : (/^kota\s/i.test(namaResmi(at.WADMKK))
+              ? namaResmi(at.WADMKK) : 'Kabupaten ' + namaResmi(at.WADMKK));
+          return {
+            desa: namaResmi(at.WADMKD), kec: namaResmi(at.WADMKC),
+            wilayah: wilayahBig,
+            dekatBatas: nDesa > 1, dekatBatasKec: nKec > 1
+          };
+        }).catch(function () { return null; });
+      };
+      return Promise.all([ambilAlamat(14), ambilAlamat(12), ambilBdc(), ambilBig()])
         .then(function (hasil) {
+          var big = hasil[3];
+          if (big) {
+            return terapkanKeputusan(putuskanNama(lama, {
+              konflik: false, sepakatKuat: true, desaKuat: true,
+              desaTampil: big.desa, kecTampil: big.kec,
+              desaPasti: big.dekatBatas ? '' : big.desa,
+              kecPasti: big.dekatBatasKec ? '' : big.kec,
+              dekatBatas: big.dekatBatas, bigResmi: true
+            }, big.wilayah, lat, lng, akurasi));
+          }
           var a = (hasil[0] && hasil[0].address) || {};
           var a12 = (hasil[1] && hasil[1].address) || {};
           var dBdc = hasil[2] || {};
@@ -470,7 +548,12 @@
       waktu: Date.now()
     };
     simpan(loc);
-    if (pilihan.kotaId) sinkronKota({ id: pilihan.kotaId, lokasi: pilihan.kotaLokasi || pilihan.nama || '' });
+    if (pilihan.kotaId) sinkronKota({
+      id: pilihan.kotaId, lokasi: pilihan.kotaLokasi || pilihan.nama || '',
+      label: pilihan.nama || '',
+      labelLat: adaKoord ? pilihan.lat : null,
+      labelLng: adaKoord ? pilihan.lng : null
+    });
     return loc;
   }
 
