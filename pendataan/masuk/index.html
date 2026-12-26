@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/assets/css/variables.css">
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/portal.css">
-<script>location.replace('/pendataan/');</script>
+<script>location.replace('/pendataan/' + (new URLSearchParams(location.search).get('mode')==='aplikasi' ? '?mode=aplikasi' : ''));</script>
 </head>
 <body class="portal-page">
 <main class="portal-login-wrap">
