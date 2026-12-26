@@ -201,8 +201,8 @@
      halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/) dan Pengaturan.
      Format lama dibaca juga: 'adzan' -> Mishary (Subuh -> Subuh Mishary),
      'notif' -> 'bawaan', boolean false -> 'senyap'. */
-  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', sahur: '🔊', bawaan: '⏰', senyap: '🚫' };
-  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', sahur: 'Suara Sahur', bawaan: 'Alarm HP', senyap: 'Senyap' };
+  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', sahur: '🔊', sahur_tasahharu: '🔊', bawaan: '⏰', senyap: '🚫' };
+  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tasahharu', bawaan: 'Alarm HP', senyap: 'Senyap' };
   const MODE_BAWAAN = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const MODE_SUARA = {
     adzan_mishary: ADZAN_URL,
@@ -222,7 +222,7 @@
       if (v === 'adzan') v = k === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
       if (k === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) v = 'adzan_subuh_mishary';
       if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = k === 'sahur' ? 'sahur' : 'adzan_mishary';
-      if (k !== 'sahur' && v === 'sahur') v = MODE_BAWAAN[k];
+      if (k !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = MODE_BAWAAN[k];
       if (MODE_LABEL[v]) hasil[k] = v;
       else if (v === 'notif' || v === 'bedug' || v === 'kentongan') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
