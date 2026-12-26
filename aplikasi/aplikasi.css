@@ -56,10 +56,21 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 10px 24px rgba(1,103,103,.35);
 }
 .kartu-sholat .siluet { position: absolute; right: -6px; bottom: 40px; opacity: .14; pointer-events: none; }
-.ks-atas { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; opacity: .95; position: relative; }
-.ks-lokasi { font-weight: 700; }
-.ks-lokasi-baris { display: inline-flex; align-items: center; gap: 6px; }
+/* Baris atas kartu selalu satu baris di lebar berapa pun (layar sempit
+   Oppo A60, 26 Des 2026): label desa-kecamatan panjang dipotong rapi
+   dengan titik-titik, panah tetap di samping, tanggal kanan satu baris,
+   tinggi kotak tidak berubah. */
+.ks-atas { display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 10px; font-size: 11.5px; opacity: .95; position: relative; }
+.ks-lokasi { font-weight: 700; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; white-space: nowrap; }
+.ks-lokasi .ks-lokasi-teks { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ks-lokasi .ks-lokasi-panah { flex: none; }
+.ks-lokasi-baris { display: flex; align-items: center; flex: 1 1 auto; min-width: 0; }
+.ks-tanggal { flex: 0 0 auto; max-width: 58%; min-width: 0; }
+.ks-masehi, .ks-hijri { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ks-hijri { text-align: right; }
+@media (max-width: 380px) {
+  .ks-atas { font-size: 11px; gap: 8px; }
+}
 .ks-count { margin-top: 10px; font-size: 36px; font-weight: 800; letter-spacing: 1px; line-height: 1; position: relative; font-variant-numeric: tabular-nums; }
 .ks-menuju { font-size: 12px; opacity: .92; margin-top: 5px; position: relative; }
 .ks-strip { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,.25); text-align: center; font-size: 10px; position: relative; }
