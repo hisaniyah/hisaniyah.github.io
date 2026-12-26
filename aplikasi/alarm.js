@@ -11,9 +11,12 @@
      Subuh (Subuh — Mishary Rashid bawaan / Subuh Makkah — Syekh Ali
      Mulla) dan adzan Subuh tidak tampil di waktu lain. Imsak/Terbit/Dhuha
      mengikuti pilihan waktu biasa.
-   - Bawaan: Sahur=Suara Sahur, Imsak=Tarhim, Subuh=Subuh — Mishary
-     Rashid, Zuhur/Ashar/Maghrib/Isya'=Mishary Rashid, Terbit/Dhuha=
-     Alarm Bawaan HP.
+   - Bawaan (27 Des 2026, pola NU Online): SEMUA waktu 'notifikasi'
+     (Notifikasi saja — notifikasi tampil tanpa bunyi alarm, walau izin
+     alarm sudah diberikan). Bunyi hanya bila pengguna memilihnya
+     sendiri; pilihan tersimpan pengguna lama TIDAK diubah — yang
+     berubah hanya bawaan bagi yang belum pernah mengatur. 'senyap'
+     berarti tanpa bunyi DAN tanpa notifikasi.
    - Waktu Sahur (paket 1.42) = Imsak - 40 menit, bunyi khusus 'sahur'
      (res/raw/sahur.mp3 native, /assets/audio/sahur.mp3 pratinjau web;
      hanya tampil sebagai pilihan di waktu Sahur). Munculnya mengikuti
@@ -52,28 +55,51 @@
     ['dzuhur', 'Zuhur'], ['ashar', 'Ashar'], ['maghrib', 'Maghrib'], ['isya', "Isya'"]
   ];
   var MODE_BAWAAN = {
+    sahur: 'notifikasi', imsak: 'notifikasi', subuh: 'notifikasi', terbit: 'notifikasi', dhuha: 'notifikasi',
+    dzuhur: 'notifikasi', ashar: 'notifikasi', maghrib: 'notifikasi', isya: 'notifikasi'
+  };
+  /* Format sangat lama boolean true berarti pengguna pernah menyalakan
+     bunyi: petakan ke bunyi bawaan lama waktu itu, bukan Notifikasi saja. */
+  var MODE_BAWAAN_LAMA = {
     sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan',
     dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary'
   };
   var LABEL_BUNYI = {
     adzan_mishary: 'Mishary Rashid',
-    adzan_makkah: 'Makkah — Syekh Ali Mulla',
+    adzan_makkah: 'Makkah',
     adzan_kurdi: 'Mishary Rashid (Irama Kurdi)',
     adzan_subuh_mishary: 'Subuh — Mishary Rashid',
-    adzan_subuh_makkah: 'Subuh Makkah — Syekh Ali Mulla',
-    tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tarhim Tasahharu', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap'
+    adzan_subuh_makkah: 'Subuh — Makkah',
+    tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tarhim Tasahharu', bawaan: 'Alarm Bawaan HP', senyap: 'Senyap',
+    notifikasi: 'Notifikasi saja'
   };
-  /* Urutan tampil panel pilihan bunyi. Subuh hanya adzan Subuh;
-     waktu lain (termasuk Imsak/Terbit/Dhuha) hanya adzan biasa. */
-  var PILIHAN_BIASA = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
-  var PILIHAN_SUBUH = ['adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan', 'senyap'];
-  /* Sahur: Suara Sahur di depan, sisanya mengikuti pilihan Imsak (biasa). */
-  var PILIHAN_SAHUR = ['sahur', 'sahur_tasahharu', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan', 'senyap'];
+  /* Pilihan SAH per waktu (termasuk pilihan lama pengguna, mis. Tarhim
+     di Subuh atau adzan biasa di Sahur, agar tidak berubah diam-diam).
+     Subuh hanya adzan Subuh; waktu lain hanya adzan biasa. */
+  var PILIHAN_BIASA = ['notifikasi', 'senyap', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan'];
+  var PILIHAN_SUBUH = ['notifikasi', 'senyap', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan'];
+  var PILIHAN_SAHUR = ['notifikasi', 'senyap', 'sahur', 'sahur_tasahharu', 'tarhim', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'bawaan'];
   var PILIHAN = PILIHAN_BIASA;
   function pilihanUntuk(kunci) {
     if (kunci === 'subuh') return PILIHAN_SUBUH;
     if (kunci === 'sahur') return PILIHAN_SAHUR;
     return PILIHAN_BIASA;
+  }
+  /* Urutan TAMPIL panel pilihan (preview disetujui tuan besar 27 Des
+     2026): Notifikasi saja, Senyap, bunyi waktu itu, Alarm Bawaan HP.
+     Pilihan lama di luar daftar tampil tetap sah dan tetap berlaku;
+     panel menambahkannya bila sedang terpilih agar terlihat. */
+  var TAMPIL_BIASA = ['notifikasi', 'senyap', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'tarhim', 'bawaan'];
+  var TAMPIL_SUBUH = ['notifikasi', 'senyap', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'bawaan'];
+  var TAMPIL_SAHUR = ['notifikasi', 'senyap', 'sahur', 'sahur_tasahharu', 'tarhim', 'bawaan'];
+  function pilihanTampilUntuk(kunci) {
+    var dasar = kunci === 'subuh' ? TAMPIL_SUBUH : (kunci === 'sahur' ? TAMPIL_SAHUR : TAMPIL_BIASA);
+    var kini = bacaMode()[kunci];
+    if (dasar.indexOf(kini) < 0 && modeSah(kunci, kini)) {
+      dasar = dasar.slice();
+      dasar.splice(dasar.length - 1, 0, kini);
+    }
+    return dasar;
   }
   /* Pilihan suara Tes Bunyi Alarm: semua bunyi yang bisa dipilih
      pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
@@ -104,7 +130,7 @@
     if (kunci === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) return 'adzan_subuh_mishary';
     if (kunci !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) return kunci === 'sahur' ? 'sahur' : 'adzan_mishary';
     /* Suara Sahur hanya untuk waktu Sahur. */
-    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) return MODE_BAWAAN[kunci] || 'bawaan';
+    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) return 'adzan_mishary';
     return v;
   }
 
@@ -116,6 +142,7 @@
       var k = w[0], v = sesuaikan(k, o[k]);
       if (modeSah(k, v)) hasil[k] = v;
       else if (v === 'notif') hasil[k] = 'bawaan';
+      else if (v === true) hasil[k] = MODE_BAWAAN_LAMA[k];
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
     });
@@ -278,6 +305,34 @@
       .catch(function () { return false; });
   }
 
+  /* Selaraskan SEMUA pilihan bunyi web -> native. Kunci yang ada di
+     localStorage berarti pengguna pernah memilih sendiri: diteruskan
+     apa adanya. Kunci yang tidak ada berarti belum pernah mengatur:
+     native diset 'notifikasi' (bawaan baru 27 Des 2026), menimpa
+     bawaan bunyi lama yang dulu ikut termigrasi ke plugin. Dengan
+     begitu pengguna lama yang belum pernah mengatur tidak lagi
+     dibunyikan otomatis, sedangkan pilihan sendiri tidak berubah. */
+  function sinkronModeKeNative() {
+    var P = pluginAlarm();
+    if (!P || !P.setBunyi) return Promise.resolve(false);
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(KUNCI_MODE) || '{}') || {}; } catch (e) {}
+    var mode = bacaMode();
+    var semua = {};
+    WAKTU.forEach(function (w) {
+      var k = w[0];
+      semua[k] = Object.prototype.hasOwnProperty.call(o, k) ? mode[k] : 'notifikasi';
+    });
+    if (P.setSemuaBunyi) {
+      return P.setSemuaBunyi({ bunyi: semua })
+        .then(function () { return true; })
+        .catch(function () { return false; });
+    }
+    return Promise.all(WAKTU.map(function (w) {
+      return P.setBunyi({ waktu: w[0], kunci: semua[w[0]] }).catch(function () { return null; });
+    })).then(function () { return true; }).catch(function () { return false; });
+  }
+
   /* Tes bunyi alarm (plugin menjadwalkannya 15 detik lagi). Parameter
      bunyi (kunci PILIHAN_TES) memilih suara yang dites; tanpa parameter
      plugin memakai bunyi Maghrib terpilih seperti perilaku lama.
@@ -338,17 +393,18 @@
   var kanalSiap = false;
   function buatKanal(LN) {
     if (kanalSiap) return Promise.resolve();
-    var bunyiKanal = ['adzan', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan'];
+    var bunyiKanal = ['adzan', 'adzan_mishary', 'adzan_makkah', 'adzan_kurdi', 'adzan_subuh_mishary', 'adzan_subuh_makkah', 'tarhim', 'bawaan', 'notifikasi'];
     return Promise.all(bunyiKanal.map(function (b) {
       var kanal = {
         id: 'sholat-' + b,
         name: 'Pengingat Waktu Shalat — ' + (LABEL_BUNYI[b] || 'Adzan'),
         description: 'Alarm waktu shalat HISANIYAH dengan bunyi ' + (LABEL_BUNYI[b] || 'Adzan').toLowerCase(),
-        importance: 5,
+        importance: b === 'notifikasi' ? 4 : 5,
         visibility: 1,
-        vibration: true
+        vibration: b !== 'notifikasi'
       };
-      if (b !== 'bawaan') kanal.sound = b + '.mp3';
+      /* Tanpa sound = kanal tanpa bunyi (Notifikasi saja). */
+      if (b !== 'bawaan' && b !== 'notifikasi') kanal.sound = b + '.mp3';
       return LN.createChannel(kanal).catch(function () {});
     })).then(function () { kanalSiap = true; });
   }
@@ -370,6 +426,7 @@
          jadwal tetap dicatat agar pemeriksaan kota saat halaman kembali
          terlihat tidak memanggil berulang tanpa perubahan. */
       return pastikanMigrasi()
+        .then(function () { return sinkronModeKeNative(); })
         .then(function () { return sinkronSahur(); })
         .then(function () { return P.jadwalkanUlang(); })
         .then(function () {
@@ -457,7 +514,7 @@
               iconColor: '#016767',
               extra: { waktu: kunci, bunyi: m }
             };
-            if (m !== 'bawaan') notif.sound = m + '.mp3';
+            if (m !== 'bawaan' && m !== 'notifikasi') notif.sound = m + '.mp3';
             daftar.push(notif);
           });
         }
@@ -530,6 +587,7 @@
     PILIHAN_SAHUR: PILIHAN_SAHUR,
     PILIHAN_TES: PILIHAN_TES,
     pilihanUntuk: pilihanUntuk,
+    pilihanTampilUntuk: pilihanTampilUntuk,
     SUMBER_PRATINJAU: SUMBER_PRATINJAU,
     bacaMode: bacaMode,
     simpanMode: simpanMode,
