@@ -81,7 +81,8 @@
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
     tarhim: '/assets/audio/tarhim.mp3',
-    sahur: '/assets/audio/sahur.mp3'
+    sahur: '/assets/audio/sahur.mp3',
+    sahur_tasahharu: '/assets/audio/sahur-tasahharu.mp3'
   };
   /* Subuh hanya adzan Subuh; waktu lain hanya adzan biasa (paket 1.3). */
   const PILIHAN_BIASA = [
@@ -95,6 +96,7 @@
   /* Sahur (Imsak - 40 menit): Suara Sahur di depan, sisanya pilihan Imsak. */
   const PILIHAN_SAHUR = [
     ['sahur', 'Suara Sahur', true],
+    ['sahur_tasahharu', 'Tarhim Tasahharu', true],
     ['adzan_mishary', 'Mishary Rashid', true],
     ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
     ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
@@ -126,7 +128,7 @@
   function modeKini() {
     let v = bacaSemua()[kunci];
     if (v === 'adzan') v = kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
-    if (kunci !== 'sahur' && v === 'sahur') v = BAWAAN[kunci];
+    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = BAWAAN[kunci];
     if (PILIHAN.some(p => p[0] === v)) return v;
     if (v === 'notif' || v === 'bedug' || v === 'kentongan') return 'bawaan';
     if (v === false) return 'senyap';
