@@ -40,16 +40,34 @@ body.sembunyi-arti .arti { display:none; }
 .ayat.diputar { border-color:#FE880D; box-shadow:0 0 0 2px rgba(254,136,13,.25); }
 .putar-surah { display:block; width:100%; padding:12px; margin:0 0 12px; border:none; border-radius:12px; background:#016767; color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
 .putar-surah:active { background:#015858; }
-.player { position:fixed; left:50%; transform:translateX(-50%); bottom:64px; width:min(560px, calc(100% - 16px)); z-index:60; display:flex; align-items:center; gap:10px; background:#0b3d3a; color:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+/* Pemutar melayang di atas navigasi bawah (preview v4 disetujui 27 Des 2026) */
+.player { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(66px + env(safe-area-inset-bottom)); width:min(560px, calc(100% - 16px)); z-index:60; display:flex; align-items:center; gap:7px; background:#0b3d3a; color:#fff; border-radius:16px; padding:10px 10px 9px; box-shadow:0 8px 24px rgba(0,0,0,.3); box-sizing:border-box; }
 .player[hidden] { display:none; }
-.pl-main { flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:none; background:#FE880D; color:#fff; font-size:17px; cursor:pointer; line-height:1; }
-.pl-info { flex:1; min-width:0; }
-.pl-judul { font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pl-status { font-size:11.5px; color:#bfe3e0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.pl-qari option { color:#12262a; background:#fff; }
-.pl-qari { flex:0 1 118px; min-width:0; padding:8px 6px; border-radius:10px; border:1px solid #2a6b66; background:#0e4a45; color:#fff; font-family:inherit; font-size:12px; }
-.pl-stop { flex:0 0 auto; width:32px; height:32px; border-radius:50%; border:1px solid #2a6b66; background:transparent; color:#fff; font-size:13px; cursor:pointer; line-height:1; }
-body.player-aktif { padding-bottom:86px; }
+.pl-main { flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:none; background:#FE880D; color:#fff; font-size:15px; cursor:pointer; line-height:1; padding:0; }
+.pl-info { flex:1; min-width:0; text-align:center; }
+.pl-judul { font-size:15.5px; font-weight:800; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-status { font-size:11px; color:#ffb3a0; line-height:1.3; margin-top:2px; }
+.pl-status[hidden] { display:none; }
+/* Pilihan qari: lembar sendiri berteks gelap (27 Des 2026) — daftar
+   bawaan <select> di WebView tampil putih di atas putih di HP. */
+.pl-qari { display:inline-flex; align-items:center; justify-content:center; gap:5px; max-width:100%; padding:1px 4px; border:none; background:transparent; color:#FE880D; font-family:inherit; font-size:14px; font-weight:800; line-height:1.3; cursor:pointer; }
+.pl-qari .pl-qari-nama { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pl-qari .pl-panah { flex:none; font-size:17px; font-weight:900; line-height:1; color:#FE880D; }
+.qari-latar { position:fixed; inset:0; background:rgba(10,30,32,.55); z-index:80; display:none; align-items:flex-end; justify-content:center; }
+.qari-latar.tampil { display:flex; }
+.qari-lembar { background:#fff; width:100%; max-width:480px; border-radius:18px 18px 0 0; padding:10px 18px 22px; box-sizing:border-box; }
+.qari-lembar .pegangan { width:42px; height:4.5px; background:#dfe9e9; border-radius:99px; margin:2px auto 14px; }
+.qari-lembar h3 { margin:0 0 12px; font-size:17px; font-weight:800; color:#14332f; }
+.qari-baris { display:flex; align-items:center; gap:12px; width:100%; box-sizing:border-box; background:#fff; border:1.5px solid #dfe9e9; border-radius:12px; padding:14px 16px; margin-bottom:9px; font:inherit; font-size:15px; font-weight:700; color:#14332f; text-align:left; cursor:pointer; }
+.qari-baris .radio { flex:none; width:21px; height:21px; border-radius:50%; border:2px solid #b9cbcb; box-sizing:border-box; }
+.qari-baris.terpilih { border-color:#016767; background:#eef6f5; }
+.qari-baris.terpilih .radio { border-color:#016767; background:radial-gradient(circle,#016767 0 6px,transparent 7px); }
+html.tema-gelap .qari-lembar { background:#12262a; }
+html.tema-gelap .qari-lembar h3 { color:#e6f0ef; }
+html.tema-gelap .qari-baris { background:#12262a; border-color:#23484c; color:#e6f0ef; }
+html.tema-gelap .qari-baris.terpilih { border-color:#2a9d8f; background:#17383b; }
+.pl-stop { flex:0 0 auto; width:28px; height:28px; border-radius:50%; border:1px solid #2a6b66; background:transparent; color:#fff; font-size:12px; cursor:pointer; line-height:1; padding:0; }
+body.player-aktif { padding-bottom:104px; }
 .pl-prog { position:absolute; left:12px; right:12px; top:5px; height:3px; background:rgba(255,255,255,.18); border-radius:99px; overflow:hidden; }
 .pl-prog-isi { height:100%; width:0; background:#FE880D; }
 /* ===== Warna tajwid (kelas dari data Quran.com) ===== */
@@ -225,18 +243,19 @@ body.layar-penuh{padding-bottom:14px}
   <button type="button" class="pl-main" id="pl-toggle" aria-label="Putar atau jeda">⏸</button>
   <div class="pl-info">
     <div class="pl-judul" id="pl-judul">Murottal</div>
-    <div class="pl-status" id="pl-status">—</div>
+    <button type="button" class="pl-qari" id="pl-qari" aria-label="Pilih qari" aria-haspopup="dialog"><span class="pl-qari-nama" id="pl-qari-nama">Misyari Rasyid Al-Afasi</span><span class="pl-panah" aria-hidden="true">▾</span></button>
+    <div class="pl-status" id="pl-status" hidden></div>
   </div>
-  <select class="pl-qari" id="pl-qari" aria-label="Pilih qari">
-    <option value="05">Misyari Rasyid Al-Afasi</option>
-    <option value="01">Abdullah Al-Juhany</option>
-    <option value="02">Abdul Muhsin Al-Qasim</option>
-    <option value="03">Abdurrahman as-Sudais</option>
-    <option value="04">Ibrahim Al-Dossari</option>
-    <option value="06">Yasser Al-Dosari</option>
-  </select>
   <button type="button" class="pl-stop" id="pl-next" aria-label="Ayat berikutnya">⏭</button>
   <button type="button" class="pl-stop" id="pl-stop" aria-label="Berhenti memutar">✕</button>
+</div>
+
+<div class="qari-latar" id="qari-latar" role="dialog" aria-modal="true" aria-labelledby="qari-judul">
+  <div class="qari-lembar">
+    <div class="pegangan"></div>
+    <h3 id="qari-judul">Pilih Qari Murottal</h3>
+    <div id="qari-daftar"></div>
+  </div>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -325,10 +344,44 @@ body.layar-penuh{padding-bottom:14px}
   var elProgIsi = document.getElementById('pl-prog-isi');
   var metaSurah = { total: 0, namaLatin: '' };
   var ayatSorot = 0;
-  try {
-    var q = localStorage.getItem('hisa_qari');
-    if (q && elQari.querySelector('option[value="' + q + '"]')) elQari.value = q;
-  } catch (e) {}
+  /* Pilihan qari lembar sendiri berteks gelap (27 Des 2026):
+     daftar bawaan <select> tampil putih di atas putih di WebView. */
+  var DAFTAR_QARI = [['05','Misyari Rasyid Al-Afasi'],['01','Abdullah Al-Juhany'],
+    ['02','Abdul Muhsin Al-Qasim'],['03','Abdurrahman as-Sudais'],
+    ['04','Ibrahim Al-Dossari'],['06','Yasser Al-Dosari']];
+  var qariKini = '05';
+  function namaQari(kode) {
+    for (var i = 0; i < DAFTAR_QARI.length; i++) if (DAFTAR_QARI[i][0] === kode) return DAFTAR_QARI[i][1];
+    return DAFTAR_QARI[0][1];
+  }
+  function aturTombolQari(kode) {
+    if (!DAFTAR_QARI.some(function (q) { return q[0] === kode; })) kode = '05';
+    qariKini = kode;
+    document.getElementById('pl-qari-nama').textContent = namaQari(kode);
+    elQari.setAttribute('aria-label', 'Pilih qari: ' + namaQari(kode));
+  }
+  try { aturTombolQari(localStorage.getItem('hisa_qari') || '05'); } catch (e) { aturTombolQari('05'); }
+  var elQariLatar = document.getElementById('qari-latar');
+  function gambarDaftarQari() {
+    document.getElementById('qari-daftar').innerHTML = DAFTAR_QARI.map(function (q) {
+      var terpilih = q[0] === qariKini;
+      return '<button type="button" class="qari-baris' + (terpilih ? ' terpilih' : '') +
+        '" data-qari="' + q[0] + '" role="radio" aria-checked="' + terpilih + '">' +
+        '<span class="radio" aria-hidden="true"></span><span>' + q[1] + '</span></button>';
+    }).join('');
+  }
+  elQari.addEventListener('click', function () {
+    gambarDaftarQari();
+    elQariLatar.classList.add('tampil');
+  });
+  elQariLatar.addEventListener('click', function (e) {
+    if (e.target === elQariLatar) { elQariLatar.classList.remove('tampil'); return; }
+    var b = e.target.closest('[data-qari]');
+    if (!b) return;
+    aturTombolQari(b.getAttribute('data-qari'));
+    elQariLatar.classList.remove('tampil');
+    HisaPlayer.aturQari(qariKini);
+  });
 
   function sorot(n) {
     var lama = isi.querySelectorAll('.ayat.diputar, .btn-ayat.memutar, .ayat-mushaf.diputar');
@@ -363,11 +416,12 @@ body.layar-penuh{padding-bottom:14px}
     }
     elPlayer.hidden = false;
     document.body.classList.add('player-aktif');
-    elJudul.textContent = snap.label + ' — ' + snap.qariNama;
-    elStatus.textContent = snap.galat || snap.statusTeks;
+    elJudul.textContent = snap.namaSurah ? (snap.namaSurah + ' ' + snap.surah + ':' + snap.ayat) : snap.label;
+    elStatus.textContent = snap.galat || '';
+    elStatus.hidden = !snap.galat;
     elToggle.textContent = snap.sedangMain ? '⏸' : '▶';
     if (typeof snap.kemajuan === 'number' && elProgIsi) elProgIsi.style.width = snap.kemajuan + '%';
-    if (elQari.value !== snap.qari) elQari.value = snap.qari;
+    if (qariKini !== snap.qari) aturTombolQari(snap.qari);
     var cocok = snap.jenis === 'surah' && snap.surah === nomor;
     if (cocok) {
       if (snap.ayat !== ayatSorot) {
@@ -386,8 +440,7 @@ body.layar-penuh{padding-bottom:14px}
   document.getElementById('pl-prev').addEventListener('click', function () { HisaPlayer.sebelumnya(); });
   document.getElementById('pl-next').addEventListener('click', function () { HisaPlayer.berikutnya(); });
   document.getElementById('pl-stop').addEventListener('click', function () { HisaPlayer.berhenti(); });
-  elQari.addEventListener('change', function () { HisaPlayer.aturQari(elQari.value); });
-
+  
   /* ===== Keadaan data & tampilan ===== */
   var dataD = null;      /* surah dari grup-N.json (teks polos + latin + arti) */
   var dataT = null;      /* surah dari taj-grup-N.json (teks tajwid + halaman + juz) */
