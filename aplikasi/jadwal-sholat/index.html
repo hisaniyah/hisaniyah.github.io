@@ -201,26 +201,28 @@
      halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/) dan Pengaturan.
      Format lama dibaca juga: 'adzan' -> Mishary (Subuh -> Subuh Mishary),
      'notif' -> 'bawaan', boolean false -> 'senyap'. */
-  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', bawaan: '⏰', senyap: '🚫' };
-  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', bawaan: 'Alarm HP', senyap: 'Senyap' };
-  const MODE_BAWAAN = { imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
+  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', sahur: '🔊', bawaan: '⏰', senyap: '🚫' };
+  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', sahur: 'Suara Sahur', bawaan: 'Alarm HP', senyap: 'Senyap' };
+  const MODE_BAWAAN = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const MODE_SUARA = {
     adzan_mishary: ADZAN_URL,
     adzan_makkah: '/assets/audio/adzan-makkah.mp3',
     adzan_kurdi: '/assets/audio/adzan-kurdi.mp3',
     adzan_subuh_mishary: '/assets/audio/adzan-subuh-mishary.mp3',
     adzan_subuh_makkah: '/assets/audio/adzan-subuh-makkah.mp3',
-    tarhim: '/assets/audio/tarhim.mp3'
+    tarhim: '/assets/audio/tarhim.mp3',
+    sahur: '/assets/audio/sahur.mp3'
   };
   function bacaMode() {
     let o = {};
     try { o = JSON.parse(localStorage.getItem('hisa_notif_sholat') || '{}') || {}; } catch (e) {}
     const hasil = {};
-    DELAPAN.forEach(([k]) => {
+    [['sahur'], ...DELAPAN].forEach(([k]) => {
       let v = o[k];
       if (v === 'adzan') v = k === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
       if (k === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) v = 'adzan_subuh_mishary';
-      if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = 'adzan_mishary';
+      if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = k === 'sahur' ? 'sahur' : 'adzan_mishary';
+      if (k !== 'sahur' && v === 'sahur') v = MODE_BAWAAN[k];
       if (MODE_LABEL[v]) hasil[k] = v;
       else if (v === 'notif' || v === 'bedug' || v === 'kentongan') hasil[k] = 'bawaan';
       else if (v === false) hasil[k] = 'senyap';
@@ -266,8 +268,9 @@
     return aktif;
   }
   /* Sahur = 40 menit sebelum Imsak (perintah tuan besar 26 Des 2026).
-     Hanya ditampilkan, TANPA bunyi/alarm: skema alarm (web + native
-     alarm.js) tetap 8 waktu yang ada, tidak menambah fitur bunyi baru. */
+     Sejak paket 1.42 Sahur punya alarm sendiri (bunyi Suara Sahur,
+     skema sama Imsak: hanya Ramadhan bawaan / setiap hari); tombol
+     bunyi di barisnya membuka halaman pilihan bunyi waktu Sahur. */
   function jamSahur(imsak) {
     if (!imsak) return '--:--';
     const [jj, mm] = String(imsak).split(':').map(Number);
@@ -282,6 +285,7 @@
         '<span class="ikon" aria-hidden="true">🍽</span>' +
         '<span class="nama">Sahur<small>40 menit sebelum Imsak</small></span>' +
         '<span class="jam">' + jamSahur(j.imsak) + '</span>' +
+        '<button type="button" class="notif" data-notif="sahur" title="Mode bunyi: ' + MODE_LABEL[modeNotif.sahur] + ' — ketuk untuk memilih bunyi" aria-label="Mode bunyi Sahur: ' + MODE_LABEL[modeNotif.sahur] + '. Ketuk untuk memilih bunyi.">' + MODE_IKON[modeNotif.sahur] + '<small>' + MODE_LABEL[modeNotif.sahur] + '</small></button>' +
       '</div>';
     el('daftar-jadwal').innerHTML = barisSahur + DELAPAN.map(([k, n, ikon]) =>
       '<div class="js-baris' + (k === berjalan ? ' berjalan' : '') + '">' +
@@ -384,6 +388,7 @@
     if (audioBunyi) { try { audioBunyi.pause(); } catch (e) {} }
   });
   function imsakHanyaRamadhan() { try { return localStorage.getItem('hisa_notif_imsak_ramadhan') !== '0'; } catch (e) { return true; } }
+  function sahurHanyaRamadhan() { try { return localStorage.getItem('hisa_notif_sahur_ramadhan') !== '0'; } catch (e) { return true; } }
   function bulanRamadhan() {
     try { return new Intl.DateTimeFormat('en-u-ca-islamic', { month: 'numeric' }).format(new Date()) === '9'; } catch (e) { return false; }
   }
@@ -391,8 +396,8 @@
     if (!jadwalHariIni) return;
     const sekarang = new Date();
     const tglKunci = ShJadwal.kunciTanggal(sekarang);
-    for (const [k, nama] of DELAPAN.map(d => [d[0], d[1]])) {
-      const jam = jadwalHariIni[k];
+    for (const [k, nama] of [['sahur', 'Sahur'], ...DELAPAN.map(d => [d[0], d[1]])]) {
+      const jam = k === 'sahur' ? jamSahur(jadwalHariIni.imsak) : jadwalHariIni[k];
       if (!jam) continue;
       const [jj, mm] = jam.split(':').map(Number);
       const t = new Date(sekarang); t.setHours(jj, mm, 0, 0);
@@ -403,6 +408,7 @@
         const mode = modeNotif[k];
         if (mode === 'senyap') continue;
         if (k === 'imsak' && imsakHanyaRamadhan() && !bulanRamadhan()) continue;
+        if (k === 'sahur' && sahurHanyaRamadhan() && !bulanRamadhan()) continue;
         tampilBanner('🕌 Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
         if ('Notification' in window && Notification.permission === 'granted') {
           try { new Notification('Waktu ' + nama + ' telah tiba', { body: 'Pukul ' + jam + ' WIB · ' + ShJadwal.labelKota(kota), tag: 'hisa-sholat-' + k }); } catch (e) {}
