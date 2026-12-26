@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pengaturan Alarm — MyHisaniyah</title>
+<meta name="description" content="Atur bunyi alarm tiap waktu sholat MyHisaniyah: notifikasi saja, senyap, adzan, tarhim, atau alarm bawaan HP.">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/aplikasi/aplikasi.css">
+<style>
+.bar-atas-teal { background: linear-gradient(135deg, #017a7a, var(--teal) 55%, var(--teal-gelap)); color: #fff; margin: -14px -14px 0; padding: 18px 16px 17px; display: flex; align-items: center; gap: 14px; border-radius: 0 0 20px 20px; box-shadow: 0 8px 20px rgba(1,103,103,.28); }
+.bar-atas-teal .kembali { color: #fff; font-size: 19px; font-weight: 900; line-height: 1; text-decoration: none; }
+.bar-atas-teal .t { font-size: 17px; font-weight: 800; }
+.daftar-alarm { margin-top: 16px; }
+.kotak-alarm { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e2ebeb; border-radius: 14px; padding: 15px 16px; margin-bottom: 10px; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 2px 8px rgba(20,51,47,.04); }
+.kotak-alarm .teks { flex: 1 1 auto; min-width: 0; }
+.kotak-alarm .nama { font-size: 15.5px; font-weight: 800; color: #14332f; }
+.kotak-alarm .ket { font-size: 12.5px; color: #7a8a8a; margin-top: 2px; }
+.kotak-alarm .nilai { flex: none; font-size: 13.5px; color: #7a8a8a; text-align: right; }
+.kotak-alarm .panah { flex: none; color: #016767; font-size: 17px; font-weight: 800; }
+.catatan-alarm { font-size: 12.5px; color: #7a8a8a; text-align: center; margin: 14px 8px 0; line-height: 1.6; }
+.lembar-latar { position: fixed; inset: 0; background: rgba(10,30,32,.55); z-index: 60; display: none; align-items: flex-end; justify-content: center; }
+.lembar-latar.tampil { display: flex; }
+.lembar-bawah { background: #fff; width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; border-radius: 18px 18px 0 0; padding: 10px 18px 22px; box-sizing: border-box; }
+.lembar-bawah .pegangan { width: 42px; height: 4.5px; background: #dfe9e9; border-radius: 99px; margin: 2px auto 14px; }
+.lembar-bawah h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #14332f; }
+.lembar-bawah .sub { font-size: 13px; color: #7a8a8a; margin: 0 0 14px; }
+.pilihan-radio { display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; background: #fff; border: 1.5px solid #dfe9e9; border-radius: 12px; padding: 14px 16px; margin-bottom: 9px; font: inherit; font-size: 15px; font-weight: 700; color: #14332f; text-align: left; cursor: pointer; }
+.pilihan-radio .radio { flex: none; width: 21px; height: 21px; border-radius: 50%; border: 2px solid #b9cbcb; box-sizing: border-box; }
+.pilihan-radio.terpilih { border-color: #016767; background: #eef6f5; }
+.pilihan-radio.terpilih .radio { border-color: #016767; background: radial-gradient(circle, #016767 0 6px, transparent 7px); }
+.grup-panel { font-size: 14px; font-weight: 800; color: #016767; margin: 16px 0 10px; }
+.baris-tombol { display: flex; gap: 12px; margin-top: 16px; }
+.btn-batal, .btn-simpan { flex: 1; padding: 14px; border-radius: 12px; border: none; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.btn-batal { background: #eef3f3; color: #33504c; }
+.btn-simpan { background: var(--teal); color: #fff; }
+html.tema-gelap .kotak-alarm { background: #12262a; border-color: #1d3236; box-shadow: none; }
+html.tema-gelap .kotak-alarm .nama { color: #e6f0ef; }
+html.tema-gelap .lembar-bawah { background: #12262a; }
+html.tema-gelap .lembar-bawah h3 { color: #e6f0ef; }
+html.tema-gelap .pilihan-radio { background: #12262a; border-color: #23484c; color: #e6f0ef; }
+html.tema-gelap .pilihan-radio.terpilih { border-color: #2a9d8f; background: #17383b; }
+html.tema-gelap .btn-batal { background: #1d3236; color: #e6f0ef; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar-atas-teal">
+    <a class="kembali" href="/aplikasi/pengaturan/" aria-label="Kembali ke Pengaturan">←</a>
+    <div class="t">Pengaturan Alarm</div>
+  </div>
+
+  <div class="daftar-alarm" id="daftar-alarm"></div>
+  <p class="catatan-alarm">Seluruh kotak bisa diklik untuk memilih suara alarmnya.</p>
+</div>
+
+<div class="lembar-latar" id="lembar-pilihan" role="dialog" aria-modal="true" aria-labelledby="lembar-judul">
+  <div class="lembar-bawah">
+    <div class="pegangan"></div>
+    <h3 id="lembar-judul">Suara Alarm</h3>
+    <p class="sub" id="lembar-sub"></p>
+    <div id="pilihan-suara"></div>
+    <div id="bagian-jadwal-sahur" style="display:none">
+      <div class="grup-panel">Jadwal Sahur</div>
+      <div id="pilihan-jadwal-sahur"></div>
+    </div>
+    <div class="baris-tombol">
+      <button type="button" class="btn-batal" id="btn-batal">Batal</button>
+      <button type="button" class="btn-simpan" id="btn-simpan">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bawah" aria-label="Navigasi aplikasi">
+  <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
+  <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
+  <a href="/aplikasi/berita/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h13v14H4zM17 8h3v11h-3"/></svg>Berita</a>
+  <a href="/aplikasi/kalender-hijriah/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="17.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="17.4" r="1.1" fill="currentColor" stroke="none"/></svg>Kalender</a>
+  <a class="aktif" href="/aplikasi/pengaturan/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Pengaturan<span class="garis" style="display:block"></span></a>
+</nav>
+
+<script src="/assets/js/native.js"></script>
+<script src="/aplikasi/alarm.js?v=20261227"></script>
+<script>
+(function () {
+  'use strict';
+  var A = window.HisaAlarm;
+  function el(id) { return document.getElementById(id); }
+  if (!A) return;
+
+  function gambarDaftar() {
+    var mode = A.bacaMode();
+    el('daftar-alarm').innerHTML = A.WAKTU.map(function (w) {
+      var kunci = w[0], nama = w[1];
+      var ket = kunci === 'sahur' ? '<div class="ket">40 menit sebelum Imsak</div>' : '';
+      return '<button type="button" class="kotak-alarm" data-waktu="' + kunci + '" aria-label="Pengaturan alarm ' + nama + ': ' + A.LABEL_BUNYI[mode[kunci]] + '">' +
+        '<span class="teks"><span class="nama">' + nama + '</span>' + ket + '</span>' +
+        '<span class="nilai">' + A.LABEL_BUNYI[mode[kunci]] + '</span>' +
+        '<span class="panah" aria-hidden="true">›</span></button>';
+    }).join('');
+  }
+  gambarDaftar();
+
+  /* Panel pilihan suara: pilihan sementara, berlaku sesudah Simpan;
+     Batal membuang perubahan. */
+  var lembar = el('lembar-pilihan');
+  var waktuDipilih = null;
+  var modeSementara = null;
+  var sahurSementara = null;
+
+  function gambarPilihan() {
+    el('pilihan-suara').innerHTML = A.pilihanTampilUntuk(waktuDipilih).map(function (m) {
+      var terpilih = m === modeSementara;
+      return '<button type="button" class="pilihan-radio' + (terpilih ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + terpilih + '">' +
+        '<span class="radio" aria-hidden="true"></span><span>' + A.LABEL_BUNYI[m] + '</span></button>';
+    }).join('');
+    if (waktuDipilih === 'sahur') {
+      el('bagian-jadwal-sahur').style.display = 'block';
+      el('pilihan-jadwal-sahur').innerHTML = [[true, 'Hanya Bulan Ramadhan'], [false, 'Setiap Hari']].map(function (p) {
+        var terpilih = p[0] === sahurSementara;
+        return '<button type="button" class="pilihan-radio' + (terpilih ? ' terpilih' : '') + '" data-sahur-jadwal="' + (p[0] ? '1' : '0') + '" role="radio" aria-checked="' + terpilih + '">' +
+          '<span class="radio" aria-hidden="true"></span><span>' + p[1] + '</span></button>';
+      }).join('');
+    } else {
+      el('bagian-jadwal-sahur').style.display = 'none';
+      el('pilihan-jadwal-sahur').innerHTML = '';
+    }
+  }
+
+  function bukaPanel(kunci) {
+    waktuDipilih = kunci;
+    modeSementara = A.bacaMode()[kunci];
+    sahurSementara = A.bacaSahurRamadhan ? A.bacaSahurRamadhan() : true;
+    var nama = (A.WAKTU.find(function (w) { return w[0] === kunci; }) || [kunci, kunci])[1];
+    el('lembar-judul').textContent = 'Suara Alarm ' + nama;
+    el('lembar-sub').textContent = 'Pilih bunyi saat waktu ' + nama + ' tiba.';
+    gambarPilihan();
+    lembar.classList.add('tampil');
+  }
+  function tutupPanel() { lembar.classList.remove('tampil'); waktuDipilih = null; }
+
+  el('daftar-alarm').addEventListener('click', function (e) {
+    var kotak = e.target.closest('[data-waktu]');
+    if (kotak) bukaPanel(kotak.getAttribute('data-waktu'));
+  });
+  lembar.addEventListener('click', function (e) {
+    if (e.target === lembar) { tutupPanel(); return; }
+    var b = e.target.closest('[data-mode]');
+    if (b) { modeSementara = b.getAttribute('data-mode'); gambarPilihan(); return; }
+    var j = e.target.closest('[data-sahur-jadwal]');
+    if (j) { sahurSementara = j.getAttribute('data-sahur-jadwal') === '1'; gambarPilihan(); }
+  });
+  el('btn-batal').addEventListener('click', tutupPanel);
+  el('btn-simpan').addEventListener('click', function () {
+    if (!waktuDipilih) { tutupPanel(); return; }
+    A.simpanMode(waktuDipilih, modeSementara);
+    if (waktuDipilih === 'sahur' && A.simpanSahurRamadhan) {
+      A.simpanSahurRamadhan(sahurSementara);
+    }
+    gambarDaftar();
+    tutupPanel();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lembar.classList.contains('tampil')) tutupPanel();
+  });
+})();
+</script>
+</body>
+</html>
