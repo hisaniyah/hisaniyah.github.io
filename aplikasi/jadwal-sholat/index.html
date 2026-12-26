@@ -39,7 +39,7 @@
   .js-tgl .tengah { flex: 1; text-align: center; }
   .js-tgl .masehi { font-size: 15.5px; font-weight: 800; color: #173a3a; }
   .js-tgl .hijri { font-size: 12.5px; color: #7a8a8a; margin-top: 2px; }
-  .js-baris { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e6eeee; border-radius: 13px; padding: 11px 13px; margin-top: 8px; font-size: 14px; }
+  .js-baris { cursor: pointer; display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e6eeee; border-radius: 13px; padding: 11px 13px; margin-top: 8px; font-size: 14px; }
   .js-baris .ikon { font-size: 17px; width: 24px; text-align: center; color: #5b7a76; }
   .js-baris .nama { flex: 1; font-weight: 600; color: #24403e; }
   .js-baris .nama small { display: block; font-size: 11px; font-weight: 500; color: #7a8a8a; margin-top: 1px; }
@@ -146,7 +146,7 @@
     <p class="ket-kecil">Tombol PDF membuat berkas PDF jadwal sebulan, lalu membukanya ke WhatsApp untuk langsung dikirim.</p>
   </section>
 
-  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk ikon di kanan tiap waktu untuk memilih bunyi pengingatnya: adzan, tarhim, alarm bawaan HP, atau senyap — bunyinya bisa dicoba dulu sebelum dipilih. Bunyi berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
+  <p class="ket-kecil">Jadwal mengikuti data Kemenag untuk kota/kabupaten yang dipilih. Ketuk kotak tiap waktu untuk memilih bunyi pengingatnya: notifikasi saja (bawaan), senyap, adzan, tarhim, atau alarm bawaan HP — bunyinya bisa dicoba dulu sebelum dipilih. Bunyi berbunyi saat halaman ini terbuka; bunyi dari latar/kunci layar adalah fitur aplikasi Android.</p>
 </div>
 
 <div class="js-lapis" id="lapis-bagikan">
@@ -204,9 +204,11 @@
      halaman pilihan bunyi (/aplikasi/jadwal-sholat/bunyi/) dan Pengaturan.
      Format lama dibaca juga: 'adzan' -> Mishary (Subuh -> Subuh Mishary),
      'notif' -> 'bawaan', boolean false -> 'senyap'. */
-  const MODE_IKON = { adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', sahur: '🔊', sahur_tasahharu: '🔊', bawaan: '⏰', senyap: '🚫' };
-  const MODE_LABEL = { adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tasahharu', bawaan: 'Alarm HP', senyap: 'Senyap' };
-  const MODE_BAWAAN = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
+  const MODE_IKON = { notifikasi: '🔔', adzan_mishary: '🔊', adzan_makkah: '🔊', adzan_kurdi: '🔊', adzan_subuh_mishary: '🔊', adzan_subuh_makkah: '🔊', tarhim: '🔊', sahur: '🔊', sahur_tasahharu: '🔊', bawaan: '⏰', senyap: '🚫' };
+  const MODE_LABEL = { notifikasi: 'Notifikasi', adzan_mishary: 'Mishary', adzan_makkah: 'Makkah', adzan_kurdi: 'Kurdi', adzan_subuh_mishary: 'Subuh', adzan_subuh_makkah: 'Subuh Makkah', tarhim: 'Tarhim', sahur: 'Suara Sahur', sahur_tasahharu: 'Tasahharu', bawaan: 'Alarm HP', senyap: 'Senyap' };
+  /* Bawaan 27 Des 2026: Notifikasi saja untuk semua waktu; pilihan tersimpan pengguna tidak diubah. */
+  const MODE_BAWAAN = { sahur: 'notifikasi', imsak: 'notifikasi', subuh: 'notifikasi', terbit: 'notifikasi', dhuha: 'notifikasi', dzuhur: 'notifikasi', ashar: 'notifikasi', maghrib: 'notifikasi', isya: 'notifikasi' };
+  const MODE_BAWAAN_LAMA = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const MODE_SUARA = {
     adzan_mishary: ADZAN_URL,
     adzan_makkah: '/assets/audio/adzan-makkah.mp3',
@@ -225,9 +227,10 @@
       if (v === 'adzan') v = k === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
       if (k === 'subuh' && (v === 'adzan_mishary' || v === 'adzan_makkah' || v === 'adzan_kurdi')) v = 'adzan_subuh_mishary';
       if (k !== 'subuh' && (v === 'adzan_subuh_mishary' || v === 'adzan_subuh_makkah')) v = k === 'sahur' ? 'sahur' : 'adzan_mishary';
-      if (k !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = MODE_BAWAAN[k];
+      if (k !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = 'adzan_mishary';
       if (MODE_LABEL[v]) hasil[k] = v;
       else if (v === 'notif' || v === 'bedug' || v === 'kentongan') hasil[k] = 'bawaan';
+      else if (v === true) hasil[k] = MODE_BAWAAN_LAMA[k];
       else if (v === false) hasil[k] = 'senyap';
       else hasil[k] = MODE_BAWAAN[k];
     });
@@ -296,14 +299,14 @@
   function gambarDaftar(j, adalahHariIni) {
     const berjalan = adalahHariIni ? kunciBerjalan(j, new Date()) : '';
     const barisSahur =
-      '<div class="js-baris">' +
+      '<div class="js-baris" data-waktu="sahur" role="button" tabindex="0" aria-label="Pengaturan alarm Sahur">' +
         '<span class="ikon" aria-hidden="true">🍽</span>' +
         '<span class="nama">Sahur<small>40 menit sebelum Imsak</small></span>' +
         '<span class="jam">' + jamSahur(j.imsak) + '</span>' +
         '<button type="button" class="notif" data-notif="sahur" title="Mode bunyi: ' + MODE_LABEL[modeNotif.sahur] + ' — ketuk untuk memilih bunyi" aria-label="Mode bunyi Sahur: ' + MODE_LABEL[modeNotif.sahur] + '. Ketuk untuk memilih bunyi.">' + MODE_IKON[modeNotif.sahur] + '<small>' + MODE_LABEL[modeNotif.sahur] + '</small></button>' +
       '</div>';
     el('daftar-jadwal').innerHTML = barisSahur + DELAPAN.map(([k, n, ikon]) =>
-      '<div class="js-baris' + (k === berjalan ? ' berjalan' : '') + '">' +
+      '<div class="js-baris' + (k === berjalan ? ' berjalan' : '') + '" data-waktu="' + k + '" role="button" tabindex="0" aria-label="Pengaturan alarm ' + n + '">' +
         '<span class="ikon" aria-hidden="true">' + ikon + '</span>' +
         '<span class="nama">' + n + '</span>' +
         '<span class="jam">' + (j[k] || '--:--') + '</span>' +
@@ -341,11 +344,18 @@
   el('hari-kurang').addEventListener('click', () => { geserHari--; muatHarian(); });
   el('hari-tambah').addEventListener('click', () => { geserHari++; muatHarian(); });
 
+  /* Seluruh kotak baris waktu bisa diklik (27 Des 2026): membuka
+     halaman pilihan bunyi untuk waktu itu, bukan hanya ikonnya. */
+  function bukaBunyiWaktu(kunci) {
+    location.href = '/aplikasi/jadwal-sholat/bunyi/?waktu=' + encodeURIComponent(kunci);
+  }
   el('daftar-jadwal').addEventListener('click', e => {
-    const b = e.target.closest('button[data-notif]');
-    if (!b) return;
-    /* Ketuk ikon bunyi membuka halaman pilihan bunyi untuk waktu itu. */
-    location.href = '/aplikasi/jadwal-sholat/bunyi/?waktu=' + encodeURIComponent(b.getAttribute('data-notif'));
+    const baris = e.target.closest('[data-waktu]');
+    if (baris) bukaBunyiWaktu(baris.getAttribute('data-waktu'));
+  });
+  el('daftar-jadwal').addEventListener('keydown', e => {
+    const baris = e.target.closest('[data-waktu]');
+    if (baris && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); bukaBunyiWaktu(baris.getAttribute('data-waktu')); }
   });
 
   /* ================= HERO: berikutnya + hitung mundur ================= */
