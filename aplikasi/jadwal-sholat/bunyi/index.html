@@ -73,7 +73,9 @@
 (function () {
   const el = id => document.getElementById(id);
   const NAMA = { sahur: 'Sahur', imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
-  const BAWAAN = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
+  /* Bawaan 27 Des 2026: Notifikasi saja; pilihan tersimpan tidak diubah. */
+  const BAWAAN = { sahur: 'notifikasi', imsak: 'notifikasi', subuh: 'notifikasi', terbit: 'notifikasi', dhuha: 'notifikasi', dzuhur: 'notifikasi', ashar: 'notifikasi', maghrib: 'notifikasi', isya: 'notifikasi' };
+  const BAWAAN_LAMA = { sahur: 'sahur', imsak: 'tarhim', subuh: 'adzan_subuh_mishary', terbit: 'bawaan', dhuha: 'bawaan', dzuhur: 'adzan_mishary', ashar: 'adzan_mishary', maghrib: 'adzan_mishary', isya: 'adzan_mishary' };
   const SUMBER = {
     adzan_mishary: '/assets/audio/adzan-mishary.mp3',
     adzan_makkah: '/assets/audio/adzan-makkah.mp3',
@@ -86,30 +88,29 @@
   };
   /* Subuh hanya adzan Subuh; waktu lain hanya adzan biasa (paket 1.3). */
   const PILIHAN_BIASA = [
+    ['notifikasi', 'Notifikasi saja', false],
+    ['senyap', 'Senyap', false],
     ['adzan_mishary', 'Mishary Rashid', true],
-    ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
+    ['adzan_makkah', 'Makkah', true],
     ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
     ['tarhim', 'Tarhim', true],
-    ['bawaan', 'Alarm Bawaan HP', true],
-    ['senyap', 'Senyap', false]
+    ['bawaan', 'Alarm Bawaan HP', true]
   ];
   /* Sahur (Imsak - 40 menit): Suara Sahur di depan, sisanya pilihan Imsak. */
   const PILIHAN_SAHUR = [
+    ['notifikasi', 'Notifikasi saja', false],
+    ['senyap', 'Senyap', false],
     ['sahur', 'Suara Sahur', true],
     ['sahur_tasahharu', 'Tarhim Tasahharu', true],
-    ['adzan_mishary', 'Mishary Rashid', true],
-    ['adzan_makkah', 'Makkah — Syekh Ali Mulla', true],
-    ['adzan_kurdi', 'Mishary Rashid (Irama Kurdi)', true],
     ['tarhim', 'Tarhim', true],
-    ['bawaan', 'Alarm Bawaan HP', true],
-    ['senyap', 'Senyap', false]
+    ['bawaan', 'Alarm Bawaan HP', true]
   ];
   const PILIHAN_SUBUH = [
+    ['notifikasi', 'Notifikasi saja', false],
+    ['senyap', 'Senyap', false],
     ['adzan_subuh_mishary', 'Subuh — Mishary Rashid', true],
-    ['adzan_subuh_makkah', 'Subuh Makkah — Syekh Ali Mulla', true],
-    ['tarhim', 'Tarhim', true],
-    ['bawaan', 'Alarm Bawaan HP', true],
-    ['senyap', 'Senyap', false]
+    ['adzan_subuh_makkah', 'Subuh — Makkah', true],
+    ['bawaan', 'Alarm Bawaan HP', true]
   ];
   const waktu = (new URLSearchParams(location.search).get('waktu') || 'subuh').toLowerCase();
   const kunci = NAMA[waktu] ? waktu : 'subuh';
@@ -128,9 +129,10 @@
   function modeKini() {
     let v = bacaSemua()[kunci];
     if (v === 'adzan') v = kunci === 'subuh' ? 'adzan_subuh_mishary' : 'adzan_mishary';
-    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = BAWAAN[kunci];
-    if (PILIHAN.some(p => p[0] === v)) return v;
+    if (kunci !== 'sahur' && (v === 'sahur' || v === 'sahur_tasahharu')) v = 'adzan_mishary';
+    if (PILIHAN.some(p => p[0] === v) || LABEL_LAMA[v]) return v;
     if (v === 'notif' || v === 'bedug' || v === 'kentongan') return 'bawaan';
+    if (v === true) return BAWAAN_LAMA[kunci];
     if (v === false) return 'senyap';
     return BAWAAN[kunci];
   }
@@ -191,9 +193,14 @@
   }
 
   /* ---------- Daftar pilihan bunyi ---------- */
+  const LABEL_LAMA = { tarhim: 'Tarhim', adzan_mishary: 'Mishary Rashid', adzan_makkah: 'Makkah', adzan_kurdi: 'Mishary Rashid (Irama Kurdi)' };
   function gambarPilihan() {
     const kini = modeKini();
-    el('bn-pilihan').innerHTML = PILIHAN.map(([m, label, bisaPutar]) =>
+    const daftar = PILIHAN.slice();
+    if (!daftar.some(p => p[0] === kini) && LABEL_LAMA[kini]) {
+      daftar.splice(daftar.length - 1, 0, [kini, LABEL_LAMA[kini], true]);
+    }
+    el('bn-pilihan').innerHTML = daftar.map(([m, label, bisaPutar]) =>
       '<button type="button" class="bn-baris' + (m === kini ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + (m === kini) + '">' +
         '<span class="radio" aria-hidden="true"></span>' +
         '<span class="nama">' + label + '</span>' +
@@ -210,7 +217,7 @@
     const m = baris.getAttribute('data-mode');
     simpan(m);
     gambarPilihan();
-    const label = (PILIHAN.find(p => p[0] === m) || [])[1] || m;
+    const label = (PILIHAN.find(p => p[0] === m) || [])[1] || LABEL_LAMA[m] || m;
     toast('Bunyi ' + NAMA[kunci] + ': ' + label);
   });
 
