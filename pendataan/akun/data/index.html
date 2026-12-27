@@ -5,6 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Data Alumni — Portal Alumni HISANIYAH</title>
 <meta name="description" content="Formulir data alumni HISANIYAH di Portal Alumni.">
+<script>
+/* Anti-kedip (27 Des 2026): kelas wajah aplikasi + tema dipasang sejak
+   <head>, sebelum cat pertama. Sebelumnya native.js di akhir body yang
+   memasangnya, sehingga wajah web berkedip tampil dulu lalu bergeser.
+   Deteksinya meniru native.js persis; alur login tidak disentuh. */
+(function(){try{
+  var p=location.pathname;
+  var portal=(p==='/pendataan'||p.indexOf('/pendataan/')===0)&&p.indexOf('/pendataan/admin')!==0;
+  var nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  var mode=nat||new URLSearchParams(location.search).get('mode')==='aplikasi'
+    ||sessionStorage.getItem('hisa_mode_aplikasi')==='1'
+    ||localStorage.getItem('hisa_mode_aplikasi')==='1';
+  if(portal&&mode)document.documentElement.classList.add('di-aplikasi','wajah-portal');
+  var t=localStorage.getItem('hisa_tema');
+  if(t==='gelap'||(t==='perangkat'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('tema-gelap');
+  if(!localStorage.getItem('hisa_session')){
+    location.replace(document.documentElement.classList.contains('wajah-portal')?'/pendataan/?mode=aplikasi':'/pendataan/');
+  }
+}catch(e){}})();
+</script>
+<style>
+/* Gaya kritis anti-kedip: latar + ruang kop aplikasi dicadangkan sejak
+   cat pertama; kop yang disuntikkan native.js masuk ke ruang itu
+   (margin negatif) sehingga isi tidak terdorong turun. */
+html{background:#f6f8f7}
+html.tema-gelap{background:#0b1719}
+html.di-aplikasi body{padding-top:env(safe-area-inset-top,0px)}
+html.wajah-portal body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;background:#f6f8f7!important}
+html.wajah-portal body:not(.portal-page){padding-top:calc(env(safe-area-inset-top,0px) + 57px)}
+html.wajah-portal .kop-aplikasi{margin-top:-57px}
+html.di-aplikasi #site-header,html.di-aplikasi #site-footer,html.di-aplikasi .bottom-nav{display:none!important}
+html.wajah-portal .portal-sidebar,html.wajah-portal .portal-overlay,html.wajah-portal .portal-bnav{display:none!important}
+html.wajah-portal .portal-topbar .burger,html.wajah-portal .portal-topbar .brand-mini{display:none!important}
+html.wajah-portal .portal-swoosh,html.wajah-portal .portal-wave,html.wajah-portal .portal-kembali-web{display:none!important}
+</style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,7 +133,7 @@
   const $ = x => document.getElementById(x);
   const { esc } = HisaData;
   const ses = HisaData.getSession();
-  if (!ses) { location.href = '/pendataan/masuk/'; return; }
+  if (!ses) { location.href = document.documentElement.classList.contains('wajah-portal') ? '/pendataan/?mode=aplikasi' : '/pendataan/'; return; }
   document.querySelectorAll('.btn-keluar-portal').forEach(b => b.addEventListener('click', async () => {
     try { await HisaData.apiCall('auth.logout', {}); } catch(err){}
     HisaData.clearSession(); location.href = '/';
