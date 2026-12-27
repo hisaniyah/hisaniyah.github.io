@@ -5,6 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard — Portal Alumni HISANIYAH</title>
 <meta name="description" content="Dashboard Portal Alumni HISANIYAH: kelola data alumni, keluarga, dan kartu anggota digital Anda.">
+<script>
+/* Anti-kedip (27 Des 2026): kelas wajah aplikasi + tema dipasang sejak
+   <head>, sebelum cat pertama. Sebelumnya native.js di akhir body yang
+   memasangnya, sehingga wajah web berkedip tampil dulu lalu bergeser.
+   Deteksinya meniru native.js persis; alur login tidak disentuh. */
+(function(){try{
+  var p=location.pathname;
+  var portal=(p==='/pendataan'||p.indexOf('/pendataan/')===0)&&p.indexOf('/pendataan/admin')!==0;
+  var nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  var mode=nat||new URLSearchParams(location.search).get('mode')==='aplikasi'
+    ||sessionStorage.getItem('hisa_mode_aplikasi')==='1'
+    ||localStorage.getItem('hisa_mode_aplikasi')==='1';
+  if(portal&&mode)document.documentElement.classList.add('di-aplikasi','wajah-portal');
+  var t=localStorage.getItem('hisa_tema');
+  if(t==='gelap'||(t==='perangkat'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('tema-gelap');
+  if(!localStorage.getItem('hisa_session')){
+    location.replace(document.documentElement.classList.contains('wajah-portal')?'/pendataan/?mode=aplikasi':'/pendataan/');
+  }
+}catch(e){}})();
+</script>
+<style>
+/* Gaya kritis anti-kedip: latar + ruang kop aplikasi dicadangkan sejak
+   cat pertama; kop yang disuntikkan native.js masuk ke ruang itu
+   (margin negatif) sehingga isi tidak terdorong turun. */
+html{background:#f6f8f7}
+html.tema-gelap{background:#0b1719}
+html.di-aplikasi body{padding-top:env(safe-area-inset-top,0px)}
+html.wajah-portal body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;background:#f6f8f7!important}
+html.wajah-portal body:not(.portal-page){padding-top:calc(env(safe-area-inset-top,0px) + 57px)}
+html.wajah-portal .kop-aplikasi{margin-top:-57px}
+html.di-aplikasi #site-header,html.di-aplikasi #site-footer,html.di-aplikasi .bottom-nav{display:none!important}
+html.wajah-portal .portal-sidebar,html.wajah-portal .portal-overlay,html.wajah-portal .portal-bnav{display:none!important}
+html.wajah-portal .portal-topbar .burger,html.wajah-portal .portal-topbar .brand-mini{display:none!important}
+html.wajah-portal .portal-swoosh,html.wajah-portal .portal-wave,html.wajah-portal .portal-kembali-web{display:none!important}
+</style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,6 +118,14 @@ html.tema-gelap .kartu-ubah .field label{color:#a9c0be}
 html.tema-gelap .kartu-ubah .field input,html.tema-gelap .kartu-ubah .field select,html.tema-gelap .kartu-ubah .field textarea{background:#12282b;border-color:#2c545a;color:#e6f0ef}
 html.tema-gelap .kartu-ubah .field input:disabled,html.tema-gelap .kartu-ubah .field select:disabled,html.tema-gelap .kartu-ubah .field textarea:disabled{background:#0f2225;color:#7d9494}
 html.tema-gelap #ubah-status{color:#35c4bb}
+/* Kerangka awal dashboard (anti-kedip 27 Des 2026): tinggi sama dengan
+   kartu sapaan + tiga baris menu wajah aplikasi. */
+.kerangka-awal .ka-sapaan{height:118px;border-radius:20px;background:linear-gradient(120deg,#014545,#016767 60%,#027C78);margin-bottom:16px}
+.kerangka-awal .ka-menu{background:#fff;border:1px solid #e2ebeb;border-radius:18px;padding:4px 16px}
+.kerangka-awal .ka-menu span{display:block;height:64px;border-bottom:1px solid #eef3f3}
+.kerangka-awal .ka-menu span:last-child{border-bottom:none}
+html.tema-gelap .kerangka-awal .ka-menu{background:#173034;border-color:#23484c}
+html.tema-gelap .kerangka-awal .ka-menu span{border-bottom-color:#23484c}
 </style>
 </head>
 <body>
@@ -112,7 +156,7 @@ html.tema-gelap #ubah-status{color:#35c4bb}
       <span class="brand-mini"><img src="/assets/img/logo-hisaniyah-trans-256.webp" alt="">Portal Alumni</span>
       <button class="portal-keluar btn-keluar-portal" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h3.4A2.6 2.6 0 0 1 20 6.6v10.8a2.6 2.6 0 0 1-2.6 2.6H14"/><path d="M10 16.5 5 12l5-4.5M5 12h11"/></svg>Keluar</button>
     </div>
-    <main class="portal-content" id="akun-box"><p style="color:var(--ink-soft);font-weight:600">Memuat akun…</p></main>
+    <main class="portal-content" id="akun-box"><div class="kerangka-awal" aria-hidden="true"><div class="ka-sapaan"></div><div class="ka-menu"><span></span><span></span><span></span></div></div><p class="sr-muat" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Memuat akun…</p></main>
   </div>
 </div>
 <div class="portal-overlay" id="portal-overlay"></div>
@@ -125,7 +169,7 @@ html.tema-gelap #ubah-status{color:#35c4bb}
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/assets/js/kta-download.js?v=3"></script>
+<script src="/assets/js/kta-download.js?v=4"></script>
 <script src="/assets/js/foto-crop.js"></script>
 <script>
   (function(){
@@ -142,11 +186,11 @@ html.tema-gelap #ubah-status{color:#35c4bb}
   const box = document.getElementById('akun-box');
   const { esc } = HisaData;
   const ses = HisaData.getSession();
-  if (!ses) { location.href = '/pendataan/masuk/'; return; }
+  if (!ses) { location.href = document.documentElement.classList.contains('wajah-portal') ? '/pendataan/?mode=aplikasi' : '/pendataan/'; return; }
   let me;
   try { me = await HisaData.apiCall('auth.me', {}); }
   catch(e) {
-    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/masuk/'; return; }
+    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = document.documentElement.classList.contains('wajah-portal') ? '/pendataan/?mode=aplikasi' : '/pendataan/'; return; }
     box.innerHTML = '<div class="notice">Tidak dapat terhubung ke server akun saat ini. Coba muat ulang halaman.</div>'; return;
   }
   const u = me.user;
