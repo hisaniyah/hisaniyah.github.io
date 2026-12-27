@@ -11,15 +11,15 @@ jobs:
         run: |
           set -e
           curl -sfL https://hisaniyah.web.app/sitemap.xml -o sitemap.xml
-          mkdir -p assets/js assets/img/berita
+          mkdir -p assets/js assets/img/berita berita/mengintip-cara-ulama-berijtihad berita/mengamalkan-hadis-hadis-yang-sudah-diproses-ijtihad-ulama berita/liburan-pondok-dengan-ziarah berita/pola-interaksi-di-pesantren berita/di-atas-hak-dan-kewajiban-untuk-kelanggengan-pernikahan
           curl -sfL https://hisaniyah.web.app/assets/js/berita-statis.js -o assets/js/berita-statis.js
           curl -sfL https://hisaniyah.web.app/assets/img/berita/mengintip-cara-ulama-berijtihad.jpg -o assets/img/berita/mengintip-cara-ulama-berijtihad.jpg
           curl -sfL https://hisaniyah.web.app/assets/img/berita/mengintip-cara-ulama-berijtihad-og.jpg -o assets/img/berita/mengintip-cara-ulama-berijtihad-og.jpg
-          for slug in $(grep -oE 'https://hisaniyah\.or\.id/berita/[^/]+/' sitemap.xml | sed -E 's|.*/berita/([^/]+)/|\1|' | sort -u); do
-            mkdir -p "berita/$slug"
-            curl -sfL "https://hisaniyah.web.app/berita/$slug/index.html" -o "berita/$slug/index.html"
-            echo "ok $slug"
-          done
+          curl -sfL https://hisaniyah.web.app/berita/mengintip-cara-ulama-berijtihad/index.html -o berita/mengintip-cara-ulama-berijtihad/index.html
+          curl -sfL https://hisaniyah.web.app/berita/mengamalkan-hadis-hadis-yang-sudah-diproses-ijtihad-ulama/index.html -o berita/mengamalkan-hadis-hadis-yang-sudah-diproses-ijtihad-ulama/index.html
+          curl -sfL https://hisaniyah.web.app/berita/liburan-pondok-dengan-ziarah/index.html -o berita/liburan-pondok-dengan-ziarah/index.html
+          curl -sfL https://hisaniyah.web.app/berita/pola-interaksi-di-pesantren/index.html -o berita/pola-interaksi-di-pesantren/index.html
+          curl -sfL https://hisaniyah.web.app/berita/di-atas-hak-dan-kewajiban-untuk-kelanggengan-pernikahan/index.html -o berita/di-atas-hak-dan-kewajiban-untuk-kelanggengan-pernikahan/index.html
       - name: Commit dan push
         run: |
           git config user.name "hisaniyah"
