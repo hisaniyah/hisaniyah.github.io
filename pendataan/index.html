@@ -5,6 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portal Alumni — HISANIYAH</title>
 <meta name="description" content="Portal Alumni HISANIYAH: kelola data alumni dan kartu anggota digital Anda dalam satu tempat.">
+<script>
+/* Anti-kedip (27 Des 2026): kelas wajah aplikasi + tema dipasang sejak
+   <head>, sebelum cat pertama. Sebelumnya native.js di akhir body yang
+   memasangnya, sehingga wajah web berkedip tampil dulu lalu bergeser.
+   Deteksinya meniru native.js persis; alur login tidak disentuh. */
+(function(){try{
+  var p=location.pathname;
+  var portal=(p==='/pendataan'||p.indexOf('/pendataan/')===0)&&p.indexOf('/pendataan/admin')!==0;
+  var nat=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+  var mode=nat||new URLSearchParams(location.search).get('mode')==='aplikasi'
+    ||sessionStorage.getItem('hisa_mode_aplikasi')==='1'
+    ||localStorage.getItem('hisa_mode_aplikasi')==='1';
+  if(portal&&mode)document.documentElement.classList.add('di-aplikasi','wajah-portal');
+  var t=localStorage.getItem('hisa_tema');
+  if(t==='gelap'||(t==='perangkat'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('tema-gelap');
+  if(localStorage.getItem('hisa_session'))document.documentElement.classList.add('sesi-ada');
+}catch(e){}})();
+</script>
+<style>
+/* Gaya kritis anti-kedip: latar + ruang kop aplikasi dicadangkan sejak
+   cat pertama; kop yang disuntikkan native.js masuk ke ruang itu
+   (margin negatif) sehingga isi tidak terdorong turun. */
+html{background:#f6f8f7}
+html.tema-gelap{background:#0b1719}
+html.di-aplikasi body{padding-top:env(safe-area-inset-top,0px)}
+html.wajah-portal body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important;background:#f6f8f7!important}
+html.wajah-portal body:not(.portal-page){padding-top:calc(env(safe-area-inset-top,0px) + 57px)}
+html.wajah-portal .kop-aplikasi{margin-top:-57px}
+html.di-aplikasi #site-header,html.di-aplikasi #site-footer,html.di-aplikasi .bottom-nav{display:none!important}
+html.wajah-portal .portal-sidebar,html.wajah-portal .portal-overlay,html.wajah-portal .portal-bnav{display:none!important}
+html.wajah-portal .portal-topbar .burger,html.wajah-portal .portal-topbar .brand-mini{display:none!important}
+html.wajah-portal .portal-swoosh,html.wajah-portal .portal-wave,html.wajah-portal .portal-kembali-web{display:none!important}
+html.sesi-ada .portal-login-wrap,html.sesi-ada .login-gelombang{visibility:hidden!important}
+</style>
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
