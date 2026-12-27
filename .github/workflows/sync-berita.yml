@@ -1,0 +1,29 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron berita dari Firebase
+        run: |
+          set -e
+          curl -sfL https://hisaniyah.web.app/sitemap.xml -o sitemap.xml
+          mkdir -p assets/js assets/img/berita
+          curl -sfL https://hisaniyah.web.app/assets/js/berita-statis.js -o assets/js/berita-statis.js
+          curl -sfL https://hisaniyah.web.app/assets/img/berita/mengintip-cara-ulama-berijtihad.jpg -o assets/img/berita/mengintip-cara-ulama-berijtihad.jpg
+          curl -sfL https://hisaniyah.web.app/assets/img/berita/mengintip-cara-ulama-berijtihad-og.jpg -o assets/img/berita/mengintip-cara-ulama-berijtihad-og.jpg
+          for slug in $(grep -oE 'https://hisaniyah\.or\.id/berita/[^/]+/' sitemap.xml | sed -E 's|.*/berita/([^/]+)/|\1|' | sort -u); do
+            mkdir -p "berita/$slug"
+            curl -sfL "https://hisaniyah.web.app/berita/$slug/index.html" -o "berita/$slug/index.html"
+            echo "ok $slug"
+          done
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git diff --cached --quiet && echo "tidak ada perubahan" || git commit -m "Berita: Mengintip Cara Ulama Berijtihad (seri Ma'ruf Khozin 27 Des 2026)"
+          git push
