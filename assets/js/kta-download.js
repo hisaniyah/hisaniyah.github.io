@@ -221,6 +221,36 @@
     try {
       var cv = await gambarKTA(d);
       var namaBerkas = 'KTA-' + (d.nomor || 'anggota').replace(/[^\w-]+/g, '') + '.png';
+      /* Aplikasi Android (WebView Capacitor) mengabaikan tautan unduh
+         blob: — ketukan tidak menghasilkan apa-apa (laporan tuan besar
+         27 Des 2026). Di aplikasi, PNG ditulis lewat plugin Filesystem
+         ke folder Dokumen HP; bila itu gagal, berkas dibagikan lewat
+         plugin Share agar bisa disimpan/dikirim dari dialog bagikan.
+         Pola sama dengan bagikanNative di Jadwal Sholat. */
+      var CAP = window.Capacitor;
+      if (CAP && CAP.isNativePlatform && CAP.isNativePlatform() && CAP.Plugins && CAP.Plugins.Filesystem) {
+        var base64 = cv.toDataURL('image/png').split(',')[1];
+        var tersimpan = false;
+        try {
+          await CAP.Plugins.Filesystem.writeFile({ path: namaBerkas, data: base64, directory: 'DOCUMENTS' });
+          tersimpan = true;
+        } catch (e1) {}
+        if (tersimpan) {
+          btn.disabled = false; btn.textContent = labelAsli;
+          alert('KTA tersimpan sebagai ' + namaBerkas + ' di folder Dokumen HP Anda.');
+          return;
+        }
+        if (CAP.Plugins.Share) {
+          try {
+            var tulis = await CAP.Plugins.Filesystem.writeFile({ path: namaBerkas, data: base64, directory: 'CACHE' });
+            await CAP.Plugins.Share.share({ title: 'Kartu Anggota HISANIYAH', url: tulis.uri, dialogTitle: 'Simpan / Bagikan KTA' });
+            btn.disabled = false; btn.textContent = labelAsli;
+            return;
+          } catch (e2) {
+            if (e2 && /cancel/i.test(e2.message || '')) { btn.disabled = false; btn.textContent = labelAsli; return; }
+          }
+        }
+      }
       if (cv.toBlob) {
         cv.toBlob(function (blob) {
           var a = document.createElement('a');
