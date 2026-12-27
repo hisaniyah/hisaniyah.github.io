@@ -5,10 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Kartu Anggota — Aplikasi HISANIYAH</title>
 <meta name="description" content="Kartu Tanda Anggota (KTA) digital HISANIYAH: kartu anggota Anda, nomor anggota, QR verifikasi, dan unduhan kartu.">
+<script>
+/* Anti-kedip (27 Des 2026): kelas mode aplikasi + tema sejak <head> dan
+   cek sesi di depan — belum login langsung ke halaman login wajah
+   aplikasi, tanpa perantara /pendataan/masuk/ yang berkedip. */
+(function(){try{
+  document.documentElement.classList.add('di-aplikasi');
+  var t=localStorage.getItem('hisa_tema');
+  if(t==='gelap'||(t==='perangkat'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.classList.add('tema-gelap');
+  if(!localStorage.getItem('hisa_session'))location.replace('/pendataan/?mode=aplikasi');
+}catch(e){}})();
+</script>
+<style>
+html{background:#f4f8f8}
+html.tema-gelap{background:#0b1719}
+html.di-aplikasi body{padding-top:env(safe-area-inset-top,0px)}
+</style>
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <style>
 /* Menu KTA gaya kartu peserta (keputusan tuan besar 15 Des 2026, meniru pola
@@ -147,6 +164,15 @@ html.tema-gelap .kta-nomor-panel .nomor,html.tema-gelap .kta-keadaan h2,html.tem
 html.tema-gelap .kta-salin{background:#173034;border-color:#2c545a}
 html.tema-gelap .kta-aksi .lingkar{background:#173034}
 html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
+/* Kerangka awal KTA (anti-kedip 27 Des 2026): kartu, panel nomor, dan
+   tiga aksi setinggi aslinya agar isi tidak melompat saat data tiba. */
+.kerangka-kta{margin-top:14px}
+.kerangka-kta .kk-kartu{aspect-ratio:85.6/54;border-radius:20px;background:linear-gradient(120deg,#014545 0%,#015C5C 45%,var(--teal) 72%,#027C78 100%);box-shadow:0 16px 34px rgba(1,80,80,.28)}
+.kerangka-kta .kk-panel{height:74px;margin-top:18px;background:#fff;border:1px solid var(--garis);border-radius:16px}
+.kerangka-kta .kk-aksi{display:flex;justify-content:space-around;margin-top:20px;padding-bottom:26px}
+.kerangka-kta .kk-aksi span{width:56px;height:56px;border-radius:50%;background:#e2f0ee}
+html.tema-gelap .kerangka-kta .kk-panel{background:#173034;border-color:#23484c}
+html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
 </style>
 </head>
 <body>
@@ -160,7 +186,7 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
     </div>
   </div>
 
-  <div id="kta-isi" aria-live="polite"><p class="berita-kosong">Memuat kartu anggota…</p></div>
+  <div id="kta-isi" aria-live="polite"><div class="kerangka-kta" aria-hidden="true"><div class="kk-kartu"></div><div class="kk-panel"></div><div class="kk-aksi"><span></span><span></span><span></span></div></div><p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Memuat kartu anggota…</p></div>
 </div>
 
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
@@ -190,7 +216,7 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/assets/js/kta-download.js?v=3"></script>
+<script src="/assets/js/kta-download.js?v=4"></script>
 <script>
 /* Menu KTA gaya kartu peserta (15 Des 2026): satu akun Google dapat mengelola
    beberapa data alumni — kartu digeser antar-anggota.
@@ -200,11 +226,11 @@ html.tema-gelap .kta-belum .baris{border-top-color:#23484c}
   const box = document.getElementById('kta-isi');
   const { esc } = HisaData;
   const ses = HisaData.getSession();
-  if (!ses) { location.href = '/pendataan/masuk/?mode=aplikasi'; return; }
+  if (!ses) { location.href = '/pendataan/?mode=aplikasi'; return; }
   let me;
   try { me = await HisaData.apiCall('auth.me', {}); }
   catch (e) {
-    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/masuk/?mode=aplikasi'; return; }
+    if (/Token|token/.test(e.message)) { HisaData.clearSession(); location.href = '/pendataan/?mode=aplikasi'; return; }
     box.innerHTML = '<div class="berita-gagal" style="margin-top:14px"><p>Kartu anggota belum dapat dimuat. Periksa koneksi internet Anda, lalu coba lagi.</p>' +
       '<button type="button" class="berita-ulang" id="kta-ulang">Coba Lagi</button></div>';
     document.getElementById('kta-ulang').addEventListener('click', () => location.reload());
