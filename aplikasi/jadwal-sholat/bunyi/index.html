@@ -225,9 +225,10 @@ html.tema-gelap .baris-pilihan .putar svg { fill: #35c4bb; }
     el('bn-pilihan').innerHTML = A.pilihanTampilUntuk(kunci).map(function (m) {
       var label = A.LABEL_BUNYI[m] || m;
       var terpilih = m === kini;
+      /* Senyap & Notifikasi saja tidak berbunyi — tanpa tombol play. */
       return '<button type="button" class="baris-pilihan' + (terpilih ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + terpilih + '">' +
         '<span class="nama">' + label + '</span>' +
-        '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + label + '">' + IKON_PUTAR + '</span>' +
+        (bisaPutar(m) ? '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + label + '">' + IKON_PUTAR + '</span>' : '') +
         '<span class="radio" aria-hidden="true"></span></button>';
     }).join('');
   }
