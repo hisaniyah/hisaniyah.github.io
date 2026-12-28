@@ -80,6 +80,77 @@
 
   if (!modeAplikasi) return; // website biasa: perilaku utuh, berhenti di sini
 
+  /* ---------- Penolong tombol back bersama (28 Des 2026) ----------
+     Lapis/lembar/modal bukan halaman sungguhan: tanpa catatan riwayat,
+     tombol back HP melompat ke halaman sebelumnya melewati lapis yang
+     sedang terbuka (kasus Panduan Lainnya -> Pengaturan). Setiap lapis
+     yang dibuka didaftarkan di sini: satu langkah riwayat (pushState
+     URL sama) dicatat, back HP menutup lapis teratas dulu (tumpukan
+     Panduan di dalam Pengaturan Lanjutan mundur selangkah demi
+     selangkah). Tutup programatik (panah kembali, ketuk latar, simpan)
+     berjalan sinkron seperti semula lewat HisaKembali.tutup(kunci);
+     langkah riwayatnya menjadi yatim dan dilewati otomatis saat back
+     berikutnya mendarat di atasnya, jadi tidak ada back yang mati.
+     Fungsi tutup boleh mengembalikan true bila lapisnya masih terbuka
+     sesudah mundur selangkah (langkah pemilih lokasi provinsi->desa,
+     langkah alur izin): langkah riwayat dicatat ulang agar back
+     berikutnya mundur selangkah lagi. */
+  (function () {
+    var tumpukan = [];
+    var nomor = 0;
+    function catat(entri) {
+      entri.n = ++nomor;
+      try { history.pushState({ hisaN: entri.n, hisaKunci: entri.kunci }, '', location.href); } catch (e) {}
+    }
+    window.HisaKembali = {
+      buka: function (kunci, tutup) {
+        for (var i = 0; i < tumpukan.length; i++) if (tumpukan[i].kunci === kunci) return;
+        var entri = { kunci: kunci, tutup: tutup, n: 0 };
+        tumpukan.push(entri);
+        catat(entri);
+      },
+      tutup: function (kunci) {
+        for (var i = tumpukan.length - 1; i >= 0; i--) {
+          if (tumpukan[i].kunci === kunci) {
+            var entri = tumpukan.splice(i, 1)[0];
+            try { entri.tutup(); } catch (e) {}
+            return true;
+          }
+        }
+        return false;
+      },
+      lupakan: function (kunci) {
+        tumpukan = tumpukan.filter(function (e) { return e.kunci !== kunci; });
+      },
+      ada: function (kunci) {
+        return tumpukan.some(function (e) { return e.kunci === kunci; });
+      }
+    };
+    window.addEventListener('popstate', function (ev) {
+      var nTujuan = (ev.state && ev.state.hisaN) || 0;
+      var adaTutup = false;
+      while (tumpukan.length && tumpukan[tumpukan.length - 1].n > nTujuan) {
+        var entri = tumpukan.pop();
+        adaTutup = true;
+        var masihTerbuka = false;
+        try { masihTerbuka = entri.tutup() === true; } catch (e) {}
+        if (masihTerbuka) {
+          tumpukan.push(entri);
+          catat(entri);
+          return;
+        }
+      }
+      /* Mendarat di langkah yatim (lapisnya sudah ditutup programatik
+         lalu lapis lain dibuka di atasnya): lewati otomatis agar satu
+         tekanan back tidak terasa mati. */
+      if (!adaTutup && ev.state && ev.state.hisaN
+          && !tumpukan.some(function (e) { return e.n === ev.state.hisaN; })
+          && (!tumpukan.length || tumpukan[tumpukan.length - 1].n < ev.state.hisaN)) {
+        try { history.back(); } catch (e) {}
+      }
+    });
+  })();
+
   /* ---------- 2. Wajah aplikasi ---------- */
   document.documentElement.classList.add('di-aplikasi');
   if (diPortal) document.documentElement.classList.add('wajah-portal');
@@ -691,12 +762,21 @@
         '<button type="button" data-alur="lewati" style="width:100%;min-height:50px;border:0;background:none;color:#5b7373;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px">Lewati</button>' +
       '</div>';
     document.body.appendChild(lapis);
+    /* Back HP melewati langkah izin ini (bukan keluar aplikasi);
+       langkah terakhir selesai seperti Lewati semua. */
+    if (window.HisaKembali) {
+      HisaKembali.buka('alur-izin', function () {
+        lanjut();
+        return alurIzinBerjalan;
+      });
+    }
 
     const el = function (nama) { return lapis.querySelector('[data-alur="' + nama + '"]'); };
     let indeks = 0;
     let menungguKembali = false;
 
     function selesai() {
+      if (window.HisaKembali) HisaKembali.lupakan('alur-izin');
       tandaiAlurIzinSelesai();
       document.removeEventListener('visibilitychange', saatKembali);
       lapis.remove();
