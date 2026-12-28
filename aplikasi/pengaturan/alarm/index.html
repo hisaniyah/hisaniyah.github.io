@@ -51,6 +51,25 @@
 .info-lanjutan { padding:12px 2px 10px; font-size:13.5px; color:#7d9794; line-height:1.55; border-top:1px solid #eef3f2; margin-top:8px; }
 html.tema-gelap .baris-lanjutan .nama { color:#35c4bb; }
 .teks-informasi { font-size: 13.5px; color: #5b7a77; line-height: 1.65; padding-bottom: 10px; }
+/* Test Alarm (preview v5): pilihan semua suara seperti alarm sholat,
+   tanpa ikon kiri, play teal tanpa frame, radio terpilih oranye. */
+.baris-pilihan { display: flex; align-items: center; gap: 14px; width: calc(100% + 12px); box-sizing: border-box; background: none; border: none; border-bottom: 1px solid #eef3f2; border-radius: 0; padding: 12px; margin: 2px -6px; font: inherit; font-size: 15.5px; font-weight: 600; color: #24403e; cursor: pointer; text-align: left; }
+.baris-pilihan:last-child { border-bottom: none; }
+.baris-pilihan .nama { flex: 1; min-width: 0; }
+.baris-pilihan .putar { flex: none; margin-left: auto; color: #016767; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: -6px; margin-bottom: -6px; }
+.baris-pilihan .putar svg { width: 26px; height: 26px; fill: #016767; stroke: none; }
+.baris-pilihan .radio { flex: none; margin-left: 12px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #b9cfcc; box-sizing: border-box; }
+.baris-pilihan.terpilih { background: #e2f3ee; border-radius: 14px; font-weight: 800; color: #015757; border-bottom-color: transparent; }
+.baris-pilihan.terpilih .radio { border-color: #FE880D; background: radial-gradient(circle, #FE880D 0 7px, #fff 8px); }
+.kotak-hitung { background: #e2f3ee; border-radius: 14px; padding: 12px 14px; margin: 12px 0 14px; }
+.kotak-hitung b { display: block; font-size: 14.5px; color: #015757; }
+.kotak-hitung span { font-size: 12.5px; color: #5b7a77; }
+html.tema-gelap .baris-pilihan { color: #e6f0ef; border-bottom-color: #1d3236; }
+html.tema-gelap .baris-pilihan.terpilih { background: #17383b; color: #7fe0d4; }
+html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(circle, #FE880D 0 7px, #12262a 8px); border-color: #FE880D; }
+html.tema-gelap .baris-pilihan .putar svg { fill: #35c4bb; }
+html.tema-gelap .kotak-hitung { background: #17383b; }
+html.tema-gelap .kotak-hitung b { color: #7fe0d4; }
 /* Lapis Panduan Lainnya (pindahan dari halaman Pengaturan). */
 .lapis-panduan { position: fixed; inset: 0; background: #f4f8f8; z-index: 64; display: none; overflow-y: auto; }
 .lapis-panduan.tampil { display: block; }
@@ -155,6 +174,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
         <div class="nama">Panduan Lainnya</div>
         <span class="panah" aria-hidden="true">›</span>
       </div>
+      <div class="baris-izin" data-izin="testalarm" role="button" tabindex="0">
+        <div class="nama">Test Alarm</div>
+        <span class="panah" aria-hidden="true">›</span>
+      </div>
     </div>
     <div class="baris-alarm-berikutnya" id="baris-alarm-berikutnya" style="display:none">
       <span id="alarm-berikutnya-teks"></span>
@@ -182,6 +205,24 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       <div id="panduan-merek"></div>
       <h4>Bunyi tiap waktu</h4>
       <p>Anda dapat mengganti bunyi tiap waktu pada daftar Notifikasi di halaman Alarm Waktu Sholat. Jadwal alarm mengikuti kota yang dipilih pada Lokasi dan Pengaturan Waktu Shalat.</p>
+    </div>
+  </div>
+</div>
+
+<div class="lapis-panduan" id="lapis-test-alarm" role="dialog" aria-modal="true" aria-label="Test Alarm">
+  <div class="dalam">
+    <div class="kop-teal-shalat">
+      <button type="button" id="test-kembali" aria-label="Kembali ke Pengaturan Lanjutan">←</button>
+      <div class="t">Test Alarm</div>
+    </div>
+    <div class="kartu-alarm">
+      <h2>Pilih Suara Test Alarm</h2>
+      <div id="daftar-test-alarm"></div>
+      <div class="kotak-hitung">
+        <b>Alarm uji berbunyi otomatis</b>
+        <span id="hitung-test">dalam 15 detik sesudah suara dipilih</span>
+      </div>
+      <div class="umpan-balik" id="test-umpan"></div>
     </div>
   </div>
 </div>
@@ -374,7 +415,8 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     var baris = e.target.closest('[data-izin]');
     if (!baris) return;
     var tujuan = baris.getAttribute('data-izin');
-    if (tujuan === 'panduan') { el('lapis-panduan').classList.add('tampil'); return; }
+    if (tujuan === 'panduan') { bukaLapis('lapis-panduan'); return; }
+    if (tujuan === 'testalarm') { bukaLapis('lapis-test-alarm'); return; }
     var berhasil = await A.bukaPengaturan(tujuan);
     if (!berhasil) {
       el('izin-umpan').textContent = 'Izin ini diatur di aplikasi Android HISANIYAH — buka Pengaturan > Alarm Waktu Sholat > Pengaturan Lanjutan di aplikasi untuk mengizinkannya.';
@@ -384,10 +426,134 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     var baris = e.target.closest('[data-izin]');
     if (baris && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); baris.click(); }
   });
-  el('buka-lanjutan').addEventListener('click', function () { el('lapis-lanjutan').classList.add('tampil'); });
+  /* Lapis Pengaturan Lanjutan / Panduan Lainnya / Test Alarm dicatat
+     ke penolong back bersama: tombol back HP menutup lapis teratas
+     dulu (Panduan/Test kembali ke Lanjutan, Lanjutan kembali ke
+     daftar Alarm Waktu Sholat), bukan melompat ke Pengaturan. */
+  function bukaLapis(id) {
+    el(id).classList.add('tampil');
+    el(id).scrollTop = 0;
+    if (window.HisaKembali) HisaKembali.buka(id, function () { el(id).classList.remove('tampil'); });
+  }
+  function tutupLapis(id) {
+    if (!(window.HisaKembali && HisaKembali.tutup(id))) el(id).classList.remove('tampil');
+  }
+  el('buka-lanjutan').addEventListener('click', function () { bukaLapis('lapis-lanjutan'); });
   el('buka-lanjutan').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el('buka-lanjutan').click(); } });
-  el('lanjutan-kembali').addEventListener('click', function () { el('lapis-lanjutan').classList.remove('tampil'); });
-  el('panduan-kembali').addEventListener('click', function () { el('lapis-panduan').classList.remove('tampil'); });
+  el('lanjutan-kembali').addEventListener('click', function () { tutupLapis('lapis-lanjutan'); });
+  el('panduan-kembali').addEventListener('click', function () { tutupLapis('lapis-panduan'); });
+  el('test-kembali').addEventListener('click', function () { tutupLapis('lapis-test-alarm'); });
+
+  /* ---------- Test Alarm (preview v5): menu paling bawah Pengaturan
+     Lanjutan; diklik muncul pilihan semua suara seperti alarm sholat.
+     Memilih suara langsung menjadwalkan alarm uji otomatis 15 detik
+     (plugin native AlarmSholat.tesAlarm), tanpa tombol tambahan.
+     Play kecil hanya mencoba bunyinya. Pilihan tersimpan setempat. */
+  var DAFTAR_TES = [
+    ['adzan_mishary', 'Adzan — Mishary Rashid'],
+    ['adzan_makkah', 'Adzan — Makkah'],
+    ['adzan_kurdi', 'Adzan — Mishary (Irama Kurdi)'],
+    ['adzan_subuh_mishary', 'Adzan Subuh'],
+    ['tarhim', 'Tarhim'],
+    ['sahur', 'Suara Sahur'],
+    ['sahur_tasahharu', 'Tarhim Tasahharu'],
+    ['bawaan', 'Alarm Bawaan HP'],
+    ['notifikasi', 'Notifikasi saja'],
+    ['senyap', 'Senyap']
+  ];
+  var IKON_PUTAR_TES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  var IKON_JEDA_TES = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.6v15H7zM13.4 4.5H17v15h-3.6z"/></svg>';
+  var tesTerpilih = 'adzan_mishary';
+  try {
+    var simpanTes = localStorage.getItem('hisa_test_alarm_bunyi');
+    if (DAFTAR_TES.some(function (d) { return d[0] === simpanTes; })) tesTerpilih = simpanTes;
+  } catch (e) {}
+  function gambarTes() {
+    el('daftar-test-alarm').innerHTML = DAFTAR_TES.map(function (d) {
+      var terpilih = d[0] === tesTerpilih;
+      return '<button type="button" class="baris-pilihan' + (terpilih ? ' terpilih' : '') + '" data-tes="' + d[0] + '" role="radio" aria-checked="' + terpilih + '">' +
+        '<span class="nama">' + d[1] + '</span>' +
+        '<span class="putar" data-putar-tes="' + d[0] + '" role="button" aria-label="Coba bunyi ' + d[1] + '">' + IKON_PUTAR_TES + '</span>' +
+        '<span class="radio" aria-hidden="true"></span></button>';
+    }).join('');
+  }
+  gambarTes();
+  var audioTes = null, tombolTesAktif = null, jedaHitung = null;
+  function hentikanTes() {
+    if (audioTes) { try { audioTes.pause(); } catch (e) {} }
+    if (tombolTesAktif) { tombolTesAktif.innerHTML = IKON_PUTAR_TES; tombolTesAktif = null; }
+  }
+  function bipTes() {
+    try {
+      var Konteks = window.AudioContext || window.webkitAudioContext;
+      if (!Konteks) return;
+      var ctx = new Konteks();
+      [0, 0.45, 0.9].forEach(function (jeda, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = i === 2 ? 660 : 880;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + jeda);
+        g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + jeda + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + jeda + 0.38);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + jeda); o.stop(ctx.currentTime + jeda + 0.42);
+      });
+      setTimeout(function () { try { ctx.close(); } catch (e) {} }, 2200);
+    } catch (e) {}
+  }
+  function putarTes(mode, tombol) {
+    if (tombolTesAktif === tombol) { hentikanTes(); return; }
+    hentikanTes();
+    if (mode === 'senyap') { el('test-umpan').textContent = 'Senyap: tidak ada bunyi dan tidak ada notifikasi.'; return; }
+    if (mode === 'notifikasi' || mode === 'bawaan') { bipTes(); return; }
+    var src = A.SUMBER_PRATINJAU[mode];
+    if (!src) return;
+    tombolTesAktif = tombol;
+    tombol.innerHTML = IKON_JEDA_TES;
+    if (!audioTes) audioTes = new Audio();
+    audioTes.src = src;
+    audioTes.currentTime = 0;
+    audioTes.onended = hentikanTes;
+    var janji = audioTes.play();
+    if (janji && janji.catch) janji.catch(function () {
+      hentikanTes();
+      el('test-umpan').textContent = 'Bunyi belum dapat diputar — periksa koneksi internet.';
+    });
+  }
+  function mulaiHitungTes(label) {
+    clearInterval(jedaHitung);
+    var sisa = 15;
+    el('hitung-test').textContent = 'dalam ' + sisa + ' detik sesudah suara dipilih — ' + label;
+    jedaHitung = setInterval(function () {
+      sisa--;
+      if (sisa <= 0) {
+        clearInterval(jedaHitung);
+        el('hitung-test').textContent = 'dalam 15 detik sesudah suara dipilih';
+        return;
+      }
+      el('hitung-test').textContent = 'dalam ' + sisa + ' detik sesudah suara dipilih — ' + label;
+    }, 1000);
+  }
+  el('daftar-test-alarm').addEventListener('click', function (e) {
+    var tp = e.target.closest('[data-putar-tes]');
+    if (tp) { e.stopPropagation(); putarTes(tp.getAttribute('data-putar-tes'), tp); return; }
+    var baris = e.target.closest('[data-tes]');
+    if (!baris) return;
+    hentikanTes();
+    tesTerpilih = baris.getAttribute('data-tes');
+    try { localStorage.setItem('hisa_test_alarm_bunyi', tesTerpilih); } catch (err) {}
+    gambarTes();
+    var label = (DAFTAR_TES.find(function (d) { return d[0] === tesTerpilih; }) || [])[1] || tesTerpilih;
+    el('test-umpan').textContent = '';
+    A.tesAlarm(tesTerpilih).then(function (ok) {
+      if (ok) {
+        mulaiHitungTes(label);
+      } else {
+        clearInterval(jedaHitung);
+        el('hitung-test').textContent = 'dalam 15 detik sesudah suara dipilih';
+        el('test-umpan').textContent = 'Alarm uji berbunyi di aplikasi Android HISANIYAH — buka menu ini dari aplikasi untuk mengetesnya.';
+      }
+    });
+  });
 
   /* Status alarm berikutnya dari plugin native AlarmSholat. */
   async function segarkanAlarmBerikutnya() {
