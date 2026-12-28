@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Arah Kiblat — Aplikasi HISANIYAH</title>
 <meta name="description" content="Kompas arah kiblat HISANIYAH: sudut kiblat dihitung dari lokasi Anda sendiri ke Ka'bah, lengkap dengan kompas hidup dan mode kamera.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/lainnya/" aria-label="Kembali ke Menu Lainnya">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Arah Kiblat</div>
       <div class="s">Kompas kiblat dari lokasi Anda</div>
@@ -339,16 +339,23 @@
 
   /* ---------- Dialog kalibrasi & info ---------- */
   const dialog = el('dialog-kalibrasi');
-  function tutupDialog() {
+  function tutupDialogMentah() {
     dialog.classList.remove('tampil');
     try { localStorage.setItem('hisa_kiblat_kalibrasi', '1'); } catch (e) {}
   }
+  function tutupDialog() {
+    if (!(window.HisaKembali && HisaKembali.tutup('kiblat-dialog'))) tutupDialogMentah();
+  }
+  function bukaDialog() {
+    dialog.classList.add('tampil');
+    if (window.HisaKembali) HisaKembali.buka('kiblat-dialog', tutupDialogMentah);
+  }
   el('tombol-oke-dialog').addEventListener('click', tutupDialog);
   dialog.addEventListener('click', e => { if (e.target === dialog) tutupDialog(); });
-  el('tombol-info').addEventListener('click', () => dialog.classList.add('tampil'));
+  el('tombol-info').addEventListener('click', bukaDialog);
   let sudahLihat = false;
   try { sudahLihat = localStorage.getItem('hisa_kiblat_kalibrasi') === '1'; } catch (e) {}
-  if (!sudahLihat) dialog.classList.add('tampil');
+  if (!sudahLihat) bukaDialog();
 
   /* ---------- Mulai ---------- */
   segarkanDariKoordinat();
