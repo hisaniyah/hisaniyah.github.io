@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Notifikasi — Aplikasi HISANIYAH</title>
 <meta name="description" content="Pusat notifikasi aplikasi HISANIYAH: pengumuman resmi, berita baru, acara, dan pengingat waktu sholat.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@ html.tema-gelap .nt-baris .nama, html.tema-gelap .nt-judul { color: #e6f0ef !imp
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Notifikasi</div>
       <div class="s">Pusat kabar &amp; pengingat aplikasi</div>
@@ -296,7 +296,7 @@ html.tema-gelap .nt-baris .nama, html.tema-gelap .nt-judul { color: #e6f0ef !imp
       ingat.waktu.push(k);
       try { localStorage.setItem(K_INGAT, JSON.stringify(ingat)); } catch (e) {}
       var banner = el('banner-sholat');
-      banner.innerHTML = '🕌 <b>Waktu ' + esc(nama) + ' telah tiba</b> (' + esc(hhmm) + ')<br>' +
+      banner.innerHTML = '<b>Waktu ' + esc(nama) + ' telah tiba</b> (' + esc(hhmm) + ')<br>' +
         'Semoga ibadah kita diterima Allah SWT.' +
         '<br><button type="button" id="banner-tutup">Tutup</button>';
       banner.classList.add('tampil');
