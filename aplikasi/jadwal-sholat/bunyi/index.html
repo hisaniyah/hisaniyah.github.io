@@ -21,7 +21,7 @@
 .bar-atas-teal .baris-kop { display: flex; align-items: center; gap: 14px; }
 .bar-atas-teal .kembali { color: #fff; font-size: 20px; font-weight: 900; line-height: 1; text-decoration: none; flex: none; }
 .bar-atas-teal .t { font-size: 18px; font-weight: 800; flex: 1; min-width: 0; }
-.bar-atas-teal .logo-kop { width: 36px; height: 36px; flex: none; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; box-sizing: border-box; }
+.bar-atas-teal .logo-kop { width: 40px; height: 40px; flex: none; object-fit: contain; background: transparent; }
 .bar-atas-teal .s { font-size: 12.5px; color: #cdeae6; margin: 7px 0 0 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-atas-teal .s b { color: #ffb25e; font-weight: 800; }
 .kartu-bunyi { background: #fff; border: 1px solid #e2ebeb; border-radius: 20px; padding: 16px 18px 8px; margin-top: 16px; box-shadow: 0 4px 16px rgba(1,103,103,.07); }
@@ -108,13 +108,24 @@ html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(cir
 
   /* Subjudul kop: nama waktu + jam hari ini + label lokasi (jam dimuat
      dari jadwal kota tersimpan; gagal dimuat = subjudul lokasi saja). */
+  /* Satu sumber dengan Jadwal Sholat: label kota ShJadwal (hisa_aplikasi_kota).
+     hisa_lokasi_v1 hanya cadangan — namanya bisa basi (mis. Posek) sesudah
+     deteksi GPS memperbarui label jadwal (Ganjaran). Sekalian selaraskan
+     nama basi itu agar pintu lain tidak menampilkannya lagi. */
   var labelLokasi = '';
-  try {
-    var loc = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
-    if (loc && loc.nama) labelLokasi = loc.nama;
-  } catch (e) {}
-  if (!labelLokasi && window.ShJadwal) {
+  if (window.ShJadwal) {
     try { labelLokasi = ShJadwal.labelKota(ShJadwal.getKota()) || ''; } catch (e) {}
+  }
+  if (labelLokasi) {
+    try {
+      var loc = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+      if (loc && loc.nama !== labelLokasi) { loc.nama = labelLokasi; localStorage.setItem('hisa_lokasi_v1', JSON.stringify(loc)); }
+    } catch (e) {}
+  } else {
+    try {
+      var loc2 = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+      if (loc2 && loc2.nama) labelLokasi = loc2.nama;
+    } catch (e) {}
   }
   function gambarSub(jam) {
     var bagian = [];
