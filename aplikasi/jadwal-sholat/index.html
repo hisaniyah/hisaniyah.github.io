@@ -404,6 +404,12 @@
   }
 
   /* ================= BUNYI SAAT WAKTU TIBA ================= */
+  /* Di aplikasi native alarm sistem yang berbunyi; timer halaman ini
+     cukup banner agar tidak dobel. Browser biasa tetap bersuara. */
+  function aplikasiNative() {
+    const CAP = window.Capacitor;
+    return !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
+  }
   function bipLembut() {
     try {
       const Konteks = window.AudioContext || window.webkitAudioContext;
@@ -468,15 +474,15 @@
         if (k === 'imsak' && imsakHanyaRamadhan() && !bulanRamadhan()) continue;
         if (k === 'sahur' && sahurHanyaRamadhan() && !bulanRamadhan()) continue;
         tampilBanner('Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
-        if ('Notification' in window && Notification.permission === 'granted') {
+        if (!aplikasiNative() && 'Notification' in window && Notification.permission === 'granted') {
           try { new Notification('Waktu ' + nama + ' telah tiba', { body: 'Pukul ' + jam + ' WIB · ' + ShJadwal.labelKota(kota), tag: 'hisa-sholat-' + k }); } catch (e) {}
         }
-        if (MODE_SUARA[mode]) putarBunyi(mode);
+        if (!aplikasiNative() && MODE_SUARA[mode]) putarBunyi(mode);
       }
     }
   }
   document.addEventListener('pointerdown', function prima() {
-    if (audioAdzan) return;
+    if (aplikasiNative() || audioAdzan) return;
     audioAdzan = new Audio(ADZAN_URL);
     audioAdzan.preload = 'auto';
     document.removeEventListener('pointerdown', prima);
