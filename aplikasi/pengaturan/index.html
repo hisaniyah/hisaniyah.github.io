@@ -381,8 +381,8 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     <div class="pegangan"></div>
     <h3 id="lembar-lokasi-judul">Sesuaikan lokasimu, yuk!</h3>
     <p class="catatan" style="padding-top:0">Waktu shalat serta arah kiblat akan menyesuaikan lokasi yang Anda pilih. Pilih lokasi dari daftar kota, atau gunakan lokasi perangkat Anda saat ini.</p>
-    <button type="button" class="tombol-lembar" id="btn-cari-lokasi">Cari Lokasi</button>
-    <button type="button" class="tombol-lembar rangka" id="btn-lokasi-saat-ini">Lokasi Saat Ini</button>
+    <button type="button" class="tombol-lembar" id="btn-cari-lokasi">Pilih Lokasi Manual</button>
+    <button type="button" class="tombol-lembar rangka" id="btn-lokasi-saat-ini">Gunakan Lokasi Saat Ini</button>
     <div class="umpan-balik" id="lembar-umpan"></div>
   </div>
 </div>
@@ -552,7 +552,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       });
     }
     const punya = !!(loc && typeof loc.lat === 'number' && typeof loc.lng === 'number');
-    el('lokasi-koordinat').textContent = punya ? HisaLokasi.formatDMS(loc.lat, loc.lng) : 'Belum tersedia — gunakan "Lokasi Saat Ini" untuk mengisinya dari GPS';
+    el('lokasi-koordinat').textContent = punya ? HisaLokasi.formatDMS(loc.lat, loc.lng) : 'Belum tersedia — tekan "Gunakan Lokasi Saat Ini" untuk mengisinya dari GPS';
     if (punya && typeof loc.ketinggian === 'number') {
       el('lokasi-ketinggian').textContent = loc.ketinggian + ' meter';
     } else {
@@ -611,7 +611,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
       tutupLembar();
       el('lokasi-umpan').textContent = 'Lokasi diperbarui dari GPS perangkat Anda.';
     } catch(e) {
-      el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Cari Lokasi.';
+      el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Pilih Lokasi Manual.';
     } finally {
       btn.disabled = false;
       btn.textContent = awal;
