@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Tasbih Digital — Aplikasi HISANIYAH</title>
 <meta name="description" content="Penghitung tasbih digital HISANIYAH: daftar wirid yang bisa ditambah, diubah, dan diurutkan, dengan suara dan getar.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -111,7 +111,7 @@ html.tema-gelap .tsb-hapus { background: transparent !important; }
 <div class="app">
   <div class="judul-halaman">
     <a class="kembali" href="/aplikasi/" aria-label="Kembali ke Beranda aplikasi">←</a>
-    <img src="/assets/img/logo-hisaniyah-trans-256.png" alt="Logo HISANIYAH">
+    <img src="/assets/img/logo-myhisaniyah-256.png" alt="Logo HISANIYAH">
     <div>
       <div class="t">Tasbih Digital</div>
       <div class="s">Ketuk lingkaran untuk berdzikir</div>
@@ -420,8 +420,9 @@ html.tema-gelap .tsb-hapus { background: transparent !important; }
     el('btn-hapus').classList.toggle('tampil', !!w);
     setJenis(w ? w.jenis : 'latin');
     el('latar-modal').classList.add('tampil');
+    if (window.HisaKembali) HisaKembali.buka('tasbih-modal', function () { el('latar-modal').classList.remove('tampil'); });
   }
-  function tutupModal() { el('latar-modal').classList.remove('tampil'); }
+  function tutupModal() { if (!(window.HisaKembali && HisaKembali.tutup('tasbih-modal'))) el('latar-modal').classList.remove('tampil'); }
   el('btn-edit').addEventListener('click', function () { bukaModal(pilihId); });
   el('btn-tambah').addEventListener('click', function () { bukaModal(null); });
   el('btn-batal').addEventListener('click', tutupModal);
