@@ -22,7 +22,7 @@
 .bar-atas-teal .baris-kop { display: flex; align-items: center; gap: 14px; }
 .bar-atas-teal .kembali { color: #fff; font-size: 20px; font-weight: 900; line-height: 1; text-decoration: none; flex: none; }
 .bar-atas-teal .t { font-size: 18px; font-weight: 800; flex: 1; min-width: 0; }
-.bar-atas-teal .logo-kop { width: 36px; height: 36px; flex: none; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; box-sizing: border-box; }
+.bar-atas-teal .logo-kop { width: 40px; height: 40px; flex: none; object-fit: contain; background: transparent; }
 .bar-atas-teal .s { font-size: 12.5px; color: #cdeae6; margin: 7px 0 0 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kartu-alarm { background: #fff; border: 1px solid #e2ebeb; border-radius: 20px; padding: 16px 18px 8px; margin-top: 16px; box-shadow: 0 4px 16px rgba(1,103,103,.07); }
 .kartu-alarm h2 { font-size: 16px; font-weight: 800; color: #015757; margin: 0 0 6px; }
@@ -170,6 +170,7 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 </nav>
 
 <script src="/assets/js/native.js"></script>
+<script src="/aplikasi/sholat.js?v=20261226b"></script>
 <script src="/aplikasi/alarm.js?v=20261227"></script>
 <script>
 (function () {
@@ -181,17 +182,20 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   /* Nama tampil mengikuti preview Alarm Waktu Sholat v2. */
   var NAMA_TAMPIL = { sahur: 'Sahur', imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Dzuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: 'Isya' };
 
-  /* Label lokasi kop: nama lokasi bersama, cadangan label kota jadwal. */
+  /* Label lokasi kop: satu sumber dengan Jadwal Sholat — label kota
+     ShJadwal; hisa_lokasi_v1 hanya cadangan (namanya bisa basi). */
   (function () {
     var nama = '';
-    try {
-      var loc = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
-      if (loc && loc.nama) nama = loc.nama;
-    } catch (e) {}
-    if (!nama) {
+    try { if (window.ShJadwal) nama = ShJadwal.labelKota(ShJadwal.getKota()) || ''; } catch (e) {}
+    if (nama) {
       try {
-        var kota = JSON.parse(localStorage.getItem('hisa_aplikasi_kota') || 'null');
-        if (kota) nama = kota.label || kota.lokasi || '';
+        var loc = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+        if (loc && loc.nama !== nama) { loc.nama = nama; localStorage.setItem('hisa_lokasi_v1', JSON.stringify(loc)); }
+      } catch (e) {}
+    } else {
+      try {
+        var loc2 = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+        if (loc2 && loc2.nama) nama = loc2.nama;
       } catch (e) {}
     }
     if (nama) {
