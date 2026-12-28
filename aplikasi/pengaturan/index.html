@@ -337,10 +337,10 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js?v=20261228c"></script>
-<script src="/aplikasi/lokasi.js?v=20261226b"></script>
-<script src="/aplikasi/alarm.js?v=20261228c"></script>
-<script src="/aplikasi/pemilih-lokasi.js?v=20261228c"></script>
+<script src="/aplikasi/sholat.js?v=20261228d"></script>
+<script src="/aplikasi/lokasi.js?v=20261228d"></script>
+<script src="/aplikasi/alarm.js?v=20261228d"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261228d"></script>
 <script>
 (function(){
   'use strict';
@@ -763,12 +763,18 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
   /* Terapkan pilihan manual tingkat mana pun: nama tampil + kota jadwal
      MyQuran; koordinat hanya bila diketahui (titik tengah desa dari
      poligon BIG), tidak pernah dikarang. */
-  function terapkanPilihanManual(kotaPilih, namaTampil, lat, lng) {
+  function terapkanPilihanManual(kotaPilih, namaTampil, lat, lng, meta) {
     const adaKoord = typeof lat === 'number' && typeof lng === 'number';
+    meta = meta || {};
     if (typeof HisaLokasi !== 'undefined' && HisaLokasi.setManual) {
       HisaLokasi.setManual({
         nama: namaTampil, kotaId: kotaPilih.id, kotaLokasi: kotaPilih.lokasi,
-        lat: adaKoord ? lat : null, lng: adaKoord ? lng : null
+        lat: adaKoord ? lat : null, lng: adaKoord ? lng : null,
+        tingkatManual: meta.tingkatManual || null,
+        kodeKecamatan: meta.kodeKecamatan || null,
+        namaKecamatan: meta.namaKecamatan || null,
+        namaDesa: meta.namaDesa || null,
+        kodeDesa: meta.kodeDesa || null
       });
     } else if (typeof ShJadwal !== 'undefined') {
       const kota = { id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil };
@@ -776,7 +782,7 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
       ShJadwal.setKota(kota);
     }
     if (window.HisaAlarm && HisaAlarm.setKotaManual) {
-      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil, lat: adaKoord ? lat : null, lng: adaKoord ? lng : null });
+      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil, lat: adaKoord ? lat : null, lng: adaKoord ? lng : null, tingkatManual: meta.tingkatManual || null, kodeKecamatan: meta.kodeKecamatan || null, namaKecamatan: meta.namaKecamatan || null, namaDesa: meta.namaDesa || null, kodeDesa: meta.kodeDesa || null });
     }
     ketinggianDiminta = false;
     segarkanLokasi();
@@ -814,12 +820,14 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
       return;
     }
     if (e.target.closest('button[data-pakai-kota]') && wilKota) {
-      terapkanPilihanManual(wilKota, judulKotaAman(wilKota.lokasi));
+      terapkanPilihanManual(wilKota, judulKotaAman(wilKota.lokasi), null, null,
+        { tingkatManual: 'kota' });
       return;
     }
     if (e.target.closest('button[data-pakai-kec]') && wilKota && wilKec) {
       terapkanPilihanManual(wilKota,
-        'Kec. ' + wilKec.nama + ', ' + judulKotaAman(wilKota.lokasi));
+        'Kec. ' + wilKec.nama + ', ' + judulKotaAman(wilKota.lokasi), null, null,
+        { tingkatManual: 'kecamatan', kodeKecamatan: wilKec.kode, namaKecamatan: wilKec.nama });
       return;
     }
     const bKec = e.target.closest('button[data-kec]');
@@ -834,7 +842,9 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
       bDesa.disabled = true;
       const tengah = await titikTengahDesa(wilKec.kode, namaDesa);
       terapkanPilihanManual(wilKota, namaDesa + ', ' + wilKec.nama,
-        tengah ? tengah.lat : null, tengah ? tengah.lng : null);
+        tengah ? tengah.lat : null, tengah ? tengah.lng : null,
+        { tingkatManual: 'desa', kodeKecamatan: wilKec.kode,
+          namaKecamatan: wilKec.nama, namaDesa: namaDesa });
       return;
     }
     const bKota = e.target.closest('button[data-kota]');
@@ -864,7 +874,8 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
         return;
       }
     } catch(err) { /* data kecamatan/desa gagal: kota langsung dipakai */ }
-    terapkanPilihanManual(kotaPilih, judulKotaAman(kotaPilih.lokasi));
+    terapkanPilihanManual(kotaPilih, judulKotaAman(kotaPilih.lokasi), null, null,
+      { tingkatManual: 'kota' });
   });
 
   /* ---------- Tampilan / tema ---------- */
