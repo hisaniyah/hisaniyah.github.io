@@ -248,6 +248,11 @@ html.tema-gelap .nt-baris .nama, html.tema-gelap .nt-judul { color: #e6f0ef !imp
   }
 
   /* ---------- Pengingat waktu sholat (saat halaman hidup) ---------- */
+  /* Native: cukup banner (alarm sistem berbunyi), jangan bip/getar dobel. */
+  function aplikasiNative() {
+    var CAP = window.Capacitor;
+    return !!(CAP && typeof CAP.isNativePlatform === 'function' && CAP.isNativePlatform());
+  }
   var audioCtx = null;
   function bunyiLembut() {
     try {
@@ -303,8 +308,10 @@ html.tema-gelap .nt-baris .nama, html.tema-gelap .nt-judul { color: #e6f0ef !imp
       document.getElementById('banner-tutup').addEventListener('click', function () {
         banner.classList.remove('tampil');
       });
-      bunyiLembut();
-      try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) {}
+      if (!aplikasiNative()) {
+        bunyiLembut();
+        try { if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch (e) {}
+      }
     });
   }
   function aturPengingat() {
