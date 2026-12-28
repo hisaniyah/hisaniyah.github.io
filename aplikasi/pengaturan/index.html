@@ -490,15 +490,17 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
 
   /* Subhalaman Lokasi dan Pengaturan Waktu Shalat (ala NU Online) */
   const lapisShalat = el('lapis-waktu-shalat');
-  const bukaShalat = () => { lapisShalat.classList.add('tampil'); segarkanLokasi(); };
+  const tutupShalatMentah = () => lapisShalat.classList.remove('tampil');
+  const bukaShalat = () => { lapisShalat.classList.add('tampil'); if (window.HisaKembali) HisaKembali.buka('lapis-waktu-shalat', tutupShalatMentah); segarkanLokasi(); };
   el('baris-lokasi-shalat').addEventListener('click', bukaShalat);
   el('baris-lokasi-shalat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaShalat(); } });
-  el('shalat-kembali').addEventListener('click', () => lapisShalat.classList.remove('tampil'));
+  el('shalat-kembali').addEventListener('click', () => { if (!(window.HisaKembali && HisaKembali.tutup('lapis-waktu-shalat'))) tutupShalatMentah(); });
 
   /* Lembar bawah Pilih Lokasi */
   const lembar = el('lembar-lokasi');
-  const bukaLembar = () => { el('lembar-umpan').textContent = ''; lembar.classList.add('tampil'); };
-  const tutupLembar = () => lembar.classList.remove('tampil');
+  const tutupLembarMentah = () => lembar.classList.remove('tampil');
+  const bukaLembar = () => { el('lembar-umpan').textContent = ''; lembar.classList.add('tampil'); if (window.HisaKembali) HisaKembali.buka('lembar-lokasi', tutupLembarMentah); };
+  const tutupLembar = () => { if (!(window.HisaKembali && HisaKembali.tutup('lembar-lokasi'))) tutupLembarMentah(); };
   el('baris-pilih-lokasi').addEventListener('click', bukaLembar);
   el('baris-pilih-lokasi').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bukaLembar(); } });
   lembar.addEventListener('click', e => { if (e.target === lembar) tutupLembar(); });
