@@ -181,7 +181,9 @@
     elInput = lapis.querySelector('#pl-input');
     elDaftar = lapis.querySelector('#pl-daftar');
     elUmpan = lapis.querySelector('#pl-umpan');
-    lapis.querySelector('#pl-kembali').addEventListener('click', kembali);
+    lapis.querySelector('#pl-kembali').addEventListener('click', function () {
+      if (!(window.HisaKembali && HisaKembali.tutup('pemilih-lokasi'))) kembali();
+    });
     var jeda = null;
     elInput.addEventListener('input', function () {
       clearTimeout(jeda);
@@ -356,15 +358,23 @@
     }
     pasSemua(lapis);
   }
+  /* Mundur selangkah (panah kembali & tombol back HP sama): desa ->
+     kecamatan -> kota -> provinsi -> tutup. Mengembalikan true bila
+     lapis masih terbuka sesudah mundur (penolong back mencatat ulang
+     langkah riwayatnya); saat loading pilihan akhir back ditahan. */
   function kembali() {
-    if (sedangMemuat) return; /* jangan tinggalkan pilihan yang sedang dimuat */
+    if (sedangMemuat) return true; /* jangan tinggalkan pilihan yang sedang dimuat */
     elInput.value = '';
-    if (mode === 'desa') { mode = 'kecamatan'; kec = null; render(); }
-    else if (mode === 'kecamatan') { mode = prov ? 'kota' : 'provinsi'; kotaPilih = null; kabBig = []; render(); }
-    else if (mode === 'kota') { mode = 'provinsi'; prov = null; render(); }
-    else tutup();
+    if (mode === 'desa') { mode = 'kecamatan'; kec = null; render(); return true; }
+    if (mode === 'kecamatan') { mode = prov ? 'kota' : 'provinsi'; kotaPilih = null; kabBig = []; render(); return true; }
+    if (mode === 'kota') { mode = 'provinsi'; prov = null; render(); return true; }
+    tutup();
+    return false;
   }
-  function tutup() { if (lapis) lapis.classList.remove('tampil'); }
+  function tutup() {
+    if (lapis) lapis.classList.remove('tampil');
+    if (window.HisaKembali) HisaKembali.lupakan('pemilih-lokasi');
+  }
 
   function terapkan(kota, namaTampil, lat, lng) {
     tutup();
@@ -620,6 +630,7 @@
     callbackPilih = callback;
     lepasMemuat();
     lapis.classList.add('tampil');
+    if (window.HisaKembali) HisaKembali.buka('pemilih-lokasi', kembali);
     lapis.scrollTop = 0;
     mode = 'provinsi';
     prov = null; kotaPilih = null; kabBig = []; kec = null;

@@ -101,11 +101,11 @@
     }
     return dasar;
   }
-  /* Pilihan suara Tes Bunyi Alarm: semua bunyi yang bisa dipilih
-     pengguna (adzan biasa + adzan Subuh), tanpa Senyap. */
+  /* Pilihan suara Test Alarm: semua bunyi yang bisa dipilih pengguna
+     (adzan biasa + adzan Subuh + Notifikasi saja + Senyap). */
   var PILIHAN_TES = ['adzan_mishary', 'adzan_makkah', 'adzan_kurdi',
     'adzan_subuh_mishary', 'adzan_subuh_makkah',
-    'tarhim', 'sahur', 'sahur_tasahharu', 'bawaan'];
+    'tarhim', 'sahur', 'sahur_tasahharu', 'bawaan', 'notifikasi', 'senyap'];
   /* Pratinjau bunyi di web/aplikasi: berkas sendiri di /assets/audio/
      (hasil kompres sama dengan bunyi alarm native di res/raw). */
   var SUMBER_PRATINJAU = {

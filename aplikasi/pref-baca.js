@@ -174,10 +174,14 @@
     segarkanPanel();
     overlay.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
+    if (window.HisaKembali) HisaKembali.buka('pref-baca', tutupPanelMentah);
   }
-  function tutupPanel() {
+  function tutupPanelMentah() {
     if (overlay) overlay.setAttribute('hidden', '');
     document.body.style.overflow = '';
+  }
+  function tutupPanel() {
+    if (!(window.HisaKembali && HisaKembali.tutup('pref-baca'))) tutupPanelMentah();
   }
 
   /* --- Suntik tombol roda gigi ke kop halaman bacaan --- */
