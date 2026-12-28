@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Jadwal Shalat — Aplikasi HISANIYAH</title>
-<meta name="description" content="Jadwal shalat HISANIYAH berdasarkan data Kemenag (MyQuran API): harian, sebulan, notifikasi adzan, dan unduh PDF.">
+<meta name="description" content="Jadwal shalat HISANIYAH dihitung dari koordinat lokasi pengguna: harian, sebulan, notifikasi adzan, dan unduh PDF.">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png?v=20261222c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,7 +170,7 @@
 <div class="js-lapis" id="lapis-info" style="align-items:center">
   <div class="js-dialog">
     <h3>Tentang Jadwal Shalat</h3>
-    <p>Jadwal shalat dan tanggal Hijriah pada halaman ini diambil dari data resmi <b>Kementerian Agama RI</b> yang disajikan melalui <b>MyQuran API</b> — jadwal per kota/kabupaten Kemenag, bukan hitungan koordinat pribadi.</p>
+    <p>Jadwal shalat pada halaman ini dihitung dari <b>koordinat lokasi Anda</b> (Subuh −20°, Isya −18°, Ashar Syafi'i, tanpa ihtiyat). Bila koordinat belum tersedia, dipakai jadwal kabupaten/kota resmi <b>Kementerian Agama RI</b> melalui <b>MyQuran API</b> sebagai cadangan. Tanggal Hijriah mengikuti ketetapan NU.</p>
     <p>Waktu Sahur ditampilkan 40 menit sebelum Imsak. Imsak dan Dhuha ditampilkan sebagai pelengkap. Tanggal Hijriah mengikuti kalender Kemenag dan dapat digeser melalui menu Pengaturan bila diperlukan.</p>
     <p>Notifikasi berbunyi bekerja saat halaman/aplikasi terbuka. Untuk bunyi adzan dari latar atau saat layar terkunci, gunakan aplikasi HISANIYAH versi Android.</p>
     <button type="button" id="info-tutup">Mengerti</button>
@@ -192,13 +192,12 @@
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js?v=20261228"></script>
+<script src="/aplikasi/sholat.js?v=20261228c"></script>
 <script src="/aplikasi/lokasi.js?v=20261226b"></script>
-<script src="/aplikasi/pemilih-lokasi.js?v=20261228"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261228c"></script>
 <script>
 (function () {
   const el = id => document.getElementById(id);
-  const API = 'https://api.myquran.com/v2';
   const ADZAN_URL = '/assets/audio/adzan-mishary.mp3';
   const NAMA_HARI = ['Ahad', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
   const NAMA_BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
@@ -566,7 +565,7 @@
     const teks = 'Jadwal Shalat HISANIYAH\n' +
       NAMA_HARI[t.getDay()] + ', ' + t.getDate() + ' ' + NAMA_BULAN[t.getMonth()] + ' ' + t.getFullYear() + (hjTeks ? ' · ' + hjTeks : '') + '\n' +
       '📍 ' + ShJadwal.labelKota(kota) + '\n' + baris.join('\n') +
-      '\nSumber: Kemenag via MyQuran · hisaniyah.or.id/aplikasi/jadwal-sholat/';
+      '\nDihitung dari koordinat lokasi · hisaniyah.or.id/aplikasi/jadwal-sholat/';
     if (navigator.share) {
       try { await navigator.share({ title: 'Jadwal Shalat HISANIYAH', text: teks }); } catch (e) {}
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -621,10 +620,7 @@
     dataBulanan = null;
     let hariList = [];
     try {
-      const r = await fetch(API + '/sholat/jadwal/' + kota.id + '/' + th + '/' + ShJadwal.pad(bl + 1));
-      const j = await r.json();
-      if (!j.status || !j.data || !Array.isArray(j.data.jadwal)) throw new Error('data bulanan tidak tersedia');
-      hariList = j.data.jadwal;
+      hariList = await ShJadwal.jadwalBulan(kota.id, th, bl + 1);
     } catch (e) {
       el('tabel-bulanan').innerHTML = '<tr><td colspan="11" style="text-align:center;padding:16px">Jadwal sebulan belum bisa dimuat — periksa koneksi internet, lalu coba lagi.</td></tr>';
       return;
