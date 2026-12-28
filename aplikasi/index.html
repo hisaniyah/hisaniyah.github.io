@@ -126,8 +126,8 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
     <div class="pegangan"></div>
     <h3 id="lembar-lokasi-judul">Sesuaikan lokasimu, yuk!</h3>
     <p class="catatan" style="padding-top:0">Waktu shalat serta arah kiblat akan menyesuaikan lokasi yang Anda pilih. Pilih lokasi dari daftar kota, atau gunakan lokasi perangkat Anda saat ini.</p>
-    <button type="button" class="tombol-lembar" id="btn-cari-lokasi">Cari Lokasi</button>
-    <button type="button" class="tombol-lembar rangka" id="btn-lokasi-saat-ini">Lokasi Saat Ini</button>
+    <button type="button" class="tombol-lembar" id="btn-cari-lokasi">Pilih Lokasi Manual</button>
+    <button type="button" class="tombol-lembar rangka" id="btn-lokasi-saat-ini">Gunakan Lokasi Saat Ini</button>
     <div class="umpan-balik" id="lembar-umpan"></div>
   </div>
 </div>
@@ -421,13 +421,13 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
         psn.style.cursor = '';
         psn.onclick = null;
         psn.textContent = 'Lokasi diperbarui: ' + ShJadwal.labelKota(kota) + ' — jadwal sholat menyesuaikan.' +
-          (k.akurasi > 5000 ? ' Catatan: lokasi ini perkiraan dari jaringan internet (ketepatan ±' + Math.round(k.akurasi / 1000) + ' km) — bila meleset, pilih kota secara manual lewat Cari Lokasi.' : '');
+          (k.akurasi > 5000 ? ' Catatan: lokasi ini perkiraan dari jaringan internet (ketepatan ±' + Math.round(k.akurasi / 1000) + ' km) — bila meleset, pilih kota secara manual lewat Pilih Lokasi Manual.' : '');
       } else {
         /* Tangkapan terlalu kasar (gerbang akurasi 1 km): kota tidak diubah. */
-        el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Cari Lokasi.';
+        el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Pilih Lokasi Manual.';
       }
     } catch (e) {
-      el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Cari Lokasi.';
+      el('lembar-umpan').textContent = 'Lokasi belum dapat dideteksi — izinkan akses lokasi, atau pilih lewat Pilih Lokasi Manual.';
     } finally {
       btn.disabled = false;
       btn.textContent = awal;
