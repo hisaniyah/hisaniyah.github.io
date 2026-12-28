@@ -471,9 +471,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   function gambarTes() {
     el('daftar-test-alarm').innerHTML = DAFTAR_TES.map(function (d) {
       var terpilih = d[0] === tesTerpilih;
+      /* Senyap & Notifikasi saja tidak berbunyi — tanpa tombol play. */
       return '<button type="button" class="baris-pilihan' + (terpilih ? ' terpilih' : '') + '" data-tes="' + d[0] + '" role="radio" aria-checked="' + terpilih + '">' +
         '<span class="nama">' + d[1] + '</span>' +
-        '<span class="putar" data-putar-tes="' + d[0] + '" role="button" aria-label="Coba bunyi ' + d[1] + '">' + IKON_PUTAR_TES + '</span>' +
+        (d[0] !== 'notifikasi' && d[0] !== 'senyap' ? '<span class="putar" data-putar-tes="' + d[0] + '" role="button" aria-label="Coba bunyi ' + d[1] + '">' + IKON_PUTAR_TES + '</span>' : '') +
         '<span class="radio" aria-hidden="true"></span></button>';
     }).join('');
   }
