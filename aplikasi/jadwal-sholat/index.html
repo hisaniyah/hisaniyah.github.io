@@ -538,8 +538,8 @@
     });
   }
   /* ================= BAGIKAN & INFO ================= */
-  function bukaLapis(id) { el(id).classList.add('terbuka'); }
-  function tutupLapis(id) { el(id).classList.remove('terbuka'); }
+  function bukaLapis(id) { el(id).classList.add('terbuka'); if (window.HisaKembali) HisaKembali.buka(id, () => el(id).classList.remove('terbuka')); }
+  function tutupLapis(id) { if (!(window.HisaKembali && HisaKembali.tutup(id))) el(id).classList.remove('terbuka'); }
   ['lapis-bagikan', 'lapis-info'].forEach(id => {
     el(id).addEventListener('click', e => { if (e.target === el(id)) tutupLapis(id); });
   });
