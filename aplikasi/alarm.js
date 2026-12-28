@@ -409,6 +409,29 @@
     })).then(function () { kanalSiap = true; });
   }
 
+  /* Batalkan sisa pending LocalNotifications jalur lama (rentang id
+     kita) sekali jalan begitu plugin native AlarmSholat terdeteksi,
+     agar tidak berbunyi bersama alarm native. Hanya ditandai selesai
+     bila pemeriksaan/pembatalan berhasil; gagal dicoba lagi nanti. */
+  var KUNCI_LN_LAMA = 'hisa_ln_lama_dibatalkan_v1';
+  var janjiBatalLN = null;
+  function batalkanPendingLama() {
+    try { if (localStorage.getItem(KUNCI_LN_LAMA) === '1') return Promise.resolve(true); } catch (e) {}
+    if (janjiBatalLN) return janjiBatalLN;
+    var LN = plugin('LocalNotifications');
+    if (!LN || !LN.getPending || !LN.cancel) return Promise.resolve(false);
+    janjiBatalLN = LN.getPending().then(function (tertunda) {
+      var lama = ((tertunda && tertunda.notifications) || [])
+        .filter(function (n) { return n.id >= ID_DASAR && n.id < ID_DASAR + 1000; })
+        .map(function (n) { return { id: n.id }; });
+      return lama.length ? LN.cancel({ notifications: lama }) : null;
+    }).then(function () {
+      try { localStorage.setItem(KUNCI_LN_LAMA, '1'); } catch (e) {}
+      return true;
+    }).catch(function () { janjiBatalLN = null; return false; });
+    return janjiBatalLN;
+  }
+
   var sedangJadwal = false;
   function tandaJadwal(kotaId, mode) {
     return kotaId + '|v4|' + WAKTU.map(function (w) { return mode[w[0]]; }).join(',')
@@ -425,7 +448,8 @@
          LocalNotifications web TIDAK dipakai agar tidak dobel. Tanda
          jadwal tetap dicatat agar pemeriksaan kota saat halaman kembali
          terlihat tidak memanggil berulang tanpa perubahan. */
-      return pastikanMigrasi()
+      return batalkanPendingLama()
+        .then(function () { return pastikanMigrasi(); })
         .then(function () { return sinkronModeKeNative(); })
         .then(function () { return sinkronSahur(); })
         .then(function () { return P.jadwalkanUlang(); })
