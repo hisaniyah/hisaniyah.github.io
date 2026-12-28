@@ -212,7 +212,7 @@
     if (window.ShJadwal) return Promise.resolve(window.ShJadwal);
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = '/aplikasi/sholat.js?v=20261226b';
+      s.src = '/aplikasi/sholat.js?v=20261228c';
       s.onload = function () { window.ShJadwal ? res(window.ShJadwal) : rej(new Error('sholat.js kosong')); };
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);
@@ -252,6 +252,45 @@
     return k.label || k.lokasi || '';
   }
 
+  /* Koordinat lokasi bersama web (hisa_lokasi_v1) untuk mesin native:
+     alarm/widget menghitung jadwal dari koordinat yang sama persis
+     dengan halaman web (metode NU tanpa ihtiyat). Pilihan manual tanpa
+     koordinat mengembalikan null agar native memakai cadangan
+     kabupaten/kota, bukan koordinat lama. */
+  function lokasiBersamaWeb() {
+    try {
+      var o = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+      if (o && typeof o === 'object') {
+        if (typeof o.lat === 'number' && isFinite(o.lat)
+            && typeof o.lng === 'number' && isFinite(o.lng)) {
+          return {
+            lat: o.lat, lng: o.lng,
+            ketinggian: (typeof o.ketinggian === 'number' && isFinite(o.ketinggian))
+              ? o.ketinggian : null
+          };
+        }
+        return null;
+      }
+    } catch (e) {}
+    try {
+      var k = JSON.parse(localStorage.getItem('hisa_aplikasi_koordinat') || 'null');
+      if (k && typeof k.lat === 'number' && typeof k.lng === 'number') {
+        return { lat: k.lat, lng: k.lng, ketinggian: null };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function sinkronKoordinatKeNative() {
+    var P = pluginAlarm();
+    if (!P || !P.setKoordinat) return Promise.resolve(false);
+    var loc = lokasiBersamaWeb();
+    return P.setKoordinat(loc
+      ? { lat: loc.lat, lng: loc.lng, ketinggian: loc.ketinggian }
+      : { lat: null, lng: null, ketinggian: null })
+      .then(function () { return true; })
+      .catch(function () { return false; });
+  }
+
   /* Migrasi sekali jalan ke plugin: kota tersimpan web + pilihan bunyi
      (bacaMode) dikirim lewat setStateAwal. Tanda selesai hanya ditulis
      bila pengiriman berhasil; gagal berarti dicoba lagi kesempatan
@@ -270,11 +309,15 @@
           try { var Sh = await pastikanShJadwal(); kota = Sh.getKota(); } catch (e) {}
         }
         if (!kota || !kota.id) return false;
+        var locAwal = lokasiBersamaWeb();
         await P.setStateAwal({
           kotaId: String(kota.id),
           kotaNama: kota.lokasi || '',
           label: labelKotaWeb(kota),
           sumber: kota.sumber || 'bawaan',
+          lat: locAwal ? locAwal.lat : null,
+          lng: locAwal ? locAwal.lng : null,
+          ketinggian: locAwal ? locAwal.ketinggian : null,
           bunyi: bacaMode(),
           sahurHanyaRamadhan: bacaSahurRamadhan()
         });
@@ -367,7 +410,15 @@
     var nama = kota.lokasi || kota.kotaNama || kota.nama || '';
     var label = kota.label || nama;
     return pastikanMigrasi()
-      .then(function () { return P.setKotaManual({ id: String(id), nama: nama, label: label }); })
+      .then(function () {
+        return P.setKotaManual({
+          id: String(id), nama: nama, label: label,
+          lat: (typeof kota.lat === 'number' && isFinite(kota.lat)) ? kota.lat : null,
+          lng: (typeof kota.lng === 'number' && isFinite(kota.lng)) ? kota.lng : null,
+          ketinggian: (typeof kota.ketinggian === 'number' && isFinite(kota.ketinggian))
+            ? kota.ketinggian : null
+        });
+      })
       .then(function () { return true; })
       .catch(function () { return false; });
   }
@@ -450,6 +501,7 @@
          terlihat tidak memanggil berulang tanpa perubahan. */
       return batalkanPendingLama()
         .then(function () { return pastikanMigrasi(); })
+        .then(function () { return sinkronKoordinatKeNative(); })
         .then(function () { return sinkronModeKeNative(); })
         .then(function () { return sinkronSahur(); })
         .then(function () { return P.jadwalkanUlang(); })

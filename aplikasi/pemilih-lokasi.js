@@ -680,7 +680,7 @@
       } catch (e) {}
     }
     if (window.HisaAlarm && HisaAlarm.setKotaManual) {
-      HisaAlarm.setKotaManual({ id: kota.id, lokasi: kota.lokasi, label: nama });
+      HisaAlarm.setKotaManual({ id: kota.id, lokasi: kota.lokasi, label: nama, lat: adaKoord ? hasil.lat : null, lng: adaKoord ? hasil.lng : null });
     }
     if (window.HisaAlarm && HisaAlarm.jadwalkanUlang) {
       try { HisaAlarm.jadwalkanUlang(true); } catch (e) {}

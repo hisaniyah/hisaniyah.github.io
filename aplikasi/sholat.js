@@ -1,5 +1,13 @@
 /* Jadwal sholat bersama untuk halaman aplikasi HISANIYAH.
-   Sumber data: MyQuran API (jadwal berbasis Kemenag) — https://api.myquran.com/v2
+   Metode utama (28 Des 2026, perintah tuan besar): hitung dari koordinat
+   lokasi pengguna, kriteria Subuh -20 derajat, Isya -18 derajat, Ashar
+   Syafi'i, Dzuhur istiwa +1 menit, Imsak Subuh -10 menit, Dhuha ketinggian
+   matahari 4,5 derajat, Terbit/Maghrib -0,833 derajat dikoreksi ketinggian
+   tempat, TANPA ihtiyat, hasil dibulatkan ke atas ke menit berikutnya
+   (teruji Ganjaran 28 Des 2026 persis NU Online: Imsak 03.37, Subuh 03.47,
+   Terbit 05.10, Dhuha 05.37, Dzuhur 11.32, Ashar 14.59, Maghrib 17.52,
+   Isya 19.06). Bila koordinat belum tersedia, cadangan jadwal
+   kabupaten/kota Kemenag lewat MyQuran API — https://api.myquran.com/v2
    Struktur respons terverifikasi 2 Des 2026:
    - GET /sholat/kota/cari/{keyword} -> { status, data: [{ id: "1614", lokasi: "KAB. MALANG" }] }
    - GET /sholat/jadwal/{idKota}/{tahun}/{bulan}/{tanggal}
@@ -677,31 +685,189 @@
   function bacaCache() {
     try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; }
   }
-  /* Jadwal satu hari. Simpanan yang masih segar (<= 30 menit, mis.
-     baru disiapkan sejajar saat memilih lokasi manual) dipakai
-     langsung agar Beranda tampil seketika dengan jadwal kota baru —
-     isinya jadwal Kemenag tanggal itu juga, bukan jadwal lama.
-     Simpanan lebih tua tetap disegarkan dari MyQuran seperti semula,
-     dan menjadi cadangan terakhir bila jaringan/API gagal. */
+  /* ---------- Hitung jadwal dari koordinat (metode NU, tanpa ihtiyat) ---------- */
+  function lokasiKoordinat() {
+    /* Lokasi bersama adalah sumber utama; keberadaannya dihormati apa
+       adanya — pilihan manual tingkat kota/kecamatan tanpa koordinat
+       TIDAK boleh memakai koordinat GPS lama yang sudah tidak berlaku,
+       melainkan jatuh ke cadangan kabupaten/kota. */
+    try {
+      const bersama = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+      if (bersama && typeof bersama === 'object') {
+        if (typeof bersama.lat === 'number' && isFinite(bersama.lat)
+            && typeof bersama.lng === 'number' && isFinite(bersama.lng)) {
+          return {
+            lat: bersama.lat, lng: bersama.lng,
+            ketinggian: (typeof bersama.ketinggian === 'number' && isFinite(bersama.ketinggian))
+              ? bersama.ketinggian : null
+          };
+        }
+        return null;
+      }
+    } catch (e) {}
+    const lama = koordinat();
+    return lama ? { lat: lama.lat, lng: lama.lng, ketinggian: null } : null;
+  }
+  /* Ketinggian tempat untuk koreksi Terbit/Maghrib: simpanan lokasi
+     bersama dipakai; bila belum ada, diambil sekali dari Open-Meteo
+     (sumber yang sama dengan lokasi.js) dan disimpan kembali hanya bila
+     koordinat belum berubah. Gagal/luring: 0 mdpl, jadwal tetap terhitung. */
+  let janjiKetinggianJadwal = null;
+  async function ketinggianUntuk(loc) {
+    if (typeof loc.ketinggian === 'number') return loc.ketinggian;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return 0;
+    if (!janjiKetinggianJadwal) {
+      janjiKetinggianJadwal = (async () => {
+        try {
+          const url = 'https://api.open-meteo.com/v1/elevation?latitude='
+            + encodeURIComponent(loc.lat) + '&longitude=' + encodeURIComponent(loc.lng);
+          const r = await Promise.race([
+            fetch(url),
+            new Promise((_, tolak) => setTimeout(() => tolak(new Error('ketinggian lambat')), 2500))
+          ]);
+          if (!r.ok) return 0;
+          const j = await r.json();
+          const e = (j && Array.isArray(j.elevation)) ? j.elevation[0] : null;
+          if (typeof e !== 'number' || !isFinite(e)) return 0;
+          const nilai = Math.round(e);
+          try {
+            const bersama = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+            if (bersama && bersama.lat === loc.lat && bersama.lng === loc.lng) {
+              bersama.ketinggian = nilai;
+              localStorage.setItem('hisa_lokasi_v1', JSON.stringify(bersama));
+            }
+          } catch (err) {}
+          return nilai;
+        } catch (e) { return 0; }
+      })();
+      janjiKetinggianJadwal.then(() => { janjiKetinggianJadwal = null; });
+    }
+    return janjiKetinggianJadwal;
+  }
+  const rad = d => d * Math.PI / 180;
+  const derajat = r => r * 180 / Math.PI;
+  const putar360 = a => ((a % 360) + 360) % 360;
+  function posisiMatahari(jd) {
+    const d = jd - 2451545.0;
+    const g = putar360(357.529 + 0.98560028 * d);
+    const q = putar360(280.459 + 0.98564736 * d);
+    const L = putar360(q + 1.915 * Math.sin(rad(g)) + 0.020 * Math.sin(rad(2 * g)));
+    const e = 23.439 - 0.00000036 * d;
+    let ra = derajat(Math.atan2(Math.cos(rad(e)) * Math.sin(rad(L)), Math.cos(rad(L)))) / 15;
+    ra = ((ra % 24) + 24) % 24;
+    const deklinasi = derajat(Math.asin(Math.sin(rad(e)) * Math.sin(rad(L))));
+    let eqt = q / 15 - ra;
+    if (eqt > 12) eqt -= 24;
+    if (eqt < -12) eqt += 24;
+    return { deklinasi, eqt };
+  }
+  function julianTanggal(tanggal) {
+    let y = tanggal.getFullYear(), m = tanggal.getMonth() + 1;
+    const d = tanggal.getDate();
+    if (m <= 2) { y -= 1; m += 12; }
+    const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+  }
+  /* Jadwal satu tanggal dari koordinat. Zona waktu mengikuti perangkat
+     (sama seperti tampilan jadwal kabupaten selama ini). Semua waktu
+     dibulatkan KE ATAS; Dzuhur istiwa +1 menit. Mengembalikan null bila
+     matahari tidak mencapai sudut yang diminta (lintang ekstrem). */
+  function hitungJadwalKoordinat(lat, lng, ketinggian, tanggal) {
+    const jd = julianTanggal(tanggal) - lng / 360;
+    const zona = -tanggal.getTimezoneOffset() / 60;
+    const celup = 0.0347 * Math.sqrt(Math.max(0, ketinggian || 0));
+    let jamMatahari = { imsak: 5, subuh: 5, terbit: 6, dhuha: 6, dzuhur: 12, ashar: 13, maghrib: 18, isya: 18 };
+    for (let putaran = 0; putaran < 2; putaran++) {
+      const hasil = {};
+      for (const kunci of Object.keys(jamMatahari)) {
+        const { deklinasi, eqt } = posisiMatahari(jd + jamMatahari[kunci] / 24);
+        const istiwa = 12 - eqt;
+        const waktuSudut = (alt, sesudah) => {
+          const c = (Math.sin(rad(alt)) - Math.sin(rad(lat)) * Math.sin(rad(deklinasi)))
+            / (Math.cos(rad(lat)) * Math.cos(rad(deklinasi)));
+          if (c < -1 || c > 1) return NaN;
+          const ha = derajat(Math.acos(c)) / 15;
+          return istiwa + (sesudah ? ha : -ha);
+        };
+        if (kunci === 'imsak') hasil[kunci] = waktuSudut(-20, false) - 10 / 60;
+        else if (kunci === 'subuh') hasil[kunci] = waktuSudut(-20, false);
+        else if (kunci === 'terbit') hasil[kunci] = waktuSudut(-0.833 - celup, false);
+        else if (kunci === 'dhuha') hasil[kunci] = waktuSudut(4.5, false);
+        else if (kunci === 'dzuhur') hasil[kunci] = istiwa + 1 / 60;
+        else if (kunci === 'ashar') {
+          const alt = derajat(Math.atan(1 / (1 + Math.tan(rad(Math.abs(lat - deklinasi))))));
+          hasil[kunci] = waktuSudut(alt, true);
+        }
+        else if (kunci === 'maghrib') hasil[kunci] = waktuSudut(-0.833 - celup, true);
+        else if (kunci === 'isya') hasil[kunci] = waktuSudut(-18, true);
+      }
+      jamMatahari = hasil;
+    }
+    const jadwal = { tanggal: '', date: kunciTanggal(tanggal) };
+    for (const kunci of Object.keys(jamMatahari)) {
+      const lokal = jamMatahari[kunci] + zona - lng / 15;
+      if (!isFinite(lokal)) return null;
+      const menit = ((Math.ceil(lokal * 60 - 1e-9) % 1440) + 1440) % 1440;
+      jadwal[kunci] = pad(Math.floor(menit / 60)) + ':' + pad(menit % 60);
+    }
+    return jadwal;
+  }
+  async function jadwalKoordinat(tanggal) {
+    const loc = lokasiKoordinat();
+    if (!loc) return null;
+    const ketinggian = await ketinggianUntuk(loc);
+    const jadwal = hitungJadwalKoordinat(loc.lat, loc.lng, ketinggian, tanggal);
+    if (!jadwal) return null;
+    return { jadwal, lokasi: getKota().lokasi, dariCache: false, sumberJadwal: 'koordinat' };
+  }
+
+  /* Jadwal satu hari: koordinat pengguna lebih dulu (metode NU tanpa
+     ihtiyat); tanpa koordinat, cadangan kabupaten/kota Kemenag/MyQuran.
+     Simpanan cadangan yang masih segar (<= 30 menit) dipakai langsung;
+     simpanan lebih tua disegarkan, dan menjadi cadangan terakhir bila
+     jaringan/API gagal. */
   const JADWAL_SEGAR_MS = 30 * 60 * 1000;
   async function jadwalHari(idKota, tanggal) {
+    const dariKoordinat = await jadwalKoordinat(tanggal);
+    if (dariKoordinat) return dariKoordinat;
     const kunci = idKota + '|' + kunciTanggal(tanggal);
     const cache = bacaCache();
     const segar = cache[kunci];
     if (segar && segar.jadwal && segar.jadwal.imsak && segar.jadwal.subuh
         && typeof segar.ts === 'number' && Date.now() - segar.ts <= JADWAL_SEGAR_MS) {
-      return { jadwal: segar.jadwal, lokasi: segar.lokasi, dariCache: false };
+      return { jadwal: segar.jadwal, lokasi: segar.lokasi, dariCache: false, sumberJadwal: 'kabupaten' };
     }
     try {
       const d = tanggal;
       const data = await ambilJSON(API + '/sholat/jadwal/' + idKota + '/' + d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()));
       cache[kunci] = { ts: Date.now(), jadwal: data.jadwal, lokasi: data.lokasi };
       try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
-      return { jadwal: data.jadwal, lokasi: data.lokasi, dariCache: false };
+      return { jadwal: data.jadwal, lokasi: data.lokasi, dariCache: false, sumberJadwal: 'kabupaten' };
     } catch (e) {
-      if (cache[kunci]) return { jadwal: cache[kunci].jadwal, lokasi: cache[kunci].lokasi, dariCache: true };
+      if (cache[kunci]) return { jadwal: cache[kunci].jadwal, lokasi: cache[kunci].lokasi, dariCache: true, sumberJadwal: 'kabupaten' };
       throw e;
     }
+  }
+  /* Jadwal sebulan penuh (untuk tabel bulanan + PDF): mesin yang sama
+     persis dengan jadwalHari — koordinat bila ada, selain itu bulanan
+     kabupaten/kota MyQuran. Mengembalikan larik objek hari berkunci
+     imsak..isya + date, urut tanggal. */
+  async function jadwalBulan(idKota, tahun, bulan) {
+    const loc = lokasiKoordinat();
+    if (loc) {
+      const ketinggian = await ketinggianUntuk(loc);
+      const jumlahHari = new Date(tahun, bulan, 0).getDate();
+      const hasil = [];
+      for (let d = 1; d <= jumlahHari; d++) {
+        const jadwal = hitungJadwalKoordinat(loc.lat, loc.lng, ketinggian, new Date(tahun, bulan - 1, d));
+        if (!jadwal) break;
+        hasil.push(jadwal);
+      }
+      if (hasil.length === jumlahHari) return hasil;
+    }
+    const data = await ambilJSON(API + '/sholat/jadwal/' + idKota + '/' + tahun + '/' + pad(bulan));
+    if (!data || !Array.isArray(data.jadwal)) throw new Error('data bulanan tidak tersedia');
+    return data.jadwal;
   }
   /* Penyesuaian pengguna dari Pengaturan (localStorage
      'hisa_hijriah_sesuai', rentang -3..+3 hari; kosong/0 = "Otomatis"
@@ -783,5 +949,5 @@
     return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor((s % 3600) / 60)) + ':' + pad(s % 60);
   }
 
-  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, pantauLokasi, koordinat, jadwalHari, hijriHari, hijriSaat, berikutnya, formatSisa, kunciTanggal, pad };
+  window.ShJadwal = { WAKTU, KOTA_DEFAULT, HIJRI_BASIS, getKota, setKota, labelKota, judulKota, cariKota, deteksiLokasi, pantauLokasi, koordinat, jadwalHari, jadwalBulan, hitungJadwalKoordinat, hijriHari, hijriSaat, berikutnya, formatSisa, kunciTanggal, pad };
 })();
