@@ -484,13 +484,14 @@ body.layar-penuh{padding-bottom:14px}
   elQari.addEventListener('click', function () {
     gambarDaftarQari();
     elQariLatar.classList.add('tampil');
+    if (window.HisaKembali) HisaKembali.buka('qari-latar', function () { elQariLatar.classList.remove('tampil'); });
   });
   elQariLatar.addEventListener('click', function (e) {
-    if (e.target === elQariLatar) { elQariLatar.classList.remove('tampil'); return; }
+    if (e.target === elQariLatar) { if (!(window.HisaKembali && HisaKembali.tutup('qari-latar'))) elQariLatar.classList.remove('tampil'); return; }
     var b = e.target.closest('[data-qari]');
     if (!b) return;
     aturTombolQari(b.getAttribute('data-qari'));
-    elQariLatar.classList.remove('tampil');
+    if (!(window.HisaKembali && HisaKembali.tutup('qari-latar'))) elQariLatar.classList.remove('tampil');
     HisaPlayer.aturQari(qariKini);
   });
 
@@ -773,14 +774,21 @@ body.layar-penuh{padding-bottom:14px}
 
   /* ===== Dialog pilih tampilan ===== */
   var selubung = document.getElementById('selubung-mode');
+  function tutupSelubung() {
+    if (!(window.HisaKembali && HisaKembali.tutup('selubung-mode'))) selubung.hidden = true;
+  }
+  function bukaSelubung() {
+    selubung.hidden = false;
+    if (window.HisaKembali) HisaKembali.buka('selubung-mode', function () { selubung.hidden = true; });
+  }
   document.getElementById('dialog-batal').addEventListener('click', function () {
-    selubung.hidden = true;
+    tutupSelubung();
   });
   document.getElementById('dialog-buka').addEventListener('click', function () {
     var pilih = document.querySelector('input[name="mode-pilih"]:checked');
     var nilai = pilih ? pilih.value : 'ayat';
     if (document.getElementById('cek-jangan').checked) lsSet('hisa_quran_mode', nilai);
-    selubung.hidden = true;
+    tutupSelubung();
     if (nilai !== modeBaca) {
       modeBaca = nilai;
       if (modeBaca === 'halaman' && !tajLengkap) modeBaca = 'ayat';
@@ -882,7 +890,7 @@ body.layar-penuh{padding-bottom:14px}
         var perluDialog = !modeBaca;
         if (!modeBaca) modeBaca = 'ayat';
         render();
-        if (perluDialog) selubung.hidden = false;
+        if (perluDialog) bukaSelubung();
 
         var sebelum = document.getElementById('taut-sebelum');
         var berikut = document.getElementById('taut-berikut');
