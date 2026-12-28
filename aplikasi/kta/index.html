@@ -393,11 +393,18 @@ html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
   /* Lapis perbesar & QR */
   const lapisPerbesar = document.getElementById('lapis-perbesar');
   const lapisQR = document.getElementById('lapis-qr');
+  const tutupLapisKTA = l => {
+    if (!(window.HisaKembali && HisaKembali.tutup(l.id))) l.classList.remove('tampil');
+  };
+  const bukaLapisKTA = l => {
+    l.classList.add('tampil');
+    if (window.HisaKembali) HisaKembali.buka(l.id, () => l.classList.remove('tampil'));
+  };
   [lapisPerbesar, lapisQR].forEach(l => {
-    l.addEventListener('click', e => { if (e.target === l || e.target.closest('[data-tutup]')) l.classList.remove('tampil'); });
+    l.addEventListener('click', e => { if (e.target === l || e.target.closest('[data-tutup]')) tutupLapisKTA(l); });
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { lapisPerbesar.classList.remove('tampil'); lapisQR.classList.remove('tampil'); }
+    if (e.key === 'Escape') { tutupLapisKTA(lapisPerbesar); tutupLapisKTA(lapisQR); }
   });
 
   const dataKTA = k => ({
@@ -414,7 +421,7 @@ html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
     const k = aktif[idx];
     const img = document.getElementById('perbesar-gambar');
     const muat = document.getElementById('perbesar-muat');
-    lapisPerbesar.classList.add('tampil');
+    bukaLapisKTA(lapisPerbesar);
     if (cacheBesar[k.alumni.Alumni_ID]) {
       img.src = cacheBesar[k.alumni.Alumni_ID];
       img.style.display = 'block'; muat.style.display = 'none';
@@ -439,7 +446,7 @@ html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
       encodeURIComponent('https://hisaniyah.or.id/verifikasi/?kode=' + (k.alumni.kode_verifikasi_qr || ''));
     document.getElementById('qr-nama').textContent = namaKTA(k);
     document.getElementById('qr-nomor').textContent = k.alumni.no_anggota || '';
-    lapisQR.classList.add('tampil');
+    bukaLapisKTA(lapisQR);
   });
 
   /* Unduh PNG lewat jalur yang sudah ada (unduhKTA membaca data-* tombol);
