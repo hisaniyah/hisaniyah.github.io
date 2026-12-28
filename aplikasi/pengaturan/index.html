@@ -337,10 +337,10 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js?v=20261228"></script>
+<script src="/aplikasi/sholat.js?v=20261228c"></script>
 <script src="/aplikasi/lokasi.js?v=20261226b"></script>
-<script src="/aplikasi/alarm.js?v=20261228b"></script>
-<script src="/aplikasi/pemilih-lokasi.js?v=20261228"></script>
+<script src="/aplikasi/alarm.js?v=20261228c"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261228c"></script>
 <script>
 (function(){
   'use strict';
@@ -776,7 +776,7 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
       ShJadwal.setKota(kota);
     }
     if (window.HisaAlarm && HisaAlarm.setKotaManual) {
-      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil });
+      HisaAlarm.setKotaManual({ id: kotaPilih.id, lokasi: kotaPilih.lokasi, label: namaTampil, lat: adaKoord ? lat : null, lng: adaKoord ? lng : null });
     }
     ketinggianDiminta = false;
     segarkanLokasi();
