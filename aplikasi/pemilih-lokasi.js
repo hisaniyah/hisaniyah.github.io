@@ -16,8 +16,14 @@
      callback({ kota: {id, lokasi}, nama, lat, lng }) — lat/lng titik
      tengah poligon desa dari BIG bila berhasil diambil, selain itu
      null (koordinat tidak pernah dikarang).
-   Halaman Pengaturan masih memakai pemilih bawaannya sendiri yang
-   berperilaku sama; modul ini dipakai Beranda dan Jadwal Sholat. */
+   Modul ini dipakai Beranda, Jadwal Sholat, dan Pengaturan.
+   Pilihan akhir (desa / "Gunakan ... saja" / kota cadangan): baris
+   terpilih menampilkan spinner + "Memuat…" dengan sorot hijau muda,
+   baris lain redup (preview tuan besar 28 Des 2026); titik tengah
+   desa dari simpanan lokal bila ada, selain itu BIG seperti semula,
+   jadwal kota induk diambil SEJAJAR selama menunggu, lalu pilihan
+   diterapkan dan pengguna otomatis dibawa ke Beranda (bila sudah di
+   Beranda, halaman disegarkan di tempat). */
 (function () {
   'use strict';
 
@@ -131,13 +137,23 @@
     + '.pl-item{display:flex;align-items:center;width:100%;box-sizing:border-box;background:#fff;border:1px solid #e2ebeb;border-radius:12px;padding:13px 14px;margin-top:8px;font:inherit;font-size:14px;font-weight:700;color:#14332f;cursor:pointer;text-align:left}'
     + '.pl-item .pl-teks{flex:1 1 auto}'
     + '.pl-item .pl-panah{color:#016767;font-size:17px;font-weight:800;flex:none;margin-left:10px}'
+    /* Loading kecil di baris terpilih (preview 28 Des 2026): sorot
+       hijau muda + spinner teal + "Memuat…" menggantikan panah,
+       baris lain redup dan tidak bisa diketuk selama memuat. */
+    + '.pl-item.pl-pilih{background:#eaf6f3;border-color:#016767}'
+    + '.pl-item.pl-redup{opacity:.45}'
+    + '.pl-item:disabled{cursor:default}'
+    + '.pl-muat{display:flex;align-items:center;gap:9px;color:#016767;font-size:14px;font-weight:700;flex:none;margin-left:10px}'
+    + '.pl-spin{width:20px;height:20px;box-sizing:border-box;border:3px solid #bfe0da;border-top-color:#016767;border-radius:50%;animation:pl-putar .8s linear infinite;flex:none}'
+    + '@keyframes pl-putar{to{transform:rotate(360deg)}}'
     + '.pl-grup{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#016767;margin:16px 0 2px}'
     + '.pl-catatan{font-size:11.5px;color:#7a8a8a;line-height:1.6;padding:8px 0 4px}'
     + '.pl-umpan{font-size:12px;color:#016767;font-weight:700;margin-top:6px;min-height:15px}'
     + 'html.tema-gelap .pl-lapis{background:#0b1719}'
     + 'html.tema-gelap .pl-kepala{background:#0b1719}'
     + 'html.tema-gelap .pl-judul{color:#e6f0ef}'
-    + 'html.tema-gelap .pl-item{background:#12262a;border-color:#1d3236;color:#e6f0ef}';
+    + 'html.tema-gelap .pl-item{background:#12262a;border-color:#1d3236;color:#e6f0ef}'
+    + 'html.tema-gelap .pl-item.pl-pilih{background:#123a33;border-color:#2a9d8f}';
 
   /* Gaya dipasang sejak modul dimuat: label lokasi halaman memakai
      .pas-satu-baris sebelum pemilih pernah dibuka. */
@@ -183,6 +199,7 @@
   var kec = null;
   var cacheBig = {};
   var callbackPilih = null;
+  var sedangMemuat = false; /* pilihan akhir sedang diproses: ketukan lain diabaikan */
 
   async function muatSemuaKota() {
     if (semuaKota) return semuaKota;
@@ -340,6 +357,7 @@
     pasSemua(lapis);
   }
   function kembali() {
+    if (sedangMemuat) return; /* jangan tinggalkan pilihan yang sedang dimuat */
     elInput.value = '';
     if (mode === 'desa') { mode = 'kecamatan'; kec = null; render(); }
     else if (mode === 'kecamatan') { mode = prov ? 'kota' : 'provinsi'; kotaPilih = null; kabBig = []; render(); }
@@ -359,40 +377,196 @@
       });
     }
   }
+
+  /* ---------- Loading baris terpilih + percepatan pilihan akhir ---------- */
+  function tandaiMemuat(baris) {
+    sedangMemuat = true;
+    if (!elDaftar) return;
+    elDaftar.querySelectorAll('button.pl-item').forEach(function (b) {
+      b.disabled = true;
+      if (b === baris) b.classList.add('pl-pilih');
+      else b.classList.add('pl-redup');
+    });
+    if (elInput) elInput.disabled = true;
+    if (baris && !baris.querySelector('.pl-muat')) {
+      var panah = baris.querySelector('.pl-panah');
+      var muat = document.createElement('span');
+      muat.className = 'pl-muat';
+      muat.setAttribute('role', 'status');
+      muat.innerHTML = '<span class="pl-spin" aria-hidden="true"></span>Memuat…';
+      if (panah) panah.replaceWith(muat);
+      else baris.appendChild(muat);
+      pasSemua(lapis);
+    }
+  }
+  function lepasMemuat() {
+    sedangMemuat = false;
+    if (elInput) elInput.disabled = false;
+  }
+  /* Sesudah pilihan diterapkan: otomatis ke Beranda. Bila pemilih
+     dibuka dari Beranda sendiri, tetap di tempat (callback halaman
+     sudah menyegarkan label + jadwal) agar tidak memuat ulang. */
+  function keBeranda() {
+    var jalur = window.location.pathname || '';
+    if (jalur === '/aplikasi/' || jalur === '/aplikasi/index.html'
+        || jalur === '/aplikasi') return;
+    window.location.href = '/aplikasi/';
+  }
+  /* Jadwal kota induk diambil sejajar selama menunggu titik desa,
+     agar Beranda langsung tampil dengan jadwal kota baru (simpanan
+     jadwal segar di sholat.js dipakai ulang di sana). Kegagalan atau
+     kelambatan jadwal TIDAK menggagalkan/menahan pilihan: ditunggu
+     paling lama 3,5 detik, sesudah itu pilihan tetap diterapkan dan
+     halaman tujuan mengambil jadwal dengan cara lama (MyQuran, lalu
+     simpanan terakhir). */
+  function siapkanJadwal(kota) {
+    if (!window.ShJadwal || !ShJadwal.jadwalHari || !kota || !kota.id) {
+      return Promise.resolve(null);
+    }
+    var hariIni = new Date();
+    var besok = new Date(hariIni.getTime() + 86400000);
+    var janji = Promise.all([
+      ShJadwal.jadwalHari(kota.id, hariIni).catch(function () { return null; }),
+      ShJadwal.jadwalHari(kota.id, besok).catch(function () { return null; })
+    ]);
+    return Promise.race([
+      janji,
+      new Promise(function (selesai) { setTimeout(function () { selesai(null); }, 3500); })
+    ]);
+  }
+  /* Selesaikan pilihan akhir: tampilkan loading di baris terpilih,
+     tunggu titik desa (bila ada janjinya) dan jadwal kota induk
+     SEJAJAR, terapkan pilihan persis seperti semula (label, kota
+     jadwal, alarm lewat callback halaman), lalu ke Beranda. */
+  async function selesaikanPilihan(baris, kota, namaTampil, janjiTitik) {
+    tandaiMemuat(baris);
+    var hasil = await Promise.all([
+      janjiTitik ? janjiTitik.catch(function () { return null; }) : Promise.resolve(null),
+      siapkanJadwal(kota)
+    ]);
+    var tengah = hasil[0];
+    lepasMemuat();
+    terapkan(kota, namaTampil,
+      tengah ? tengah.lat : null, tengah ? tengah.lng : null);
+    keBeranda();
+  }
+
+  /* Titik desa lokal: titik tengah poligon BIG yang pernah berhasil
+     diambil disimpan di perangkat (kunci kode kecamatan + nama desa)
+     agar memilih desa yang sama lagi tidak menunggu BIG. Hanya titik
+     sungguhan dari BIG yang disimpan — koordinat tidak pernah
+     dikarang; simpanan yang rusak/di luar Indonesia diabaikan dan
+     jalur lama (BIG) yang dipakai. */
+  var KUNCI_TITIK_DESA = 'hisa_titik_desa_v1';
+  function titikMasukAkal(lat, lng) {
+    return typeof lat === 'number' && typeof lng === 'number'
+      && isFinite(lat) && isFinite(lng)
+      && lat >= -11.5 && lat <= 6.5 && lng >= 94 && lng <= 142;
+  }
+  function bacaTitikDesaLokal(kodeKec, namaDesa) {
+    try {
+      var semua = JSON.parse(localStorage.getItem(KUNCI_TITIK_DESA) || '{}');
+      var t = semua[kodeKec + '|' + namaDesa];
+      if (t && titikMasukAkal(t.lat, t.lng)) return { lat: t.lat, lng: t.lng };
+    } catch (e) {}
+    return null;
+  }
+  function simpanTitikDesaLokal(kodeKec, namaDesa, titik) {
+    try {
+      var semua = JSON.parse(localStorage.getItem(KUNCI_TITIK_DESA) || '{}');
+      semua[kodeKec + '|' + namaDesa] = { lat: titik.lat, lng: titik.lng, waktu: Date.now() };
+      var kunci = Object.keys(semua);
+      if (kunci.length > 60) { /* buang yang paling lama */
+        kunci.sort(function (a, b) { return (semua[a].waktu || 0) - (semua[b].waktu || 0); });
+        kunci.slice(0, kunci.length - 60).forEach(function (k) { delete semua[k]; });
+      }
+      localStorage.setItem(KUNCI_TITIK_DESA, JSON.stringify(semua));
+    } catch (e) {}
+  }
   /* Titik tengah poligon desa dari BIG (untuk kiblat/ketinggian);
-     gagal/lambat = tanpa koordinat, pilihan tetap berlaku. */
+     simpanan lokal lebih dulu, gagal/lambat = tanpa koordinat,
+     pilihan tetap berlaku (cara lama).
+     Catatan 28 Des 2026: layanan BIG mengabaikan returnCentroid
+     (respons tanpa centroid, teruji langsung), sehingga titik lama
+     tidak pernah didapat. Kini poligonnya diminta dalam bentuk
+     disederhanakan (maxAllowableOffset 0,001 derajat, ~1 KB) dan
+     titik tengahnya dihitung setempat dari cincin terbesar —
+     hasilnya stabil (Ganjaran -8,1430/112,6197) dan disimpan lokal
+     untuk pilihan berikutnya. */
+  function titikTengahPoligon(rings) {
+    if (!Array.isArray(rings) || !rings.length) return null;
+    var cincin = rings.reduce(function (a, b) {
+      return (Array.isArray(b) && b.length > (a ? a.length : 0)) ? b : a;
+    }, null);
+    if (!cincin || cincin.length < 3) return null;
+    var luas2 = 0, cx = 0, cy = 0;
+    for (var i = 0; i < cincin.length - 1; i++) {
+      var x1 = cincin[i][0], y1 = cincin[i][1];
+      var x2 = cincin[i + 1][0], y2 = cincin[i + 1][1];
+      var silang = x1 * y2 - x2 * y1;
+      luas2 += silang;
+      cx += (x1 + x2) * silang;
+      cy += (y1 + y2) * silang;
+    }
+    if (Math.abs(luas2) < 1e-12) { /* cincin merosot: tengah kotak batas */
+      var xs = cincin.map(function (p) { return p[0]; });
+      var ys = cincin.map(function (p) { return p[1]; });
+      return {
+        lat: (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2,
+        lng: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2
+      };
+    }
+    return { lat: cy / (3 * luas2), lng: cx / (3 * luas2) };
+  }
   async function titikTengahDesa(kodeKec, namaDesa) {
+    var lokal = bacaTitikDesaLokal(kodeKec, namaDesa);
+    if (lokal) return lokal;
     try {
       var where = "KDCPUM='" + kodeKec + "' AND WADMKD='"
         + String(namaDesa).replace(/'/g, "''") + "'";
       var url = 'https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_DESAKEL_AR/MapServer/0/query'
         + '?where=' + encodeURIComponent(where)
-        + '&outFields=KDEPUM&returnGeometry=false&returnCentroid=true&f=json';
+        + '&outFields=KDEPUM&returnGeometry=true&returnCentroid=true'
+        + '&geometryPrecision=6&maxAllowableOffset=0.001&f=json';
+      /* Batas 6 detik (sebelumnya 8): BIG yang lambat tidak menahan
+         pilihan — label/jadwal/alarm tetap benar tanpa titik. */
       var r = await Promise.race([
         fetch(url),
-        new Promise(function (_, tolak) { setTimeout(function () { tolak(new Error('lambat')); }, 8000); })
+        new Promise(function (_, tolak) { setTimeout(function () { tolak(new Error('lambat')); }, 6000); })
       ]);
       if (!r.ok) return null;
       var j = await r.json();
-      var c = j && j.features && j.features[0] && j.features[0].centroid;
-      if (c && typeof c.x === 'number' && typeof c.y === 'number') return { lat: c.y, lng: c.x };
+      var fitur = j && j.features && j.features[0];
+      if (!fitur) return null;
+      var titik = null;
+      var c = fitur.centroid;
+      if (c && titikMasukAkal(c.y, c.x)) titik = { lat: c.y, lng: c.x };
+      else if (fitur.geometry) titik = titikTengahPoligon(fitur.geometry.rings);
+      if (titik && titikMasukAkal(titik.lat, titik.lng)) {
+        simpanTitikDesaLokal(kodeKec, namaDesa, titik);
+        return titik;
+      }
     } catch (e) {}
     return null;
   }
 
   async function klikDaftar(e) {
+    if (sedangMemuat) return;
     var bProv = e.target.closest('button[data-prov]');
     if (bProv) {
       prov = PROVINSI.find(function (p) { return p.nama === bProv.getAttribute('data-prov'); }) || null;
       if (prov) { mode = 'kota'; elInput.value = ''; render(); }
       return;
     }
-    if (e.target.closest('button[data-pakai-kota]') && kotaPilih) {
-      terapkan(kotaPilih, judulKotaAman(kotaPilih.lokasi));
+    var bPakaiKota = e.target.closest('button[data-pakai-kota]');
+    if (bPakaiKota && kotaPilih) {
+      await selesaikanPilihan(bPakaiKota, kotaPilih, judulKotaAman(kotaPilih.lokasi), null);
       return;
     }
-    if (e.target.closest('button[data-pakai-kec]') && kotaPilih && kec) {
-      terapkan(kotaPilih, 'Kec. ' + kec.nama + ', ' + judulKotaAman(kotaPilih.lokasi));
+    var bPakaiKec = e.target.closest('button[data-pakai-kec]');
+    if (bPakaiKec && kotaPilih && kec) {
+      await selesaikanPilihan(bPakaiKec, kotaPilih,
+        'Kec. ' + kec.nama + ', ' + judulKotaAman(kotaPilih.lokasi), null);
       return;
     }
     var bKec = e.target.closest('button[data-kec]');
@@ -404,10 +578,8 @@
     var bDesa = e.target.closest('button[data-desa]');
     if (bDesa && kotaPilih && kec) {
       var namaDesa = bDesa.getAttribute('data-desa');
-      bDesa.disabled = true;
-      var tengah = await titikTengahDesa(kec.kode, namaDesa);
-      terapkan(kotaPilih, namaDesa + ', ' + kec.nama,
-        tengah ? tengah.lat : null, tengah ? tengah.lng : null);
+      await selesaikanPilihan(bDesa, kotaPilih, namaDesa + ', ' + kec.nama,
+        titikTengahDesa(kec.kode, namaDesa));
       return;
     }
     var bKota = e.target.closest('button[data-kota]');
@@ -420,7 +592,11 @@
         || PROVINSI.find(function (x) { return x.daftar && x.daftar.indexOf((kota.lokasi || '').toUpperCase()) >= 0; })
         || null;
     }
-    bKota.disabled = true;
+    /* Loading di baris kota selama data kecamatan/desa dimuat;
+       jadwal kota ini disiapkan sejajar sejak sekarang — bila daftar
+       kecamatan tampil, jadwalnya sudah hangat untuk pilihan akhir. */
+    tandaiMemuat(bKota);
+    siapkanJadwal(kota);
     try {
       var dataBig = p ? await muatWilayahBig(p) : null;
       var cocok = kabBigUntukKota(dataBig, kota);
@@ -431,16 +607,18 @@
         kec = null;
         mode = 'kecamatan';
         elInput.value = '';
+        lepasMemuat();
         render();
         return;
       }
     } catch (err) { /* data kecamatan/desa gagal: kota langsung dipakai */ }
-    terapkan(kota, judulKotaAman(kota.lokasi));
+    await selesaikanPilihan(bKota, kota, judulKotaAman(kota.lokasi), null);
   }
 
   async function buka(callback) {
     siapkanWadah();
     callbackPilih = callback;
+    lepasMemuat();
     lapis.classList.add('tampil');
     lapis.scrollTop = 0;
     mode = 'provinsi';

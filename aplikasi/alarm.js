@@ -511,6 +511,7 @@
               schedule: { at: t, allowWhileIdle: true },
               channelId: 'sholat-' + m,
               smallIcon: 'ic_stat_sholat',
+              largeIcon: 'ic_notif_logo',
               iconColor: '#016767',
               extra: { waktu: kunci, bunyi: m }
             };

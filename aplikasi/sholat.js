@@ -677,11 +677,21 @@
   function bacaCache() {
     try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; }
   }
-  /* Jadwal satu hari; memakai cache localStorage lebih dulu, dan cache menjadi
-     cadangan terakhir bila jaringan/API gagal. */
+  /* Jadwal satu hari. Simpanan yang masih segar (<= 30 menit, mis.
+     baru disiapkan sejajar saat memilih lokasi manual) dipakai
+     langsung agar Beranda tampil seketika dengan jadwal kota baru —
+     isinya jadwal Kemenag tanggal itu juga, bukan jadwal lama.
+     Simpanan lebih tua tetap disegarkan dari MyQuran seperti semula,
+     dan menjadi cadangan terakhir bila jaringan/API gagal. */
+  const JADWAL_SEGAR_MS = 30 * 60 * 1000;
   async function jadwalHari(idKota, tanggal) {
     const kunci = idKota + '|' + kunciTanggal(tanggal);
     const cache = bacaCache();
+    const segar = cache[kunci];
+    if (segar && segar.jadwal && segar.jadwal.imsak && segar.jadwal.subuh
+        && typeof segar.ts === 'number' && Date.now() - segar.ts <= JADWAL_SEGAR_MS) {
+      return { jadwal: segar.jadwal, lokasi: segar.lokasi, dariCache: false };
+    }
     try {
       const d = tanggal;
       const data = await ambilJSON(API + '/sholat/jadwal/' + idKota + '/' + d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()));
