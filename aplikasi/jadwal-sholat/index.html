@@ -434,7 +434,7 @@
         if (mode === 'senyap') continue;
         if (k === 'imsak' && imsakHanyaRamadhan() && !bulanRamadhan()) continue;
         if (k === 'sahur' && sahurHanyaRamadhan() && !bulanRamadhan()) continue;
-        tampilBanner('🕌 Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
+        tampilBanner('Waktu ' + nama + ' telah tiba (' + jam + ' WIB) — ' + ShJadwal.labelKota(kota));
         if ('Notification' in window && Notification.permission === 'granted') {
           try { new Notification('Waktu ' + nama + ' telah tiba', { body: 'Pukul ' + jam + ' WIB · ' + ShJadwal.labelKota(kota), tag: 'hisa-sholat-' + k }); } catch (e) {}
         }
