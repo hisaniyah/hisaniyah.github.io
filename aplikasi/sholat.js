@@ -686,11 +686,23 @@
     try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; }
   }
   /* ---------- Hitung jadwal dari koordinat (metode NU, tanpa ihtiyat) ---------- */
+  function manualDesaTanpaTitik(bersama) {
+    if (!bersama || bersama.sumber !== 'manual') return false;
+    if (bersama.tingkatManual) return bersama.tingkatManual === 'desa';
+    /* Simpanan lama belum membawa tingkatManual. Label desa berbentuk
+       "Desa, Kecamatan"; pilihan kecamatan diawali "Kec." dan pilihan
+       kota umumnya tanpa koma. Hanya desa lama yang boleh memakai
+       koordinat GPS tersimpan bila titik tengahnya dulu gagal diambil. */
+    const nama = String(bersama.nama || '').trim();
+    return !!nama && nama.indexOf(',') > 0 && !/^kec\./i.test(nama);
+  }
   function lokasiKoordinat() {
-    /* Lokasi bersama adalah sumber utama; keberadaannya dihormati apa
-       adanya — pilihan manual tingkat kota/kecamatan tanpa koordinat
-       TIDAK boleh memakai koordinat GPS lama yang sudah tidak berlaku,
-       melainkan jatuh ke cadangan kabupaten/kota. */
+    /* Lokasi bersama adalah sumber utama. Pilihan manual DESA yang
+       titik tengahnya belum berhasil diambil tidak boleh memblokir
+       koordinat GPS tersimpan; titik desa dicoba ambil ulang oleh
+       pemilih-lokasi.js memakai kode kecamatan + nama desa. Pilihan
+       manual tingkat kota/kecamatan yang memang berhenti di tingkat
+       itu tetap jatuh ke cadangan kabupaten/kota, bukan GPS lama. */
     try {
       const bersama = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
       if (bersama && typeof bersama === 'object') {
@@ -702,7 +714,7 @@
               ? bersama.ketinggian : null
           };
         }
-        return null;
+        if (!manualDesaTanpaTitik(bersama)) return null;
       }
     } catch (e) {}
     const lama = koordinat();

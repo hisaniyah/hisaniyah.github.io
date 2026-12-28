@@ -212,7 +212,7 @@
     if (window.ShJadwal) return Promise.resolve(window.ShJadwal);
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
-      s.src = '/aplikasi/sholat.js?v=20261228c';
+      s.src = '/aplikasi/sholat.js?v=20261228d';
       s.onload = function () { window.ShJadwal ? res(window.ShJadwal) : rej(new Error('sholat.js kosong')); };
       s.onerror = function () { rej(new Error('sholat.js gagal dimuat')); };
       document.head.appendChild(s);
@@ -254,9 +254,16 @@
 
   /* Koordinat lokasi bersama web (hisa_lokasi_v1) untuk mesin native:
      alarm/widget menghitung jadwal dari koordinat yang sama persis
-     dengan halaman web (metode NU tanpa ihtiyat). Pilihan manual tanpa
-     koordinat mengembalikan null agar native memakai cadangan
-     kabupaten/kota, bukan koordinat lama. */
+     dengan halaman web (metode NU tanpa ihtiyat). Pilihan manual DESA
+     tanpa titik tengah tidak memblokir koordinat GPS tersimpan;
+     pilihan kota/kecamatan tetap null agar native memakai cadangan
+     kabupaten/kota. Cermin persis lokasiKoordinat() di sholat.js. */
+  function manualDesaTanpaTitik(o) {
+    if (!o || o.sumber !== 'manual') return false;
+    if (o.tingkatManual) return o.tingkatManual === 'desa';
+    var nama = String(o.nama || '').trim();
+    return !!nama && nama.indexOf(',') > 0 && !/^kec\./i.test(nama);
+  }
   function lokasiBersamaWeb() {
     try {
       var o = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
@@ -269,7 +276,7 @@
               ? o.ketinggian : null
           };
         }
-        return null;
+        if (!manualDesaTanpaTitik(o)) return null;
       }
     } catch (e) {}
     try {
@@ -409,14 +416,23 @@
     if (!P || !P.setKotaManual || !id) return Promise.resolve(false);
     var nama = kota.lokasi || kota.kotaNama || kota.nama || '';
     var label = kota.label || nama;
+    var adaTitik = typeof kota.lat === 'number' && isFinite(kota.lat)
+      && typeof kota.lng === 'number' && isFinite(kota.lng);
+    /* Desa manual yang titik tengahnya gagal diambil: teruskan
+       koordinat GPS tersimpan ke native, jangan null — null akan
+       membuang koordinat native dan alarm/widget jatuh ke cadangan
+       kabupaten, balapan dengan sinkronKoordinatKeNative(). */
+    var cadanganGps = (!adaTitik && manualDesaTanpaTitik({
+      sumber: 'manual', tingkatManual: kota.tingkatManual || null, nama: label
+    })) ? lokasiBersamaWeb() : null;
     return pastikanMigrasi()
       .then(function () {
         return P.setKotaManual({
           id: String(id), nama: nama, label: label,
-          lat: (typeof kota.lat === 'number' && isFinite(kota.lat)) ? kota.lat : null,
-          lng: (typeof kota.lng === 'number' && isFinite(kota.lng)) ? kota.lng : null,
+          lat: adaTitik ? kota.lat : (cadanganGps ? cadanganGps.lat : null),
+          lng: adaTitik ? kota.lng : (cadanganGps ? cadanganGps.lng : null),
           ketinggian: (typeof kota.ketinggian === 'number' && isFinite(kota.ketinggian))
-            ? kota.ketinggian : null
+            ? kota.ketinggian : (cadanganGps ? cadanganGps.ketinggian : null)
         });
       })
       .then(function () { return true; })

@@ -1,7 +1,8 @@
 /* Lokasi SATU SUMBER untuk aplikasi HISANIYAH — window.HisaLokasi.
    Kunci bersama localStorage 'hisa_lokasi_v1':
      { lat, lng, nama, ketinggian, akurasi, sumber: 'gps'|'manual'|'kota', waktu,
-       labelLat, labelLng } — labelLat/labelLng jangkar koordinat nama
+       labelLat, labelLng, tingkatManual, kodeKecamatan, namaKecamatan,
+       namaDesa, kodeDesa } — labelLat/labelLng jangkar koordinat nama
      desa/kecamatan untuk histeresis gerak label (paket 1.5).
    lat/lng boleh null (mis. lokasi manual dari daftar kota MyQuran yang tidak
    menyediakan koordinat — koordinat TIDAK PERNAH dikarang; GPS mengisinya
@@ -81,7 +82,12 @@
       labelPending: o.labelPending || null,
       labelPendingLat: angka(o.labelPendingLat),
       labelPendingLng: angka(o.labelPendingLng),
-      labelPendingWaktu: angka(o.labelPendingWaktu)
+      labelPendingWaktu: angka(o.labelPendingWaktu),
+      tingkatManual: o.tingkatManual || null,
+      kodeKecamatan: o.kodeKecamatan || null,
+      namaKecamatan: o.namaKecamatan || null,
+      namaDesa: o.namaDesa || null,
+      kodeDesa: o.kodeDesa || null
     };
   }
   function punyaKoordinat(loc) {
@@ -545,7 +551,12 @@
       ketinggian: null,
       akurasi: null,
       sumber: 'manual',
-      waktu: Date.now()
+      waktu: Date.now(),
+      tingkatManual: pilihan.tingkatManual || null,
+      kodeKecamatan: pilihan.kodeKecamatan || null,
+      namaKecamatan: pilihan.namaKecamatan || null,
+      namaDesa: pilihan.namaDesa || null,
+      kodeDesa: pilihan.kodeDesa || null
     };
     simpan(loc);
     if (pilihan.kotaId) sinkronKota({

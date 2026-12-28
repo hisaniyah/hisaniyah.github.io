@@ -376,14 +376,20 @@
     if (window.HisaKembali) HisaKembali.lupakan('pemilih-lokasi');
   }
 
-  function terapkan(kota, namaTampil, lat, lng) {
+  function terapkan(kota, namaTampil, lat, lng, meta) {
     tutup();
+    meta = meta || {};
     if (typeof callbackPilih === 'function') {
       callbackPilih({
         kota: { id: kota.id, lokasi: kota.lokasi },
         nama: namaTampil,
         lat: (typeof lat === 'number') ? lat : null,
-        lng: (typeof lng === 'number') ? lng : null
+        lng: (typeof lng === 'number') ? lng : null,
+        tingkatManual: meta.tingkatManual || null,
+        kodeKecamatan: meta.kodeKecamatan || null,
+        namaKecamatan: meta.namaKecamatan || null,
+        namaDesa: meta.namaDesa || null,
+        kodeDesa: meta.kodeDesa || null
       });
     }
   }
@@ -448,7 +454,7 @@
      tunggu titik desa (bila ada janjinya) dan jadwal kota induk
      SEJAJAR, terapkan pilihan persis seperti semula (label, kota
      jadwal, alarm lewat callback halaman), lalu ke Beranda. */
-  async function selesaikanPilihan(baris, kota, namaTampil, janjiTitik) {
+  async function selesaikanPilihan(baris, kota, namaTampil, janjiTitik, meta) {
     tandaiMemuat(baris);
     var hasil = await Promise.all([
       janjiTitik ? janjiTitik.catch(function () { return null; }) : Promise.resolve(null),
@@ -456,8 +462,10 @@
     ]);
     var tengah = hasil[0];
     lepasMemuat();
+    meta = Object.assign({}, meta || {});
+    if (tengah && tengah.kodeDesa) meta.kodeDesa = tengah.kodeDesa;
     terapkan(kota, namaTampil,
-      tengah ? tengah.lat : null, tengah ? tengah.lng : null);
+      tengah ? tengah.lat : null, tengah ? tengah.lng : null, meta);
     keBeranda();
   }
 
@@ -477,14 +485,19 @@
     try {
       var semua = JSON.parse(localStorage.getItem(KUNCI_TITIK_DESA) || '{}');
       var t = semua[kodeKec + '|' + namaDesa];
-      if (t && titikMasukAkal(t.lat, t.lng)) return { lat: t.lat, lng: t.lng };
+      if (t && titikMasukAkal(t.lat, t.lng)) {
+        return { lat: t.lat, lng: t.lng, kodeDesa: t.kodeDesa || null };
+      }
     } catch (e) {}
     return null;
   }
   function simpanTitikDesaLokal(kodeKec, namaDesa, titik) {
     try {
       var semua = JSON.parse(localStorage.getItem(KUNCI_TITIK_DESA) || '{}');
-      semua[kodeKec + '|' + namaDesa] = { lat: titik.lat, lng: titik.lng, waktu: Date.now() };
+      semua[kodeKec + '|' + namaDesa] = {
+        lat: titik.lat, lng: titik.lng, kodeDesa: titik.kodeDesa || null,
+        waktu: Date.now()
+      };
       var kunci = Object.keys(semua);
       if (kunci.length > 60) { /* buang yang paling lama */
         kunci.sort(function (a, b) { return (semua[a].waktu || 0) - (semua[b].waktu || 0); });
@@ -553,6 +566,7 @@
       if (c && titikMasukAkal(c.y, c.x)) titik = { lat: c.y, lng: c.x };
       else if (fitur.geometry) titik = titikTengahPoligon(fitur.geometry.rings);
       if (titik && titikMasukAkal(titik.lat, titik.lng)) {
+        titik.kodeDesa = (fitur.attributes && fitur.attributes.KDEPUM) || null;
         simpanTitikDesaLokal(kodeKec, namaDesa, titik);
         return titik;
       }
@@ -570,13 +584,15 @@
     }
     var bPakaiKota = e.target.closest('button[data-pakai-kota]');
     if (bPakaiKota && kotaPilih) {
-      await selesaikanPilihan(bPakaiKota, kotaPilih, judulKotaAman(kotaPilih.lokasi), null);
+      await selesaikanPilihan(bPakaiKota, kotaPilih, judulKotaAman(kotaPilih.lokasi), null,
+        { tingkatManual: 'kota' });
       return;
     }
     var bPakaiKec = e.target.closest('button[data-pakai-kec]');
     if (bPakaiKec && kotaPilih && kec) {
       await selesaikanPilihan(bPakaiKec, kotaPilih,
-        'Kec. ' + kec.nama + ', ' + judulKotaAman(kotaPilih.lokasi), null);
+        'Kec. ' + kec.nama + ', ' + judulKotaAman(kotaPilih.lokasi), null,
+        { tingkatManual: 'kecamatan', kodeKecamatan: kec.kode, namaKecamatan: kec.nama });
       return;
     }
     var bKec = e.target.closest('button[data-kec]');
@@ -589,7 +605,9 @@
     if (bDesa && kotaPilih && kec) {
       var namaDesa = bDesa.getAttribute('data-desa');
       await selesaikanPilihan(bDesa, kotaPilih, namaDesa + ', ' + kec.nama,
-        titikTengahDesa(kec.kode, namaDesa));
+        titikTengahDesa(kec.kode, namaDesa),
+        { tingkatManual: 'desa', kodeKecamatan: kec.kode,
+          namaKecamatan: kec.nama, namaDesa: namaDesa });
       return;
     }
     var bKota = e.target.closest('button[data-kota]');
@@ -622,7 +640,8 @@
         return;
       }
     } catch (err) { /* data kecamatan/desa gagal: kota langsung dipakai */ }
-    await selesaikanPilihan(bKota, kota, judulKotaAman(kota.lokasi), null);
+    await selesaikanPilihan(bKota, kota, judulKotaAman(kota.lokasi), null,
+      { tingkatManual: 'kota' });
   }
 
   async function buka(callback) {
@@ -656,7 +675,12 @@
     if (window.HisaLokasi && HisaLokasi.setManual) {
       HisaLokasi.setManual({
         nama: nama, kotaId: kota.id, kotaLokasi: kota.lokasi,
-        lat: adaKoord ? hasil.lat : null, lng: adaKoord ? hasil.lng : null
+        lat: adaKoord ? hasil.lat : null, lng: adaKoord ? hasil.lng : null,
+        tingkatManual: hasil.tingkatManual || null,
+        kodeKecamatan: hasil.kodeKecamatan || null,
+        namaKecamatan: hasil.namaKecamatan || null,
+        namaDesa: hasil.namaDesa || null,
+        kodeDesa: hasil.kodeDesa || null
       });
     } else {
       if (window.ShJadwal && ShJadwal.setKota) {
@@ -670,7 +694,12 @@
           nama: nama, ketinggian: null, akurasi: null,
           sumber: 'manual', waktu: Date.now(),
           labelLat: adaKoord ? hasil.lat : null,
-          labelLng: adaKoord ? hasil.lng : null
+          labelLng: adaKoord ? hasil.lng : null,
+          tingkatManual: hasil.tingkatManual || null,
+          kodeKecamatan: hasil.kodeKecamatan || null,
+          namaKecamatan: hasil.namaKecamatan || null,
+          namaDesa: hasil.namaDesa || null,
+          kodeDesa: hasil.kodeDesa || null
         }));
         if (adaKoord) {
           localStorage.setItem('hisa_aplikasi_koordinat', JSON.stringify({
@@ -680,7 +709,7 @@
       } catch (e) {}
     }
     if (window.HisaAlarm && HisaAlarm.setKotaManual) {
-      HisaAlarm.setKotaManual({ id: kota.id, lokasi: kota.lokasi, label: nama, lat: adaKoord ? hasil.lat : null, lng: adaKoord ? hasil.lng : null });
+      HisaAlarm.setKotaManual({ id: kota.id, lokasi: kota.lokasi, label: nama, lat: adaKoord ? hasil.lat : null, lng: adaKoord ? hasil.lng : null, tingkatManual: hasil.tingkatManual || null, kodeKecamatan: hasil.kodeKecamatan || null, namaKecamatan: hasil.namaKecamatan || null, namaDesa: hasil.namaDesa || null, kodeDesa: hasil.kodeDesa || null });
     }
     if (window.HisaAlarm && HisaAlarm.jadwalkanUlang) {
       try { HisaAlarm.jadwalkanUlang(true); } catch (e) {}
@@ -688,5 +717,70 @@
     return (window.ShJadwal && ShJadwal.getKota) ? ShJadwal.getKota() : kota;
   }
 
-  window.HisaPemilihLokasi = { buka: buka, tutup: tutup, terapkanPilihan: terapkanPilihan };
+  /* Ambil ulang titik desa manual yang dulu gagal (mis. BIG lambat):
+     kode kecamatan + nama desa tersimpan dipakai lagi saat halaman
+     pemakai pemilih dibuka. Selama titik belum didapat, jadwal memakai
+     koordinat GPS tersimpan (sholat.js/alarm.js), bukan cadangan
+     kabupaten. Berhasil: simpanan bersama + koordinat lama diperbarui,
+     alarm dijadwalkan ulang; halaman hanya dimuat ulang sekali bila
+     sebelumnya tidak ada koordinat GPS sama sekali (jadwal yang tampil
+     masih cadangan kabupaten), dijaga sessionStorage agar tidak berputar. */
+  var sedangAmbilUlangTitik = false;
+  async function ambilUlangTitikManual() {
+    if (sedangAmbilUlangTitik) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    var awal = null, gpsLama = null;
+    try {
+      awal = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null');
+      gpsLama = JSON.parse(localStorage.getItem('hisa_aplikasi_koordinat') || 'null');
+    } catch (e) {}
+    if (!awal || awal.sumber !== 'manual' || awal.tingkatManual !== 'desa'
+        || !awal.kodeKecamatan || !awal.namaDesa
+        || (typeof awal.lat === 'number' && typeof awal.lng === 'number')) return;
+    sedangAmbilUlangTitik = true;
+    try {
+      var titik = await titikTengahDesa(awal.kodeKecamatan, awal.namaDesa);
+      if (!titik) return;
+      var sekarang = null;
+      try { sekarang = JSON.parse(localStorage.getItem('hisa_lokasi_v1') || 'null'); } catch (e) {}
+      /* Pengguna sudah mengganti lokasi selama pengambilan: jangan timpa. */
+      if (!sekarang || sekarang.sumber !== 'manual'
+          || sekarang.tingkatManual !== 'desa'
+          || sekarang.kodeKecamatan !== awal.kodeKecamatan
+          || sekarang.namaDesa !== awal.namaDesa
+          || (typeof sekarang.lat === 'number' && typeof sekarang.lng === 'number')) return;
+      sekarang.lat = titik.lat;
+      sekarang.lng = titik.lng;
+      sekarang.labelLat = titik.lat;
+      sekarang.labelLng = titik.lng;
+      sekarang.ketinggian = null;
+      if (titik.kodeDesa) sekarang.kodeDesa = titik.kodeDesa;
+      try {
+        localStorage.setItem('hisa_lokasi_v1', JSON.stringify(sekarang));
+        localStorage.setItem('hisa_aplikasi_koordinat', JSON.stringify({
+          lat: titik.lat, lng: titik.lng, akurasi: 0, waktu: Date.now()
+        }));
+      } catch (e) {}
+      try { window.dispatchEvent(new CustomEvent('hisa-lokasi-berubah')); } catch (e) {}
+      if (window.HisaAlarm && HisaAlarm.jadwalkanUlang) {
+        try { HisaAlarm.jadwalkanUlang(true); } catch (e) {}
+      }
+      var adaGpsLama = !!(gpsLama && typeof gpsLama.lat === 'number'
+        && typeof gpsLama.lng === 'number');
+      if (!adaGpsLama && !(lapis && lapis.classList.contains('tampil'))) {
+        var tanda = awal.kodeKecamatan + '|' + awal.namaDesa;
+        var sudah = null;
+        try { sudah = sessionStorage.getItem('hisa_titik_manual_dimuat'); } catch (e) {}
+        if (sudah !== tanda) {
+          try { sessionStorage.setItem('hisa_titik_manual_dimuat', tanda); } catch (e) {}
+          window.location.reload();
+        }
+      }
+    } finally {
+      sedangAmbilUlangTitik = false;
+    }
+  }
+  setTimeout(function () { ambilUlangTitikManual(); }, 0);
+
+  window.HisaPemilihLokasi = { buka: buka, tutup: tutup, terapkanPilihan: terapkanPilihan, ambilUlangTitikManual: ambilUlangTitikManual };
 })();
