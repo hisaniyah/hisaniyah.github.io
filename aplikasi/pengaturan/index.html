@@ -97,31 +97,6 @@ a.baris-atur { text-decoration: none; }
 html.tema-gelap .ikon-atur { color:#e6f0ef; }
 html.tema-gelap .grup-judul { color:#e6f0ef; }
 html.tema-gelap .lapis-shalat { background:#0b1719; }
-/* Notifikasi Waktu Shalat pola NU Online (paket 1.2): baris waktu + nama
-   bunyi terpilih di kanan + panah; Pengaturan Lanjutan berisi baris izin
-   dengan centang hijau bila sudah diizinkan. */
-.baris-bunyi { cursor: pointer; }
-.baris-bunyi .nilai-kanan { font-size: 13px; }
-.centang-izin { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #0a9d6c; color: #fff; display: none; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
-.centang-izin.tampil { display: flex; }
-.ikon-info { flex: none; width: 24px; height: 24px; border: 1.8px solid #14332f; border-radius: 50%; color: #14332f; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; font-style: italic; }
-.baris-izin { cursor: pointer; }
-.baris-izin .nama { font-weight: 600; }
-.pilihan-bunyi-baris { display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 13px 2px; border: none; border-bottom: 1px solid #eef3f3; background: none; font: inherit; font-size: 14.5px; font-weight: 600; color: #14332f; cursor: pointer; text-align: left; }
-.pilihan-bunyi-baris:last-child { border-bottom: none; }
-.pilihan-bunyi-baris .radio { flex: none; width: 19px; height: 19px; border-radius: 50%; border: 2px solid #b9cbcb; box-sizing: border-box; }
-.pilihan-bunyi-baris.terpilih .radio { border-color: #016767; background: radial-gradient(circle, #016767 0 5.5px, transparent 6.5px); }
-.pilihan-bunyi-baris .nama { flex: 1; }
-.pilihan-bunyi-baris .putar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #eef6f6; color: #016767; display: flex; align-items: center; justify-content: center; font-size: 13px; }
-.panduan-isi { font-size: 13.5px; line-height: 1.7; color: #33504c; }
-.panduan-isi h4 { margin: 16px 0 4px; font-size: 14.5px; color: #14332f; }
-.panduan-isi p { margin: 0 0 8px; }
-.panduan-isi ol { margin: 4px 0 10px; padding-left: 22px; }
-.panduan-isi li { margin: 0 0 5px; }
-html.tema-gelap .ikon-info { border-color: #e6f0ef; color: #e6f0ef; }
-html.tema-gelap .pilihan-bunyi-baris { color: #e6f0ef; border-bottom-color: #1d3236; }
-html.tema-gelap .panduan-isi { color: #b9cfcc; }
-html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 </style>
 </head>
 <body>
@@ -199,64 +174,11 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     </div>
     <a class="baris-atur" href="/aplikasi/pengaturan/alarm/">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg></span><div class="teks">
-        <div class="nama">Pengaturan Alarm</div>
+        <div class="nama">Alarm Waktu Sholat</div>
         <div class="ket">Bunyi alarm tiap waktu shalat</div>
       </div>
       <span class="panah-buka">›</span>
     </a>
-    <div class="baris-atur baris-buka" data-panel="panel-notif" role="button" tabindex="0">
-      <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></span><div class="teks">
-        <div class="nama">Pengaturan Lanjutan Alarm</div>
-        <div class="ket">Izin notifikasi, alarm, dan baterai</div>
-      </div>
-      <span class="panah-buka">›</span>
-    </div>
-    <div class="panel-buka" id="panel-notif">
-      <div id="daftar-izin">
-        <div class="baris-atur baris-izin" data-izin="notifikasi" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Notifikasi</div></div>
-          <span class="centang-izin" data-centang="notifikasi" aria-label="Sudah diizinkan">✓</span>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="alarm" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Alarm &amp; Pengingat</div></div>
-          <span class="centang-izin" data-centang="alarm" aria-label="Sudah diizinkan">✓</span>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="baterai" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Penggunaan Daya Latar Belakang (Tanpa Optimasi Baterai)</div></div>
-          <span class="centang-izin" data-centang="baterai" aria-label="Sudah diizinkan">✓</span>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="autostart" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Aplikasi Mulai Otomatis (Aktifkan Autostart)</div></div>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="popup" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Pop-up &amp; Tampil di Latar Belakang</div></div>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="layarpenuh" id="baris-izin-layarpenuh" style="display:none" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Izinkan Alarm Tampil Layar Penuh</div></div>
-          <span class="ikon-info" aria-hidden="true">i</span>
-          <span class="panah-buka">›</span>
-        </div>
-        <div class="baris-atur baris-izin" data-izin="panduan" role="button" tabindex="0">
-          <div class="teks"><div class="nama">Panduan Lainnya</div></div>
-          <span class="panah-buka">›</span>
-        </div>
-      </div>
-      <div class="baris-atur" id="baris-alarm-berikutnya" style="display:none">
-        <div class="teks"><div class="nama" id="alarm-berikutnya-teks"></div></div>
-      </div>
-      <p class="catatan" id="catatan-notif">Bawaan aplikasi hanya notifikasi yang tampil saat waktu shalat tiba. Bunyi alarm dipilih di Pengaturan Alarm; izin-izin di atas memastikan alarm berbunyi walau aplikasi ditutup dan layar terkunci.</p>
-      <div class="umpan-balik" id="izin-umpan"></div>
-    </div>
     <div class="baris-atur baris-buka" data-panel="panel-hijriah" role="button" tabindex="0">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div class="teks">
         <div class="nama">Pengaturan Kalender Hijriah</div>
@@ -402,22 +324,6 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   </div>
 </div>
 
-<div class="lapis-shalat" id="lapis-panduan" role="dialog" aria-modal="true" aria-label="Panduan Notifikasi Waktu Shalat">
-  <div class="dalam">
-    <div class="kop-teal-shalat">
-      <button type="button" id="panduan-kembali" aria-label="Kembali ke Pengaturan">←</button>
-      <div class="t">Panduan Lainnya</div>
-    </div>
-    <div class="panduan-isi" id="panduan-isi">
-      <h4>Agar alarm selalu berbunyi tepat waktu</h4>
-      <p>Pastikan ponsel tidak dalam mode hening, volume alarm/notifikasi menyala, dan semua baris izin di Pengaturan Lanjutan sudah diizinkan. Ketuk tiap baris izin untuk membuka layar yang sesuai dengan HP Anda.</p>
-      <div id="panduan-merek"></div>
-      <h4>Bunyi tiap waktu</h4>
-      <p>Anda dapat mengganti bunyi tiap waktu pada halaman Pengaturan Alarm. Jadwal alarm mengikuti kota yang dipilih pada Lokasi dan Pengaturan Waktu Shalat.</p>
-    </div>
-  </div>
-</div>
-
 <nav class="nav-bawah" aria-label="Navigasi aplikasi">
   <a href="/aplikasi/"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>Beranda</a>
   <a href="/aplikasi/quran/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 6.2C10.2 4.7 8 4.2 4 4.2v13.6c4 0 6.2.5 8 2 1.8-1.5 4-2 8-2V4.2c-4 0-6.2.5-8 2z"/><path d="M12 6.2v13.6"/></svg>Al Qur'an</a>
@@ -429,10 +335,10 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
 <script src="/assets/js/native.js"></script>
-<script src="/aplikasi/sholat.js?v=20261226b"></script>
+<script src="/aplikasi/sholat.js?v=20261228"></script>
 <script src="/aplikasi/lokasi.js?v=20261226b"></script>
 <script src="/aplikasi/alarm.js?v=20261227"></script>
-<script src="/aplikasi/pemilih-lokasi.js?v=20261227"></script>
+<script src="/aplikasi/pemilih-lokasi.js?v=20261228"></script>
 <script>
 (function(){
   'use strict';
@@ -827,7 +733,20 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
     }
   }
   function tutupWilayah() { el('lapis-wilayah').classList.remove('tampil'); }
-  el('btn-cari-lokasi').addEventListener('click', () => { tutupLembar(); bukaWilayah(); });
+  /* Pilih Lokasi Manual memakai modul pemilih bersama
+     (pemilih-lokasi.js, sama dengan Beranda & Jadwal Sholat) agar
+     loading baris desa terpilih, titik desa lokal, jadwal sejajar,
+     dan otomatis ke Beranda berlaku sama di semua pintu masuk
+     (28 Des 2026). Salinan pemilih lama di bawah tidak lagi dibuka. */
+  el('btn-cari-lokasi').addEventListener('click', () => {
+    tutupLembar();
+    HisaPemilihLokasi.buka(hasil => {
+      HisaPemilihLokasi.terapkanPilihan(hasil);
+      ketinggianDiminta = false;
+      segarkanLokasi();
+      el('lokasi-umpan').textContent = 'Lokasi diubah ke ' + hasil.nama + '. Jadwal sholat mengikuti ' + judulKotaAman(hasil.kota.lokasi) + '.';
+    });
+  });
   el('wil-kembali').addEventListener('click', () => {
     el('wil-input').value = '';
     if (wilMode === 'desa') { wilMode = 'kecamatan'; wilKec = null; renderWilayah(); }
@@ -964,168 +883,9 @@ html.tema-gelap .panduan-isi h4 { color: #e6f0ef; }
   }));
   terapkanTema();
 
-  /* ---------- Pengaturan Alarm & Lanjutan ----------
-     Pilihan bunyi tiap waktu kini di halaman tersendiri
-     /aplikasi/pengaturan/alarm/ (27 Des 2026). Di sini tinggal
-     Pengaturan Lanjutan: baris izin sistem + panduan. */
-  const A = window.HisaAlarm;
-  /* Pengaturan Lanjutan: baris izin sistem + panduan.
-     Di web biasa izin tidak dapat dibuka dari sini — beri keterangan. */
-  async function segarkanCentangIzin() {
-    const status = await A.statusIzin();
-    if (!status) return;
-    [['notifikasi', status.notifikasi], ['alarm', status.alarmTepat], ['baterai', status.baterai]].forEach(([k, v]) => {
-      const c = document.querySelector('[data-centang="' + k + '"]');
-      if (c) c.classList.toggle('tampil', !!v);
-    });
-    /* Full-screen intent (Android 14+): baris izinnya hanya tampil bila
-       belum diizinkan; aplikasi lama tidak mengirim status ini, baris
-       tetap tersembunyi. */
-    const barisLayarPenuh = el('baris-izin-layarpenuh');
-    if (barisLayarPenuh) {
-      barisLayarPenuh.style.display = status.layarPenuh === false ? '' : 'none';
-    }
-  }
-  segarkanCentangIzin();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanCentangIzin(); });
-  window.addEventListener('pageshow', segarkanCentangIzin);
-  /* Panduan sesuai merek HP yang terdeteksi dari plugin native. Hanya
-     langkah untuk kelompok HP pengguna yang ditampilkan; web biasa dan
-     merek yang tidak dikenal memakai panduan Android umum. Nama menu bisa
-     sedikit berbeda menurut versi sistem, jadi tiap panduan menyebut kata
-     kunci yang dapat dicari di Pengaturan HP. */
-  const PANDUAN_MEREK = {
-    vivo: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis / Auto-start</strong> untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>. Bila diarahkan ke daftar aplikasi, pilih HISANIYAH dan nyalakan <strong>High background power consumption</strong> (konsumsi daya latar belakang tinggi) — ini yang paling menentukan di HP Vivo/iQOO.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up dan aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
-        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu ketuk ikon kunci agar aplikasi tidak dibersihkan dari latar belakang.',
-        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
-      ]
-    },
-    xiaomi: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis</strong> untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>, pilih HISANIYAH, lalu pilih <strong>Tidak ada batasan</strong> pada penghemat baterai.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>. Pada Izin lainnya, izinkan <strong>Tampil di atas aplikasi lain</strong> dan <strong>Buka jendela pop-up saat berjalan di latar belakang</strong> bila pilihan itu tampil.',
-        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu ketuk ikon kunci agar aplikasi tidak dibersihkan dari latar belakang.',
-        'Pada izin Notifikasi HISANIYAH, pastikan suara notifikasi juga diizinkan.'
-      ]
-    },
-    oppo: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis / Auto launch</strong> untuk HISANIYAH bila pilihan itu tampil.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong>, pilih HISANIYAH, lalu izinkan <strong>aktivitas latar belakang</strong> dan jangan batasi penggunaan baterainya.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/aktivitas latar belakang untuk HISANIYAH bila pilihan itu tampil.',
-        'Buka layar aplikasi terakhir, tekan lama kartu HISANIYAH, lalu kunci aplikasi agar tidak dibersihkan dari latar belakang.',
-        'Bila ada menu pengoptimalan tidur/standby, kecualikan HISANIYAH dari pengoptimalan itu.'
-      ]
-    },
-    samsung: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih <strong>Tanpa batasan</strong> untuk HISANIYAH.',
-        'Buka Pengaturan HP &gt; Baterai &gt; Batas penggunaan latar belakang. Pastikan HISANIYAH tidak masuk daftar aplikasi tidur atau tidur nyenyak; bila ada, keluarkan dari daftar itu.',
-        'Tambahkan HISANIYAH ke daftar aplikasi yang tidak pernah tidur bila pilihan itu tersedia.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong> dan izinkan tampil di atas aplikasi lain bila pilihan itu tampil.',
-        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
-      ]
-    },
-    huawei: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, pilih HISANIYAH, lalu atur peluncuran secara manual.',
-        'Nyalakan <strong>Mulai otomatis</strong>, <strong>Mulai sekunder</strong>, dan <strong>Jalankan di latar belakang</strong> untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan jangan batasi penggunaan baterai HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/aktivitas latar belakang bila pilihan itu tampil.',
-        'Buka layar aplikasi terakhir dan kunci HISANIYAH agar tidak dibersihkan dari latar belakang.'
-      ]
-    },
-    transsion: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>, lalu nyalakan <strong>Mulai otomatis</strong> untuk HISANIYAH bila daftar itu tampil.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih penggunaan baterai tanpa batasan untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up dan aktivitas latar belakang bila pilihan itu tampil.',
-        'Bila ada aplikasi pengelola ponsel/penghemat daya, masukkan HISANIYAH ke daftar yang dilindungi atau dikecualikan.',
-        'Buka layar aplikasi terakhir dan kunci HISANIYAH bila pilihan kunci tersedia.'
-      ]
-    },
-    umum: {
-      judul: 'Panduan untuk HP Anda',
-      langkah: [
-        'Ketuk baris <strong>Izinkan Notifikasi</strong> dan <strong>Izinkan Alarm &amp; Pengingat</strong>, lalu izinkan keduanya.',
-        'Ketuk baris <strong>Izinkan Penggunaan Daya Latar Belakang</strong> dan pilih penggunaan baterai tanpa batasan untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Aplikasi Mulai Otomatis</strong>. Bila HP Anda mempunyai menu mulai otomatis, nyalakan untuk HISANIYAH.',
-        'Ketuk baris <strong>Izinkan Pop-up &amp; Tampil di Latar Belakang</strong>, lalu izinkan pop-up/tampil di atas aplikasi lain bila pilihan itu tampil.',
-        'Jangan paksa berhenti HISANIYAH dari Info aplikasi, karena semua alarm berhenti sampai aplikasi dibuka lagi.'
-      ]
-    }
-  };
-  function grupDariInfo(info) {
-    if (!info) return 'umum';
-    if (PANDUAN_MEREK[info.grup]) return info.grup;
-    const teks = ((info.manufacturer || '') + ' ' + (info.brand || '')).toLowerCase();
-    if (/vivo|iqoo/.test(teks)) return 'vivo';
-    if (/xiaomi|redmi|poco/.test(teks)) return 'xiaomi';
-    if (/oppo|realme|oneplus/.test(teks)) return 'oppo';
-    if (/samsung/.test(teks)) return 'samsung';
-    if (/huawei|honor|hihonor/.test(teks)) return 'huawei';
-    if (/infinix|tecno|itel|transsion/.test(teks)) return 'transsion';
-    return 'umum';
-  }
-  async function gambarPanduanMerek() {
-    const wadahPanduan = el('panduan-merek');
-    if (!wadahPanduan) return;
-    const info = A.infoPerangkat ? await A.infoPerangkat() : null;
-    const panduan = PANDUAN_MEREK[grupDariInfo(info)];
-    wadahPanduan.innerHTML = '<h4>' + panduan.judul + '</h4><ol>' +
-      panduan.langkah.map(l => '<li>' + l + '</li>').join('') + '</ol>' +
-      '<p>Nama menu dapat sedikit berbeda menurut versi sistem HP. Bila langkah di atas tidak persis sama, cari kata <strong>mulai otomatis</strong>, <strong>baterai</strong>, atau <strong>latar belakang</strong> di Pengaturan HP, lalu terapkan pada HISANIYAH.</p>';
-  }
-  gambarPanduanMerek();
-
-  el('daftar-izin').addEventListener('click', async e => {
-    const baris = e.target.closest('[data-izin]');
-    if (!baris) return;
-    const tujuan = baris.getAttribute('data-izin');
-    if (tujuan === 'panduan') { el('lapis-panduan').classList.add('tampil'); return; }
-    const berhasil = await A.bukaPengaturan(tujuan);
-    if (!berhasil) {
-      el('izin-umpan').textContent = 'Izin ini diatur di aplikasi Android HISANIYAH — buka Pengaturan > Pengaturan Lanjutan Alarm di aplikasi untuk mengizinkannya.';
-    }
-  });
-  el('daftar-izin').addEventListener('keydown', e => {
-    const baris = e.target.closest('[data-izin]');
-    if (baris && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); baris.click(); }
-  });
-  el('panduan-kembali').addEventListener('click', () => el('lapis-panduan').classList.remove('tampil'));
-
-  /* Status alarm berikutnya dari plugin native AlarmSholat. */
-  async function segarkanAlarmBerikutnya() {
-    const baris = el('baris-alarm-berikutnya');
-    if (!baris) return;
-    const state = A.getStateNative ? await A.getStateNative() : null;
-    const b = state && state.berikutnya;
-    if (b && b.nama && b.jam) {
-      const NAMA_TAMPIL = { sahur: 'Sahur', imsak: 'Imsak', subuh: 'Subuh', terbit: 'Terbit', dhuha: 'Dhuha', dzuhur: 'Zuhur', ashar: 'Ashar', maghrib: 'Maghrib', isya: "Isya'" };
-      el('alarm-berikutnya-teks').textContent = 'Alarm berikutnya: ' + (NAMA_TAMPIL[b.nama] || b.nama) + ' ' + b.jam;
-      baris.style.display = '';
-    } else {
-      baris.style.display = 'none';
-    }
-  }
-  segarkanAlarmBerikutnya();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) segarkanAlarmBerikutnya(); });
-  window.addEventListener('pageshow', segarkanAlarmBerikutnya);
-  window.addEventListener('hisa:kota-berubah', segarkanAlarmBerikutnya);
-  if (!A.isNative) {
-    el('catatan-notif').textContent = 'Pilihan bunyi di Pengaturan Alarm tersimpan dan akan dipakai aplikasi Android HISANIYAH. Bawaannya hanya notifikasi; izin-izin di atas diatur dari dalam aplikasi.';
-  }
+  /* Alarm Waktu Sholat + Pengaturan Lanjutan kini satu halaman
+     /aplikasi/pengaturan/alarm/ (28 Des 2026); menu terpisah
+     Menu lanjutan terpisah di sini dihapus. */
 
   /* ---------- Penyesuaian tanggal Hijriah ---------- */
   function hijriahSekarang(){ try { return localStorage.getItem('hisa_hijriah_sesuai') || '0'; } catch(e){ return '0'; } }
