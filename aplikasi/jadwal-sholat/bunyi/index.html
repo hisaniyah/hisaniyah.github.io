@@ -11,9 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/aplikasi/aplikasi.css">
 <style>
-/* Menu bunyi per waktu (28 Des 2026, desain v2): ikon outline saja,
-   tombol play oranye TANPA frame, tanpa strip oranye, tanpa teks
-   bantuan di bawah. Satu pintu: halaman ini yang dibuka dari baris
+/* Menu bunyi per waktu (28 Des 2026, desain v5): tanpa ikon kiri,
+   tombol play TEAL tanpa frame, lingkaran radio suara terpilih
+   ORANYE, tanpa strip oranye, tanpa teks bantuan di bawah.
+   Satu pintu: halaman ini yang dibuka dari baris
    Jadwal Sholat maupun dari daftar Alarm Waktu Sholat di Pengaturan —
    tampilannya sama persis, pilihan tersimpan otomatis (tanpa
    Simpan/Batal). */
@@ -31,20 +32,21 @@
 .baris-pilihan .ikon { flex: none; width: 26px; display: flex; align-items: center; justify-content: center; color: #5b7a77; }
 .baris-pilihan .ikon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .baris-pilihan .nama { flex: 1; min-width: 0; }
-.baris-pilihan .putar { flex: none; margin-left: auto; color: #FE880D; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: -6px; margin-bottom: -6px; }
-.baris-pilihan .putar svg { width: 26px; height: 26px; fill: #FE880D; stroke: none; }
+.baris-pilihan .putar { flex: none; margin-left: auto; color: #016767; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: -6px; margin-bottom: -6px; }
+.baris-pilihan .putar svg { width: 26px; height: 26px; fill: #016767; stroke: none; }
 .baris-pilihan .radio { flex: none; margin-left: auto; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #b9cfcc; box-sizing: border-box; }
 .baris-pilihan .putar + .radio { margin-left: 12px; }
 .baris-pilihan.terpilih { background: #e2f3ee; border-radius: 14px; font-weight: 800; color: #015757; border-bottom-color: transparent; }
 .baris-pilihan.terpilih .ikon { color: #016767; }
-.baris-pilihan.terpilih .radio { border-color: #016767; background: radial-gradient(circle, #016767 0 7px, #fff 8px); }
+.baris-pilihan.terpilih .radio { border-color: #FE880D; background: radial-gradient(circle, #FE880D 0 7px, #fff 8px); }
 .bn-toast { display: none; position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%); background: #173a3a; color: #fff; font-size: 12.5px; font-weight: 700; padding: 9px 15px; border-radius: 99px; z-index: 70; max-width: calc(100% - 40px); text-align: center; }
 .bn-toast.tampil { display: block; }
 html.tema-gelap .kartu-bunyi { background: #12262a; border-color: #1d3236; box-shadow: none; }
 html.tema-gelap .kartu-bunyi h2 { color: #35c4bb; }
 html.tema-gelap .baris-pilihan { color: #e6f0ef; border-bottom-color: #1d3236; }
 html.tema-gelap .baris-pilihan.terpilih { background: #17383b; color: #7fe0d4; }
-html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(circle, #35c4bb 0 7px, #12262a 8px); border-color: #35c4bb; }
+html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(circle, #FE880D 0 7px, #12262a 8px); border-color: #FE880D; }
+html.tema-gelap .baris-pilihan .putar svg { fill: #35c4bb; }
 </style>
 </head>
 <body>
@@ -196,7 +198,8 @@ html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(cir
   function putar(mode, tombol) {
     if (tombolAktif === tombol) { hentikan(); return; }
     hentikan();
-    if (mode === 'bawaan') { bipLembut(); return; }
+    if (mode === 'senyap') { toast('Senyap: tidak ada bunyi dan tidak ada notifikasi.'); return; }
+    if (mode === 'notifikasi' || mode === 'bawaan') { bipLembut(); return; }
     var src = A.SUMBER_PRATINJAU[mode];
     if (!src) return;
     tombolAktif = tombol;
@@ -223,9 +226,8 @@ html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(cir
       var label = A.LABEL_BUNYI[m] || m;
       var terpilih = m === kini;
       return '<button type="button" class="baris-pilihan' + (terpilih ? ' terpilih' : '') + '" data-mode="' + m + '" role="radio" aria-checked="' + terpilih + '">' +
-        '<span class="ikon" aria-hidden="true">' + ikonUntuk(m) + '</span>' +
         '<span class="nama">' + label + '</span>' +
-        (bisaPutar(m) ? '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + label + '">' + IKON_PUTAR + '</span>' : '') +
+        '<span class="putar" data-putar="' + m + '" role="button" aria-label="Coba bunyi ' + label + '">' + IKON_PUTAR + '</span>' +
         '<span class="radio" aria-hidden="true"></span></button>';
     }).join('');
   }
@@ -261,7 +263,6 @@ html.tema-gelap .baris-pilihan.terpilih .radio { background: radial-gradient(cir
       el('bn-pilihan-jadwal').innerHTML = [[true, 'Hanya Bulan Ramadhan'], [false, 'Setiap Hari']].map(function (p) {
         var terpilih = p[0] === hanya;
         return '<button type="button" class="baris-pilihan' + (terpilih ? ' terpilih' : '') + '" data-jadwal="' + (p[0] ? '1' : '0') + '" role="radio" aria-checked="' + terpilih + '">' +
-          '<span class="ikon" aria-hidden="true">' + IKON.notifikasi + '</span>' +
           '<span class="nama">' + p[1] + '</span>' +
           '<span class="radio" aria-hidden="true"></span></button>';
       }).join('');
