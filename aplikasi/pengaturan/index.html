@@ -80,6 +80,9 @@ a.baris-atur { text-decoration: none; }
 .catatan { font-size: 11.5px; color: var(--abu); line-height: 1.6; padding: 8px 0 4px; }
 .btn-keluar { display: block; width: 100%; margin-top: 18px; padding: 13px; border-radius: 13px; border: 1.5px solid #d64545; background: #fff; color: #d64545; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .umpan-balik { font-size: 12px; color: var(--teal); font-weight: 700; margin-top: 6px; min-height: 15px; }
+/* Umpan kosong tidak memakan ruang: jarak antarbaris Tentang Aplikasi
+   tetap seragam (celah lebar sesudah Bagikan Aplikasi, 28 Des 2026). */
+.umpan-balik:empty { display: none; }
 /* Pengaturan bersih ala NU Online (15 Des 2026): baris ikon+label+panah,
    tanpa teks keterangan. Pengecualian: mode notifikasi & pratinjau Hijriah
    di dalam panel (nilai pilihan, bukan keterangan menu). */
@@ -169,7 +172,6 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
     </a>
     <div class="baris-atur" id="baris-lokasi-shalat" role="button" tabindex="0" aria-haspopup="dialog">
       <span class="ikon-atur" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div class="teks"><div class="nama">Lokasi dan Pengaturan Waktu Shalat</div></div>
-      <span class="nilai-kanan pas-satu-baris" id="lokasi-teks-utama">—</span>
       <span class="panah-buka">›</span>
     </div>
     <a class="baris-atur" href="/aplikasi/pengaturan/alarm/">
@@ -443,12 +445,12 @@ html.tema-gelap .lapis-shalat { background:#0b1719; }
     }
     el('lokasi-teks').textContent = nama || '—';
     el('lokasi-teks').title = nama || '';
-    const teksUtama = el('lokasi-teks-utama');
-    if (teksUtama) { teksUtama.textContent = nama || '—'; teksUtama.title = nama || ''; }
-    /* Nama desa/kecamatan panjang: huruf mengecil, tetap satu baris;
+    /* Nama lokasi tidak ditampilkan di baris Pengaturan (ala NU Online,
+       28 Des 2026); labelnya tetap ada di dalam lapis Waktu Shalat.
+       Nama desa/kecamatan panjang: huruf mengecil, tetap satu baris;
        nama ekstrem memakai sebaris penuh di bawah judul barisnya. */
     if (window.HisaPasSatuBaris) {
-      [el('lokasi-teks'), teksUtama].forEach(function (teks) {
+      [el('lokasi-teks')].forEach(function (teks) {
         if (!teks) return;
         teks.classList.remove('lokasi-panjang');
         if (!HisaPasSatuBaris(teks, 9.5)) {
