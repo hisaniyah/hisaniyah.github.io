@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Baca Berita — Aplikasi HISANIYAH</title>
 <meta name="description" content="Baca artikel berita HISANIYAH di dalam aplikasi.">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-myhisaniyah-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -308,8 +308,9 @@ html.tema-gelap .skel-judul, html.tema-gelap .skel-garis, html.tema-gelap .skel-
         await HisaData.apiCall('public.bootstrap', {});
       }
       await HisaData.load();
-      const b = (HisaData.cache && HisaData.cache.berita || []).find(x => x.slug === slug && x.status === 'terbit');
+      let b = (HisaData.cache && HisaData.cache.berita || []).find(x => x.slug === slug && x.status === 'terbit');
       if (!b) { tampilTidakDitemukan(); return; }
+      if (!b.isi && HisaData.ambilIsiBerita) b = await HisaData.ambilIsiBerita(slug) || b;
       render(b);
     } catch (e) {
       tampilGagal();

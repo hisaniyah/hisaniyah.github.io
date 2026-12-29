@@ -30,7 +30,7 @@ const HisaData = (() => {
   /* Cache data PUBLIK antar-halaman (Fase A optimasi, 17 Nov 2026): hanya hasil
      public.bootstrap (berita/kategori/pengumuman/master) — TANPA token & data pribadi.
      TTL 5 menit; bila server gagal/timeout, cache lama dipakai sebagai cadangan. */
-  const PUB_KEY = 'hisa_pub_v1';
+  const PUB_KEY = 'hisa_pub_v2'; /* v2: bootstrap ringkas tanpa isi artikel (29 Des 2026) */
   const PUB_TTL = 5 * 60 * 1000;
   const API_TIMEOUT = 6000;
   function pubCacheRead(){ try { const raw = localStorage.getItem(PUB_KEY); if (!raw) return null; const o = JSON.parse(raw); return (o && o.data && o.ts) ? o : null; } catch(e){ return null; } }
@@ -92,13 +92,24 @@ const HisaData = (() => {
     if (API_URL) {
       const pc = pubCacheRead();
       if (pc && (Date.now() - pc.ts) < PUB_TTL) { cache = pc.data; return cache; }
-      try { cache = await withTimeout(apiCall('public.bootstrap'), API_TIMEOUT); pubCacheWrite(cache); return cache; }
+      try { cache = await withTimeout(apiCall('public.bootstrap', { ringkas: true }), API_TIMEOUT); pubCacheWrite(cache); return cache; }
       catch(e){ if (pc) { cache = pc.data; return cache; } /* jatuh ke mode lokal */ }
     }
     try { const raw = localStorage.getItem(CMS_KEY); if (raw) { cache = JSON.parse(raw); return cache; } } catch(e){}
     try { const r = await fetch('/assets/data/berita.json'); cache = await r.json(); }
     catch(e){ cache = (typeof window !== 'undefined' && window.HISA_SEED) ? window.HISA_SEED : { kategori: [], berita: [], pengumuman: [] }; }
     return cache;
+  }
+  /* Isi lengkap satu artikel, diambil hanya saat dibuka (bootstrap ringkas
+     tidak membawa isi). Hasilnya digabung ke cache agar kunjungan ulang
+     dalam sesi yang sama tidak mengambil lagi. */
+  async function ambilIsiBerita(slug){
+    const b = (cache?.berita || []).find(x => x.slug === slug);
+    if (b && b.isi) return b;
+    if (!API_URL) return b || null;
+    const d = await apiCall('public.berita.detail', { slug });
+    if (b && d) { b.isi = d.isi || ''; return b; }
+    return d;
   }
   function save(){ try { localStorage.setItem(CMS_KEY, JSON.stringify(cache)); } catch(e){} }
   function isLocalMode(){ try { return !!localStorage.getItem(CMS_KEY); } catch(e){ return false; } }
@@ -223,7 +234,7 @@ const HisaData = (() => {
       return `<img src="${esc(b.gambar_utama_file_id)}" alt="${esc(b.alt_gambar || b.judul)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">`;
     return `<span class="thumb-ph" style="background:${esc(b.gambar_grad || 'linear-gradient(135deg,#016767,#0E8A84)')}"><span><span data-ic="${esc(b.gambar_ikon || 'news')}"></span><br>${esc(label || b.judul)}</span></span>`;
   }
-  return { esc, slugify, fmtDate, sanitize, load, save, isLocalMode, resetLocal, kategoriNama, rapikanNama, apiCall, apiMode, getSession, setSession, clearSession, segarkanSesi, sesiAdmin, sesiPengurus, sesiCMS, clearPubCache: pubCacheClear,
+  return { esc, slugify, fmtDate, sanitize, load, ambilIsiBerita, save, isLocalMode, resetLocal, kategoriNama, rapikanNama, apiCall, apiMode, getSession, setSession, clearSession, segarkanSesi, sesiAdmin, sesiPengurus, sesiCMS, clearPubCache: pubCacheClear,
            terbit, populer, pengumumanAktif, upsertBerita, hapusBerita, upsertKategori, hapusKategori,
            upsertPengumuman, hapusPengumuman, exportJSON, importJSON, thumbHTML,
            mediaPut, mediaURL, mediaDel, hydrateMedia,
