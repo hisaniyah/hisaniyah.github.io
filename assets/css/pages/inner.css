@@ -147,3 +147,7 @@
 .share-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:#014F4F;color:#fff;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:300;box-shadow:0 8px 24px rgba(1,50,50,.28)}
 .share-toast.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:820px){.share-toast{bottom:88px}}
+.cta-instal{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#016767;border-radius:16px;padding:18px 20px;margin:22px 0 4px;max-width:760px}
+.cta-instal p{color:#fff;font-weight:700;font-size:16px;line-height:1.45;margin:0;flex:1 1 260px}
+.cta-instal a{background:#FE880D;color:#fff;font-weight:800;font-size:15px;text-decoration:none;padding:11px 20px;border-radius:999px;white-space:nowrap}
+.cta-instal a:hover{filter:brightness(1.06)}
