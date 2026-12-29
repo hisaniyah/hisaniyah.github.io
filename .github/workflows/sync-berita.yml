@@ -1,0 +1,23 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron dari Firebase
+        run: |
+          set -e
+          mkdir -p assets/js aplikasi/berita/baca berita/detail
+          curl -sfL "https://hisaniyah.web.app/assets/js/api.js" -o assets/js/api.js
+          curl -sfL "https://hisaniyah.web.app/aplikasi/berita/baca/index.html" -o aplikasi/berita/baca/index.html
+          curl -sfL "https://hisaniyah.web.app/berita/detail/index.html" -o berita/detail/index.html
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sinkron api.js dan halaman baca berita dari Firebase"
+          git push
