@@ -80,6 +80,7 @@
 
 /* Isi artikel berita (halaman detail): spasi antarparagraf & kutipan */
 .article-body p{margin:0 0 1.15em;line-height:1.75}
+.article-body a{color:var(--teal,#016767);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .article-body h2,.article-body h3{margin:1.5em 0 .55em;font-weight:800;line-height:1.3;color:var(--ink)}
 .article-body h3{font-size:21px}
 .article-body blockquote{margin:1.5em 0;padding:16px 20px;background:var(--teal-pale,#E6F4F3);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;font-style:italic;line-height:1.7}
