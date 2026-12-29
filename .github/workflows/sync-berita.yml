@@ -1,0 +1,21 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron CSS dari Firebase
+        run: |
+          set -e
+          mkdir -p assets/css/pages
+          curl -sfL "https://hisaniyah.web.app/assets/css/pages/inner.css" -o assets/css/pages/inner.css
+      - name: Commit dan push
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sinkron CSS inner dari Firebase"
+          git push
