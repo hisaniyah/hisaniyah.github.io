@@ -1,0 +1,65 @@
+name: sync-berita
+"on": workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for path in \
+            "assets/img/berita/haul-ke-9-kh-muhammad-said-yahya-ppru-1-ganjaran-og.jpg" \
+            "assets/img/berita/haul-ke-9-kh-muhammad-said-yahya-ppru-1-ganjaran.jpg" \
+            "assets/js/berita-statis.js" \
+            "sitemap.xml" \
+            "berita/haul-ke-9-kh-muhammad-said-yahya-ppru-1-ganjaran/index.html" \
+            "berita/amaliah-nishfu-syaban-di-mekah-besok-malam-jumat/index.html" \
+            "berita/anak-adopsi-jadi-mahram-melalui-induksi-laktasi/index.html" \
+            "berita/bantuan-kemenag-dayah-gayo-lues-pesantren-aceh/index.html" \
+            "berita/bolehkah-nikah-mutah-saat-darurat-komparasi-ushul-fiqh-su-si/index.html" \
+            "berita/bos-pesantren-triwulan-iv-2026-rp9694-miliar/index.html" \
+            "berita/bulan-madu/index.html" \
+            "berita/cara-jitu-menguasai-tuduhan-bidah/index.html" \
+            "berita/di-atas-hak-dan-kewajiban-untuk-kelanggengan-pernikahan/index.html" \
+            "berita/ganjaran-desa-santri-dengan-puluhan-pesantren-di-gondanglegi-malang/index.html" \
+            "berita/hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab/index.html" \
+            "berita/hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash/index.html" \
+            "berita/imtihan-wathani-2026-santri-pesantren/index.html" \
+            "berita/insentif-guru-ngaji-bop-pesantren-kemenag-2026/index.html" \
+            "berita/ketika-para-kiai-berbeda/index.html" \
+            "berita/kiai-kiai-penulis-kitab-tafsir-30-juz-bahasa-arab/index.html" \
+            "berita/konsep-mustahiq-simbol-pendampingan-hakiki/index.html" \
+            "berita/lamaran/index.html" \
+            "berita/liburan-pondok-dengan-ziarah/index.html" \
+            "berita/majelis-sholawat-haul-akbar-39/index.html" \
+            "berita/menakar-hisaniyah-di-atas-papan-catur-politik/index.html" \
+            "berita/mengamalkan-hadis-hadis-yang-sudah-diproses-ijtihad-ulama/index.html" \
+            "berita/mengintip-cara-ulama-berijtihad/index.html" \
+            "berita/menguasai-tuduhan-bidah/index.html" \
+            "berita/mubes-pengurus-korda-hisaniyah-2026/index.html" \
+            "berita/nabi-dan-interaksi-sosialnya-keluarga-sahabat-non-muslim-dan-tradisi-khutbah-masjid-al-akbar/index.html" \
+            "berita/nabi-tidak-melakukan-atau-nabi-melarang-mana-yang-harus-ditinggalkan/index.html" \
+            "berita/pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan/index.html" \
+            "berita/pentas-kenangan-reuni-nasional-haul-akbar-39/index.html" \
+            "berita/peresmian-gedung-baru-mabna-kh-yahya-syabrowi/index.html" \
+            "berita/pola-interaksi-di-pesantren/index.html" \
+            "berita/puncak-haul-akbar-39-enam-ribu-jamaah/index.html" \
+            "berita/ramah-tamah-guru-dosen-pembuka-haul-akbar-39/index.html" \
+            "berita/sejarah-berdirinya-hisaniyah/index.html" \
+            "berita/seminar-fiqhun-nisa-haul-akbar-39/index.html" \
+            "berita/tabah-kala-musibah-meneladani-tiga-kiai/index.html" \
+            "berita/tahlil-bersama-masyarakat-haul-akbar-39/index.html" \
+            "berita/tawasul-khotmil-quran-haul-akbar-39/index.html" \
+            "berita/upacara-hari-santri-2026-raudlatul-ulum-1/index.html" \
+            "berita/wudu-pakai-spray/index.html" \
+            "berita/ziarah-makam-masyayikh-haul-akbar-39/index.html"
+          do
+            mkdir -p "$(dirname "$path")"
+            curl -sfL "https://hisaniyah.web.app/$path" -o "$path"
+          done
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A
+          git commit -m "Sinkronkan berkas berita dari cermin Firebase" || echo "Tidak ada perubahan"
+          git push
