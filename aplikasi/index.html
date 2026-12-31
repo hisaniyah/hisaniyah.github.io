@@ -500,7 +500,13 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
       box.innerHTML = '<p class="berita-kosong">Belum ada berita.</p>';
       return;
     }
-    const u = items[0];
+    /* Berita utama = unggulan terbaru (keputusan tuan besar 31 Des 2026);
+       tanpa unggulan, yang terbaru. Sisanya urut terbaru, tanpa duplikat. */
+    const terbaru = (a, b) => (b.publish_at || '').localeCompare(a.publish_at || '') ||
+      String(b.created_at || '').localeCompare(String(a.created_at || ''));
+    const urut = [...items].sort(terbaru);
+    const u = urut.find(b => b.unggulan) || urut[0];
+    const sisa = urut.filter(b => b !== u);
     let html =
       '<a class="berita-utama" href="' + link(u) + '">' +
         '<span class="berita-foto-besar">' + HisaData.thumbHTML(u) + '</span>' +
@@ -510,7 +516,7 @@ button.ks-lokasi { background: none; border: 0; padding: 0; margin: 0; font-fami
           (u.ringkasan ? '<span class="berita-ringkasan">' + esc(u.ringkasan) + '</span>' : '') +
           '<span class="berita-meta">' + esc(fmtDate(u.publish_at)) + '</span>' +
         '</span></a>';
-    html += items.slice(1, 7).map(b =>
+    html += sisa.slice(0, 6).map(b =>
       '<a class="berita-baris" href="' + link(b) + '">' +
         '<span class="berita-foto-kecil">' + HisaData.thumbHTML(b, 'HISANIYAH') + '</span>' +
         '<span class="berita-baris-isi">' +

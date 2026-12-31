@@ -2,7 +2,14 @@
    Isi statis pada HTML adalah cadangan; fungsi ini menimpanya dengan data terkini. */
 (async () => {
   await HisaData.load();
-  const items = HisaData.terbit();
+  /* Berita utama = unggulan terbaru (keputusan tuan besar 31 Des 2026),
+     sama seperti Beranda aplikasi; sisanya urut terbaru tanpa duplikat. */
+  const mentah = HisaData.terbit();
+  const terbaru = (a, b) => (b.publish_at || '').localeCompare(a.publish_at || '') ||
+    String(b.created_at || '').localeCompare(String(a.created_at || ''));
+  const urut = [...mentah].sort(terbaru);
+  const utama = urut.find(b => b.unggulan) || urut[0];
+  const items = utama ? [utama, ...urut.filter(b => b !== utama)] : urut;
   const { esc, fmtDate } = HisaData;
   const link = b => `/berita/${encodeURIComponent(b.slug)}/`;
   /* --- Unggulan + slider HP --- */
