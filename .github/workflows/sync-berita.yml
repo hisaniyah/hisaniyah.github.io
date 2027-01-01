@@ -1,0 +1,26 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron berita dari Firebase
+        run: |
+          set -e
+          for s in 100-hari-ditjen-pesantren-kemenag-terobosan-santri amaliah-nishfu-syaban-di-mekah-besok-malam-jumat anak-adopsi-jadi-mahram-melalui-induksi-laktasi bantuan-kemenag-dayah-gayo-lues-pesantren-aceh bolehkah-nikah-mutah-saat-darurat-komparasi-ushul-fiqh-su-si bos-pesantren-triwulan-iv-2026-rp9694-miliar bulan-madu cara-jitu-menguasai-tuduhan-bidah di-atas-hak-dan-kewajiban-untuk-kelanggengan-pernikahan doa-apa-yang-diminta-saat-malam-nishfu-syaban ganjaran-desa-santri-dengan-puluhan-pesantren-di-gondanglegi-malang hadis-palsu-salat-12-rakaat-malam-jumat-pertama-bulan-rajab haul-ke-9-kh-muhammad-said-yahya-ppru-1-ganjaran hisaniyah-gandeng-bni-kartu-anggota-e-money-tapcash imtihan-wathani-2026-santri-pesantren insentif-guru-ngaji-bop-pesantren-kemenag-2026 ketika-para-kiai-berbeda kiai-kiai-penulis-kitab-tafsir-30-juz-bahasa-arab konsep-mustahiq-simbol-pendampingan-hakiki lamaran liburan-pondok-dengan-ziarah madrasah-diniyah-terintegrasi-sekolah-formal-2027 majelis-sholawat-haul-akbar-39 menakar-hisaniyah-di-atas-papan-catur-politik mengamalkan-hadis-hadis-yang-sudah-diproses-ijtihad-ulama mengintip-cara-ulama-berijtihad menguasai-tuduhan-bidah mubes-pengurus-korda-hisaniyah-2026 nabi-dan-interaksi-sosialnya-keluarga-sahabat-non-muslim-dan-tradisi-khutbah-masjid-al-akbar nabi-tidak-melakukan-atau-nabi-melarang-mana-yang-harus-ditinggalkan pengurus-baru-hisaniyah-dilantik-siap-bekerja-keras-lakukan-banyak-terobosan pentas-kenangan-reuni-nasional-haul-akbar-39 peresmian-gedung-baru-mabna-kh-yahya-syabrowi pola-interaksi-di-pesantren puncak-haul-akbar-39-enam-ribu-jamaah ramah-tamah-guru-dosen-pembuka-haul-akbar-39 sejarah-berdirinya-hisaniyah seminar-fiqhun-nisa-haul-akbar-39 tabah-kala-musibah-meneladani-tiga-kiai tahlil-bersama-masyarakat-haul-akbar-39 tawasul-khotmil-quran-haul-akbar-39 upacara-hari-santri-2026-raudlatul-ulum-1 waktu-yang-tepat-untuk-mengeluarkan-zakat-harta wudu-pakai-spray ziarah-makam-masyayikh-haul-akbar-39; do
+            mkdir -p "berita/$s"
+            curl -sfL "https://hisaniyah.web.app/berita/$s/index.html" -o "berita/$s/index.html"
+          done
+          curl -sfL "https://hisaniyah.web.app/sitemap.xml" -o sitemap.xml
+          mkdir -p assets/js assets/img/berita
+          curl -sfL "https://hisaniyah.web.app/assets/js/berita-statis.js" -o assets/js/berita-statis.js
+          curl -sfL "https://hisaniyah.web.app/assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta.jpg" -o assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta.jpg
+          curl -sfL "https://hisaniyah.web.app/assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta-og.jpg" -o assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta-og.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add berita sitemap.xml assets/js/berita-statis.js assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta.jpg assets/img/berita/waktu-yang-tepat-untuk-mengeluarkan-zakat-harta-og.jpg
+          git commit -m "Terbitkan tulisan KH. Ma'ruf Khozin: Waktu Yang Tepat Untuk Mengeluarkan Zakat Harta" || echo "tidak ada perubahan"
+          git push
