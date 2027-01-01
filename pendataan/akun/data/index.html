@@ -208,6 +208,10 @@ html.wajah-portal .portal-swoosh,html.wajah-portal .portal-wave,html.wajah-porta
   }
   if (id && rec) {
     $('foto-panel').hidden = false;
+    if (new URLSearchParams(location.search).get('foto') === '1') {
+      $('form-title').textContent = 'Ganti Foto KTA';
+      setTimeout(() => $('foto-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    }
     const pv = $('foto-preview');
     const setPv = url => { pv.innerHTML = url ? `<img src="${url}" alt="Foto alumni" style="width:100%;height:100%;object-fit:cover">` : esc((rec.Nama || 'A').trim().split(/\s+/).slice(0,2).map(w => w[0]).join('').toUpperCase()); };
     setPv(rec.foto_file_id ? 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(rec.foto_file_id) + '&sz=w200' : '');
