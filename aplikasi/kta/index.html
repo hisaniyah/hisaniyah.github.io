@@ -143,6 +143,10 @@ html.tema-gelap .panel-serah p{color:#a9c0be}
 .st.terverifikasi{background:#DFF5E6;color:#13713B}
 .st.ditolak{background:#FDE3E3;color:#B03A3A}
 .st.perlu_perbaikan{background:#FFE9D6;color:#A85B00}
+.kta-tombol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.kta-tombol a{border-radius:16px;padding:16px 8px;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
+.kta-tombol .ganti-foto{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.kta-tombol .ubah-data{background:var(--teal);color:#fff;border:2px solid var(--teal)}
 .kta-catatan{font-size:11.5px;color:var(--abu);line-height:1.6;margin-top:16px;text-align:center}
 .kta-catatan a{color:var(--teal);font-weight:700}
 
@@ -337,8 +341,11 @@ html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
       <button type="button" class="salin-kode" id="serah-salin">Salin kode</button>
       <p id="serah-status" style="font-weight:700;color:var(--teal)"></p>
     </div>
-    ${blokBelum}
-    <p class="kta-catatan">Ganti foto dan kelola data anggota di <a href="/pendataan/akun/?view=kta">Portal Alumni</a>.</p>`;
+    <div class="kta-tombol">
+      <a class="ganti-foto" id="tombol-ganti-foto" href="#">📷 Ganti Foto</a>
+      <a class="ubah-data" id="tombol-ubah-data" href="#">✎ Ubah Data</a>
+    </div>
+    ${blokBelum}`;
 
   const geser = document.getElementById('kta-geser');
   const elNomor = document.getElementById('kta-nomor');
@@ -350,6 +357,10 @@ html.tema-gelap .kerangka-kta .kk-aksi span{background:#173034}
     const k = aktif[idx];
     elNomor.textContent = k.alumni.no_anggota || '-';
     elSiapa.textContent = namaKTA(k) + ' · ' + k.relasi.Hubungan;
+    document.getElementById('tombol-ganti-foto').href =
+      '/pendataan/akun/data/?id=' + encodeURIComponent(k.alumni.Alumni_ID) + '&foto=1';
+    document.getElementById('tombol-ubah-data').href =
+      '/pendataan/akun/data/?id=' + encodeURIComponent(k.alumni.Alumni_ID);
     titik.forEach((t, j) => t.classList.toggle('aktif', j === idx));
   }
   terapkanIdx(0);
