@@ -1,0 +1,24 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinkron berita dari Firebase
+        run: |
+          set -e
+          curl -sfL https://hisaniyah.web.app/assets/js/berita-statis.js -o assets/js/berita-statis.js
+          curl -sfL https://hisaniyah.web.app/sitemap.xml -o sitemap.xml
+          mkdir -p assets/img/berita
+          curl -sfL https://hisaniyah.web.app/assets/img/berita/kemandirian-ekonomi-pesantren-tiga-regulasi-kemenag.jpg -o assets/img/berita/kemandirian-ekonomi-pesantren-tiga-regulasi-kemenag.jpg
+          curl -sfL https://hisaniyah.web.app/assets/img/berita/kemandirian-ekonomi-pesantren-tiga-regulasi-kemenag-og.jpg -o assets/img/berita/kemandirian-ekonomi-pesantren-tiga-regulasi-kemenag-og.jpg
+          slugs=$(grep -oE '"[a-z0-9-]+":' assets/js/berita-statis.js | tr -d '":' | sort -u)
+          for s in $slugs; do mkdir -p "berita/$s"; curl -sfL "https://hisaniyah.web.app/berita/$s/" -o "berita/$s/index.html"; done
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add -A berita sitemap.xml assets/js/berita-statis.js assets/img/berita
+          git diff --cached --quiet || git commit -m "Sinkron berita kemandirian ekonomi pesantren 2 Jan 2027"
+          git push
