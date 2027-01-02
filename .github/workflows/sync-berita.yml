@@ -1,0 +1,37 @@
+name: sync-berita
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync dari Firebase
+        run: |
+          set -e
+          B=https://hisaniyah.web.app
+          S=puasa-bagi-penderita-penyakit-dan-mensyukuri-musibah-ngaji-tazkiyatun-nufus-bersama-dr-azril-okta-ardhiansyah-spesialis-bedah
+          curl -sfL $B/sitemap.xml -o sitemap.xml
+          mkdir -p assets/js assets/img/berita
+          curl -sfL $B/assets/js/berita-statis.js -o assets/js/berita-statis.js
+          curl -sfL $B/assets/img/berita/$S.jpg -o assets/img/berita/$S.jpg
+          curl -sfL $B/assets/img/berita/$S-og.jpg -o assets/img/berita/$S-og.jpg
+          python3 - <<'PY'
+          import re, pathlib, subprocess
+          t = pathlib.Path('assets/js/berita-statis.js').read_text()
+          slugs = re.findall(r'"([a-z0-9-]+)": true', t)
+          print(len(slugs), 'slug')
+          assert len(slugs) == 48
+          for s in slugs:
+              d = pathlib.Path('berita') / s
+              d.mkdir(parents=True, exist_ok=True)
+              subprocess.run(['curl', '-sfL', f'https://hisaniyah.web.app/berita/{s}/index.html', '-o', str(d / 'index.html')], check=True)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "hisaniyah"
+          git config user.email "hisaniyahru1@gmail.com"
+          git add berita sitemap.xml assets/js/berita-statis.js assets/img/berita
+          git diff --cached --quiet || git commit -m "Terbitkan tulisan Ma'ruf Khozin 2 Jan 2027"
+          git push
